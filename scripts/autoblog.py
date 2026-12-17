@@ -313,6 +313,82 @@ def _sandbox_audit(root: Path, slug: str, en_md: str, ko_md: str) -> list[str]:
             return [f"Staging build/parse exception: {exc}"]
 
 
+def _replenish_prompt(signals: list[dict[str, Any]], published_slugs: list[str], pillars: list[dict[str, Any]], go_slugs: list[str]) -> str:
+    sig_lines = "\n".join(f"- [{s['source']} · {s['points']}pts] {s['title']}" for s in signals[:20]) or "- Focus on AI coding tools, self-hosting, static infra, offline browser utilities"
+    pillar_list = ", ".join(p["slug"] for p in pillars)
+    return f"""Propose 5 brand-new, high-commercial-intent blog topic candidates for StackReceipt (EN + KO cost-receipt blog).
+Must NOT duplicate any existing slug: {', '.join(published_slugs)}
+Allowed pillars: {pillar_list}
+Available /go/ affiliate slugs: {', '.join(go_slugs)}
+Allowed tool_slug values: "", "llm-cost-calculator", "selfhost-vs-vps", "coding-stack-receipt"
+Allowed product_cta values: "", "next-session", "offline-ops-kit"
+
+Recent public developer signals:
+{sig_lines}
+
+Return ONE JSON object only:
+{{"candidates": [{{"slug": "lowercase-kebab-slug", "pillar": "...", "title_en": "...", "title_ko": "...", "angle": "1 sentence quantitative angle", "keywords": ["k1","k2","k3"], "commercial_intent": 30-40, "tool_slug": "", "product_cta": "", "go_slugs": []}}]}}
+"""
+
+
+def replenish_queue_if_low(root: Path, queue: dict[str, Any], signals: list[dict[str, Any]], backend: str) -> dict[str, Any]:
+    """Automatically generate fresh high-intent topics from live signals whenever pending backlog < 3."""
+    if queue.get("pending_count", 0) >= 3:
+        return queue
+    cfg = SiteConfig.load(root)
+    existing = {x["slug"] for x in queue.get("items", [])}
+    valid_pillars = set(cfg.pillars_by_slug())
+    valid_tools = {"", "llm-cost-calculator", "selfhost-vs-vps", "coding-stack-receipt"}
+    valid_products = {"", *cfg.monetization.get("products", {}).keys()}
+    go_slugs = list(cfg.monetization.get("links", {}).keys())
+
+    prompt = _replenish_prompt(signals, sorted(existing), cfg.site["pillars"], go_slugs)
+    try:
+        raw, _ = call_llm(prompt, backend=backend, allow_web=False)
+        parsed = _extract_json(raw)
+    except Exception:
+        return queue
+
+    added = 0
+    for cand in parsed.get("candidates") or []:
+        if not isinstance(cand, dict):
+            continue
+        slug = re.sub(r"[^a-z0-9-]+", "-", str(cand.get("slug") or "").lower()).strip("-")[:64]
+        pillar = str(cand.get("pillar") or "").strip()
+        if not slug or slug in existing or pillar not in valid_pillars:
+            continue
+        title_en = str(cand.get("title_en") or "").strip()
+        title_ko = str(cand.get("title_ko") or "").strip()
+        angle = str(cand.get("angle") or "").strip()
+        if not (title_en and title_ko and angle):
+            continue
+        tool_slug = str(cand.get("tool_slug") or "").strip()
+        product_cta = str(cand.get("product_cta") or "").strip()
+        queue["items"].append(
+            {
+                "slug": slug,
+                "pillar": pillar,
+                "title_en": title_en,
+                "title_ko": title_ko,
+                "angle": angle,
+                "keywords": [str(k).strip() for k in (cand.get("keywords") or [])[:5] if str(k).strip()],
+                "commercial_intent": max(25, min(40, int(cand.get("commercial_intent") or 32))),
+                "tool_slug": tool_slug if tool_slug in valid_tools else "",
+                "product_cta": product_cta if product_cta in valid_products else "",
+                "go_slugs": [g for g in (cand.get("go_slugs") or []) if g in go_slugs],
+                "status": "pending",
+            }
+        )
+        existing.add(slug)
+        added += 1
+
+    if added:
+        (root / "data/queue.json").write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        queue = score_queue(root, signals=signals)
+        (root / "data/queue.json").write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return queue
+
+
 def _update_reports(root: Path, slug: str, status: str, note: str, writer: str, critic: str, score: int) -> None:
     cfg = SiteConfig.load(root)
     posts_by_lang = load_all_posts(root / "content", base_path=cfg.base_path)
@@ -408,6 +484,8 @@ def run_cycle(args: argparse.Namespace) -> int:
         )
         queue = score_queue(root, signals=signals)
         (root / "data/queue.json").write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if not args.dry_run and queue.get("pending_count", 0) < 3:
+            queue = replenish_queue_if_low(root, queue, signals, args.backend)
 
         # 2. Pick topic
         pending = [item for item in queue["items"] if item["status"] == "pending"]

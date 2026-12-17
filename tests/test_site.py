@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 
 from engine.build import build_site
 from engine.config import SiteConfig
+from scripts import autoblog
 from scripts.audit import audit_site
 from scripts.discover import score_queue
 
@@ -80,6 +81,50 @@ class StackReceiptTests(unittest.TestCase):
             self.assertGreater(m["output_per_m"], m["input_per_m"])
             self.assertLessEqual(m["cached_input_per_m"], m["input_per_m"])
             self.assertTrue(m["source_url"].startswith("https://"))
+
+    def test_replenish_queue_adds_valid_candidates_and_rejects_invalid(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            stage = Path(td) / "stage"
+            for sub in ("config", "content", "tools"):
+                shutil.copytree(ROOT / sub, stage / sub)
+            (stage / "data").mkdir(parents=True, exist_ok=True)
+            low_queue = {"pending_count": 1, "items": [{"slug": "existing-one", "status": "pending"}]}
+            orig_call = autoblog.call_llm
+            try:
+                autoblog.call_llm = lambda *a, **k: (
+                    json.dumps(
+                        {
+                            "candidates": [
+                                {
+                                    "slug": "fresh-vercel-r2-egress-receipt",
+                                    "pillar": "solo-infra",
+                                    "title_en": "Cloudflare R2 vs S3 Egress Receipt",
+                                    "title_ko": "Cloudflare R2 vs S3 트래픽 영수증",
+                                    "angle": "Zero-egress object storage math.",
+                                    "keywords": ["r2", "s3"],
+                                    "commercial_intent": 36,
+                                    "tool_slug": "",
+                                    "product_cta": "",
+                                    "go_slugs": ["cloudflare-pages"],
+                                },
+                                {
+                                    "slug": "bad-pillar-item",
+                                    "pillar": "nonexistent-pillar",
+                                    "title_en": "Bad",
+                                    "title_ko": "나쁨",
+                                    "angle": "x",
+                                },
+                            ]
+                        }
+                    ),
+                    "mock",
+                )
+                updated = autoblog.replenish_queue_if_low(stage, low_queue, [], "auto")
+            finally:
+                autoblog.call_llm = orig_call
+            slugs = {x["slug"] for x in updated["items"]}
+            self.assertIn("fresh-vercel-r2-egress-receipt", slugs)
+            self.assertNotIn("bad-pillar-item", slugs)
 
 
 if __name__ == "__main__":
