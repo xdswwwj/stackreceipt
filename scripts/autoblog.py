@@ -75,14 +75,15 @@ def _extract_markdown_doc(raw: str) -> str:
     raise ValueError("Model output did not contain YAML frontmatter starting with '---'")
 
 
-def call_llm(prompt: str, *, backend: str, allow_web: bool = False, cwd: Path | None = None) -> tuple[str, str]:
+def call_llm(prompt: str, *, backend: str, allow_web: bool = False, cwd: Path | None = None, avoid: str = "") -> tuple[str, str]:
     """Invoke local authenticated CLI (claude -> codex -> agy) at $0 marginal API cost."""
-    order = {
-        "claude": ["claude", "codex", "agy"],
-        "codex": ["codex", "claude", "agy"],
+    base_order = {
+        "claude": ["claude", "agy", "codex"],
+        "codex": ["codex", "agy", "claude"],
         "agy": ["agy", "claude", "codex"],
         "auto": ["claude", "codex", "agy"],
     }.get(backend, ["claude", "codex", "agy"])
+    order = [b for b in base_order if b != avoid] + ([avoid] if avoid and avoid in base_order else [])
 
     errors: list[str] = []
     work_dir = cwd or Path(tempfile.gettempdir())
@@ -355,7 +356,7 @@ def _git_sync_and_push(root: Path, slug: str, do_push: bool) -> dict[str, Any]:
     if not (root / ".git").exists():
         return {"git": "not_a_repo"}
     res: dict[str, Any] = {}
-    add = subprocess.run(["git", "-C", str(root), "add", "content/", "data/", "reports/"], env=env, capture_output=True, text=True)
+    subprocess.run(["git", "-C", str(root), "add", "content/", "data/", "reports/"], env=env, capture_output=True, text=True)
     status = subprocess.run(["git", "-C", str(root), "status", "--porcelain"], env=env, capture_output=True, text=True)
     if not status.stdout.strip():
         return {"git": "nothing_to_commit"}
@@ -363,10 +364,20 @@ def _git_sync_and_push(root: Path, slug: str, do_push: bool) -> dict[str, Any]:
     commit = subprocess.run(["git", "-C", str(root), "commit", "-m", msg], env=env, capture_output=True, text=True)
     res["commit_rc"] = commit.returncode
     if commit.returncode == 0 and do_push:
-        push = subprocess.run(["git", "-C", str(root), "push", "origin", "main"], env=env, capture_output=True, text=True)
-        res["push_rc"] = push.returncode
-        if push.returncode != 0:
+        for attempt in range(2):
+            push = subprocess.run(["git", "-C", str(root), "push", "origin", "main"], env=env, capture_output=True, text=True)
+            res["push_rc"] = push.returncode
+            if push.returncode == 0:
+                res.pop("push_err", None)
+                break
             res["push_err"] = push.stderr.strip()[:240]
+            if attempt == 0:
+                # Concurrent cloud-signals.yml commit may have landed; rebase keeping our published state
+                subprocess.run(["git", "-C", str(root), "fetch", "origin", "main"], env=env, capture_output=True, text=True)
+                rb = subprocess.run(["git", "-C", str(root), "rebase", "-X", "theirs", "origin/main"], env=env, capture_output=True, text=True)
+                if rb.returncode != 0:
+                    subprocess.run(["git", "-C", str(root), "rebase", "--abort"], env=env, capture_output=True, text=True)
+                    break
     return res
 
 
@@ -427,7 +438,7 @@ def run_cycle(args: argparse.Namespace) -> int:
             ko_raw, writer_ko = call_llm(_writer_prompt(topic, cfg, existing_slugs, today, "ko", en_reference=en_md), backend=args.backend, allow_web=False, cwd=wdir)
             ko_md = _extract_markdown_doc(ko_raw)
 
-            critic_backend = "codex" if writer_en == "claude" else "claude"
+            critic_backend = "agy" if writer_en == "codex" else ("codex" if writer_en == "claude" else "codex")
             pricing_str = json.dumps(cfg.pricing, ensure_ascii=False, indent=2)
 
             passed_all = False
@@ -437,7 +448,7 @@ def run_cycle(args: argparse.Namespace) -> int:
 
             for rnd in range(1, MAX_ROUNDS + 2):
                 audit_errors = _sandbox_audit(root, slug, en_md, ko_md)
-                critic_raw, last_critic_name = call_llm(_critic_prompt(en_md, ko_md, pricing_str), backend=critic_backend, allow_web=False, cwd=wdir)
+                critic_raw, last_critic_name = call_llm(_critic_prompt(en_md, ko_md, pricing_str), backend=critic_backend, allow_web=False, cwd=wdir, avoid=writer_en)
                 try:
                     review = _extract_json(critic_raw)
                 except ValueError:
