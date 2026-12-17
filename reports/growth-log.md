@@ -1,3 +1,4 @@
 # StackReceipt Autonomous Growth Log
 
 - **2026-12-17 19:17 UTC** · `published` · `launch-seed` · writer=`editorial` critic=`audit` score=`10/10` — Initial launch: 5 EN + 5 KO flagship receipts + 3 live calculators
+- **2026-12-17 19:29 UTC** · `published` · `mac-mini-m4-local-llm-mlx-ollama-vs-api-receipt` · writer=`codex` critic=`codex` score=`9/10` — Published EN+KO (42 total sitemap URLs)

@@ -34,6 +34,13 @@
       "date": "2026-12-18",
       "url_en": "https://xdswwwj.github.io/stackreceipt/posts/ai-coding-subscriptions-cost-breakdown/",
       "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/ai-coding-subscriptions-cost-breakdown/"
+    },
+    {
+      "slug": "mac-mini-m4-local-llm-mlx-ollama-vs-api-receipt",
+      "pillar": "local-automation",
+      "date": "2026-12-17",
+      "url_en": "https://xdswwwj.github.io/stackreceipt/posts/mac-mini-m4-local-llm-mlx-ollama-vs-api-receipt/",
+      "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/mac-mini-m4-local-llm-mlx-ollama-vs-api-receipt/"
     }
   ]
 }

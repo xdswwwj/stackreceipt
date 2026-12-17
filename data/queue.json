@@ -1,77 +1,14 @@
 {
-  "updated_at": "2026-12-17T19:21:01+00:00",
+  "updated_at": "2026-12-17T19:29:26+00:00",
   "pillar_counts": {
     "ai-coding-economics": 2,
-    "local-automation": 1,
+    "local-automation": 2,
     "solo-infra": 1,
     "offline-workflows": 1
   },
-  "pending_count": 10,
-  "published_count": 0,
+  "pending_count": 9,
+  "published_count": 1,
   "items": [
-    {
-      "slug": "mac-mini-m4-local-llm-mlx-ollama-vs-api-receipt",
-      "pillar": "local-automation",
-      "title_en": "Running Local LLMs (MLX / Ollama) on a 16 GB Mac mini M4 vs Economy Cloud APIs: Real Cost & Speed Receipt",
-      "title_ko": "16GB 맥미니 M4 로컬 LLM(MLX·Ollama) vs 저가 클라우드 API: 실속도·전력·비용 영수증",
-      "angle": "Honest math showing where 16 GB local models shine (privacy, zero-egress OCR/extraction) vs where $0.10/M Haiku/DeepSeek APIs still crush local hardware.",
-      "keywords": [
-        "ollama",
-        "mlx",
-        "local llm",
-        "mac mini m4",
-        "deepseek",
-        "haiku"
-      ],
-      "commercial_intent": 37,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
-      "go_slugs": [
-        "mac-mini-m4",
-        "claude-pricing",
-        "deepseek-pricing"
-      ],
-      "status": "pending",
-      "score": 64,
-      "score_breakdown": {
-        "commercial_intent": 37,
-        "pillar_balance": 20,
-        "trend_match": 7
-      },
-      "matched_signals": [
-        "What Happens When Five Requests Hit a Four-Slot Local LLM Server?"
-      ]
-    },
-    {
-      "slug": "n8n-self-hosted-vs-make-vs-zapier-cost-receipt",
-      "pillar": "local-automation",
-      "title_en": "Self-Hosted n8n vs n8n Cloud vs Make.com: 50,000 Monthly Operations Cost Receipt",
-      "title_ko": "셀프호스팅 n8n vs n8n Cloud vs Make.com: 월 5만 회 실행 비용 영수증",
-      "angle": "Compare workflow execution billing across self-hosted Docker/Mac mini, Hetzner VPS, n8n Cloud, and Make.com with break-even volume.",
-      "keywords": [
-        "n8n",
-        "make.com",
-        "zapier",
-        "workflow automation",
-        "self-hosted"
-      ],
-      "commercial_intent": 39,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
-      "go_slugs": [
-        "n8n",
-        "hetzner-cloud",
-        "digitalocean"
-      ],
-      "status": "pending",
-      "score": 59,
-      "score_breakdown": {
-        "commercial_intent": 39,
-        "pillar_balance": 20,
-        "trend_match": 0
-      },
-      "matched_signals": []
-    },
     {
       "slug": "railway-vs-hetzner-vs-fly-solo-backend-receipt",
       "pillar": "solo-infra",
@@ -97,36 +34,6 @@
       "score": 58,
       "score_breakdown": {
         "commercial_intent": 38,
-        "pillar_balance": 20,
-        "trend_match": 0
-      },
-      "matched_signals": []
-    },
-    {
-      "slug": "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy",
-      "pillar": "local-automation",
-      "title_en": "Cloudflare Tunnel vs Tailscale vs Nginx VPS Reverse Proxy: Cost, Latency & Exposure Receipt",
-      "title_ko": "Cloudflare Tunnel vs Tailscale vs VPS 리버스 프록시: 비용·지연·보안 노출 영수증",
-      "angle": "Compare zero-port-forwarding home-lab exposure methods with free-tier caps, bandwidth rules, and failure modes.",
-      "keywords": [
-        "cloudflare tunnel",
-        "tailscale",
-        "reverse proxy",
-        "mac mini",
-        "self-hosted"
-      ],
-      "commercial_intent": 35,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
-      "go_slugs": [
-        "tailscale",
-        "cloudflare-pages",
-        "hetzner-cloud"
-      ],
-      "status": "pending",
-      "score": 55,
-      "score_breakdown": {
-        "commercial_intent": 35,
         "pillar_balance": 20,
         "trend_match": 0
       },
@@ -283,6 +190,36 @@
       ]
     },
     {
+      "slug": "n8n-self-hosted-vs-make-vs-zapier-cost-receipt",
+      "pillar": "local-automation",
+      "title_en": "Self-Hosted n8n vs n8n Cloud vs Make.com: 50,000 Monthly Operations Cost Receipt",
+      "title_ko": "셀프호스팅 n8n vs n8n Cloud vs Make.com: 월 5만 회 실행 비용 영수증",
+      "angle": "Compare workflow execution billing across self-hosted Docker/Mac mini, Hetzner VPS, n8n Cloud, and Make.com with break-even volume.",
+      "keywords": [
+        "n8n",
+        "make.com",
+        "zapier",
+        "workflow automation",
+        "self-hosted"
+      ],
+      "commercial_intent": 39,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
+      "go_slugs": [
+        "n8n",
+        "hetzner-cloud",
+        "digitalocean"
+      ],
+      "status": "pending",
+      "score": 49,
+      "score_breakdown": {
+        "commercial_intent": 39,
+        "pillar_balance": 10,
+        "trend_match": 0
+      },
+      "matched_signals": []
+    },
+    {
       "slug": "prompt-caching-architecture-agent-savings",
       "pillar": "ai-coding-economics",
       "title_en": "Prompt Caching Architecture Receipt: Cutting Autonomous Agent Token Spend by 60–85%",
@@ -312,6 +249,69 @@
         "trend_match": 0
       },
       "matched_signals": []
+    },
+    {
+      "slug": "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy",
+      "pillar": "local-automation",
+      "title_en": "Cloudflare Tunnel vs Tailscale vs Nginx VPS Reverse Proxy: Cost, Latency & Exposure Receipt",
+      "title_ko": "Cloudflare Tunnel vs Tailscale vs VPS 리버스 프록시: 비용·지연·보안 노출 영수증",
+      "angle": "Compare zero-port-forwarding home-lab exposure methods with free-tier caps, bandwidth rules, and failure modes.",
+      "keywords": [
+        "cloudflare tunnel",
+        "tailscale",
+        "reverse proxy",
+        "mac mini",
+        "self-hosted"
+      ],
+      "commercial_intent": 35,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
+      "go_slugs": [
+        "tailscale",
+        "cloudflare-pages",
+        "hetzner-cloud"
+      ],
+      "status": "pending",
+      "score": 45,
+      "score_breakdown": {
+        "commercial_intent": 35,
+        "pillar_balance": 10,
+        "trend_match": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "mac-mini-m4-local-llm-mlx-ollama-vs-api-receipt",
+      "pillar": "local-automation",
+      "title_en": "Running Local LLMs (MLX / Ollama) on a 16 GB Mac mini M4 vs Economy Cloud APIs: Real Cost & Speed Receipt",
+      "title_ko": "16GB 맥미니 M4 로컬 LLM(MLX·Ollama) vs 저가 클라우드 API: 실속도·전력·비용 영수증",
+      "angle": "Honest math showing where 16 GB local models shine (privacy, zero-egress OCR/extraction) vs where $0.10/M Haiku/DeepSeek APIs still crush local hardware.",
+      "keywords": [
+        "ollama",
+        "mlx",
+        "local llm",
+        "mac mini m4",
+        "deepseek",
+        "haiku"
+      ],
+      "commercial_intent": 37,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
+      "go_slugs": [
+        "mac-mini-m4",
+        "claude-pricing",
+        "deepseek-pricing"
+      ],
+      "status": "published",
+      "score": 54,
+      "score_breakdown": {
+        "commercial_intent": 37,
+        "pillar_balance": 10,
+        "trend_match": 7
+      },
+      "matched_signals": [
+        "What Happens When Five Requests Hit a Four-Slot Local LLM Server?"
+      ]
     }
   ]
 }

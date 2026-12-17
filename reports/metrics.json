@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-17T19:17:04+00:00",
-  "en_posts": 5,
-  "ko_posts": 5,
+  "updated_at": "2026-12-17T19:29:26+00:00",
+  "en_posts": 6,
+  "ko_posts": 6,
   "pillar_counts": {
     "ai-coding-economics": 2,
-    "local-automation": 1,
+    "local-automation": 2,
     "solo-infra": 1,
     "offline-workflows": 1
   },
   "last_run": {
-    "slug": "launch-seed",
+    "slug": "mac-mini-m4-local-llm-mlx-ollama-vs-api-receipt",
     "status": "published",
-    "writer": "editorial",
-    "critic": "audit",
-    "score": 10,
-    "note": "Initial launch: 5 EN + 5 KO flagship receipts + 3 live calculators"
+    "writer": "codex",
+    "critic": "codex",
+    "score": 9,
+    "note": "Published EN+KO (42 total sitemap URLs)"
   }
 }
