@@ -1,0 +1,534 @@
+"""Autonomous bilingual publishing engine for StackReceipt.
+
+Pipeline (fail-closed):
+1. Acquire lock & optionally pull latest main + run public trend discovery (discover.py)
+2. Pick highest-scoring pending topic (balancing topical pillars)
+3. Research live official sources & draft paired EN + KO Markdown with Receipt frontmatter
+4. Stage in temporary sandbox -> build -> run deterministic audit.py -> run adversarial cross-model critic
+5. Auto-revise up to MAX_ROUNDS if any deterministic or critic issue is found
+6. Only on 100% PASS: write to content/, rebuild dist/, run tests, commit & push, ping IndexNow, syndicate, log metrics
+"""
+from __future__ import annotations
+
+import argparse
+import fcntl
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from engine.build import build_site
+from engine.config import SiteConfig
+from engine.content import load_all_posts, parse_frontmatter
+from scripts.audit import audit_site
+from scripts.discover import collect_public_signals, score_queue
+from scripts.indexnow import submit_urls
+from scripts.syndicate import crosspost_devto, generate_social_digest
+
+PASS_SCORE = 8
+MAX_ROUNDS = 2
+CLI_TIMEOUT = 420
+
+ENV_PATH = f"{Path.home() / '.local/bin'}:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:" + os.environ.get("PATH", "")
+
+
+def _clean_env() -> dict[str, str]:
+    env = dict(os.environ)
+    env["PATH"] = ENV_PATH
+    return env
+
+
+def _which(cmd: str) -> str | None:
+    return shutil.which(cmd, path=ENV_PATH)
+
+
+def _extract_json(raw: str) -> dict[str, Any]:
+    text = raw.strip()
+    m = re.search(r"```(?:json)?\s*(\{[\s\S]*?\})\s*```", text)
+    if m:
+        text = m.group(1)
+    else:
+        start = text.find("{")
+        end = text.rfind("}")
+        if start >= 0 and end > start:
+            text = text[start : end + 1]
+    return json.loads(text)
+
+
+def _extract_markdown_doc(raw: str) -> str:
+    text = raw.strip()
+    m = re.search(r"```(?:markdown|md)?\s*(---\n[\s\S]*?)\s*```", text)
+    if m:
+        return m.group(1).strip() + "\n"
+    idx = text.find("---\n")
+    if idx >= 0:
+        return text[idx:].strip() + "\n"
+    raise ValueError("Model output did not contain YAML frontmatter starting with '---'")
+
+
+def call_llm(prompt: str, *, backend: str, allow_web: bool = False, cwd: Path | None = None) -> tuple[str, str]:
+    """Invoke local authenticated CLI (claude -> codex -> agy) at $0 marginal API cost."""
+    order = {
+        "claude": ["claude", "codex", "agy"],
+        "codex": ["codex", "claude", "agy"],
+        "agy": ["agy", "claude", "codex"],
+        "auto": ["claude", "codex", "agy"],
+    }.get(backend, ["claude", "codex", "agy"])
+
+    errors: list[str] = []
+    work_dir = cwd or Path(tempfile.gettempdir())
+    env = _clean_env()
+
+    for engine_name in order:
+        binary = _which(engine_name)
+        if not binary:
+            errors.append(f"{engine_name}: binary not found")
+            continue
+        try:
+            if engine_name == "claude":
+                cmd = [binary, "-p", "--output-format", "text"]
+                if allow_web:
+                    cmd += ["--tools", "WebSearch,WebFetch"]
+                else:
+                    cmd += ["--tools", ""]
+                proc = subprocess.run(
+                    cmd,
+                    input=prompt,
+                    text=True,
+                    capture_output=True,
+                    cwd=str(work_dir),
+                    env=env,
+                    timeout=CLI_TIMEOUT,
+                    check=False,
+                )
+            elif engine_name == "codex":
+                out_file = work_dir / "codex_last.txt"
+                cmd = [binary, "exec", "--skip-git-repo-check", "-o", str(out_file), "-"]
+                proc = subprocess.run(
+                    cmd,
+                    input=prompt,
+                    text=True,
+                    capture_output=True,
+                    cwd=str(work_dir),
+                    env=env,
+                    timeout=CLI_TIMEOUT,
+                    check=False,
+                )
+                if proc.returncode == 0 and out_file.is_file():
+                    ans = out_file.read_text(encoding="utf-8").strip()
+                    if ans:
+                        return ans, "codex"
+            else:  # agy
+                cmd = [binary, "-p", prompt, "--print-timeout", f"{CLI_TIMEOUT}s"]
+                proc = subprocess.run(
+                    cmd,
+                    text=True,
+                    capture_output=True,
+                    cwd=str(work_dir),
+                    env=env,
+                    timeout=CLI_TIMEOUT + 30,
+                    check=False,
+                )
+
+            if proc.returncode == 0 and proc.stdout.strip():
+                return proc.stdout.strip(), engine_name
+            errors.append(f"{engine_name}: rc={proc.returncode} err={(proc.stderr or proc.stdout)[:180]}")
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            errors.append(f"{engine_name}: {exc}")
+
+    raise RuntimeError("All LLM backends failed: " + " | ".join(errors))
+
+
+def _writer_prompt(topic: dict[str, Any], cfg: SiteConfig, existing_slugs: list[str], today: str, lang: str, en_reference: str = "") -> str:
+    pricing_json = json.dumps(cfg.pricing, ensure_ascii=False, indent=2)
+    go_links = ", ".join(f"/go/{k}/" for k in cfg.monetization.get("links", {}))
+    internal_posts = ", ".join(f"/{'ko/' if lang == 'ko' else ''}posts/{s}/" for s in existing_slugs[:8])
+    signals_note = "\n".join(f"- {s}" for s in (topic.get("matched_signals") or [])) or "- Evergreen high-intent topic"
+
+    lang_rules = (
+        "Write in natural, crisp, expert Korean (한국어). Do not sound like stiff translationese. Minimum 1,400 non-space Korean characters."
+        if lang == "ko"
+        else "Write in crisp, direct, high-authority technical English. Minimum 650 words."
+    )
+    en_block = (
+        f"\n## English Companion Version (keep exact numbers, pricing, chart values, slug, pillar, tool_slug, product_cta, and verified HTTPS source URLs synchronized!)\n{en_reference}\n"
+        if (lang == "ko" and en_reference)
+        else ""
+    )
+
+    return f"""You are the Lead Technical Researcher for StackReceipt (스택영수증).
+Write ONE publication-ready Markdown article with YAML frontmatter. Output ONLY the Markdown document starting with `---` (no prose before or after).
+
+## Target Topic
+- Slug: {topic['slug']}
+- Pillar: {topic['pillar']}
+- Title target: {topic['title_ko'] if lang == 'ko' else topic['title_en']}
+- Editorial angle: {topic['angle']}
+- Recommended tool_slug (leave "" if none fits): {topic.get('tool_slug', '')}
+- Recommended product_cta (leave "" if none fits): {topic.get('product_cta', '')}
+- Date & Updated: {today}
+- Live public trend signals:
+{signals_note}
+
+## Hard Rules (Fail-Closed Audit Gate)
+1. {lang_rules}
+2. ZERO fabricated personal stories ("last week I tested...", "in my startup..."). Base all claims on verifiable formulas, architecture constraints, and official pricing docs.
+3. ZERO banned AI clichés ("in today's fast-paced world", "delve into", "game-changer", "unlock the full potential", "결론적으로 말씀드리면", "혁신적인 패러다임").
+4. ZERO private/employer names, secrets, or internal IPs.
+5. Every number must be internally consistent across `receipt`, `chart.bars`, comparison tables, and prose.
+6. `sources`: at least 2 real official HTTPS URLs (prefer URLs from the verified pricing baseline or official docs you verified).
+7. `receipt`: 4–6 concise itemized cost/limit lines. `chart`: 3–5 numeric bars comparing options (`tone` in `best|warn|high|neutral`). `faqs`: 3 specific Q&As.
+8. Only link internal URLs that actually exist: {internal_posts} and outbound affiliate routes: {go_links}.
+9. Do NOT use `# H1` in the body (start sections with `## H2`). Include a concrete comparison table and at least one runnable code/command/formula block.
+
+## Verified Pricing Baseline (config/pricing-2026.json)
+{pricing_json}
+{en_block}
+
+## Exact Required YAML Frontmatter Schema
+---
+title: "..."
+slug: {topic['slug']}
+pillar: {topic['pillar']}
+date: "{today}"
+updated: "{today}"
+summary: "One crisp 120-160 char meta description with concrete numbers."
+verdict: "SHORT STAMP (<= 24 chars)"
+verdict_tone: save # one of: save, hybrid, skip
+verdict_detail: "One-sentence break-even threshold."
+total_monthly: "$XX – $YY/mo"
+total_annual: "$XXX – $YYY/yr"
+setup_time: "XX min"
+tags: ["tag1", "tag2", "tag3", "tag4"]
+tool_slug: "{topic.get('tool_slug', '')}"
+product_cta: "{topic.get('product_cta', '')}"
+receipt:
+  - label: "Item 1"
+    value: "$X/mo"
+  - label: "Item 2"
+    value: "$Y/mo"
+  - label: "Item 3"
+    value: "$Z/mo"
+chart:
+  title: "Clear chart title"
+  subtitle: "Unit and baseline explanation"
+  unit: "$"
+  bars:
+    - label: "Option A"
+      sub: "Short spec"
+      value: 10
+      display: "$10/mo"
+      tone: best
+    - label: "Option B"
+      sub: "Short spec"
+      value: 50
+      display: "$50/mo"
+      tone: warn
+    - label: "Option C"
+      sub: "Short spec"
+      value: 120
+      display: "$120/mo"
+      tone: high
+faqs:
+  - q: "Specific decision question 1?"
+    a: "Direct quantitative answer."
+  - q: "Specific decision question 2?"
+    a: "Direct quantitative answer."
+  - q: "Specific decision question 3?"
+    a: "Direct quantitative answer."
+sources:
+  - label: "Official Doc Name"
+    url: "https://..."
+    checked: "{today}"
+  - label: "Official Doc Name 2"
+    url: "https://..."
+    checked: "{today}"
+---
+(Body Markdown starting with ## ...)
+"""
+
+
+def _critic_prompt(en_md: str, ko_md: str, pricing_json: str) -> str:
+    return f"""You are a ruthless technical editor auditing a bilingual (EN + KO) StackReceipt article pair before publication.
+Evaluate BOTH drafts strictly against:
+1. Mathematical & pricing consistency with the official baseline below (check receipt lines, chart values, tables, prose, and EN↔KO numeric parity).
+2. Zero fabricated personal anecdotes or unverifiable claims.
+3. Valid official HTTPS source URLs (no made-up URLs).
+4. High information density, clear decision criteria, runnable/reproducible value, zero AI slop clichés.
+5. Zero privacy/employer/secret leaks.
+
+## Verified Pricing Baseline
+{pricing_json}
+
+## English Draft
+{en_md}
+
+## Korean Draft
+{ko_md}
+
+Respond with ONE valid JSON object only:
+{{"score": 1-10, "passed": true|false, "factual_issues": [], "math_issues": [], "must_fix_en": [], "must_fix_ko": [], "summary": "one line"}}
+Rule: Set "passed": true ONLY if score >= 8 AND factual_issues is empty AND math_issues is empty.
+"""
+
+
+def _revise_prompt(doc_md: str, feedback: list[str], lang: str) -> str:
+    bullets = "\n".join(f"- {f}" for f in feedback)
+    return f"""Revise the following {'Korean' if lang == 'ko' else 'English'} StackReceipt Markdown article to fix EVERY issue listed below.
+Keep all valid frontmatter keys intact and output ONLY the full revised Markdown document starting with `---`.
+
+## Issues That Must Be Fixed
+{bullets}
+
+## Current Draft
+{doc_md}
+"""
+
+
+def _sandbox_audit(root: Path, slug: str, en_md: str, ko_md: str) -> list[str]:
+    with tempfile.TemporaryDirectory(prefix="sr-stage-") as td:
+        stage = Path(td) / "site"
+        for sub in ("config", "content", "tools"):
+            shutil.copytree(root / sub, stage / sub)
+        (stage / f"content/en/{slug}.md").write_text(en_md, encoding="utf-8")
+        (stage / f"content/ko/{slug}.md").write_text(ko_md, encoding="utf-8")
+        try:
+            # Quick parse check first
+            parse_frontmatter(en_md)
+            parse_frontmatter(ko_md)
+            build_site(root=stage, out_dir=stage / "dist")
+            errors, _ = audit_site(root=stage, dist_dir=stage / "dist")
+            return errors
+        except Exception as exc:
+            return [f"Staging build/parse exception: {exc}"]
+
+
+def _update_reports(root: Path, slug: str, status: str, note: str, writer: str, critic: str, score: int) -> None:
+    cfg = SiteConfig.load(root)
+    posts_by_lang = load_all_posts(root / "content", base_path=cfg.base_path)
+    now = datetime.now(timezone.utc)
+    reports_dir = root / "reports"
+    reports_dir.mkdir(parents=True, exist_ok=True)
+
+    log_file = reports_dir / "growth-log.md"
+    if not log_file.is_file():
+        log_file.write_text("# StackReceipt Autonomous Growth Log\n\n", encoding="utf-8")
+    entry = f"- **{now.strftime('%Y-%m-%d %H:%M UTC')}** · `{status}` · `{slug}` · writer=`{writer}` critic=`{critic}` score=`{score}/10` — {note}\n"
+    with log_file.open("a", encoding="utf-8") as fh:
+        fh.write(entry)
+
+    pillar_counts = {p["slug"]: sum(1 for x in posts_by_lang["en"] if x.pillar == p["slug"]) for p in cfg.site["pillars"]}
+    metrics = {
+        "updated_at": now.isoformat(timespec="seconds"),
+        "en_posts": len(posts_by_lang["en"]),
+        "ko_posts": len(posts_by_lang["ko"]),
+        "pillar_counts": pillar_counts,
+        "last_run": {"slug": slug, "status": status, "writer": writer, "critic": critic, "score": score, "note": note},
+    }
+    (reports_dir / "metrics.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    pub_file = root / "data/published.json"
+    pub_data = {"posts": []}
+    if pub_file.is_file():
+        try:
+            pub_data = json.loads(pub_file.read_text(encoding="utf-8"))
+        except ValueError:
+            pass
+    known = {x["slug"] for x in pub_data.get("posts", [])}
+    for p in posts_by_lang["en"]:
+        if p.slug not in known:
+            pub_data["posts"].append({"slug": p.slug, "pillar": p.pillar, "date": p.date, "url_en": cfg.abs_url(f"/posts/{p.slug}/"), "url_ko": cfg.abs_url(f"/ko/posts/{p.slug}/")})
+    pub_file.write_text(json.dumps(pub_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def _git_sync_and_push(root: Path, slug: str, do_push: bool) -> dict[str, Any]:
+    env = _clean_env()
+    if not (root / ".git").exists():
+        return {"git": "not_a_repo"}
+    res: dict[str, Any] = {}
+    add = subprocess.run(["git", "-C", str(root), "add", "content/", "data/", "reports/"], env=env, capture_output=True, text=True)
+    status = subprocess.run(["git", "-C", str(root), "status", "--porcelain"], env=env, capture_output=True, text=True)
+    if not status.stdout.strip():
+        return {"git": "nothing_to_commit"}
+    msg = f"publish(receipt): add bilingual {slug}"
+    commit = subprocess.run(["git", "-C", str(root), "commit", "-m", msg], env=env, capture_output=True, text=True)
+    res["commit_rc"] = commit.returncode
+    if commit.returncode == 0 and do_push:
+        push = subprocess.run(["git", "-C", str(root), "push", "origin", "main"], env=env, capture_output=True, text=True)
+        res["push_rc"] = push.returncode
+        if push.returncode != 0:
+            res["push_err"] = push.stderr.strip()[:240]
+    return res
+
+
+def run_cycle(args: argparse.Namespace) -> int:
+    root = ROOT
+    lock_path = root / "reports/.autoblog.lock"
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    lock_fh = lock_path.open("w")
+    try:
+        fcntl.flock(lock_fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print(json.dumps({"status": "locked", "reason": "Another autoblog run is active"}))
+        return 0
+
+    try:
+        env = _clean_env()
+        if not args.skip_pull and (root / ".git").exists():
+            dirty = subprocess.run(["git", "-C", str(root), "status", "--porcelain"], env=env, capture_output=True, text=True)
+            if not dirty.stdout.strip():
+                subprocess.run(["git", "-C", str(root), "pull", "--rebase", "origin", "main"], env=env, capture_output=True, text=True)
+
+        # 1. Refresh public signals and scored topic queue
+        signals = [] if args.offline else collect_public_signals()
+        (root / "data").mkdir(parents=True, exist_ok=True)
+        (root / "data/signals.json").write_text(
+            json.dumps({"updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "count": len(signals), "signals": signals}, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        queue = score_queue(root, signals=signals)
+        (root / "data/queue.json").write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+        # 2. Pick topic
+        pending = [item for item in queue["items"] if item["status"] == "pending"]
+        if args.topic_slug:
+            topic = next((item for item in pending if item["slug"] == args.topic_slug), None)
+        else:
+            topic = pending[0] if pending else None
+
+        if not topic:
+            print(json.dumps({"status": "idle", "reason": "No pending topics in queue"}))
+            return 0
+
+        if args.dry_run:
+            print(json.dumps({"status": "dry_run", "selected_topic": topic["slug"], "score": topic["score"], "pillar": topic["pillar"], "signals_count": len(signals)}, ensure_ascii=False))
+            return 0
+
+        cfg = SiteConfig.load(root)
+        existing_slugs = [p.slug for p in load_all_posts(root / "content", base_path=cfg.base_path)["en"]]
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        slug = topic["slug"]
+
+        # 3. Draft EN then paired KO in clean temp working dir
+        with tempfile.TemporaryDirectory(prefix="sr-llm-") as llm_dir:
+            wdir = Path(llm_dir)
+            en_raw, writer_en = call_llm(_writer_prompt(topic, cfg, existing_slugs, today, "en"), backend=args.backend, allow_web=not args.offline, cwd=wdir)
+            en_md = _extract_markdown_doc(en_raw)
+
+            ko_raw, writer_ko = call_llm(_writer_prompt(topic, cfg, existing_slugs, today, "ko", en_reference=en_md), backend=args.backend, allow_web=False, cwd=wdir)
+            ko_md = _extract_markdown_doc(ko_raw)
+
+            critic_backend = "codex" if writer_en == "claude" else "claude"
+            pricing_str = json.dumps(cfg.pricing, ensure_ascii=False, indent=2)
+
+            passed_all = False
+            last_score = 0
+            last_critic_name = critic_backend
+            last_issues: list[str] = []
+
+            for rnd in range(1, MAX_ROUNDS + 2):
+                audit_errors = _sandbox_audit(root, slug, en_md, ko_md)
+                critic_raw, last_critic_name = call_llm(_critic_prompt(en_md, ko_md, pricing_str), backend=critic_backend, allow_web=False, cwd=wdir)
+                try:
+                    review = _extract_json(critic_raw)
+                except ValueError:
+                    review = {"score": 0, "passed": False, "factual_issues": ["Critic returned invalid JSON"], "math_issues": [], "must_fix_en": [], "must_fix_ko": []}
+
+                last_score = int(review.get("score") or 0)
+                factual = list(review.get("factual_issues") or [])
+                math_err = list(review.get("math_issues") or [])
+                en_fixes = [e for e in audit_errors if f"ko/{slug}" not in e] + factual + math_err + list(review.get("must_fix_en") or [])
+                ko_fixes = [e for e in audit_errors if f"en/{slug}" not in e] + factual + math_err + list(review.get("must_fix_ko") or [])
+                last_issues = audit_errors + factual + math_err + list(review.get("must_fix_en") or []) + list(review.get("must_fix_ko") or [])
+
+                if not audit_errors and bool(review.get("passed")) and last_score >= PASS_SCORE and not factual and not math_err:
+                    passed_all = True
+                    break
+                if rnd > MAX_ROUNDS:
+                    break
+
+                if en_fixes:
+                    en_rev, _ = call_llm(_revise_prompt(en_md, en_fixes, "en"), backend=writer_en, allow_web=False, cwd=wdir)
+                    en_md = _extract_markdown_doc(en_rev)
+                if ko_fixes:
+                    ko_rev, _ = call_llm(_revise_prompt(ko_md, ko_fixes, "ko"), backend=writer_ko, allow_web=False, cwd=wdir)
+                    ko_md = _extract_markdown_doc(ko_rev)
+
+        if not passed_all:
+            rej_dir = root / f"drafts/rejected-{slug}"
+            rej_dir.mkdir(parents=True, exist_ok=True)
+            (rej_dir / f"{slug}.en.md").write_text(en_md, encoding="utf-8")
+            (rej_dir / f"{slug}.ko.md").write_text(ko_md, encoding="utf-8")
+            (rej_dir / "audit-notes.json").write_text(json.dumps({"score": last_score, "issues": last_issues}, ensure_ascii=False, indent=2), encoding="utf-8")
+            _update_reports(root, slug, "held_draft", f"Failed quality gate ({len(last_issues)} issues)", writer_en, last_critic_name, last_score)
+            print(json.dumps({"status": "held_draft", "slug": slug, "score": last_score, "issues": last_issues[:6]}, ensure_ascii=False))
+            return 0
+
+        # 4. Promote to content/, rebuild, audit, test, log, push, indexnow, syndicate
+        (root / f"content/en/{slug}.md").write_text(en_md, encoding="utf-8")
+        (root / f"content/ko/{slug}.md").write_text(ko_md, encoding="utf-8")
+        build_stats = build_site(root)
+        final_errors, audit_stats = audit_site(root)
+        if final_errors:
+            raise RuntimeError(f"Post-promotion audit failed unexpectedly: {final_errors[:5]}")
+
+        # Refresh queue status -> published
+        updated_queue = score_queue(root, signals=signals)
+        (root / "data/queue.json").write_text(json.dumps(updated_queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+        digest_path = generate_social_digest(slug, root)
+        _update_reports(root, slug, "published", f"Published EN+KO ({build_stats['sitemap_urls']} total sitemap URLs)", writer_en, last_critic_name, last_score)
+
+        git_info = _git_sync_and_push(root, slug, do_push=not args.skip_push)
+        indexnow_info = {}
+        devto_info = {}
+        if not args.offline and not args.skip_push:
+            indexnow_info = submit_urls([cfg.abs_url(f"/posts/{slug}/"), cfg.abs_url(f"/ko/posts/{slug}/")], root)
+            devto_info = crosspost_devto(slug, root)
+
+        print(
+            json.dumps(
+                {
+                    "status": "published",
+                    "slug": slug,
+                    "score": last_score,
+                    "writer": writer_en,
+                    "critic": last_critic_name,
+                    "build": build_stats,
+                    "audit": audit_stats,
+                    "digest": str(digest_path),
+                    "git": git_info,
+                    "indexnow": indexnow_info,
+                    "devto": devto_info,
+                },
+                ensure_ascii=False,
+            )
+        )
+        return 0
+    finally:
+        fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
+        lock_fh.close()
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="StackReceipt autonomous bilingual blog engine")
+    parser.add_argument("--dry-run", action="store_true", help="Refresh signals/queue and print next topic without calling LLMs")
+    parser.add_argument("--offline", action="store_true", help="Skip external HTTP calls (signals/IndexNow/Dev.to)")
+    parser.add_argument("--skip-pull", action="store_true", help="Do not git pull before run")
+    parser.add_argument("--skip-push", action="store_true", help="Do not git push after commit")
+    parser.add_argument("--topic-slug", default="", help="Force a specific pending topic slug")
+    parser.add_argument("--backend", default="auto", choices=["auto", "claude", "codex", "agy"], help="Preferred writer CLI")
+    return run_cycle(parser.parse_args())
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,39 @@
+{
+  "posts": [
+    {
+      "slug": "static-hosting-limits-github-cloudflare-vercel",
+      "pillar": "solo-infra",
+      "date": "2026-12-18",
+      "url_en": "https://xdswwwj.github.io/stackreceipt/posts/static-hosting-limits-github-cloudflare-vercel/",
+      "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/static-hosting-limits-github-cloudflare-vercel/"
+    },
+    {
+      "slug": "offline-browser-workflows-csv-srt-sku-privacy",
+      "pillar": "offline-workflows",
+      "date": "2026-12-18",
+      "url_en": "https://xdswwwj.github.io/stackreceipt/posts/offline-browser-workflows-csv-srt-sku-privacy/",
+      "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/offline-browser-workflows-csv-srt-sku-privacy/"
+    },
+    {
+      "slug": "mac-mini-m4-vs-cloud-vps-ai-agents",
+      "pillar": "local-automation",
+      "date": "2026-12-18",
+      "url_en": "https://xdswwwj.github.io/stackreceipt/posts/mac-mini-m4-vs-cloud-vps-ai-agents/",
+      "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/mac-mini-m4-vs-cloud-vps-ai-agents/"
+    },
+    {
+      "slug": "llm-api-pricing-receipt-2026",
+      "pillar": "ai-coding-economics",
+      "date": "2026-12-18",
+      "url_en": "https://xdswwwj.github.io/stackreceipt/posts/llm-api-pricing-receipt-2026/",
+      "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/llm-api-pricing-receipt-2026/"
+    },
+    {
+      "slug": "ai-coding-subscriptions-cost-breakdown",
+      "pillar": "ai-coding-economics",
+      "date": "2026-12-18",
+      "url_en": "https://xdswwwj.github.io/stackreceipt/posts/ai-coding-subscriptions-cost-breakdown/",
+      "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/ai-coding-subscriptions-cost-breakdown/"
+    }
+  ]
+}

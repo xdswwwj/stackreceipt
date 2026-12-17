@@ -1,0 +1,32 @@
+name: Daily Cloud Trend Signals & Queue Refresh
+
+on:
+  schedule:
+    - cron: "15 23 * * *" # 08:15 KST daily (runs before local 09:20 KST publisher)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh_signals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Collect public signals and re-score backlog
+        run: uv run python scripts/discover.py
+
+      - name: Commit updated signals & queue if changed
+        run: |
+          git config user.name "stackreceipt-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/signals.json data/queue.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(signals): refresh public trend queue"
+            git push
+          fi

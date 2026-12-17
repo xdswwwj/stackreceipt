@@ -1,0 +1,13 @@
+{
+  "slug": "llm-cost-calculator",
+  "order": 1,
+  "pillar": "ai-coding-economics",
+  "title_en": "LLM API & Prompt Cache Cost Calculator (Dec 2026)",
+  "title_ko": "LLM API · 프롬프트 캐싱 비용 계산기 (2026년 12월)",
+  "summary_en": "Calculate exact monthly and annual API bills across Claude 5.5, Gemini 4, GPT-5, and DeepSeek V4 with prompt caching and 50% Batch API discounts.",
+  "summary_ko": "Claude 5.5·Gemini 4·GPT-5·DeepSeek V4 공식 요금 기준으로 일일 요청량, 프롬프트 캐시 적중률, 배치 API 50% 할인을 반영한 월간·연간 비용을 즉시 계산합니다.",
+  "badge_en": "12 Models · Cache + Batch",
+  "badge_ko": "12개 모델 · 캐시+배치",
+  "guide_md_en": "## How This Calculator Computes Your Bill\n\nEvery model rate in this calculator is loaded from our single-source pricing table verified on **2026-12-18**.\n\n- **Uncached Input**: `(daily_calls × 30 × input_tokens / 1,000,000) × (1 - cache_hit_rate) × input_rate`\n- **Cached Input**: `(daily_calls × 30 × input_tokens / 1,000,000) × cache_hit_rate × cached_input_rate`\n- **Output**: `(daily_calls × 30 × output_tokens / 1,000,000) × output_rate`\n- **Batch API Discount**: Multiplies the total by `0.50` for providers offering 24-hour asynchronous batch processing (Anthropic, OpenAI, Google Gemini, DeepSeek Peak).\n\n### Practical Rule of Thumb\n\nIf your autonomous agent sends a fixed system prompt, tool schema, and repository map on every turn, **70%–90% of your input tokens can hit cache**. Prompt caching frequently cuts monthly bills more than switching to a weaker model.",
+  "guide_md_ko": "## 계산 공식과 기준\n\n이 계산기의 모든 단가는 **2026년 12월 18일** 공식 요금 문서를 기준으로 정리한 단일 가격표에서 읽어 옵니다.\n\n- **신규 입력 비용**: `(일 요청 수 × 30 × 평균 입력 토큰 / 1,000,000) × (1 - 캐시 적중률) × 입력 단가`\n- **캐시 적중 입력 비용**: `(일 요청 수 × 30 × 평균 입력 토큰 / 1,000,000) × 캐시 적중률 × 캐시 단가`\n- **출력 비용**: `(일 요청 수 × 30 × 평균 출력 토큰 / 1,000,000) × 출력 단가`\n- **Batch API 50% 할인**: 비동기 24시간 일괄 처리 할인을 지원하는 모델에 0.5배를 적용합니다.\n\n### 실무 팁\n\n에이전트 파이프라인은 매 턴 동일한 시스템 지침·도구 정의·컨텍스트 문서를 반복 전송합니다. **입력 토큰의 70%~90%가 캐시에 적중**하도록 프롬프트 앞부분을 고정하면, 모델 급을 내리지 않고도 월 비용을 크게 줄일 수 있습니다."
+}

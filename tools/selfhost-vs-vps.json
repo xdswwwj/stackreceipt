@@ -1,0 +1,13 @@
+{
+  "slug": "selfhost-vs-vps",
+  "order": 2,
+  "pillar": "local-automation",
+  "title_en": "Mac mini M4 vs Cloud VPS 24/7 Break-Even Calculator",
+  "title_ko": "맥미니 M4 vs 클라우드 VPS 24시간 손익분기 계산기",
+  "summary_en": "Compare 24/7 local hardware (upfront purchase + actual wall-plug electricity) against monthly Hetzner or DigitalOcean cloud VPS bills.",
+  "summary_ko": "맥미니 M4 일시불 구매가와 실제 24시간 소비전력(W) 전기요금을 클라우드 VPS(Hetzner·DigitalOcean) 월 구독료와 기간별로 비교합니다.",
+  "badge_en": "Hardware + Power TCO",
+  "badge_ko": "하드웨어 + 전기요금 TCO",
+  "guide_md_en": "## What Goes Into the 24/7 Home-Lab Receipt\n\n- **Base Hardware**: Apple Mac mini M4 starts at **$599** (16 GB unified memory, 256 GB NVMe).\n- **Measured Power Draw**: ~**4.1 W** idle, **10–20 W** typical multi-agent background load, and **65 W** peak.\n- **Monthly Energy Formula**: `(average_watts × 24 hours × 30.44 days) / 1,000 × $/kWh`.\n- **Break-Even Month**: `hardware_cost / (monthly_vps - monthly_electricity)`.\n\n### Hidden Variables to Account For\n\nA local Mac mini eliminates per-GB egress surprises and gives you 16 GB RAM at ~$0.50–$1.50/mo in power. However, if you require multi-region SLA redundancy or static commercial IPv4 guarantees without a tunnel, a $6–$24/mo VPS wins on reliability.",
+  "guide_md_ko": "## 24시간 홈랩 총소유비용(TCO) 계산 기준\n\n- **기본 하드웨어**: Apple Mac mini M4 기본형 **$599** (통합 메모리 16GB, 256GB SSD).\n- **소비전력**: 유휴 시 약 **4.1W**, 일반 자동화·백그라운드 부하 **10~20W**, 최대 피크 **65W**.\n- **월 전기요금 공식**: `(평균 소비전력 W × 24시간 × 30.44일) / 1,000 × kWh당 단가`.\n- **손익분기 개월 수**: `하드웨어 구매가 ÷ (월 VPS 요금 - 월 전기요금)`.\n\n### 숫자로 드러나지 않는 변수\n\n16GB 메모리 기준으로 로컬 맥미니는 전력비가 월 1~2달러 수준으로 압도적입니다. 다만 가정용 인터넷 정전·회선 장애 대비나 고정 상용 IPv4가 꼭 필요한 서비스라면 클라우드 VPS가 운영 리스크를 줄여 줍니다."
+}

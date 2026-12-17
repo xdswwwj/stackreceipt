@@ -1,0 +1,162 @@
+{
+  "verified_date": "2026-12-18",
+  "usd_to_krw_ref": 1400,
+  "llm_apis": [
+    {
+      "id": "claude-haiku-5-5",
+      "provider": "Anthropic",
+      "name": "Claude Haiku 5.5",
+      "tier": "economy",
+      "input_per_m": 0.10,
+      "cached_input_per_m": 0.01,
+      "output_per_m": 0.50,
+      "batch_discount": 0.50,
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "provider": "Anthropic",
+      "name": "Claude Sonnet 5.5",
+      "tier": "balanced",
+      "input_per_m": 2.00,
+      "cached_input_per_m": 0.10,
+      "output_per_m": 10.00,
+      "batch_discount": 0.50,
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "id": "claude-opus-5-5",
+      "provider": "Anthropic",
+      "name": "Claude Opus 5.5",
+      "tier": "frontier",
+      "input_per_m": 4.00,
+      "cached_input_per_m": 0.20,
+      "output_per_m": 20.00,
+      "batch_discount": 0.50,
+      "source_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "id": "gemini-3-1-flash-lite",
+      "provider": "Google",
+      "name": "Gemini 3.1 Flash-Lite",
+      "tier": "economy",
+      "input_per_m": 0.25,
+      "cached_input_per_m": 0.025,
+      "output_per_m": 1.50,
+      "batch_discount": 0.50,
+      "source_url": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "id": "gemini-3-8-flash",
+      "provider": "Google",
+      "name": "Gemini 3.8 Flash",
+      "tier": "balanced",
+      "input_per_m": 0.75,
+      "cached_input_per_m": 0.075,
+      "output_per_m": 3.75,
+      "batch_discount": 0.50,
+      "source_url": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "provider": "Google",
+      "name": "Gemini 4 Hydrogen",
+      "tier": "balanced",
+      "input_per_m": 1.50,
+      "cached_input_per_m": 0.15,
+      "output_per_m": 7.50,
+      "batch_discount": 0.50,
+      "source_url": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "id": "gemini-4-carbon",
+      "provider": "Google",
+      "name": "Gemini 4 Carbon",
+      "tier": "frontier",
+      "input_per_m": 4.00,
+      "cached_input_per_m": 0.20,
+      "output_per_m": 20.00,
+      "batch_discount": 0.50,
+      "source_url": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "id": "gpt-5-base",
+      "provider": "OpenAI",
+      "name": "GPT-5 (Baseline)",
+      "tier": "balanced",
+      "input_per_m": 1.25,
+      "cached_input_per_m": 0.125,
+      "output_per_m": 10.00,
+      "batch_discount": 0.50,
+      "source_url": "https://openai.com/api/pricing/"
+    },
+    {
+      "id": "gpt-5-pro",
+      "provider": "OpenAI",
+      "name": "GPT-5 Pro",
+      "tier": "frontier",
+      "input_per_m": 2.50,
+      "cached_input_per_m": 0.25,
+      "output_per_m": 15.00,
+      "batch_discount": 0.50,
+      "source_url": "https://openai.com/api/pricing/"
+    },
+    {
+      "id": "deepseek-v4-1-flash-peak",
+      "provider": "DeepSeek",
+      "name": "DeepSeek V4.1 Flash (Peak)",
+      "tier": "economy",
+      "input_per_m": 0.30,
+      "cached_input_per_m": 0.006,
+      "output_per_m": 1.20,
+      "batch_discount": 0.50,
+      "source_url": "https://api-docs.deepseek.com/quick_start/pricing/"
+    },
+    {
+      "id": "deepseek-v4-1-flash-offpeak",
+      "provider": "DeepSeek",
+      "name": "DeepSeek V4.1 Flash (Off-Peak)",
+      "tier": "economy",
+      "input_per_m": 0.15,
+      "cached_input_per_m": 0.003,
+      "output_per_m": 0.60,
+      "batch_discount": 0.0,
+      "source_url": "https://api-docs.deepseek.com/quick_start/pricing/"
+    },
+    {
+      "id": "deepseek-v4-pro-peak",
+      "provider": "DeepSeek",
+      "name": "DeepSeek V4 Pro (Peak)",
+      "tier": "balanced",
+      "input_per_m": 1.32,
+      "cached_input_per_m": 0.044,
+      "output_per_m": 3.96,
+      "batch_discount": 0.50,
+      "source_url": "https://api-docs.deepseek.com/quick_start/pricing/"
+    }
+  ],
+  "subscriptions": [
+    {"id": "claude-pro", "name": "Claude Pro (Monthly)", "monthly_usd": 20, "annual_equiv_usd": 17, "notes_en": "Includes Claude Code CLI & web usage limits", "notes_ko": "Claude Code CLI 및 웹 기본 한도 포함"},
+    {"id": "claude-max", "name": "Claude Max (5x)", "monthly_usd": 100, "annual_equiv_usd": 100, "notes_en": "5x Pro allowance for daily autonomous & heavy coding", "notes_ko": "Pro 대비 5배 한도, 매일 쓰는 자동화·코딩에 적합"},
+    {"id": "chatgpt-plus", "name": "ChatGPT Plus (+ Codex)", "monthly_usd": 20, "annual_equiv_usd": 20, "notes_en": "Shared allowance including Codex CLI workflows", "notes_ko": "Codex CLI를 포함한 기본 추론·코딩 한도"},
+    {"id": "chatgpt-pro", "name": "ChatGPT Pro (Base)", "monthly_usd": 100, "annual_equiv_usd": 100, "notes_en": "Heavy reasoning & extended Codex headroom (tiers up to $200)", "notes_ko": "대량 추론 및 확장 Codex 한도 (상위 $200 티어 존재)"},
+    {"id": "windsurf-pro", "name": "Windsurf Pro", "monthly_usd": 20, "annual_equiv_usd": 20, "notes_en": "Agentic IDE prompt credit pool", "notes_ko": "에이전트형 IDE 프롬프트 크레딧 풀"},
+    {"id": "cursor-premium", "name": "Cursor Premium (3rd-party)", "monthly_usd": 30, "annual_equiv_usd": 30, "notes_en": "Third-party model credit access; Plus is $8 (Grok-only)", "notes_ko": "타사 모델 크레딧 포함 (Plus $8는 Grok 전용)"}
+  ],
+  "infra": {
+    "mac_mini_m4": {
+      "upfront_usd": 599,
+      "ram_gb": 16,
+      "ssd_gb": 256,
+      "idle_watts": 4.1,
+      "avg_load_watts": 12.0,
+      "peak_watts": 65.0,
+      "source_url": "https://www.apple.com/mac-mini/specs/"
+    },
+    "vps_presets": [
+      {"id": "hetzner-cx", "name": "Hetzner CX Entry (2 vCPU / 4 GB)", "monthly_usd": 6.0, "ram_gb": 4, "source_url": "https://www.hetzner.com/cloud/"},
+      {"id": "do-basic-4g", "name": "DigitalOcean Basic (2 vCPU / 4 GB)", "monthly_usd": 24.0, "ram_gb": 4, "source_url": "https://www.digitalocean.com/pricing/droplets"},
+      {"id": "vps-16g-mid", "name": "Cloud VPS Equivalent (4–8 vCPU / 16 GB)", "monthly_usd": 64.0, "ram_gb": 16, "source_url": "https://www.digitalocean.com/pricing/droplets"}
+    ]
+  }
+}

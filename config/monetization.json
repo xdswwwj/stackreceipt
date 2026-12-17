@@ -1,0 +1,128 @@
+{
+  "disclosure_en": "StackReceipt is reader-supported. Outbound tool links routed through /go/ may include affiliate parameters once partner programs are activated. We never accept payment to change a verdict, and every cost figure is linked to its official pricing page.",
+  "disclosure_ko": "스택영수증은 독자 후원·제휴·디지털 도구 판매로 운영됩니다. /go/ 경로로 연결되는 일부 링크는 파트너 프로그램 활성화 시 소정의 수수료를 받을 수 있습니다. 대가를 받고 판정을 바꾸지 않으며 모든 가격 수치는 공식 요금표 출처를 함께 표기합니다.",
+  "links": {
+    "hetzner-cloud": {
+      "name": "Hetzner Cloud",
+      "category": "vps",
+      "base_url": "https://www.hetzner.com/cloud/",
+      "affiliate_url": "",
+      "commission_note": "High-value developer VPS (join Hetzner / cloud affiliate when ready)",
+      "active_affiliate": false
+    },
+    "digitalocean": {
+      "name": "DigitalOcean",
+      "category": "vps",
+      "base_url": "https://www.digitalocean.com/pricing/droplets",
+      "affiliate_url": "",
+      "commission_note": "DigitalOcean Referral / Impact Affiliate ($25-$200 credit / recurring)",
+      "active_affiliate": false
+    },
+    "cloudflare-pages": {
+      "name": "Cloudflare Pages",
+      "category": "hosting",
+      "base_url": "https://pages.cloudflare.com/",
+      "affiliate_url": "",
+      "commission_note": "Free unlimited static bandwidth + commercial use allowed",
+      "active_affiliate": false
+    },
+    "vercel": {
+      "name": "Vercel",
+      "category": "hosting",
+      "base_url": "https://vercel.com/pricing",
+      "affiliate_url": "",
+      "commission_note": "Official pricing page",
+      "active_affiliate": false
+    },
+    "claude-pricing": {
+      "name": "Anthropic Claude API",
+      "category": "ai-api",
+      "base_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "affiliate_url": "",
+      "commission_note": "Official Anthropic pricing docs",
+      "active_affiliate": false
+    },
+    "gemini-pricing": {
+      "name": "Google Gemini API",
+      "category": "ai-api",
+      "base_url": "https://aistudio.google.com/docs/pricing",
+      "affiliate_url": "",
+      "commission_note": "Official Google AI Studio pricing",
+      "active_affiliate": false
+    },
+    "openai-pricing": {
+      "name": "OpenAI API",
+      "category": "ai-api",
+      "base_url": "https://openai.com/api/pricing/",
+      "affiliate_url": "",
+      "commission_note": "Official OpenAI pricing",
+      "active_affiliate": false
+    },
+    "deepseek-pricing": {
+      "name": "DeepSeek API",
+      "category": "ai-api",
+      "base_url": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "affiliate_url": "",
+      "commission_note": "Official DeepSeek API pricing",
+      "active_affiliate": false
+    },
+    "mac-mini-m4": {
+      "name": "Apple Mac mini M4",
+      "category": "hardware",
+      "base_url": "https://www.apple.com/mac-mini/specs/",
+      "affiliate_url": "",
+      "commission_note": "Replace with Amazon Associates / Coupang Partners link once approved",
+      "active_affiliate": false
+    },
+    "tailscale": {
+      "name": "Tailscale",
+      "category": "networking",
+      "base_url": "https://tailscale.com/pricing",
+      "affiliate_url": "",
+      "commission_note": "Zero-config private mesh VPN for Mac mini / home labs",
+      "active_affiliate": false
+    },
+    "n8n": {
+      "name": "n8n Workflow Automation",
+      "category": "automation",
+      "base_url": "https://n8n.io/pricing/",
+      "affiliate_url": "",
+      "commission_note": "n8n affiliate program (30% recurring for 12 months)",
+      "active_affiliate": false
+    },
+    "railway": {
+      "name": "Railway",
+      "category": "hosting",
+      "base_url": "https://railway.com/pricing",
+      "affiliate_url": "",
+      "commission_note": "Railway affiliate / referral credits",
+      "active_affiliate": false
+    }
+  },
+  "products": {
+    "next-session": {
+      "name_en": "Next Session — AI Conversation Handoff Kit",
+      "name_ko": "다음 세션 · AI 대화 인수인계 템플릿",
+      "price_label_en": "₩12,000 (~$9) one-time",
+      "price_label_ko": "12,000원 (1회 결제)",
+      "desc_en": "Structured handoff templates and quick-reference cards so multi-session AI coding work never loses architecture context or decisions.",
+      "desc_ko": "긴 AI 코딩·기획 대화가 세션이 끊겨도 아키텍처 결정과 맥락을 그대로 이어 주는 인수인계 템플릿과 요약 카드입니다.",
+      "live": false,
+      "live_url": "",
+      "fallback_url": "/tools/coding-stack-receipt/",
+      "status_note": "Automatically flip live=true and set live_url once Gumroad payout hold lifts and public purchase page is verified."
+    },
+    "offline-ops-kit": {
+      "name_en": "Offline Ops Micro-Tool Suite (CSV Diff / SKU Photo / Bilingual SRT)",
+      "name_ko": "오프라인 실무 도구 모음 (CSV 대조 · SKU 사진 정리 · 이중 자막)",
+      "price_label_en": "From ₩9,900 one-time · 100% offline HTML",
+      "price_label_ko": "9,900원~ (1회 결제 · 서버 전송 0%)",
+      "desc_en": "Zero-upload, single-file browser desktop utilities built for e-commerce operators, editors, and ops teams who cannot leak CSVs or media to cloud tools.",
+      "desc_ko": "민감한 상품 표·자막·사진을 외부 서버로 보내지 않고 브라우저 안에서 바로 처리하는 1회 결제 오프라인 실무 도구입니다.",
+      "live": false,
+      "live_url": "",
+      "fallback_url": "/pillar/offline-workflows/",
+      "status_note": "Activates automatically when weekly Gumroad release pipeline publishes verified listings."
+    }
+  }
+}

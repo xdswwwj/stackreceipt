@@ -1,0 +1,696 @@
+"""Semantic HTML5, SEO/GEO JSON-LD, bilingual UI, calculators, and editorial page templates."""
+from __future__ import annotations
+
+import html
+import json
+from datetime import datetime, timezone
+from typing import Any
+
+from .charts import render_cost_chart_svg
+from .config import SiteConfig
+from .content import Post
+
+UI = {
+    "en": {
+        "nav_guides": "Receipts",
+        "nav_tools": "Calculators",
+        "nav_method": "Methodology",
+        "nav_sponsor": "Sponsor",
+        "nav_about": "About",
+        "other_lang": "한국어",
+        "other_code": "ko",
+        "theme_label": "Theme",
+        "hero_eyebrow": "EMPIRICAL COST & BENCHMARK LEDGER · UPDATED DEC 2026",
+        "hero_title": "Real cost receipts for AI dev tools & solo-builder stacks.",
+        "hero_cta_primary": "Open Cost Calculators",
+        "hero_cta_secondary": "Read Latest Receipts",
+        "stat_receipts": "Verified Receipts",
+        "stat_tools": "Live Calculators",
+        "stat_bilingual": "Languages",
+        "stat_cost": "Sponsored Bias",
+        "latest_title": "Latest Stack Receipts",
+        "latest_sub": "Every guide opens with itemized math, official source links, and a clear verdict.",
+        "tools_title": "Interactive Cost Calculators",
+        "tools_sub": "100% client-side. No signup, no server uploads, backed by verified Dec 2026 pricing.",
+        "pillars_title": "Research Pillars",
+        "pillars_sub": "Four focused clusters engineered for developers, indie builders, and automation teams.",
+        "read_receipt": "Read receipt →",
+        "open_tool": "Open calculator →",
+        "min_read": "min read",
+        "verified": "Verified",
+        "updated": "Updated",
+        "toc": "On this page",
+        "quick_receipt": "Itemized Stack Receipt",
+        "monthly_est": "Monthly Est.",
+        "annual_tco": "12-Month TCO",
+        "setup_time": "Setup Time",
+        "verdict_lbl": "Verdict",
+        "faq_title": "Frequently Asked Questions",
+        "sources_title": "Verified Official Sources",
+        "related_title": "Related Receipts",
+        "companion_tool": "Interactive Companion Tool",
+        "product_eyebrow": "OWN DIGITAL TOOLKIT",
+        "product_live_cta": "Get the Kit →",
+        "product_preview_cta": "Explore Workflow →",
+        "sponsor_slot": "Reader-supported editorial · Zero intrusive popups · Interested in sponsoring a benchmark? See our Sponsor Kit →",
+        "footer_col_1": "Pillars",
+        "footer_col_2": "Calculators & Feeds",
+        "footer_col_3": "Trust & Policies",
+        "privacy": "Privacy Policy",
+        "disclosure": "Affiliate & AI Disclosure",
+        "copy_receipt": "Copy Receipt",
+        "copied": "Copied!",
+    },
+    "ko": {
+        "nav_guides": "영수증 글",
+        "nav_tools": "비용 계산기",
+        "nav_method": "검증 기준",
+        "nav_sponsor": "협찬·제휴",
+        "nav_about": "소개",
+        "other_lang": "EN",
+        "other_code": "en",
+        "theme_label": "테마",
+        "hero_eyebrow": "실측 비용·벤치마크 영수증 · 2026년 12월 검증",
+        "hero_title": "AI 개발 도구와 1인 빌더 스택의 진짜 비용 영수증.",
+        "hero_cta_primary": "비용 계산기 바로 쓰기",
+        "hero_cta_secondary": "최신 영수증 읽기",
+        "stat_receipts": "검증된 영수증",
+        "stat_tools": "인터랙티브 계산기",
+        "stat_bilingual": "지원 언어",
+        "stat_cost": "유료 왜곡",
+        "latest_title": "최신 스택 영수증",
+        "latest_sub": "모든 글은 항목별 비용 표, 공식 요금표 출처, 명확한 판정으로 시작합니다.",
+        "tools_title": "실시간 비용 계산기",
+        "tools_sub": "로그인·서버 전송 없이 브라우저에서 바로 계산합니다. 2026년 12월 공식 요금 기준.",
+        "pillars_title": "핵심 주제 4축",
+        "pillars_sub": "개발자·1인 빌더·자동화 운영자가 실제 지갑을 열기 전에 확인하는 4개 영역에 집중합니다.",
+        "read_receipt": "영수증 보기 →",
+        "open_tool": "계산기 열기 →",
+        "min_read": "분 읽기",
+        "verified": "검증일",
+        "updated": "갱신일",
+        "toc": "목차",
+        "quick_receipt": "항목별 스택 영수증",
+        "monthly_est": "월간 추정 비용",
+        "annual_tco": "12개월 총비용",
+        "setup_time": "초기 세팅",
+        "verdict_lbl": "판정",
+        "faq_title": "자주 묻는 질문",
+        "sources_title": "검증된 공식 출처",
+        "related_title": "함께 읽을 영수증",
+        "companion_tool": "함께 쓰는 실시간 계산기",
+        "product_eyebrow": "자체 제작 실무 도구",
+        "product_live_cta": "도구 확인하기 →",
+        "product_preview_cta": "워크플로우 보기 →",
+        "sponsor_slot": "독자 지원 기반 운영 · 방해 팝업 없음 · 벤치마크 협찬·제휴 문의는 스폰서 안내에서 확인하세요 →",
+        "footer_col_1": "주제별 모음",
+        "footer_col_2": "계산기 & 피드",
+        "footer_col_3": "신뢰 & 정책",
+        "privacy": "개인정보처리방침",
+        "disclosure": "제휴·AI 활용 고지",
+        "copy_receipt": "영수증 복사",
+        "copied": "복사됨!",
+    },
+}
+
+
+def _e(text: Any) -> str:
+    return html.escape(str(text or ""))
+
+
+def _json_ld(payload: dict[str, Any] | list[dict[str, Any]]) -> str:
+    dumped = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{dumped}</script>'
+
+
+def render_receipt_card(post: Post, lang: str, compact: bool = False) -> str:
+    t = UI[lang]
+    tone = post.verdict_tone if post.verdict_tone in ("save", "hybrid", "skip") else "save"
+    rows = []
+    for item in post.receipt[: (5 if compact else 10)]:
+        rows.append(
+            f'<li><span class="item-name">{_e(item.get("label"))}</span>'
+            f'<span class="dots"></span>'
+            f'<span class="item-val">{_e(item.get("value"))}</span></li>'
+        )
+    return (
+        f'<aside class="receipt-card tone-{tone}" aria-label="{_e(t["quick_receipt"])}">'
+        f'<div class="receipt-head"><span class="receipt-id">RECEIPT // {_e(post.slug[:22].upper())}</span>'
+        f'<span class="receipt-date">{_e(post.updated)}</span></div>'
+        f'<ul class="receipt-lines">{"".join(rows)}</ul>'
+        f'<div class="receipt-totals">'
+        + (f'<div class="receipt-total-row big"><span>{_e(t["monthly_est"])}</span><span>{_e(post.total_monthly)}</span></div>' if post.total_monthly else "")
+        + (f'<div class="receipt-total-row"><span>{_e(t["annual_tco"])}</span><span>{_e(post.total_annual)}</span></div>' if post.total_annual else "")
+        + (f'<div class="receipt-total-row"><span>{_e(t["setup_time"])}</span><span>{_e(post.setup_time)}</span></div>' if post.setup_time else "")
+        + f'</div><div class="receipt-stamp"><span>{_e(t["verdict_lbl"])}</span><span>{_e(post.verdict)}</span></div>'
+        + (f'<p class="receipt-note">{_e(post.verdict_detail)}</p>' if post.verdict_detail and not compact else "")
+        + "</aside>"
+    )
+
+
+def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
+    t = UI[lang]
+    is_ko = lang == "ko"
+    if tool_slug == "llm-cost-calculator":
+        opts = "".join(
+            f'<option value="{_e(m["id"])}">{_e(m["provider"])} · {_e(m["name"])} (${m["input_per_m"]}/${m["output_per_m"]})</option>'
+            for m in cfg.pricing["llm_apis"]
+        )
+        p1 = html.escape(json.dumps({"model": "claude-sonnet-5-5", "rpd": 150, "itok": 6000, "otok": 900, "cp": 70}))
+        p2 = html.escape(json.dumps({"model": "gemini-3-8-flash", "rpd": 600, "itok": 4000, "otok": 600, "cp": 60}))
+        p3 = html.escape(json.dumps({"model": "deepseek-v4-1-flash-offpeak", "rpd": 1000, "itok": 5000, "otok": 800, "cp": 80}))
+        return f"""
+<section class="calc-panel" data-calc="llm-cost" data-lang="{lang}">
+  <p class="eyebrow">{'실시간 LLM API 비용 계산기' if is_ko else 'LIVE LLM API & CACHE RECEIPT CALCULATOR'}</p>
+  <div class="calc-presets">
+    <button type="button" class="preset-btn on" data-preset='{p1}'>{'1인 코딩 에이전트 (Sonnet 5.5)' if is_ko else 'Solo Agent (Sonnet 5.5)'}</button>
+    <button type="button" class="preset-btn" data-preset='{p2}'>{'콘텐츠 자동화 (Gemini 3.8 Flash)' if is_ko else 'Content Ops (Gemini 3.8 Flash)'}</button>
+    <button type="button" class="preset-btn" data-preset='{p3}'>{'대량 야간 배치 (DeepSeek Off-Peak)' if is_ko else 'Night Batch (DeepSeek Off-Peak)'}</button>
+  </div>
+  <div class="calc-grid">
+    <div class="calc-controls">
+      <div class="calc-field">
+        <label>{'모델 선택 (공식 2026-12 요금)' if is_ko else 'Model (Verified Dec 2026 API Rate)'}</label>
+        <select name="model">{opts}</select>
+      </div>
+      <div class="calc-field">
+        <label>{'하루 요청 수' if is_ko else 'Requests per day'} <span data-val="requests_per_day">150</span></label>
+        <input type="range" name="requests_per_day" min="10" max="3000" step="10" value="150">
+      </div>
+      <div class="calc-field">
+        <label>{'요청당 평균 입력 토큰' if is_ko else 'Avg input tokens / call'} <span data-val="input_tokens">6,000</span></label>
+        <input type="range" name="input_tokens" min="500" max="40000" step="500" value="6000">
+      </div>
+      <div class="calc-field">
+        <label>{'요청당 평균 출력 토큰' if is_ko else 'Avg output tokens / call'} <span data-val="output_tokens">900</span></label>
+        <input type="range" name="output_tokens" min="100" max="8000" step="100" value="900">
+      </div>
+      <div class="calc-field">
+        <label>{'프롬프트 캐시 적중률' if is_ko else 'Prompt cache hit rate'} <span data-val="cache_pct">70%</span></label>
+        <input type="range" name="cache_pct" min="0" max="95" step="5" value="70">
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <label class="calc-check" style="flex:1"><span>{'Batch API 50% 할인 적용' if is_ko else 'Apply 50% Batch API discount'}</span><input type="checkbox" name="use_batch"></label>
+        <select name="currency" style="width:110px;padding:9px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg);color:var(--ink);font-family:var(--font-mono)">
+          <option value="USD">USD ($)</option>
+          <option value="KRW" {'selected' if is_ko else ''}>KRW (₩)</option>
+        </select>
+      </div>
+    </div>
+    <div class="receipt-card tone-save">
+      <div class="receipt-head"><span class="receipt-id">LIVE API RECEIPT</span><span class="receipt-date">{_e(cfg.pricing["verified_date"])}</span></div>
+      <ul class="receipt-lines" data-out-lines></ul>
+      <div class="receipt-totals">
+        <div class="receipt-total-row big"><span>{_e(t["monthly_est"])}</span><span data-out-month>$0.00</span></div>
+        <div class="receipt-total-row"><span>{_e(t["annual_tco"])}</span><span data-out-year>$0.00</span></div>
+      </div>
+      <div class="receipt-stamp"><span>{_e(t["verdict_lbl"])}</span><span data-out-verdict>-</span></div>
+      <div style="margin-top:12px;text-align:right">
+        <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+    if tool_slug == "selfhost-vs-vps":
+        return f"""
+<section class="calc-panel" data-calc="selfhost-vps" data-lang="{lang}">
+  <p class="eyebrow">{'맥미니 M4 vs 클라우드 VPS 손익분기 계산기' if is_ko else 'MAC MINI M4 VS CLOUD VPS BREAK-EVEN CALCULATOR'}</p>
+  <div class="calc-grid">
+    <div class="calc-controls">
+      <div class="calc-field">
+        <label>{'하드웨어 구매가 (USD)' if is_ko else 'Hardware upfront price (USD)'}</label>
+        <input type="number" name="hw_cost" value="599" min="100" max="5000" step="50">
+      </div>
+      <div class="calc-field">
+        <label>{'상시 평균 소비전력' if is_ko else 'Average 24/7 power draw'} <span data-val="avg_watts">10 W</span></label>
+        <input type="range" name="avg_watts" min="4" max="65" step="1" value="10">
+      </div>
+      <div class="calc-field">
+        <label>{'전기요금 단가 ($/kWh · 한국 평균 약 $0.14~$0.18)' if is_ko else 'Electricity rate ($/kWh)'}</label>
+        <input type="number" name="kwh_rate" value="0.18" min="0.05" max="0.60" step="0.01">
+      </div>
+      <div class="calc-field">
+        <label>{'비교할 Cloud VPS 월 요금' if is_ko else 'Comparable Cloud VPS monthly'} <span data-val="vps_monthly">$24/mo</span></label>
+        <input type="range" name="vps_monthly" min="6" max="150" step="2" value="24">
+      </div>
+      <div class="calc-field">
+        <label>{'운영 기간' if is_ko else 'Operating horizon'} <span data-val="months">24 {'개월' if is_ko else 'mo'}</span></label>
+        <input type="range" name="months" min="6" max="48" step="6" value="24">
+      </div>
+      <div class="calc-field">
+        <label>{'표시 통화' if is_ko else 'Currency'}</label>
+        <select name="currency">
+          <option value="USD">USD ($)</option>
+          <option value="KRW" {'selected' if is_ko else ''}>KRW (₩)</option>
+        </select>
+      </div>
+    </div>
+    <div class="receipt-card tone-save">
+      <div class="receipt-head"><span class="receipt-id">TCO RECEIPT // 24x7</span><span class="receipt-date">{_e(cfg.pricing["verified_date"])}</span></div>
+      <ul class="receipt-lines" data-out-lines></ul>
+      <div class="receipt-totals">
+        <div class="receipt-total-row big"><span>{'로컬 총비용' if is_ko else 'Local Total TCO'}</span><span data-out-local>$0</span></div>
+        <div class="receipt-total-row big"><span>{'클라우드 VPS 총비용' if is_ko else 'Cloud VPS Total'}</span><span data-out-cloud>$0</span></div>
+      </div>
+      <div class="receipt-stamp"><span>{_e(t["verdict_lbl"])}</span><span data-out-verdict>-</span></div>
+      <div style="margin-top:12px;text-align:right">
+        <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+    if tool_slug == "coding-stack-receipt":
+        items_html = []
+        default_on = {"claude-pro", "chatgpt-plus"}
+        for sub in cfg.pricing["subscriptions"]:
+            checked = "checked" if sub["id"] in default_on else ""
+            note = sub["notes_ko"] if is_ko else sub["notes_en"]
+            items_html.append(
+                f'<label class="calc-check">'
+                f'<span><strong>{_e(sub["name"])}</strong><br><small style="color:var(--ink-3)">{_e(note)}</small></span>'
+                f'<span class="mono" style="white-space:nowrap">${sub["monthly_usd"]} <input type="checkbox" data-sub-id="{_e(sub["id"])}" {checked}></span>'
+                f"</label>"
+            )
+        return f"""
+<section class="calc-panel" data-calc="coding-stack" data-lang="{lang}">
+  <p class="eyebrow">{'1인 빌더 AI 코딩 구독 영수증 만들기' if is_ko else 'SOLO BUILDER AI CODING STACK RECEIPT'}</p>
+  <div class="calc-grid">
+    <div class="calc-controls">
+      <div class="calc-checks">{"".join(items_html)}</div>
+      <div class="calc-field">
+        <label>{'추가 API / 자동화 예산' if is_ko else 'Extra API / automation buffer'} <span data-val="api_buffer">$15/mo</span></label>
+        <input type="range" name="api_buffer" min="0" max="200" step="5" value="15">
+      </div>
+      <div class="calc-field">
+        <label>{'표시 통화' if is_ko else 'Currency'}</label>
+        <select name="currency">
+          <option value="USD">USD ($)</option>
+          <option value="KRW" {'selected' if is_ko else ''}>KRW (₩)</option>
+        </select>
+      </div>
+    </div>
+    <div class="receipt-card tone-hybrid">
+      <div class="receipt-head"><span class="receipt-id">STACK SUBSCRIPTION RECEIPT</span><span class="receipt-date">{_e(cfg.pricing["verified_date"])}</span></div>
+      <ul class="receipt-lines" data-out-lines></ul>
+      <div class="receipt-totals">
+        <div class="receipt-total-row big"><span>{_e(t["monthly_est"])}</span><span data-out-month>$0</span></div>
+        <div class="receipt-total-row"><span>{_e(t["annual_tco"])}</span><span data-out-year>$0</span></div>
+      </div>
+      <div class="receipt-stamp"><span>{_e(t["verdict_lbl"])}</span><span data-out-verdict>-</span></div>
+      <div style="margin-top:12px;text-align:right">
+        <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
+      </div>
+    </div>
+  </div>
+</section>"""
+    return ""
+
+
+def render_page_shell(
+    cfg: SiteConfig,
+    *,
+    lang: str,
+    title: str,
+    description: str,
+    logical_subpath: str,
+    body_html: str,
+    og_image_rel: str = "/og/home-en.png",
+    og_type: str = "website",
+    json_ld_blocks: list[dict[str, Any]] | None = None,
+    has_other_lang: bool = True,
+    include_pricing_json: bool = False,
+    noindex: bool = False,
+) -> str:
+    t = UI[lang]
+    brand = cfg.site["brand"]
+    brand_display = brand["name_ko"] if lang == "ko" else brand["name"]
+    other_lang = t["other_code"]
+
+    self_path = cfg.lang_path(lang, logical_subpath)
+    en_path = cfg.lang_path("en", logical_subpath)
+    ko_path = cfg.lang_path("ko", logical_subpath)
+    canonical = cfg.abs_url(self_path)
+    og_abs = cfg.abs_url(og_image_rel)
+
+    hreflangs = ""
+    if has_other_lang and not noindex:
+        hreflangs = (
+            f'<link rel="alternate" hreflang="en" href="{_e(cfg.abs_url(en_path))}">\n'
+            f'<link rel="alternate" hreflang="ko" href="{_e(cfg.abs_url(ko_path))}">\n'
+            f'<link rel="alternate" hreflang="x-default" href="{_e(cfg.abs_url(en_path))}">'
+        )
+
+    adsense_tag = ""
+    if cfg.site.get("adsense", {}).get("enabled"):
+        pub = cfg.site["adsense"]["publisher_id"]
+        adsense_tag = (
+            f'<meta name="google-adsense-account" content="ca-{_e(pub)}">'
+            f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-{_e(pub)}" crossorigin="anonymous"></script>'
+        )
+
+    ld_html = "\n".join(_json_ld(b) for b in (json_ld_blocks or []))
+    pricing_script = (
+        f'<script id="sr-pricing-data" type="application/json">{json.dumps(cfg.pricing, ensure_ascii=False)}</script>'
+        if include_pricing_json
+        else ""
+    )
+    robots_meta = '<meta name="robots" content="noindex,nofollow">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">'
+
+    pillars = cfg.site["pillars"]
+    pillar_links = "".join(
+        f'<li><a href="{_e(cfg.href(cfg.lang_path(lang, f"/pillar/{p["slug"]}/")))}">{_e(p["name_ko"] if lang == "ko" else p["name_en"])}</a></li>'
+        for p in pillars
+    )
+    switch_href = cfg.href(cfg.lang_path(other_lang, logical_subpath if has_other_lang else "/"))
+    year = datetime.now(timezone.utc).year
+
+    return f"""<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{_e(title)}</title>
+<meta name="description" content="{_e(description)}">
+{robots_meta}
+<link rel="canonical" href="{_e(canonical)}">
+{hreflangs}
+<meta property="og:type" content="{_e(og_type)}">
+<meta property="og:title" content="{_e(title)}">
+<meta property="og:description" content="{_e(description)}">
+<meta property="og:url" content="{_e(canonical)}">
+<meta property="og:site_name" content="{_e(brand_display)}">
+<meta property="og:image" content="{_e(og_abs)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{_e(title)}">
+<meta name="twitter:description" content="{_e(description)}">
+<meta name="twitter:image" content="{_e(og_abs)}">
+<link rel="alternate" type="application/rss+xml" title="StackReceipt RSS (EN)" href="{_e(cfg.href('/rss.xml'))}">
+<link rel="alternate" type="application/rss+xml" title="스택영수증 RSS (KO)" href="{_e(cfg.href('/ko/rss.xml'))}">
+<link rel="alternate" type="application/feed+json" title="StackReceipt JSON Feed" href="{_e(cfg.href('/feed.json'))}">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="{_e(cfg.href('/assets/styles.css'))}">
+{adsense_tag}
+{ld_html}
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{_e(cfg.href(cfg.lang_path(lang, '/')))}">
+      <span class="brand-mark">SR</span>
+      <span>{_e(brand_display)}</span>
+      <span class="brand-tag">LEDGER</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="{_e(cfg.href(cfg.lang_path(lang, '/posts/')))}">{_e(t['nav_guides'])}</a>
+      <a href="{_e(cfg.href(cfg.lang_path(lang, '/tools/')))}">{_e(t['nav_tools'])}</a>
+      <a href="{_e(cfg.href(cfg.lang_path(lang, '/methodology/')))}">{_e(t['nav_method'])}</a>
+      <a href="{_e(cfg.href(cfg.lang_path(lang, '/sponsor/')))}">{_e(t['nav_sponsor'])}</a>
+      <a href="{_e(cfg.href(cfg.lang_path(lang, '/about/')))}">{_e(t['nav_about'])}</a>
+    </nav>
+    <div class="header-actions">
+      <a class="pill-btn" href="{_e(switch_href)}" hreflang="{_e(other_lang)}">{_e(t['other_lang'])}</a>
+      <button type="button" class="pill-btn" data-theme-toggle aria-label="{_e(t['theme_label'])}">◐</button>
+    </div>
+  </div>
+</header>
+<main>{body_html}</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:10px"><span class="brand-mark">SR</span><span>{_e(brand_display)}</span></div>
+        <p style="margin:0 0 12px;max-width:40ch">{_e(brand['tagline_ko'] if lang == 'ko' else brand['tagline_en'])}</p>
+        <p class="mono" style="font-size:0.75rem;margin:0">AI Crawler Index: <a href="{_e(cfg.href('/llms.txt'))}" style="text-decoration:underline">/llms.txt</a> · <a href="{_e(cfg.href('/llms-full.txt'))}" style="text-decoration:underline">/llms-full.txt</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>{_e(t['footer_col_1'])}</h4>
+        <ul>{pillar_links}</ul>
+      </div>
+      <div class="footer-col">
+        <h4>{_e(t['footer_col_2'])}</h4>
+        <ul>
+          <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/tools/llm-cost-calculator/')))}">{'LLM API 비용 계산기' if lang == 'ko' else 'LLM API Calculator'}</a></li>
+          <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/tools/selfhost-vs-vps/')))}">{'맥미니 vs VPS 계산기' if lang == 'ko' else 'Mac mini vs VPS TCO'}</a></li>
+          <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/tools/coding-stack-receipt/')))}">{'AI 코딩 스택 영수증' if lang == 'ko' else 'Coding Stack Receipt'}</a></li>
+          <li><a href="{_e(cfg.href('/ko/rss.xml' if lang == 'ko' else '/rss.xml'))}">RSS Feed</a></li>
+          <li><a href="{_e(cfg.href('/feed.json'))}">JSON Feed</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>{_e(t['footer_col_3'])}</h4>
+        <ul>
+          <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/about/')))}">{_e(t['nav_about'])}</a></li>
+          <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/methodology/')))}">{_e(t['nav_method'])}</a></li>
+          <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/disclosure/')))}">{_e(t['disclosure'])}</a></li>
+          <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/privacy/')))}">{_e(t['privacy'])}</a></li>
+          <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/sponsor/')))}">{_e(t['nav_sponsor'])}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {year} {_e(brand['name'])} · Open Source Build on <a href="{_e(brand['github_url'])}" target="_blank" rel="noopener" style="text-decoration:underline">GitHub</a></span>
+      <span>Contact: <a href="mailto:{_e(brand['contact_email'])}" style="text-decoration:underline">{_e(brand['contact_email'])}</a></span>
+    </div>
+  </div>
+</footer>
+{pricing_script}
+<script src="{_e(cfg.href('/assets/app.js'))}" defer></script>
+</body>
+</html>"""
+
+
+def render_post_card(post: Post, cfg: SiteConfig, lang: str) -> str:
+    t = UI[lang]
+    pillar = cfg.pillars_by_slug().get(post.pillar, {})
+    pillar_name = pillar.get("name_ko" if lang == "ko" else "name_en", post.pillar)
+    tone = post.verdict_tone if post.verdict_tone in ("save", "hybrid", "skip") else "save"
+    href = cfg.href(cfg.lang_path(lang, f"/posts/{post.slug}/"))
+    return (
+        f'<a class="card" href="{_e(href)}">'
+        f'<div><div class="card-meta"><span class="badge">{_e(pillar_name)}</span>'
+        f'<span class="badge badge-{tone}">{_e(post.verdict)}</span></div>'
+        f'<h3>{_e(post.title)}</h3><p>{_e(post.summary)}</p></div>'
+        f'<div class="card-foot"><span>{_e(post.date)} · {post.reading_minutes}{_e(t["min_read"])}</span>'
+        f'<strong>{_e(post.total_monthly or t["read_receipt"])}</strong></div></a>'
+    )
+
+
+def render_post_page(
+    post: Post,
+    all_lang_posts: list[Post],
+    tools_meta: list[dict[str, Any]],
+    cfg: SiteConfig,
+    lang: str,
+    has_other_lang: bool,
+) -> str:
+    t = UI[lang]
+    pillar = cfg.pillars_by_slug().get(post.pillar, {})
+    pillar_name = pillar.get("name_ko" if lang == "ko" else "name_en", post.pillar)
+    pillar_href = cfg.href(cfg.lang_path(lang, f"/pillar/{post.pillar}/"))
+    home_href = cfg.href(cfg.lang_path(lang, "/"))
+
+    toc_html = ""
+    if post.toc:
+        toc_items = "".join(f'<li><a href="#{_e(hid)}">{_e(label)}</a></li>' for hid, label in post.toc)
+        toc_html = f'<div class="side-box"><h4>{_e(t["toc"])}</h4><ul class="toc-list">{toc_items}</ul></div>'
+
+    disclosure = cfg.monetization["disclosure_ko" if lang == "ko" else "disclosure_en"]
+    chart_html = render_cost_chart_svg(post.chart)
+    calc_html = render_calculator_widget(post.tool_slug, cfg, lang) if post.tool_slug else ""
+
+    product_html = ""
+    if post.product_cta and post.product_cta in cfg.monetization.get("products", {}):
+        prod = cfg.monetization["products"][post.product_cta]
+        p_name = prod["name_ko" if lang == "ko" else "name_en"]
+        p_desc = prod["desc_ko" if lang == "ko" else "desc_en"]
+        p_price = prod["price_label_ko" if lang == "ko" else "price_label_en"]
+        is_live = bool(prod.get("live") and prod.get("live_url"))
+        target_href = prod["live_url"] if is_live else cfg.href(cfg.lang_path(lang, prod["fallback_url"]))
+        cta_txt = t["product_live_cta"] if is_live else t["product_preview_cta"]
+        ext = ' target="_blank" rel="noopener"' if is_live else ""
+        product_html = (
+            f'<section class="product-box"><div>'
+            f'<p class="eyebrow" style="margin-bottom:4px">{_e(t["product_eyebrow"])} · {_e(p_price)}</p>'
+            f'<h3>{_e(p_name)}</h3><p>{_e(p_desc)}</p></div>'
+            f'<a class="btn btn-primary" href="{_e(target_href)}"{ext}>{_e(cta_txt)}</a></section>'
+        )
+
+    faq_html = ""
+    if post.faqs:
+        items = "".join(
+            f'<details class="faq-item"><summary>{_e(f["q"])}</summary><p>{_e(f["a"])}</p></details>'
+            for f in post.faqs
+        )
+        faq_html = f'<section id="faq"><h2>{_e(t["faq_title"])}</h2><div class="faq-list">{items}</div></section>'
+
+    sources_html = ""
+    if post.sources:
+        sitems = "".join(
+            f'<li><a href="{_e(s["url"])}" target="_blank" rel="noopener">{_e(s["label"])}</a>'
+            + (f' <span class="mono" style="color:var(--ink-3);font-size:0.8em">({_e(s.get("checked", post.updated))})</span>' if s.get("checked") or post.updated else "")
+            + "</li>"
+            for s in post.sources
+        )
+        sources_html = f'<section class="sources-box"><h3>{_e(t["sources_title"])}</h3><ul>{sitems}</ul></section>'
+
+    related = sorted(
+        (p for p in all_lang_posts if p.slug != post.slug),
+        key=lambda x: (x.pillar == post.pillar, len(set(x.tags) & set(post.tags)), x.date),
+        reverse=True,
+    )[:3]
+    related_html = ""
+    if related:
+        rcards = "".join(render_post_card(r, cfg, lang) for r in related)
+        related_html = f'<section class="section" style="border-bottom:none"><div class="wrap"><div class="section-head"><h2>{_e(t["related_title"])}</h2></div><div class="grid-3">{rcards}</div></div></section>'
+
+    tool_side = ""
+    if post.tool_slug:
+        tmeta = next((x for x in tools_meta if x["slug"] == post.tool_slug), None)
+        if tmeta:
+            tname = tmeta["title_ko" if lang == "ko" else "title_en"]
+            thref = cfg.href(cfg.lang_path(lang, f"/tools/{post.tool_slug}/"))
+            tool_side = (
+                f'<div class="side-box"><h4>{_e(t["companion_tool"])}</h4>'
+                f'<p style="margin:0 0 10px;font-size:0.88rem;color:var(--ink-2)">{_e(tname)}</p>'
+                f'<a class="btn btn-secondary" style="width:100%;justify-content:center;padding:8px 12px;font-size:0.84rem" href="{_e(thref)}">{_e(t["open_tool"])}</a></div>'
+            )
+
+    body = f"""
+<header class="article-header">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{_e(home_href)}">{'홈' if lang == 'ko' else 'Home'}</a><span>/</span>
+      <a href="{_e(pillar_href)}">{_e(pillar_name)}</a><span>/</span>
+      <span>{_e(post.slug)}</span>
+    </nav>
+    <h1>{_e(post.title)}</h1>
+    <p class="article-lead">{_e(post.summary)}</p>
+    <div class="byline">
+      <span>{_e(cfg.site["brand"]["author_ko" if lang == "ko" else "author"])}</span>
+      <span>· {_e(t["verified"])} {_e(post.date)}</span>
+      <span>· {_e(t["updated"])} {_e(post.updated)}</span>
+      <span>· {post.reading_minutes} {_e(t["min_read"])}</span>
+    </div>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <article class="prose">
+    {render_receipt_card(post, lang, compact=False)}
+    <div class="disclosure-bar">{_e(disclosure)}</div>
+    {chart_html}
+    {post.body_html}
+    {calc_html}
+    {product_html}
+    {faq_html}
+    {sources_html}
+    <div class="ad-slot"><a href="{_e(cfg.href(cfg.lang_path(lang, '/sponsor/')))}">{_e(t['sponsor_slot'])}</a></div>
+  </article>
+  <aside class="sidebar">
+    {toc_html}
+    {render_receipt_card(post, lang, compact=True)}
+    {tool_side}
+  </aside>
+</div>
+{related_html}
+"""
+
+    canonical = cfg.abs_url(cfg.lang_path(lang, f"/posts/{post.slug}/"))
+    og_rel = f"/og/{post.slug}-{lang}.png"
+    ld_blocks: list[dict[str, Any]] = [
+        {
+            "@context": "https://schema.org",
+            "@type": "TechArticle",
+            "headline": post.title,
+            "description": post.summary,
+            "inLanguage": lang,
+            "datePublished": post.date,
+            "dateModified": post.updated,
+            "image": cfg.abs_url(og_rel),
+            "mainEntityOfPage": canonical,
+            "author": {"@type": "Organization", "name": cfg.site["brand"]["author"]},
+            "publisher": {"@type": "Organization", "name": cfg.site["brand"]["name"], "url": cfg.abs_url("/")},
+            "keywords": ", ".join(post.tags),
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": cfg.abs_url(cfg.lang_path(lang, "/"))},
+                {"@type": "ListItem", "position": 2, "name": pillar_name, "item": cfg.abs_url(cfg.lang_path(lang, f"/pillar/{post.pillar}/"))},
+                {"@type": "ListItem", "position": 3, "name": post.title, "item": canonical},
+            ],
+        },
+    ]
+    if post.faqs:
+        ld_blocks.append(
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}}
+                    for f in post.faqs
+                ],
+            }
+        )
+
+    brand_name = cfg.site["brand"]["name_ko" if lang == "ko" else "name"]
+    return render_page_shell(
+        cfg,
+        lang=lang,
+        title=f"{post.title} · {brand_name}",
+        description=post.summary,
+        logical_subpath=f"/posts/{post.slug}/",
+        body_html=body,
+        og_image_rel=og_rel,
+        og_type="article",
+        json_ld_blocks=ld_blocks,
+        has_other_lang=has_other_lang,
+        include_pricing_json=bool(post.tool_slug),
+    )
+
+
+def render_static_policy_page(
+    cfg: SiteConfig,
+    *,
+    lang: str,
+    slug: str,
+    title: str,
+    description: str,
+    body_html: str,
+) -> str:
+    brand_name = cfg.site["brand"]["name_ko" if lang == "ko" else "name"]
+    wrapped = f"""
+<header class="article-header">
+  <div class="wrap-narrow">
+    <p class="eyebrow">{_e(brand_name.upper())} // {_e(slug.upper())}</p>
+    <h1>{_e(title)}</h1>
+    <p class="article-lead">{_e(description)}</p>
+  </div>
+</header>
+<div class="wrap-narrow" style="padding:32px 22px 64px">
+  <article class="prose">{body_html}</article>
+</div>"""
+    return render_page_shell(
+        cfg,
+        lang=lang,
+        title=f"{title} · {brand_name}",
+        description=description,
+        logical_subpath=f"/{slug}/",
+        body_html=wrapped,
+        og_image_rel=f"/og/home-{lang}.png",
+        json_ld_blocks=[
+            {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "name": title,
+                "description": description,
+                "url": cfg.abs_url(cfg.lang_path(lang, f"/{slug}/")),
+                "inLanguage": lang,
+            }
+        ],
+    )

@@ -1,0 +1,13 @@
+{
+  "slug": "coding-stack-receipt",
+  "order": 3,
+  "pillar": "ai-coding-economics",
+  "title_en": "Solo Builder AI Coding Stack Receipt Builder",
+  "title_ko": "1인 빌더 AI 코딩 구독 영수증 계산기",
+  "summary_en": "Audit overlapping monthly AI coding subscriptions (Claude Pro/Max, ChatGPT Plus/Pro, Windsurf, Cursor) plus API overflow budgets.",
+  "summary_ko": "중복 결제하기 쉬운 AI 코딩 구독(Claude Pro/Max·ChatGPT Plus/Pro·Windsurf·Cursor)과 API 초과 예산을 한 장의 영수증으로 합산·점검합니다.",
+  "badge_en": "Subscription Audit",
+  "badge_ko": "구독 중복 점검",
+  "guide_md_en": "## Stop Paying Twice for the Same Underlying Model\n\nMany solo developers quietly accumulate **$150–$260/month** by keeping two agentic IDEs, two consumer chat plans, and unmonitored API keys running simultaneously.\n\n### Practical Consolidation Patterns\n\n1. **Lean ($20–$40/mo)**: One CLI coding subscription (Claude Pro $20 or ChatGPT Plus $20) plus a $10–$15 pay-as-you-go API buffer for background scripts.\n2. **Heavy Solo ($100–$120/mo)**: One high-cap plan (Claude Max $100 or ChatGPT Pro $100) paired with one $20 cross-check model for second-opinion code reviews.\n3. **Red Flag ($150+/mo)**: Paying for both Cursor Premium/Super and Windsurf Pro alongside Claude Max usually means paying twice for identical Anthropic/OpenAI model capacity.",
+  "guide_md_ko": "## 같은 모델에 두 번 돈 내는 패턴 점검하기\n\n1인 개발자가 가장 자주 겪는 누수는 에이전트형 IDE 두 개, 채팅 구독 두 개, 백그라운드 API 키를 동시에 유지하면서 **월 $150~$260**을 쓰는 경우입니다.\n\n### 실전 압축 조합 3단계\n\n1. **슬림형 ($20~$40/월)**: 주력 CLI 구독 1개(Claude Pro $20 또는 ChatGPT Plus $20) + 자동화용 저가 API 예산 $10~$15.\n2. **풀타임 빌더형 ($100~$120/월)**: 고용량 주력 1개(Claude Max $100 또는 ChatGPT Pro $100) + 교차 검수용 타사 $20 구독 1개.\n3. **점검 필요 ($150+/월)**: Claude Max를 쓰면서 Cursor 상위 티어·Windsurf 유료를 동시에 유지하면 동일한 모델 용량에 중복 과금이 발생합니다."
+}

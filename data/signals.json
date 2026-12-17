@@ -1,0 +1,198 @@
+{
+  "updated_at": "2026-12-17T19:16:55+00:00",
+  "count": 24,
+  "signals": [
+    {
+      "source": "devto:ai",
+      "title": "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)",
+      "points": 109,
+      "comments": 99,
+      "url": "https://dev.to/sylwia-lask/will-mcp-apps-kill-the-web-lets-find-out-live-demo-1dp2",
+      "created_at": "2026-12-16"
+    },
+    {
+      "source": "devto:ai",
+      "title": "I Just Wanted a Browser Translator That Felt Right ☕",
+      "points": 101,
+      "comments": 75,
+      "url": "https://dev.to/thethirdcup/i-just-wanted-a-browser-translator-that-felt-right-4dki",
+      "created_at": "2026-12-14"
+    },
+    {
+      "source": "devto:ai",
+      "title": "The Third Cup: Less Is More",
+      "points": 90,
+      "comments": 45,
+      "url": "https://dev.to/thethirdcup/the-third-cup-less-is-more-2005",
+      "created_at": "2026-12-17"
+    },
+    {
+      "source": "devto:ai",
+      "title": "The Keynote Had Me at Hello",
+      "points": 79,
+      "comments": 60,
+      "url": "https://dev.to/earlgreyhot1701d/the-keynote-had-me-at-hello-enk",
+      "created_at": "2026-12-13"
+    },
+    {
+      "source": "devto:ai",
+      "title": "Congrats to the Presage SmartSpectra SDK Challenge Winners!",
+      "points": 61,
+      "comments": 14,
+      "url": "https://dev.to/devteam/congrats-to-the-presage-smartspectra-sdk-challenge-winners-563b",
+      "created_at": "2026-12-10"
+    },
+    {
+      "source": "devto:ai",
+      "title": "I Tested 40 Prompt Injection Attacks on My AWS AI SRE. 12 Worked. Then I Fixed It.",
+      "points": 58,
+      "comments": 79,
+      "url": "https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl",
+      "created_at": "2026-12-15"
+    },
+    {
+      "source": "devto:devops",
+      "title": "Our Product Hunt Demo Took Blender, Claude, Four Laptops and a Farm of Strangers",
+      "points": 55,
+      "comments": 13,
+      "url": "https://dev.to/lovestaco/our-product-hunt-demo-took-blender-claude-four-laptops-and-a-farm-of-strangers-2j30",
+      "created_at": "2026-12-13"
+    },
+    {
+      "source": "devto:ai",
+      "title": "Losing a Hackathon Is Cheap: Study the Winners",
+      "points": 53,
+      "comments": 29,
+      "url": "https://dev.to/dannwaneri/losing-a-hackathon-is-cheap-study-the-winners-25ig",
+      "created_at": "2026-12-11"
+    },
+    {
+      "source": "devto:devops",
+      "title": "Nobody Orders the Documentation ☕",
+      "points": 51,
+      "comments": 18,
+      "url": "https://dev.to/thethirdcup/nobody-orders-the-documentation-1m1o",
+      "created_at": "2026-12-16"
+    },
+    {
+      "source": "devto:devops",
+      "title": "Local Kubernetes on your Mac, without Docker Desktop",
+      "points": 39,
+      "comments": 3,
+      "url": "https://dev.to/necoz/local-kubernetes-on-your-mac-without-docker-desktop-1l34",
+      "created_at": "2026-12-17"
+    },
+    {
+      "source": "devto:ai",
+      "title": "I ask this question 1 year ago and still no one is able to answer it: \"We Automated Writing Code. But WHO Is Going to Understand the System?\"",
+      "points": 33,
+      "comments": 26,
+      "url": "https://dev.to/marcosomma/i-ask-this-question-1-year-ago-and-still-no-one-is-able-to-answer-it-we-automated-writing-code-4cgb",
+      "created_at": "2026-12-15"
+    },
+    {
+      "source": "hackernews",
+      "title": "Show HN: Daily install trends of AI coding extensions in VS Code",
+      "points": 28,
+      "comments": 11,
+      "url": "https://bloomberry.com/coding-tools.html",
+      "created_at": "2025-10-14"
+    },
+    {
+      "source": "devto:devops",
+      "title": "Keeping health check noise out of a Caddy access log",
+      "points": 19,
+      "comments": 17,
+      "url": "https://dev.to/alexgeorgiev17/keeping-health-check-noise-out-of-a-caddy-access-log-3hp0",
+      "created_at": "2026-12-13"
+    },
+    {
+      "source": "devto:devops",
+      "title": "Switching a Node script to ES modules cost more than I expected",
+      "points": 12,
+      "comments": 6,
+      "url": "https://dev.to/alexgeorgiev17/switching-a-node-script-to-es-modules-cost-more-than-i-expected-358c",
+      "created_at": "2026-12-11"
+    },
+    {
+      "source": "devto:devops",
+      "title": "GitLab prompt injection or context? The hidden AI block on issue pages, and how to check your server",
+      "points": 9,
+      "comments": 2,
+      "url": "https://dev.to/axrisi/gitlab-prompt-injection-or-context-the-hidden-ai-block-on-issue-pages-and-how-to-check-your-server-16fe",
+      "created_at": "2026-12-11"
+    },
+    {
+      "source": "devto:devops",
+      "title": "What happened when I pointed a Valkey replica at my Redis primary",
+      "points": 8,
+      "comments": 1,
+      "url": "https://dev.to/alexgeorgiev17/what-happened-when-i-pointed-a-valkey-replica-at-my-redis-primary-32i9",
+      "created_at": "2026-12-17"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "I ran an AI support bot on a local model (here's what broke)",
+      "points": 6,
+      "comments": 4,
+      "url": "https://dev.to/nathan_tarbert/i-ran-an-ai-support-bot-on-a-local-model-heres-what-broke-2j91",
+      "created_at": "2026-12-17"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "Why Letting Users Paste a docker-compose.yml Is Root Access on Your VPS (and 7 Escapes Nitrobase Blocks)",
+      "points": 2,
+      "comments": 1,
+      "url": "https://dev.to/hoagminh/why-letting-users-paste-a-docker-composeyml-is-root-access-on-your-vps-and-7-escapes-nitrobase-gcn",
+      "created_at": "2026-12-17"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "Can a small, local AI hack? Part 1: breaking out of jail",
+      "points": 1,
+      "comments": 0,
+      "url": "https://dev.to/aikahub/can-a-small-local-ai-hack-part-1-breaking-out-of-jail-2hg5",
+      "created_at": "2026-12-11"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "What Happens When Five Requests Hit a Four-Slot Local LLM Server?",
+      "points": 0,
+      "comments": 5,
+      "url": "https://dev.to/nha6ki/what-happens-when-five-requests-hit-a-four-slot-local-llm-server-15l3",
+      "created_at": "2026-12-16"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "The Trapdoor Under the Table: Locked Out by CGNAT, Rescued by a WhatsApp AI Bot",
+      "points": 0,
+      "comments": 0,
+      "url": "https://dev.to/aidentech/the-trapdoor-under-the-table-locked-out-by-cgnat-rescued-by-a-whatsapp-ai-bot-5761",
+      "created_at": "2026-12-11"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "depends_on doesn't wait for your database. Here's what does.",
+      "points": 0,
+      "comments": 0,
+      "url": "https://dev.to/thewhiz84/dependson-doesnt-wait-for-your-database-heres-what-does-465p",
+      "created_at": "2026-12-15"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "Serving Qwen4-35B-A3B on a 24 GB card: one llama.cpp flag decides where 11.5 GB lives",
+      "points": 0,
+      "comments": 0,
+      "url": "https://dev.to/inferencekey/serving-qwen4-35b-a3b-on-a-24-gb-card-one-llamacpp-flag-decides-where-115-gb-lives-344m",
+      "created_at": "2026-12-16"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "Self-Hosting Trigger.dev v4 in Production",
+      "points": 0,
+      "comments": 0,
+      "url": "https://dev.to/taoufiqlotfi/self-hosting-triggerdev-v4-in-production-5ac3",
+      "created_at": "2026-12-17"
+    }
+  ]
+}

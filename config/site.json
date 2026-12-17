@@ -1,0 +1,61 @@
+{
+  "brand": {
+    "name": "StackReceipt",
+    "name_ko": "스택영수증",
+    "tagline_en": "Real cost breakdowns, reproducible benchmarks, and zero-fluff workflows for AI coding tools, local automation, and solo-builder stacks.",
+    "tagline_ko": "AI 개발 도구·로컬 자동화·1인 빌더 스택의 실제 비용 영수증, 재현 가능한 벤치마크, 바로 쓰는 워크플로우.",
+    "author": "StackReceipt Research Desk",
+    "author_ko": "스택영수증 리서치 데스크",
+    "contact_email": "dev-do@naver.com",
+    "github_repo": "xdswwwj/stackreceipt",
+    "github_url": "https://github.com/xdswwwj/stackreceipt"
+  },
+  "site_url": "https://xdswwwj.github.io/stackreceipt",
+  "base_path": "/stackreceipt",
+  "default_lang": "en",
+  "languages": ["en", "ko"],
+  "adsense": {
+    "enabled": false,
+    "publisher_id": "pub-8996311293186336",
+    "note": "Set enabled=true after connecting a root/custom domain approved in Google AdSense. ads.txt is already published."
+  },
+  "ethical_ads": {
+    "enabled": false,
+    "publisher_slug": ""
+  },
+  "analytics": {
+    "plausible_domain": "",
+    "cloudflare_beacon_token": ""
+  },
+  "indexnow_key": "8f4b2e7c9d1a4f6e8b3c5d7a9e1f2b4c",
+  "pillars": [
+    {
+      "slug": "ai-coding-economics",
+      "name_en": "AI Coding Economics",
+      "name_ko": "AI 코딩 비용 영수증",
+      "desc_en": "Token math, prompt-caching savings, and subscription vs. API break-even receipts for Claude, OpenAI, Gemini, and DeepSeek.",
+      "desc_ko": "Claude·OpenAI·Gemini·DeepSeek의 토큰 단가, 프롬프트 캐싱 절감액, 구독 vs API 손익분기점을 숫자로 검증합니다."
+    },
+    {
+      "slug": "local-automation",
+      "name_en": "Local & Home-Lab",
+      "name_ko": "로컬·홈랩 자동화",
+      "desc_en": "24/7 Mac mini servers, power draw math, Cloudflare Tunnels, and self-hosted vs. cloud VPS cost receipts.",
+      "desc_ko": "맥미니 24시간 상시 운영, 전기요금 실측, Cloudflare 터널, 셀프호스팅 vs 클라우드 VPS 비용 비교를 다룹니다."
+    },
+    {
+      "slug": "solo-infra",
+      "name_en": "Solo-Builder Infra",
+      "name_ko": "1인 빌더 인프라",
+      "desc_en": "Bandwidth caps, commercial-use rules, and hidden overage traps across GitHub Pages, Cloudflare Pages, Vercel, and lightweight databases.",
+      "desc_ko": "GitHub Pages·Cloudflare Pages·Vercel의 트래픽 한도, 상업적 이용 규정, 숨은 과금 함정을 원문 기준으로 정리합니다."
+    },
+    {
+      "slug": "offline-workflows",
+      "name_en": "Offline Micro-Workflows",
+      "name_ko": "오프라인 실무 워크플로우",
+      "desc_en": "Privacy-first browser and desktop workflows for CSV diffs, bilingual subtitles, SKU batch renaming, and AI session handoffs.",
+      "desc_ko": "서버 업로드 없이 브라우저·로컬에서 끝내는 CSV 대조, 이중 자막, 상품 사진 일괄 정리, AI 대화 인수인계 실무 도구와 가이드입니다."
+    }
+  ]
+}
