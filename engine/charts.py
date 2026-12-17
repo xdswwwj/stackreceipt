@@ -133,19 +133,24 @@ def generate_og_image(
     # Top accent stripe
     draw.rounded_rectangle([(48, 42), (w - 48, 52)], radius=4, fill=tone_rgb)
 
-    font_title = _pick_font(FONT_CANDIDATES_KO if lang == "ko" else FONT_CANDIDATES_EN, 46 if lang == "ko" else 48)
+    font_title = _pick_font(FONT_CANDIDATES_KO if lang == "ko" else FONT_CANDIDATES_EN, 44 if lang == "ko" else 46)
     font_meta = _pick_font(FONT_CANDIDATES_KO if lang == "ko" else FONT_CANDIDATES_EN, 24)
     font_mono = _pick_font(FONT_CANDIDATES_MONO, 24)
+    font_est = font_meta if lang == "ko" else font_mono
     font_brand = _pick_font(FONT_CANDIDATES_MONO, 28)
 
     # Brand + Pillar header
     draw.text((92, 86), "STACKRECEIPT // COST LEDGER", fill=(148, 163, 184), font=font_brand)
-    draw.rounded_rectangle([(92, 136), (480, 178)], radius=8, fill=(30, 41, 59))
-    draw.text((108, 145), pillar_label[:28], fill=(226, 232, 240), font=font_meta)
+    draw.rounded_rectangle([(92, 136), (520, 178)], radius=8, fill=(30, 41, 59))
+    draw.text((108, 145), pillar_label[:30], fill=(226, 232, 240), font=font_meta)
 
-    # Wrapped Title
-    wrap_width = 23 if lang == "ko" else 34
-    lines = textwrap.wrap(title, width=wrap_width)[:3]
+    # Wrapped Title (full card width)
+    wrap_width = 30 if lang == "ko" else 38
+    wrapped = textwrap.wrap(title, width=wrap_width)
+    if len(wrapped) > 3:
+        lines = wrapped[:2] + [wrapped[2][: wrap_width - 1].rstrip() + "…"]
+    else:
+        lines = wrapped
     ty = 210
     for line in lines:
         draw.text((92, ty), line, fill=(248, 250, 252), font=font_title)
@@ -157,7 +162,7 @@ def generate_og_image(
     draw.text((112, 507), verdict[:30], fill=(11, 13, 18), font=font_meta)
 
     if total_monthly:
-        draw.text((540, 496), f"EST: {total_monthly[:28]}", fill=(248, 250, 252), font=font_mono)
+        draw.text((540, 494), f"EST: {total_monthly[:28]}", fill=(248, 250, 252), font=font_est)
     draw.text((540, 532), f"VERIFIED {verified_date}  |  EN + KO", fill=(148, 163, 184), font=font_mono)
 
     img.save(out_path, format="PNG", optimize=True)

@@ -27,6 +27,9 @@ jobs:
       - name: Set up Python 3.12
         run: uv python install 3.12
 
+      - name: Install CJK fonts for Korean OG cards
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-dejavu-core
+
       - name: Build static site
         run: uv run python -m engine.build
 
