@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T19:16:55+00:00",
+  "updated_at": "2026-12-17T19:21:01+00:00",
   "count": 24,
   "signals": [
     {
@@ -107,6 +107,14 @@
       "created_at": "2026-12-13"
     },
     {
+      "source": "devto:selfhosted",
+      "title": "I ran an AI support bot on a local model (here's what broke)",
+      "points": 13,
+      "comments": 4,
+      "url": "https://dev.to/nathan_tarbert/i-ran-an-ai-support-bot-on-a-local-model-heres-what-broke-2j91",
+      "created_at": "2026-12-17"
+    },
+    {
       "source": "devto:devops",
       "title": "Switching a Node script to ES modules cost more than I expected",
       "points": 12,
@@ -128,14 +136,6 @@
       "points": 8,
       "comments": 1,
       "url": "https://dev.to/alexgeorgiev17/what-happened-when-i-pointed-a-valkey-replica-at-my-redis-primary-32i9",
-      "created_at": "2026-12-17"
-    },
-    {
-      "source": "devto:selfhosted",
-      "title": "I ran an AI support bot on a local model (here's what broke)",
-      "points": 6,
-      "comments": 4,
-      "url": "https://dev.to/nathan_tarbert/i-ran-an-ai-support-bot-on-a-local-model-heres-what-broke-2j91",
       "created_at": "2026-12-17"
     },
     {
