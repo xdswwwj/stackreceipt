@@ -150,17 +150,20 @@ code, pre, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-
 .receipt-id { font-size: 0.74rem; color: var(--ink-3); letter-spacing: 0.06em; text-transform: uppercase; }
 .receipt-date { font-size: 0.74rem; color: var(--ink-3); }
 .receipt-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 0.84rem; }
+.prose ul.receipt-lines { margin: 0; padding-left: 0; list-style: none; }
+.prose ul.receipt-lines li { margin-bottom: 0; }
 .receipt-lines li {
   display: flex; align-items: baseline; gap: 8px; justify-content: space-between;
 }
-.receipt-lines .dots { flex: 1; border-bottom: 1px dotted var(--border-strong); min-width: 14px; transform: translateY(-3px); }
+.receipt-lines .dots { flex: 1; border-bottom: 1px dotted var(--border-strong); min-width: 12px; transform: translateY(-3px); }
 .receipt-lines .item-name { color: var(--ink-2); }
 .receipt-lines .item-val { font-weight: 700; color: var(--ink); white-space: nowrap; }
 .receipt-totals {
   margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-strong);
   display: grid; gap: 6px; font-size: 0.86rem;
 }
-.receipt-total-row { display: flex; justify-content: space-between; gap: 12px; }
+.receipt-totals.compact { margin-top: 0; padding-top: 0; border-top: none; }
+.receipt-total-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .receipt-total-row.big { font-size: 1rem; font-weight: 700; color: var(--ink); }
 .receipt-stamp {
   margin-top: 14px; padding: 10px 12px; border-radius: 8px;

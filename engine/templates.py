@@ -127,18 +127,22 @@ def render_receipt_card(post: Post, lang: str, compact: bool = False) -> str:
     t = UI[lang]
     tone = post.verdict_tone if post.verdict_tone in ("save", "hybrid", "skip") else "save"
     rows = []
-    for item in post.receipt[: (5 if compact else 10)]:
-        rows.append(
-            f'<li><span class="item-name">{_e(item.get("label"))}</span>'
-            f'<span class="dots"></span>'
-            f'<span class="item-val">{_e(item.get("value"))}</span></li>'
-        )
+    if not compact:
+        for item in post.receipt[:10]:
+            rows.append(
+                f'<li><span class="item-name">{_e(item.get("label"))}</span>'
+                f'<span class="dots"></span>'
+                f'<span class="item-val">{_e(item.get("value"))}</span></li>'
+            )
+    header_code = post.pillar.upper() if compact else post.slug.upper()
+    lines_block = f'<ul class="receipt-lines">{"".join(rows)}</ul>' if rows else ""
+    totals_cls = "receipt-totals compact" if compact else "receipt-totals"
     return (
         f'<aside class="receipt-card tone-{tone}" aria-label="{_e(t["quick_receipt"])}">'
-        f'<div class="receipt-head"><span class="receipt-id">RECEIPT // {_e(post.slug[:22].upper())}</span>'
+        f'<div class="receipt-head"><span class="receipt-id">RECEIPT // {_e(header_code)}</span>'
         f'<span class="receipt-date">{_e(post.updated)}</span></div>'
-        f'<ul class="receipt-lines">{"".join(rows)}</ul>'
-        f'<div class="receipt-totals">'
+        f'{lines_block}'
+        f'<div class="{totals_cls}">'
         + (f'<div class="receipt-total-row big"><span>{_e(t["monthly_est"])}</span><span>{_e(post.total_monthly)}</span></div>' if post.total_monthly else "")
         + (f'<div class="receipt-total-row"><span>{_e(t["annual_tco"])}</span><span>{_e(post.total_annual)}</span></div>' if post.total_annual else "")
         + (f'<div class="receipt-total-row"><span>{_e(t["setup_time"])}</span><span>{_e(post.setup_time)}</span></div>' if post.setup_time else "")
