@@ -8,3 +8,5 @@ dist/
 reports/logs/
 reports/.autoblog.lock
 drafts/
+.env
+.env.local

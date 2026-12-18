@@ -13,28 +13,34 @@ sys.path.insert(0, str(ROOT))
 
 from engine.config import SiteConfig
 
-WEBSUB_HUB = "https://pubsubhubbub.appspot.com/"
+WEBSUB_HUBS = [
+    ("google-websub", "https://pubsubhubbub.appspot.com/"),
+    ("superfeedr-websub", "https://pubsubhubbub.superfeedr.com/"),
+]
 
 
-def ping_websub(root: Path = ROOT) -> dict[str, int | str]:
+def ping_websub(root: Path = ROOT) -> dict[str, dict[str, int | str]]:
     cfg = SiteConfig.load(root)
     feeds = [cfg.abs_url("/rss.xml"), cfg.abs_url("/ko/rss.xml")]
-    results: dict[str, int | str] = {}
-    for feed_url in feeds:
-        data = urllib.parse.urlencode({"hub.mode": "publish", "hub.url": feed_url}).encode("utf-8")
-        req = urllib.request.Request(
-            WEBSUB_HUB,
-            data=data,
-            method="POST",
-            headers={"Content-Type": "application/x-www-form-urlencoded", "User-Agent": "StackReceipt-WebSub/1.0"},
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=12) as resp:
-                results[feed_url] = resp.status
-        except urllib.error.HTTPError as exc:
-            results[feed_url] = f"HTTP {exc.code}"
-        except (urllib.error.URLError, TimeoutError) as exc:
-            results[feed_url] = f"ERR: {exc}"
+    results: dict[str, dict[str, int | str]] = {}
+    for hub_name, hub_url in WEBSUB_HUBS:
+        hub_res: dict[str, int | str] = {}
+        for feed_url in feeds:
+            data = urllib.parse.urlencode({"hub.mode": "publish", "hub.url": feed_url}).encode("utf-8")
+            req = urllib.request.Request(
+                hub_url,
+                data=data,
+                method="POST",
+                headers={"Content-Type": "application/x-www-form-urlencoded", "User-Agent": "StackReceipt-WebSub/2.0"},
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=12) as resp:
+                    hub_res[feed_url] = resp.status
+            except urllib.error.HTTPError as exc:
+                hub_res[feed_url] = f"HTTP {exc.code}"
+            except (urllib.error.URLError, TimeoutError) as exc:
+                hub_res[feed_url] = f"ERR: {exc}"
+        results[hub_name] = hub_res
     return results
 
 

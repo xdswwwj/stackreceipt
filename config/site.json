@@ -2,8 +2,8 @@
   "brand": {
     "name": "StackReceipt",
     "name_ko": "스택영수증",
-    "tagline_en": "Real cost breakdowns, reproducible benchmarks, and zero-fluff workflows for AI coding tools, local automation, and solo-builder stacks.",
-    "tagline_ko": "AI 개발 도구·로컬 자동화·1인 빌더 스택의 실제 비용 영수증, 재현 가능한 벤치마크, 바로 쓰는 워크플로우.",
+    "tagline_en": "Verified cost receipts, interactive TCO calculators, and reproducible benchmarks for AI DevTools, Cloud DBs, Workflow Automation, and Dev Hardware.",
+    "tagline_ko": "AI 개발툴·클라우드 DB·업무 자동화·개발자 하드웨어의 공식 요금 영수증, 인터랙티브 비용 계산기, 실측 벤치마크.",
     "author": "StackReceipt Research Desk",
     "author_ko": "스택영수증 리서치 데스크",
     "contact_email": "dev-do@naver.com",
@@ -31,31 +31,31 @@
   "pillars": [
     {
       "slug": "ai-coding-economics",
-      "name_en": "AI Coding Economics",
-      "name_ko": "AI 코딩 비용 영수증",
-      "desc_en": "Token math, prompt-caching savings, and subscription vs. API break-even receipts for Claude, OpenAI, Gemini, and DeepSeek.",
-      "desc_ko": "Claude·OpenAI·Gemini·DeepSeek의 토큰 단가, 프롬프트 캐싱 절감액, 구독 vs API 손익분기점을 숫자로 검증합니다."
-    },
-    {
-      "slug": "local-automation",
-      "name_en": "Local & Home-Lab",
-      "name_ko": "로컬·홈랩 자동화",
-      "desc_en": "24/7 Mac mini servers, power draw math, Cloudflare Tunnels, and self-hosted vs. cloud VPS cost receipts.",
-      "desc_ko": "맥미니 24시간 상시 운영, 전기요금 실측, Cloudflare 터널, 셀프호스팅 vs 클라우드 VPS 비용 비교를 다룹니다."
+      "name_en": "AI DevTools, Gateways & APIs",
+      "name_ko": "AI 개발툴 · API 인프라",
+      "desc_en": "Verified token math, LLM gateways, scraping APIs, observability, and coding IDE break-even receipts (OpenRouter, Firecrawl, Helicone, Cursor, Claude, Gemini, GPT-5).",
+      "desc_ko": "LLM API·게이트웨이·스크래핑·관측성·AI 코딩 IDE(OpenRouter·Firecrawl·Helicone·Cursor·Claude·Gemini·GPT-5)의 실제 청구서와 손익분기를 검증합니다."
     },
     {
       "slug": "solo-infra",
-      "name_en": "Solo-Builder Infra",
-      "name_ko": "1인 빌더 인프라",
-      "desc_en": "Bandwidth caps, commercial-use rules, and hidden overage traps across GitHub Pages, Cloudflare Pages, Vercel, and lightweight databases.",
-      "desc_ko": "GitHub Pages·Cloudflare Pages·Vercel의 트래픽 한도, 상업적 이용 규정, 숨은 과금 함정을 원문 기준으로 정리합니다."
+      "name_en": "Cloud DBs, Hosting & SaaS Infra",
+      "name_ko": "클라우드 DB · 배포 · 결제 인프라",
+      "desc_en": "Real monthly receipts for Postgres, serverless databases, PaaS, static hosting, auth, and email stacks (Supabase, Neon, Turso, Railway, Render, Cloudflare, Vercel, Resend).",
+      "desc_ko": "Supabase·Neon·Turso·Railway·Render·Cloudflare·Vercel·Resend 등 1인 SaaS 데이터베이스·호스팅·결제 인프라의 구간별 실제 요금을 비교합니다."
     },
     {
       "slug": "offline-workflows",
-      "name_en": "Offline Micro-Workflows",
-      "name_ko": "오프라인 실무 워크플로우",
-      "desc_en": "Privacy-first browser and desktop workflows for CSV diffs, bilingual subtitles, SKU batch renaming, and AI session handoffs.",
-      "desc_ko": "서버 업로드 없이 브라우저·로컬에서 끝내는 CSV 대조, 이중 자막, 상품 사진 일괄 정리, AI 대화 인수인계 실무 도구와 가이드입니다."
+      "name_en": "Automation, Creator AI & Offline Ops",
+      "name_ko": "업무 자동화 · 크리에이터 AI · 실무도구",
+      "desc_en": "Workflow automation, AI Shorts/voice SaaS, and zero-upload offline toolkits (n8n, Make, Zapier, OpusClip, CapCut, Vrew, Long2Short Studio, Next Session).",
+      "desc_ko": "n8n·Make·Zapier 업무 자동화, OpusClip·CapCut·Vrew 쇼츠 구독료 비교, 그리고 서버 전송 0% 오프라인 실무 도구 영수증을 다룹니다."
+    },
+    {
+      "slug": "local-automation",
+      "name_en": "Dev Hardware, Home-Lab & Desk",
+      "name_ko": "개발자 하드웨어 · 홈서버 · 데스크",
+      "desc_en": "24/7 Mac mini M4 power math, UGREEN vs Synology NAS comparisons, VPS payback horizons, docks, NVMe storage, and developer desk TCO receipts.",
+      "desc_ko": "맥미니 M4 24시간 전기세 실측, UGREEN vs Synology NAS 비교, VPS 손익분기, 독·SSD·모니터 등 개발자 홈서버·데스크 하드웨어 영수증입니다."
     }
   ]
 }

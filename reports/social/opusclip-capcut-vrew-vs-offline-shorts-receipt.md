@@ -4,7 +4,7 @@
 - Canonical URL: https://xdswwwj.github.io/stackreceipt/posts/opusclip-capcut-vrew-vs-offline-shorts-receipt/
 - Tags: shorts-editor, opusclip, capcut, vrew
 
-## X / Threads (English)
+## X / Bluesky / Mastodon (English)
 OpusClip Pro vs CapCut Pro vs Vrew vs Offline Shorts Editors (Dec 2026): 12-Month Cost Receipt
 
 Receipt summary (2026-12-18):
@@ -16,7 +16,7 @@ Verdict: LOCAL BREAKS EVEN <2MO — $0/mo after ₩49,900 once
 
 Full breakdown + live calculator: https://xdswwwj.github.io/stackreceipt/posts/opusclip-capcut-vrew-vs-offline-shorts-receipt/?utm_source=social&utm_medium=post
 
-## GeekNews / Threads / Disquiet (한국어)
+## Threads / GeekNews / Disquiet (한국어)
 쇼츠 자막 편집기 12개월 비용 영수증 (2026년 12월): OpusClip · CapCut · Vrew vs 1회 결제 오프라인
 
 핵심 영수증 (2026-12-18 공식 요금 기준):

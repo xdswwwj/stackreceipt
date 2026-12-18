@@ -34,8 +34,9 @@ from scripts.discover import collect_public_signals, score_queue
 from scripts.growth_monitor import run_growth_monitor
 from scripts.indexnow import submit_urls
 from scripts.marketing_kit import generate_campaigns
+from scripts.sponsor_pipeline import build_sponsor_pipeline
 from scripts.sync_products import sync_products
-from scripts.syndicate import crosspost_devto, generate_social_digest
+from scripts.syndicate import generate_social_digest, syndicate_all
 from scripts.websub import ping_websub
 
 PASS_SCORE = 8
@@ -596,16 +597,18 @@ def run_cycle(args: argparse.Namespace) -> int:
 
         digest_path = generate_social_digest(slug, root)
         generate_campaigns(root)
+        build_sponsor_pipeline(root)
         run_growth_monitor(root, check_live=False)
         _update_reports(root, slug, "published", f"Published EN+KO ({build_stats['sitemap_urls']} total sitemap URLs)", writer_en, last_critic_name, last_score)
 
+        syndicate_info: dict[str, Any] = {}
+        indexnow_info: dict[str, Any] = {}
+        if not args.offline and not args.skip_push:
+            syndicate_info = syndicate_all(slug, root)
         git_info = _git_sync_and_push(root, slug, do_push=not args.skip_push)
-        indexnow_info = {}
-        devto_info = {}
         if not args.offline and not args.skip_push:
             indexnow_info = submit_urls([cfg.abs_url(f"/posts/{slug}/"), cfg.abs_url(f"/ko/posts/{slug}/")], root)
             ping_websub(root)
-            devto_info = crosspost_devto(slug, root)
 
         print(
             json.dumps(
@@ -620,7 +623,7 @@ def run_cycle(args: argparse.Namespace) -> int:
                     "digest": str(digest_path),
                     "git": git_info,
                     "indexnow": indexnow_info,
-                    "devto": devto_info,
+                    "syndicate": syndicate_info,
                 },
                 ensure_ascii=False,
             )

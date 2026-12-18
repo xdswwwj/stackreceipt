@@ -222,5 +222,41 @@
       "credits_note_ko": "49,900원 1회 결제 · 월 크레딧 제한 없음 · Windows + Mac",
       "source_url": "https://9342836683147.gumroad.com/l/hxrywc"
     }
+  ],
+  "databases_hosting": {
+    "databases": [
+      {"id": "sqlite-selfhost", "name": "SQLite + Litestream (Self-Hosted)", "monthly_usd": 0.0, "storage_gb": 40, "egress_gb": 1000, "notes_en": "$0 DB fee on existing VPS/Mac mini", "notes_ko": "기존 VPS·맥미니 위 DB 추가비 $0", "source_url": "https://litestream.io/"},
+      {"id": "neon-launch", "name": "Neon Launch (Serverless Postgres)", "monthly_usd": 12.0, "storage_gb": 10, "egress_gb": 500, "notes_en": "Usage-based ($0 min, $0.106/CU-hr scale-to-zero, $0.35/GB-mo)", "notes_ko": "종량제(최소 $0, $0.106/CU-hr 자동 절전, 저부하 월 ~$12 예시)", "source_url": "https://neon.com/pricing"},
+      {"id": "turso-dev", "name": "Turso Developer (libSQL Edge)", "monthly_usd": 9.0, "storage_gb": 9, "egress_gb": 500, "notes_en": "Starter $0 (5 GB, 500M reads) · Dev ~$4.99–$9/mo · Scaler $29/mo", "notes_ko": "무료 $0(5GB) · Dev $4.99~$9/월 · Scaler $29/월", "source_url": "https://turso.tech/pricing"},
+      {"id": "supabase-pro", "name": "Supabase Pro (Postgres + Auth + Storage)", "monthly_usd": 25.0, "storage_gb": 8, "egress_gb": 250, "notes_en": "$25/mo org base incl. $10 compute credit, 100k MAU, 8 GB DB", "notes_ko": "월 $25(컴퓨트 $10 크레딧·10만 MAU·8GB DB·250GB 이그레스 포함)", "source_url": "https://supabase.com/pricing"}
+    ],
+    "hosting": [
+      {"id": "cloudflare-pages", "name": "Cloudflare Pages (Static + Workers Free)", "monthly_usd": 0.0, "notes_en": "$0 unlimited static bandwidth · commercial use allowed", "notes_ko": "정적 트래픽 무제한 $0 · 상업적 이용 공식 허용", "source_url": "https://pages.cloudflare.com/"},
+      {"id": "hetzner-cx", "name": "Hetzner CX VPS (4 GB + Coolify/Docker)", "monthly_usd": 6.0, "notes_en": "~$6/mo full Linux VPS · host multiple apps + n8n + DB", "notes_ko": "월 ~$6 풀 VPS · 앱·n8n·DB 다수 동시 운영 가능", "source_url": "https://www.hetzner.com/cloud/"},
+      {"id": "railway-hobby", "name": "Railway Hobby (Container PaaS)", "monthly_usd": 5.0, "notes_en": "$5/mo base incl. $5 usage credit · Pro is $20/mo incl. $20 credit", "notes_ko": "월 $5($5 크레딧 포함) · Pro $20($20 크레딧 포함)", "source_url": "https://railway.com/pricing"},
+      {"id": "render-starter", "name": "Render Starter Web Service", "monthly_usd": 7.0, "notes_en": "$7/mo (0.5 vCPU / 512 MB) · Standard $25/mo (1 vCPU / 2 GB)", "notes_ko": "Starter $7/월(512MB) · Standard $25/월(2GB)", "source_url": "https://render.com/pricing"},
+      {"id": "vercel-pro", "name": "Vercel Pro (Commercial Next.js)", "monthly_usd": 20.0, "notes_en": "$20/mo/seat + $0.15/GB over 1 TB (Hobby is non-commercial)", "notes_ko": "상업용 필수 $20/월/석 · 1TB 초과 시 $0.15/GB", "source_url": "https://vercel.com/pricing"}
+    ],
+    "addons": [
+      {"id": "resend-free", "name": "Resend Transactional Email (Free / Pro)", "monthly_usd": 0.0, "pro_monthly_usd": 20.0, "notes_en": "3,000 emails/mo free · Pro $20/mo (50,000 emails)", "notes_ko": "월 3,000통 무료 · Pro $20/월(5만 통)", "source_url": "https://resend.com/pricing"},
+      {"id": "clerk-free", "name": "Clerk Auth (Free / Pro)", "monthly_usd": 0.0, "pro_monthly_usd": 25.0, "notes_en": "10,000 MAU free · Pro $25/mo", "notes_ko": "1만 MAU 무료 · Pro $25/월", "source_url": "https://clerk.com/pricing"}
+    ]
+  },
+  "automation_saas": [
+    {"id": "n8n-selfhost", "name": "Self-Hosted n8n (Hetzner 4 GB VPS)", "billing": "flat_vps", "base_monthly_usd": 6.0, "included_ops": 1000000, "extra_per_10k_usd": 0.0, "unit": "executions", "notes_en": "Unlimited workflows & steps on a ~$6/mo Hetzner VPS", "notes_ko": "Hetzner 월 $6 VPS 위 무제한 실행(스텝 수 무관)", "source_url": "https://n8n.io/pricing/"},
+    {"id": "n8n-cloud", "name": "n8n Cloud (Starter $24 / Pro $60)", "billing": "execution_tier", "starter_usd": 24.0, "starter_execs": 2500, "pro_usd": 60.0, "pro_execs": 10000, "notes_en": "Bills per full workflow execution (not per node/step)", "notes_ko": "노드 수가 아닌 워크플로우 완료 1회 기준 과금", "source_url": "https://n8n.io/pricing/"},
+    {"id": "make-core", "name": "Make.com (Core $10.59 / Pro $18.82 per 10k ops)", "billing": "per_op", "usd_per_10k_ops": 10.59, "pro_usd_per_10k_ops": 18.82, "notes_en": "Bills per module operation (5-step flow = 5 ops per run)", "notes_ko": "모듈 1스텝당 1오퍼레이션 차감(5단계 흐름 = 실행당 5 ops)", "source_url": "https://www.make.com/en/pricing"},
+    {"id": "zapier-pro", "name": "Zapier Professional ($29.99 / 750 tasks)", "billing": "per_task", "base_usd": 29.99, "base_tasks": 750, "usd_per_1k_extra": 24.5, "notes_en": "Bills per action task (5-step Zap = 4–5 tasks per run)", "notes_ko": "액션 스텝 1개당 1태스크 차감(다단계일수록 급증)", "source_url": "https://zapier.com/pricing"}
+  ],
+  "ai_devtools": [
+    {"id": "firecrawl-hobby", "name": "Firecrawl Hobby (5k credits)", "monthly_usd": 19.0, "standard_usd": 99.0, "standard_credits": 100000, "source_url": "https://www.firecrawl.dev/pricing"},
+    {"id": "apify-starter", "name": "Apify Starter ($29 prepaid CU)", "monthly_usd": 29.0, "scale_usd": 199.0, "source_url": "https://apify.com/pricing"},
+    {"id": "openrouter", "name": "OpenRouter Gateway", "fee_pct": 5.5, "business_fee_pct": 8.0, "source_url": "https://openrouter.ai/pricing"},
+    {"id": "helicone-pro", "name": "Helicone Observability (Free 10k / Pro $79)", "monthly_usd": 79.0, "free_reqs": 10000, "source_url": "https://www.helicone.ai/pricing"}
+  ],
+  "dev_hardware": [
+    {"id": "mac-mini-m4", "name": "Apple Mac mini M4 (16 GB / 256 GB)", "upfront_usd": 599.0, "idle_watts": 4.1, "load_watts": 12.0, "source_url": "https://www.apple.com/mac-mini/specs/"},
+    {"id": "ugreen-dxp2800", "name": "UGREEN NASync DXP2800 (2-Bay Intel N100, Diskless)", "upfront_usd": 379.99, "idle_watts": 10.0, "load_watts": 22.0, "source_url": "https://nas.ugreen.com/"},
+    {"id": "synology-ds224", "name": "Synology DiskStation DS224+ (2-Bay J4125, Diskless)", "upfront_usd": 329.99, "idle_watts": 8.0, "load_watts": 16.0, "source_url": "https://www.synology.com/"}
   ]
 }

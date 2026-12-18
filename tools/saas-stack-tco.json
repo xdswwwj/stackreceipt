@@ -1,0 +1,14 @@
+{
+  "slug": "saas-stack-tco",
+  "order": 8,
+  "pillar": "solo-infra",
+  "product_cta": "next-session",
+  "badge_en": "Supabase · Neon · Turso · Railway",
+  "badge_ko": "Supabase · Neon · Turso · Railway",
+  "title_en": "Solo SaaS Infra & Database TCO Calculator (Dec 2026)",
+  "title_ko": "1인 SaaS 데이터베이스·호스팅 월 고정비 계산기 (2026년 12월)",
+  "summary_en": "Combine Postgres/SQLite (Supabase, Neon, Turso, SQLite), hosting (Cloudflare Pages, Hetzner, Railway, Render, Vercel Pro), plus Auth & Email to calculate your exact 12-month startup burn.",
+  "summary_ko": "Supabase·Neon·Turso·SQLite 데이터베이스와 Cloudflare·Hetzner·Railway·Render·Vercel Pro 호스팅, 인증·이메일(Clerk·Resend)을 조합해 1인 SaaS의 월 고정비와 12개월 누적 지출을 즉시 계산합니다.",
+  "guide_md_en": "## How Solo SaaS Bills Creep From $0 to $95/Month\nMost solo founders start on generous free tiers and then hit three billing cliffs simultaneously: commercial hosting clauses (**Vercel Hobby is non-commercial**, pushing you to **$20/mo Pro**), always-on Postgres bases (**Supabase Pro $25/mo** vs metered **Neon Launch $0 min**), and transactional email/auth seats (**Resend Pro $20**, **Clerk Pro $25**).\n\n### Practical Rule of Thumb\n- **Under $10/mo bootstrap**: Cloudflare Pages ($0) + Hetzner CX VPS ($6/mo) + SQLite/Litestream ($0) = **$6/mo ($72/yr)**.\n- **Managed zero-ops sweet spot**: Cloudflare Pages ($0) + Neon Launch (~$12/mo metered) or Railway Hobby ($5/mo) = **$5–$17/mo**.\n- **All-in managed Pro stack**: Vercel Pro ($20) + Supabase Pro ($25) + Resend Pro ($20) + Clerk Pro ($25) = **$90/mo ($1,080/yr)** before a single API call.",
+  "guide_md_ko": "## 1인 SaaS 월 고정비가 $0에서 $90로 뛰는 3가지 구간\n처음엔 무료 티어로 시작하지만 실제 유료 사용자가 붙는 순간 3곳에서 동시에 과금이 시작됩니다. **Vercel Hobby는 비상업 전용**이라 수익화 즉시 **$20/월 Pro** 전환이 필요하고, DB는 **Supabase Pro($25/월)** vs 종량제 **Neon($0 최소)** 선택에 따라 갈리며, 이메일(**Resend Pro $20**)과 인증(**Clerk Pro $25**)이 겹치면 순식간에 연 150만 원을 넘깁니다.\n\n### 실전 스택 선택 기준\n- **초저비용 부트스트랩($6/월)**: Cloudflare Pages($0) + Hetzner VPS($6) + SQLite/Litestream($0) = **연 $72**\n- **관리형 가성비($5~$17/월)**: Cloudflare Pages($0) + Railway Hobby($5) 또는 Neon Launch 종량제(~$12)\n- **풀 매니지드 Pro($90/월)**: Vercel Pro($20) + Supabase Pro($25) + Resend Pro($20) + Clerk Pro($25) = **연 $1,080**"
+}

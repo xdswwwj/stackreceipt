@@ -4,7 +4,7 @@
 - Canonical URL: https://xdswwwj.github.io/stackreceipt/posts/offline-browser-workflows-csv-srt-sku-privacy/
 - Tags: offline-tools, csv-diff, srt-subtitles, sku-photos
 
-## X / Threads (English)
+## X / Bluesky / Mastodon (English)
 Zero-Upload Offline Browser Workflows: Replacing Cloud SaaS for CSV Diffs, SKU Photos & Bilingual SRT
 
 Receipt summary (2026-12-18):
@@ -16,7 +16,7 @@ Verdict: LOCAL-FIRST HTML — $0/mo recurring
 
 Full breakdown + live calculator: https://xdswwwj.github.io/stackreceipt/posts/offline-browser-workflows-csv-srt-sku-privacy/?utm_source=social&utm_medium=post
 
-## GeekNews / Threads / Disquiet (한국어)
+## Threads / GeekNews / Disquiet (한국어)
 서버 전송 0% 오프라인 브라우저 워크플로우: CSV 대조·SKU 사진 정리·이중 자막을 로컬에서 끝내는 법
 
 핵심 영수증 (2026-12-18 공식 요금 기준):

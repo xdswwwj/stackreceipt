@@ -4,7 +4,7 @@
 - Canonical URL: https://xdswwwj.github.io/stackreceipt/posts/prompt-caching-architecture-agent-savings/
 - Tags: prompt-caching, agent-architecture, token-costs, api-pricing
 
-## X / Threads (English)
+## X / Bluesky / Mastodon (English)
 Prompt Caching Architecture Receipt: Cutting Autonomous Agent Token Spend by 60–85%
 
 Receipt summary (2026-12-18):
@@ -16,7 +16,7 @@ Verdict: CACHE THE STABLE PREFIX — $63.20 – $75.20/mo
 
 Full breakdown + live calculator: https://xdswwwj.github.io/stackreceipt/posts/prompt-caching-architecture-agent-savings/?utm_source=social&utm_medium=post
 
-## GeekNews / Threads / Disquiet (한국어)
+## Threads / GeekNews / Disquiet (한국어)
 프롬프트 캐싱 아키텍처 영수증: 자율 에이전트 토큰 비용을 60~85% 줄이는 구조
 
 핵심 영수증 (2026-12-18 공식 요금 기준):

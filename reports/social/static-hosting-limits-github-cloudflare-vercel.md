@@ -4,7 +4,7 @@
 - Canonical URL: https://xdswwwj.github.io/stackreceipt/posts/static-hosting-limits-github-cloudflare-vercel/
 - Tags: cloudflare-pages, github-pages, vercel, static-hosting
 
-## X / Threads (English)
+## X / Bluesky / Mastodon (English)
 Static Hosting Limits Receipt (Dec 2026): GitHub Pages vs Cloudflare Pages vs Vercel
 
 Receipt summary (2026-12-18):
@@ -16,7 +16,7 @@ Verdict: CLOUDFLARE FOR COMMERCIAL — $0 – $20/mo
 
 Full breakdown + live calculator: https://xdswwwj.github.io/stackreceipt/posts/static-hosting-limits-github-cloudflare-vercel/?utm_source=social&utm_medium=post
 
-## GeekNews / Threads / Disquiet (한국어)
+## Threads / GeekNews / Disquiet (한국어)
 정적 호스팅 한도 영수증 (2026년 12월): GitHub Pages vs Cloudflare Pages vs Vercel
 
 핵심 영수증 (2026-12-18 공식 요금 기준):

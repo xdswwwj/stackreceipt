@@ -15,6 +15,7 @@ from .charts import generate_og_image
 from .comparisons import build_comparison_specs, render_comparison_page
 from .config import CONTENT_DIR, DIST_DIR, ROOT, TOOLS_DIR, SiteConfig
 from .content import Post, load_all_posts, render_markdown
+from .sponsors import render_media_kit_page, render_sponsor_slot
 from .templates import (
     UI,
     render_calculator_widget,
@@ -472,6 +473,17 @@ def _render_tool_page(cfg: SiteConfig, tool: dict[str, Any], posts: list[Post], 
     related = [p for p in posts if p.tool_slug == tool["slug"] or p.pillar == tool.get("pillar")][:2]
     rel_html = "".join(render_post_card(p, cfg, lang) for p in related)
 
+    embed_url = cfg.abs_url(cfg.lang_path(lang, f"/embed/{tool['slug']}/"))
+    iframe_code = f'<iframe src="{embed_url}" width="100%" height="680" style="border:1px solid #27272a;border-radius:12px" loading="lazy"></iframe>'
+    embed_bar = (
+        f'<div class="embed-bar">'
+        f'<span>{"내 블로그·노션에 이 계산기 무료 임베드하기 (iframe)" if lang == "ko" else "Embed this live calculator on your blog or docs (free iframe)"}</span>'
+        f'<button type="button" class="pill-btn" data-copy-snippet="{html.escape(iframe_code)}" '
+        f'data-copied="{"복사됨 ✓" if lang == "ko" else "Copied ✓"}">'
+        f'{"임베드 코드 복사" if lang == "ko" else "Copy Embed Code"}</button></div>'
+    )
+    sponsor_box = render_sponsor_slot(str(tool.get("pillar") or "ai-coding-economics"), cfg, lang)
+
     body = f"""
 <header class="article-header">
   <div class="wrap">
@@ -482,6 +494,8 @@ def _render_tool_page(cfg: SiteConfig, tool: dict[str, Any], posts: list[Post], 
 </header>
 <div class="wrap" style="padding:26px 22px 52px">
   {calc}
+  {embed_bar}
+  {sponsor_box}
   {product_box}
   <article class="prose" style="max-width:780px;margin-top:28px">{guide_html}</article>
   {f'<div style="margin-top:40px"><h2 style="font-size:1.35rem;margin-bottom:16px">{"관련 영수증 가이드" if lang == "ko" else "Companion Cost Receipts"}</h2><div class="grid-2">{rel_html}</div></div>' if rel_html else ''}
@@ -882,14 +896,47 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, Any]
             )
             _write(tmp, f"{prefix}tools/{tool['slug']}/index.html", _render_tool_page(cfg, tool, posts, lang))
             sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, f"/tools/{tool['slug']}/")), verified_date))
-
-        # Trust & policy pages
-        for slug, ptitle, pdesc, pbody in _policy_pages(cfg, lang):
-            _write(
-                tmp,
-                f"{prefix}{slug}/index.html",
-                render_static_policy_page(cfg, lang=lang, slug=slug, title=ptitle, description=pdesc, body_html=pbody),
+            # Chromeless embeddable iframe version (noindex so main /tools/ keeps canonical SEO)
+            tool_abs_url = cfg.abs_url(cfg.lang_path(lang, f"/tools/{tool['slug']}/"))
+            sponsor_abs_url = cfg.abs_url(cfg.lang_path(lang, "/sponsor/"))
+            embed_html = (
+                f'<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8">'
+                f'<meta name="viewport" content="width=device-width,initial-scale=1">'
+                f'<meta name="robots" content="noindex,follow">'
+                f'<title>{html.escape(tool["title_ko" if lang == "ko" else "title_en"])} · Embed</title>'
+                f'<link rel="stylesheet" href="{html.escape(cfg.href("/assets/styles.css"))}">'
+                f'</head><body style="padding:14px;background:var(--bg)">'
+                f'{render_calculator_widget(tool["slug"], cfg, lang)}'
+                f'<div style="text-align:right;margin-top:8px;font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-3)">'
+                f'Powered by <a href="{html.escape(tool_abs_url)}" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--accent)">StackReceipt</a>'
+                f' · <a href="{html.escape(sponsor_abs_url)}" target="_blank" rel="noopener" style="text-decoration:underline">{"스폰서 안내" if lang == "ko" else "Sponsor"}</a></div>'
+                f'<script id="sr-pricing" type="application/json">{json.dumps(cfg.pricing, ensure_ascii=False)}</script>'
+                f'<script src="{html.escape(cfg.href("/assets/app.js"))}" defer></script></body></html>'
             )
+            _write(tmp, f"{prefix}embed/{tool['slug']}/index.html", embed_html)
+
+        # Trust & policy pages (Media Kit replaces plain sponsor policy page)
+        for slug, ptitle, pdesc, pbody in _policy_pages(cfg, lang):
+            if slug == "sponsor":
+                _write(
+                    tmp,
+                    f"{prefix}sponsor/index.html",
+                    render_media_kit_page(
+                        cfg,
+                        lang=lang,
+                        en_posts=len(posts_by_lang["en"]),
+                        ko_posts=len(posts_by_lang["ko"]),
+                        tools_count=len(tools),
+                        comparisons_count=len(comparisons) * 2,
+                        badges_count=len(badges),
+                    ),
+                )
+            else:
+                _write(
+                    tmp,
+                    f"{prefix}{slug}/index.html",
+                    render_static_policy_page(cfg, lang=lang, slug=slug, title=ptitle, description=pdesc, body_html=pbody),
+                )
             sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, f"/{slug}/")), verified_date))
 
         # Language RSS feed

@@ -137,6 +137,150 @@
       "affiliate_url": "",
       "commission_note": "Railway affiliate / referral credits",
       "active_affiliate": false
+    },
+    "supabase": {
+      "name": "Supabase",
+      "category": "database",
+      "base_url": "https://supabase.com/pricing",
+      "affiliate_url": "",
+      "commission_note": "B2B developer sponsor / partner target (Postgres + Auth + Storage)",
+      "active_affiliate": false
+    },
+    "neon": {
+      "name": "Neon Serverless Postgres",
+      "category": "database",
+      "base_url": "https://neon.com/pricing",
+      "affiliate_url": "",
+      "commission_note": "B2B serverless Postgres sponsor target",
+      "active_affiliate": false
+    },
+    "turso": {
+      "name": "Turso libSQL",
+      "category": "database",
+      "base_url": "https://turso.tech/pricing",
+      "affiliate_url": "",
+      "commission_note": "Edge SQLite / libSQL developer sponsor target",
+      "active_affiliate": false
+    },
+    "render": {
+      "name": "Render Cloud",
+      "category": "hosting",
+      "base_url": "https://render.com/pricing",
+      "affiliate_url": "",
+      "commission_note": "Render PaaS partner / sponsor target",
+      "active_affiliate": false
+    },
+    "flyio": {
+      "name": "Fly.io",
+      "category": "hosting",
+      "base_url": "https://fly.io/docs/about/pricing/",
+      "affiliate_url": "",
+      "commission_note": "Edge container hosting partner target",
+      "active_affiliate": false
+    },
+    "resend": {
+      "name": "Resend Email API",
+      "category": "saas-infra",
+      "base_url": "https://resend.com/pricing",
+      "affiliate_url": "",
+      "commission_note": "Developer email API sponsor target",
+      "active_affiliate": false
+    },
+    "clerk": {
+      "name": "Clerk Auth",
+      "category": "saas-infra",
+      "base_url": "https://clerk.com/pricing",
+      "affiliate_url": "",
+      "commission_note": "Developer auth SaaS sponsor target",
+      "active_affiliate": false
+    },
+    "polar": {
+      "name": "Polar.sh",
+      "category": "payments",
+      "base_url": "https://polar.sh/",
+      "affiliate_url": "",
+      "commission_note": "Merchant-of-record for developer tools & SaaS",
+      "active_affiliate": false
+    },
+    "make": {
+      "name": "Make.com",
+      "category": "automation",
+      "base_url": "https://www.make.com/en/pricing",
+      "affiliate_url": "",
+      "commission_note": "Make PartnerStack affiliate (20% recurring for 12–24 months)",
+      "active_affiliate": false
+    },
+    "zapier": {
+      "name": "Zapier",
+      "category": "automation",
+      "base_url": "https://zapier.com/pricing",
+      "affiliate_url": "",
+      "commission_note": "Official Zapier pricing reference",
+      "active_affiliate": false
+    },
+    "firecrawl": {
+      "name": "Firecrawl",
+      "category": "ai-devtools",
+      "base_url": "https://www.firecrawl.dev/pricing",
+      "affiliate_url": "",
+      "commission_note": "Firecrawl AI scraping affiliate / sponsor target",
+      "active_affiliate": false
+    },
+    "apify": {
+      "name": "Apify",
+      "category": "ai-devtools",
+      "base_url": "https://apify.com/pricing",
+      "affiliate_url": "",
+      "commission_note": "Apify affiliate program (up to 30% recurring commission)",
+      "active_affiliate": false
+    },
+    "openrouter": {
+      "name": "OpenRouter",
+      "category": "ai-devtools",
+      "base_url": "https://openrouter.ai/pricing",
+      "affiliate_url": "",
+      "commission_note": "Multi-model LLM gateway reference & sponsor target",
+      "active_affiliate": false
+    },
+    "helicone": {
+      "name": "Helicone",
+      "category": "ai-devtools",
+      "base_url": "https://www.helicone.ai/pricing",
+      "affiliate_url": "",
+      "commission_note": "LLM observability gateway sponsor target",
+      "active_affiliate": false
+    },
+    "elevenlabs": {
+      "name": "ElevenLabs",
+      "category": "creator-ai",
+      "base_url": "https://elevenlabs.io/pricing",
+      "affiliate_url": "",
+      "commission_note": "ElevenLabs PartnerStack affiliate (22% recurring for 12 months)",
+      "active_affiliate": false
+    },
+    "setapp": {
+      "name": "Setapp",
+      "category": "productivity",
+      "base_url": "https://setapp.com/pricing",
+      "affiliate_url": "",
+      "commission_note": "Setapp affiliate program (20% recurring for macOS builders)",
+      "active_affiliate": false
+    },
+    "ugreen-nas": {
+      "name": "UGREEN NASync DXP2800",
+      "category": "hardware",
+      "base_url": "https://nas.ugreen.com/",
+      "affiliate_url": "",
+      "commission_note": "Direct hardware review sponsor + Amazon/Coupang affiliate target",
+      "active_affiliate": false
+    },
+    "synology-nas": {
+      "name": "Synology DS224+",
+      "category": "hardware",
+      "base_url": "https://www.synology.com/",
+      "affiliate_url": "",
+      "commission_note": "Amazon Associates / Coupang Partners hardware affiliate target",
+      "active_affiliate": false
     }
   },
   "products": {

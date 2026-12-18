@@ -354,6 +354,26 @@ code, pre, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-
   background: var(--surface-alt); border: 1px solid var(--border); color: var(--ink-2);
   overflow-x: auto; white-space: nowrap;
 }
+.sponsor-card {
+  margin: 22px 0; padding: 16px 18px; border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--surface) 0%, var(--receipt-bg) 100%);
+  border: 1px dashed var(--border-strong);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.sponsor-card.compact { margin: 16px 0 0; padding: 14px 15px; }
+.sponsor-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.7rem; }
+.sponsor-tag { padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 700; letter-spacing: 0.04em; }
+.sponsor-why { color: var(--ink-3); text-decoration: underline; }
+.sponsor-title { font-size: 0.96rem; color: var(--ink); }
+.sponsor-desc { margin: 0; font-size: 0.84rem; color: var(--ink-2); line-height: 1.45; }
+.sponsor-cta { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--accent); margin-top: 4px; }
+.sponsor-cta:hover { text-decoration: underline; }
+.embed-bar {
+  margin-top: 14px; padding: 10px 12px; border-radius: 8px;
+  background: var(--surface-alt); border: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-3);
+}
 .share-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   margin: 22px 0; padding: 12px 16px; border-radius: 10px;
@@ -1161,6 +1181,93 @@ APP_JS = r"""
     };
 
     [planSel, monthsEl, currSel].forEach((el) => el.addEventListener("input", render));
+    render();
+    bindCopy(box, () => lastSummary);
+  });
+
+  // Calculator 8: Solo SaaS Infra & Database TCO
+  document.querySelectorAll('[data-calc="saas-stack"]').forEach((box) => {
+    const isKo = box.dataset.lang === "ko";
+    const dbSel = box.querySelector('[name="db_id"]');
+    const hostSel = box.querySelector('[name="host_id"]');
+    const resendEl = box.querySelector('[name="resend_pro"]');
+    const clerkEl = box.querySelector('[name="clerk_pro"]');
+    const currSel = box.querySelector('[name="currency"]');
+    const outLines = box.querySelector("[data-out-lines]");
+    const outMonth = box.querySelector("[data-out-month]");
+    const outYear = box.querySelector("[data-out-year]");
+    const outVerdict = box.querySelector("[data-out-verdict]");
+    let lastSummary = "";
+
+    const render = () => {
+      const dh = PRICING.databases_hosting || { databases: [], hosting: [] };
+      const db = (dh.databases || []).find((x) => x.id === dbSel.value) || { name: "SQLite", monthly_usd: 0 };
+      const host = (dh.hosting || []).find((x) => x.id === hostSel.value) || { name: "Cloudflare Pages", monthly_usd: 0 };
+      const cur = currSel.value;
+      const resendCost = resendEl.checked ? 20 : 0;
+      const clerkCost = clerkEl.checked ? 25 : 0;
+      const total = Number(db.monthly_usd || 0) + Number(host.monthly_usd || 0) + resendCost + clerkCost;
+      const lines = [
+        [db.name, fmt(db.monthly_usd || 0, cur) + (isKo ? "/월" : "/mo")],
+        [host.name, fmt(host.monthly_usd || 0, cur) + (isKo ? "/월" : "/mo")],
+        ["Resend Email", resendCost ? fmt(resendCost, cur) + (isKo ? "/월" : "/mo") : (isKo ? "$0 (무료 3천통)" : "$0 (Free 3k)")],
+        ["Clerk Auth", clerkCost ? fmt(clerkCost, cur) + (isKo ? "/월" : "/mo") : (isKo ? "$0 (무료 1만 MAU)" : "$0 (Free 10k MAU)")],
+      ];
+      outLines.innerHTML = lines.map(([k, v]) => `<li><span class="item-name">${k}</span><span class="dots"></span><span class="item-val">${v}</span></li>`).join("");
+      outMonth.textContent = fmt(total, cur) + (isKo ? "/월" : "/mo");
+      outYear.textContent = fmt(total * 12, cur) + (isKo ? "/년" : "/yr");
+      outVerdict.textContent = total <= 15
+        ? (isKo ? "초경량 부트스트랩 통과" : "Lean Bootstrap Stack")
+        : (total <= 45 ? (isKo ? "관리형 1인 SaaS 적정 구간" : "Balanced Managed Stack") : (isKo ? "초기 고정비 높음 — Neon/Hetzner 검토" : "High Burn — Audit Managed Seats"));
+      lastSummary = `StackReceipt SaaS Infra: ${db.name} + ${host.name} = ${fmt(total, cur)}/mo (${fmt(total * 12, cur)}/yr).`;
+    };
+    [dbSel, hostSel, resendEl, clerkEl, currSel].forEach((el) => el.addEventListener("input", render));
+    render();
+    bindCopy(box, () => lastSummary);
+  });
+
+  // Calculator 9: n8n vs Make vs Zapier Operations Cost
+  document.querySelectorAll('[data-calc="automation-roi"]').forEach((box) => {
+    const isKo = box.dataset.lang === "ko";
+    const runsEl = box.querySelector('[name="runs"]');
+    const stepsEl = box.querySelector('[name="steps"]');
+    const currSel = box.querySelector('[name="currency"]');
+    const outLines = box.querySelector("[data-out-lines]");
+    const outLow = box.querySelector("[data-out-low]");
+    const outSave = box.querySelector("[data-out-save]");
+    const outVerdict = box.querySelector("[data-out-verdict]");
+    let lastSummary = "";
+
+    const render = () => {
+      const runs = Number(runsEl.value);
+      const steps = Number(stepsEl.value);
+      const cur = currSel.value;
+      box.querySelector('[data-val="runs"]').textContent = runs.toLocaleString();
+      box.querySelector('[data-val="steps"]').textContent = String(steps);
+
+      const ops = runs * steps;
+      const selfHost = 6.0;
+      const n8nCloud = runs <= 2500 ? 24.0 : (runs <= 10000 ? 60.0 : 60.0 + Math.ceil((runs - 10000) / 10000) * 50.0);
+      const makeCost = Math.max(10.59, Math.ceil(ops / 10000) * 10.59);
+      const zapTasks = runs * Math.max(1, steps - 1);
+      const zapCost = zapTasks <= 750 ? 29.99 : 29.99 + Math.ceil((zapTasks - 750) / 1000) * 24.5;
+
+      const lines = [
+        [isKo ? "월 총 스텝(오퍼레이션)" : "Total monthly step ops", `${ops.toLocaleString()} ops`],
+        ["Self-Hosted n8n (Hetzner VPS)", fmt(selfHost, cur) + (isKo ? "/월" : "/mo")],
+        ["n8n Cloud (execution-based)", fmt(n8nCloud, cur) + (isKo ? "/월" : "/mo")],
+        ["Make.com Core ($10.59 / 10k ops)", fmt(makeCost, cur) + (isKo ? "/월" : "/mo")],
+        ["Zapier Pro (task-based est.)", fmt(zapCost, cur) + (isKo ? "/월" : "/mo")],
+      ];
+      outLines.innerHTML = lines.map(([k, v]) => `<li><span class="item-name">${k}</span><span class="dots"></span><span class="item-val">${v}</span></li>`).join("");
+      outLow.textContent = fmt(selfHost, cur) + (isKo ? "/월" : "/mo");
+      outSave.textContent = fmt(Math.max(0, (zapCost - selfHost) * 12), cur) + (isKo ? "/년" : "/yr");
+      outVerdict.textContent = ops >= 10000
+        ? (isKo ? "셀프호스팅 n8n 압승 (월 $6 고정)" : "Self-Hosted n8n Wins ($6 Flat)")
+        : (isKo ? "저볼륨은 Make Core($10.59)도 합리적" : "Low Volume: Make Core or n8n");
+      lastSummary = `StackReceipt Automation (${runs} runs x ${steps} steps = ${ops} ops): Self-Host n8n ${fmt(selfHost, cur)} vs Make ${fmt(makeCost, cur)} vs Zapier ${fmt(zapCost, cur)}/mo.`;
+    };
+    [runsEl, stepsEl, currSel].forEach((el) => el.addEventListener("input", render));
     render();
     bindCopy(box, () => lastSummary);
   });

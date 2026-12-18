@@ -1,0 +1,65 @@
+name: Auto-Syndicate New Receipts to External Channels
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/en/*.md"
+  workflow_dispatch:
+    inputs:
+      max_posts:
+        description: "Max un-syndicated posts to backfill"
+        default: "3"
+
+permissions:
+  contents: write
+  discussions: write
+
+jobs:
+  syndicate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build OG assets for social cards
+        run: uv run python -m engine.build
+      - name: Run 10-channel official API auto-publisher
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          HASHNODE_TOKEN: ${{ secrets.HASHNODE_TOKEN }}
+          HASHNODE_PUB_ID: ${{ secrets.HASHNODE_PUB_ID }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
+          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+        run: |
+          uv run python scripts/syndicate.py --status
+          uv run python scripts/syndicate.py --backfill --max "${{ github.event.inputs.max_posts || '2' }}"
+      - name: Ping IndexNow & WebSub hubs
+        run: |
+          uv run python scripts/indexnow.py
+          uv run python scripts/websub.py
+      - name: Commit syndication ledger (deduplication state)
+        run: |
+          git config user.name "stackreceipt-bot"
+          git config user.email "bot@stackreceipt.local"
+          git add data/syndicated.json reports/social/ || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(syndicate): record cross-posted URLs [skip ci]"
+            git pull --rebase origin main || true
+            git push origin main
+          fi

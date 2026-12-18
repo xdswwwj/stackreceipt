@@ -25,6 +25,7 @@ class SiteConfig:
     site: dict[str, Any]
     monetization: dict[str, Any]
     pricing: dict[str, Any]
+    sponsors: dict[str, Any]
     site_url: str
     base_path: str
 
@@ -34,6 +35,8 @@ class SiteConfig:
         site = _load_json(cfg_dir / "site.json")
         monetization = _load_json(cfg_dir / "monetization.json")
         pricing = _load_json(cfg_dir / "pricing-2026.json")
+        sponsors_path = cfg_dir / "sponsors.json"
+        sponsors = _load_json(sponsors_path) if sponsors_path.is_file() else {}
         site_url = os.environ.get("SITE_URL", site["site_url"]).rstrip("/")
         base_path = os.environ.get("BASE_PATH", site.get("base_path", "")).rstrip("/")
         if base_path and not base_path.startswith("/"):
@@ -42,6 +45,7 @@ class SiteConfig:
             site=site,
             monetization=monetization,
             pricing=pricing,
+            sponsors=sponsors,
             site_url=site_url,
             base_path=base_path,
         )

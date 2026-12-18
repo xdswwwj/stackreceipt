@@ -8,9 +8,9 @@
 [![Mac mini M4 vs 16GB VPS](https://xdswwwj.github.io/stackreceipt/badges/mac-mini-m4-tco.svg)](https://xdswwwj.github.io/stackreceipt/tools/selfhost-vs-vps/)
 [![Local Shorts vs OpusClip](https://xdswwwj.github.io/stackreceipt/badges/long2short-breakeven.svg)](https://xdswwwj.github.io/stackreceipt/compare/opusclip-vs-capcut-pro/)
 
-**Live Publication:** [English](https://xdswwwj.github.io/stackreceipt/) · [한국어](https://xdswwwj.github.io/stackreceipt/ko/) · [7 Offline Calculators](https://xdswwwj.github.io/stackreceipt/tools/) · [36 VS Comparisons](https://xdswwwj.github.io/stackreceipt/compare/) · [Open Dataset & Badges](https://xdswwwj.github.io/stackreceipt/datasets/) · [Offline Toolkits](https://xdswwwj.github.io/stackreceipt/toolkits/) · [Discussions](https://github.com/xdswwwj/stackreceipt/discussions/1)
+**Live Publication:** [English](https://xdswwwj.github.io/stackreceipt/) · [한국어](https://xdswwwj.github.io/stackreceipt/ko/) · [9 Offline Calculators](https://xdswwwj.github.io/stackreceipt/tools/) · [48 VS Comparisons](https://xdswwwj.github.io/stackreceipt/compare/) · [Open Dataset & Badges](https://xdswwwj.github.io/stackreceipt/datasets/) · [Sponsor Media Kit](https://xdswwwj.github.io/stackreceipt/sponsor/) · [Offline Toolkits](https://xdswwwj.github.io/stackreceipt/toolkits/) · [Discussions](https://github.com/xdswwwj/stackreceipt/discussions)
 
-> Real cost breakdowns (22 bilingual receipts), reproducible benchmarks, 36 head-to-head buyer comparisons, live SVG pricing badges, and 7 zero-upload client-side calculators (with 1-click Receipt PNG export) for AI coding tools, local automation, and solo-builder stacks.
+> Sponsor-ready verified cost breakdowns, reproducible benchmarks, 48 head-to-head buyer comparisons, live SVG pricing badges, embeddable calculator iframes, and 9 zero-upload calculators for AI DevTools, Cloud DBs, Workflow Automation, and Dev Hardware.
 
 ## Free Client-Side Calculators & Offline Utilities (0 Bytes Uploaded)
 | Calculator / Utility | What It Computes / Exports | Live Link |
@@ -22,11 +22,13 @@
 | **Offline Bilingual SRT Checker & Auto-Fix** | Audit `.srt` overlaps, `<400ms` flash cues, mobile line lengths, and export Auto-Fixed UTF-8 BOM `.srt` 100% locally | [EN](https://xdswwwj.github.io/stackreceipt/tools/srt-bilingual-checker/) · [KO](https://xdswwwj.github.io/stackreceipt/ko/tools/srt-bilingual-checker/) |
 | **Shorts SaaS vs One-Time TCO** | OpusClip Pro / CapCut Pro / Vrew 12-month cost vs one-time local editor break-even + Receipt PNG | [EN](https://xdswwwj.github.io/stackreceipt/tools/shorts-saas-tco/) · [KO](https://xdswwwj.github.io/stackreceipt/ko/tools/shorts-saas-tco/) |
 | **Offline CSV Key-Diff Lite** | Row-order-independent key-column diff ignoring volatile fields + Excel UTF-8 BOM `.csv` export (0 bytes uploaded) | [EN](https://xdswwwj.github.io/stackreceipt/tools/csv-diff-lite/) · [KO](https://xdswwwj.github.io/stackreceipt/ko/tools/csv-diff-lite/) |
+| **Solo SaaS Infra & Database TCO** | Combine Supabase, Neon, Turso, SQLite, Cloudflare, Hetzner, Railway, Render, Vercel, Resend, Clerk + iframe embed | [EN](https://xdswwwj.github.io/stackreceipt/tools/saas-stack-tco/) · [KO](https://xdswwwj.github.io/stackreceipt/ko/tools/saas-stack-tco/) |
+| **n8n vs Make vs Zapier ROI Calculator** | Execution-based vs step-based workflow ops billing across Self-Hosted n8n ($6), n8n Cloud, Make, and Zapier | [EN](https://xdswwwj.github.io/stackreceipt/tools/automation-roi-calculator/) · [KO](https://xdswwwj.github.io/stackreceipt/ko/tools/automation-roi-calculator/) |
 
-## 36 Programmatic Head-to-Head Comparisons (EN + KO)
+## 48 Programmatic Head-to-Head Comparisons (EN + KO)
 High-intent buyer receipt pages computed directly from `config/pricing-2026.json`:
-- [All 18 EN Comparisons](https://xdswwwj.github.io/stackreceipt/compare/) · [한국어 비교 영수증 18종](https://xdswwwj.github.io/stackreceipt/ko/compare/)
-- Highlights: [GPT-5 vs Claude Sonnet 5.5](https://xdswwwj.github.io/stackreceipt/compare/gpt5-vs-claude-sonnet/) · [Claude Code vs Cursor](https://xdswwwj.github.io/stackreceipt/compare/claude-code-vs-cursor/) · [Vrew vs CapCut Pro](https://xdswwwj.github.io/stackreceipt/ko/compare/vrew-vs-capcut-pro/) · [OpusClip vs CapCut Pro](https://xdswwwj.github.io/stackreceipt/compare/opusclip-vs-capcut-pro/) · [Mac mini M4 vs Hetzner](https://xdswwwj.github.io/stackreceipt/compare/mac-mini-m4-vs-hetzner/) · [Cloudflare Pages vs Vercel Pro](https://xdswwwj.github.io/stackreceipt/compare/cloudflare-pages-vs-vercel-pro/)
+- [All 24 EN Comparisons](https://xdswwwj.github.io/stackreceipt/compare/) · [한국어 비교 영수증 24종](https://xdswwwj.github.io/stackreceipt/ko/compare/)
+- Highlights: [Supabase vs Neon vs Turso](https://xdswwwj.github.io/stackreceipt/compare/supabase-vs-neon-vs-turso/) · [Railway vs Render vs Hetzner](https://xdswwwj.github.io/stackreceipt/compare/railway-vs-render-vs-hetzner/) · [n8n vs Make vs Zapier](https://xdswwwj.github.io/stackreceipt/compare/n8n-vs-make-vs-zapier/) · [Firecrawl vs Apify](https://xdswwwj.github.io/stackreceipt/compare/firecrawl-vs-apify-vs-brightdata/) · [OpenRouter vs Helicone](https://xdswwwj.github.io/stackreceipt/compare/openrouter-vs-direct-api-vs-helicone/) · [UGREEN NAS vs Synology vs Mac mini](https://xdswwwj.github.io/stackreceipt/compare/ugreen-nas-vs-synology-vs-mac-mini/) · [Vrew vs CapCut Pro](https://xdswwwj.github.io/stackreceipt/ko/compare/vrew-vs-capcut-pro/)
 
 ## Reproducible Local Benchmarks (`benchmarks/run_benchmarks.py`)
 Run `uv run python benchmarks/run_benchmarks.py` to reproduce our measured local results (`data/benchmarks.json`):
@@ -38,10 +40,16 @@ Run `uv run python benchmarks/run_benchmarks.py` to reproduce our measured local
 - **[Long2Short Studio (Windows + Mac)](https://9342836683147.gumroad.com/l/hxrywc?utm_source=github&utm_medium=readme&utm_campaign=long2short-studio)** — Offline bilingual Korean-English subtitle Shorts editor (`₩49,900` once · breaks even in <2 months vs OpusClip/CapCut Pro)
 - **[Next Session — AI Conversation Handoff Kit](https://9342836683147.gumroad.com/l/ikglow?utm_source=github&utm_medium=readme&utm_campaign=next-session)** — Offline Korean editor + 3 handoff templates + 3 examples + printable 1-minute Quick Card PDF (`₩12,000` once)
 
-## Standalone Zero-Dependency Developer Gists
+## Standalone Zero-Dependency Developer Gists (6 Public CLIs & Templates)
 - **[`stackreceipt-llm-cost-2026.py`](https://gist.github.com/xdswwwj/7b1e5b144576502017faea2abba903a3)** — CLI calculator for 12 verified Dec 2026 LLM models + prompt caching + 50% Batch discount (`--live` pulls `/pricing.json`)
+- **[`stackreceipt-n8n-vs-make-zapier.py`](https://gist.github.com/xdswwwj/01aba57de2e977867983d0a64442b0f0)** — CLI comparing Self-Hosted n8n ($6 VPS), n8n Cloud, Make.com, and Zapier across `--runs` x `--steps`
+- **[`stackreceipt-saas-stack-tco.py`](https://gist.github.com/xdswwwj/5a6de07d3c5727f0e5d9e4e502c0b6eb)** — CLI printing 6 Solo SaaS Database + Hosting TCO tiers (Supabase, Neon, Turso, Railway, Render, Hetzner, Vercel)
+- **[`stackreceipt-csv-key-diff.py`](https://gist.github.com/xdswwwj/6abe08e587cac365cee29885274f042d)** — Offline key-indexed CSV diff CLI with Excel UTF-8 BOM `.csv` export
 - **[`stackreceipt-srt-qa-autofix.py`](https://gist.github.com/xdswwwj/f60f5ea56256f4dfa1ad9f95eceddb58)** — Offline bilingual `.srt` overlap / `<400ms` flash-cue QA & auto-fixer exporting UTF-8 BOM
 - **[`stackreceipt-ai-handoff-template.md`](https://gist.github.com/xdswwwj/78b7dab8f57a63c046c0e990c9f27ebc)** — Copy-paste 600-token 4-section AI coding session handoff protocol (87.2% lower input spend)
+
+## Sponsorships & Media Kit
+Interested in sponsoring a calculator slot, reproducible benchmark receipt, or hardware review? View our transparent [EN Media Kit](https://xdswwwj.github.io/stackreceipt/sponsor/) or [한국어 협찬 미디어킷](https://xdswwwj.github.io/stackreceipt/ko/sponsor/).
 
 ## Open Machine-Readable Feeds & Live SVG Badges (GEO / AI Search)
 - [Open Dataset & Live Embeddable SVG Badges Hub](https://xdswwwj.github.io/stackreceipt/datasets/) · [한국어 데이터셋 & 배지](https://xdswwwj.github.io/stackreceipt/ko/datasets/)
@@ -56,5 +64,7 @@ uv run python -m unittest discover -s tests -v  # Run full test suite
 uv run python benchmarks/run_benchmarks.py      # Reproduce local benchmark dataset
 uv run python scripts/growth_monitor.py         # Run telemetry, live URL audit & pillar weights
 uv run python scripts/discover.py               # Scan HN/Dev.to signals & score backlog
-uv run python scripts/autoblog.py               # Autonomous bilingual publish cycle
+uv run python scripts/syndicate.py --status     # Check 10-channel auto-publisher readiness
+uv run python scripts/sponsor_pipeline.py       # Refresh 22-brand sponsor & affiliate tracker
+uv run python scripts/autoblog.py               # Autonomous bilingual publish + syndicate cycle
 ```

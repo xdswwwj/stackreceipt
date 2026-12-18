@@ -1,0 +1,27 @@
+{
+  "updated_at": "2026-12-18",
+  "targets": [
+    {"brand": "n8n", "pillar": "offline-workflows", "model": "30% recurring affiliate (12 mo) + B2B sponsor", "go_slug": "n8n", "matched_page": "/tools/automation-roi-calculator/", "signup_url": "https://n8n.io/affiliates/", "priority": "P0"},
+    {"brand": "Make.com", "pillar": "offline-workflows", "model": "20% recurring affiliate (12-24 mo)", "go_slug": "make", "matched_page": "/compare/n8n-vs-make-vs-zapier/", "signup_url": "https://www.make.com/en/partners/affiliates", "priority": "P0"},
+    {"brand": "Apify", "pillar": "ai-coding-economics", "model": "Up to 30% recurring affiliate + sponsor", "go_slug": "apify", "matched_page": "/compare/firecrawl-vs-apify-vs-brightdata/", "signup_url": "https://apify.com/partners/affiliate", "priority": "P0"},
+    {"brand": "Firecrawl", "pillar": "ai-coding-economics", "model": "Direct DevRel sponsor + affiliate", "go_slug": "firecrawl", "matched_page": "/compare/firecrawl-vs-apify-vs-brightdata/", "signup_url": "https://www.firecrawl.dev/", "priority": "P0"},
+    {"brand": "ElevenLabs", "pillar": "offline-workflows", "model": "22% recurring affiliate (12 mo)", "go_slug": "elevenlabs", "matched_page": "/tools/shorts-saas-tco/", "signup_url": "https://elevenlabs.io/affiliates", "priority": "P0"},
+    {"brand": "OpusClip", "pillar": "offline-workflows", "model": "25% recurring affiliate", "go_slug": "opusclip", "matched_page": "/compare/opusclip-vs-capcut-pro/", "signup_url": "https://www.opus.pro/affiliate", "priority": "P0"},
+    {"brand": "DigitalOcean", "pillar": "solo-infra", "model": "$25-$200 CPA / Impact affiliate + credits", "go_slug": "digitalocean", "matched_page": "/tools/selfhost-vs-vps/", "signup_url": "https://www.digitalocean.com/partners", "priority": "P0"},
+    {"brand": "Supabase", "pillar": "solo-infra", "model": "Direct DevRel newsletter/calculator sponsor", "go_slug": "supabase", "matched_page": "/tools/saas-stack-tco/", "signup_url": "https://supabase.com/", "priority": "P0"},
+    {"brand": "Neon", "pillar": "solo-infra", "model": "Direct DevRel newsletter/calculator sponsor", "go_slug": "neon", "matched_page": "/compare/supabase-vs-neon-vs-turso/", "signup_url": "https://neon.com/", "priority": "P0"},
+    {"brand": "Turso", "pillar": "solo-infra", "model": "Direct DevRel sponsor", "go_slug": "turso", "matched_page": "/compare/supabase-vs-neon-vs-turso/", "signup_url": "https://turso.tech/", "priority": "P1"},
+    {"brand": "Railway", "pillar": "solo-infra", "model": "Partner / referral credits + sponsor", "go_slug": "railway", "matched_page": "/compare/railway-vs-render-vs-hetzner/", "signup_url": "https://railway.com/", "priority": "P0"},
+    {"brand": "Render", "pillar": "solo-infra", "model": "Direct DevRel sponsor", "go_slug": "render", "matched_page": "/compare/railway-vs-render-vs-hetzner/", "signup_url": "https://render.com/", "priority": "P1"},
+    {"brand": "Hetzner Cloud", "pillar": "solo-infra", "model": "Referral credits + high-conversion anchor", "go_slug": "hetzner-cloud", "matched_page": "/compare/hetzner-vs-digitalocean/", "signup_url": "https://www.hetzner.com/cloud/", "priority": "P1"},
+    {"brand": "Resend", "pillar": "solo-infra", "model": "Direct indie-dev sponsor", "go_slug": "resend", "matched_page": "/tools/saas-stack-tco/", "signup_url": "https://resend.com/", "priority": "P1"},
+    {"brand": "Clerk", "pillar": "solo-infra", "model": "Direct developer media sponsor", "go_slug": "clerk", "matched_page": "/tools/saas-stack-tco/", "signup_url": "https://clerk.com/", "priority": "P1"},
+    {"brand": "OpenRouter", "pillar": "ai-coding-economics", "model": "Direct AI DevTool sponsor", "go_slug": "openrouter", "matched_page": "/compare/openrouter-vs-direct-api-vs-helicone/", "signup_url": "https://openrouter.ai/", "priority": "P1"},
+    {"brand": "Helicone", "pillar": "ai-coding-economics", "model": "Direct LLM observability sponsor", "go_slug": "helicone", "matched_page": "/compare/openrouter-vs-direct-api-vs-helicone/", "signup_url": "https://www.helicone.ai/", "priority": "P1"},
+    {"brand": "Setapp", "pillar": "offline-workflows", "model": "20% recurring affiliate (macOS builders)", "go_slug": "setapp", "matched_page": "/tools/coding-stack-receipt/", "signup_url": "https://setapp.com/affiliates", "priority": "P1"},
+    {"brand": "UGREEN NASync", "pillar": "local-automation", "model": "Direct hardware review sponsorship + affiliate (KR + Global)", "go_slug": "ugreen-nas", "matched_page": "/compare/ugreen-nas-vs-synology-vs-mac-mini/", "signup_url": "https://nas.ugreen.com/", "priority": "P0"},
+    {"brand": "Synology", "pillar": "local-automation", "model": "Amazon Associates + Coupang Partners + PR review unit", "go_slug": "synology-nas", "matched_page": "/compare/ugreen-nas-vs-synology-vs-mac-mini/", "signup_url": "https://www.synology.com/", "priority": "P1"},
+    {"brand": "Apple Mac mini M4 (Amazon / Coupang)", "pillar": "local-automation", "model": "Coupang Partners (3%) + Amazon Associates", "go_slug": "mac-mini-m4", "matched_page": "/tools/selfhost-vs-vps/", "signup_url": "https://partners.coupang.com/", "priority": "P0"},
+    {"brand": "Inflearn / IT Books (KR)", "pillar": "ai-coding-economics", "model": "Inflearn Partners affiliate + KR tech publisher review copies", "go_slug": "buy-next-session", "matched_page": "/ko/posts/", "signup_url": "https://www.inflearn.com/", "priority": "P1"}
+  ]
+}

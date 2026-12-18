@@ -16,7 +16,10 @@ from engine.config import SiteConfig
 
 ENDPOINTS = [
     ("indexnow-global", "https://api.indexnow.org/indexnow"),
+    ("bing-indexnow", "https://www.bing.com/indexnow"),
     ("naver-indexnow", "https://searchadvisor.naver.com/indexnow"),
+    ("yandex-indexnow", "https://yandex.com/indexnow"),
+    ("seznam-indexnow", "https://search.seznam.cz/indexnow"),
 ]
 
 
@@ -31,7 +34,7 @@ def submit_urls(urls: list[str], root: Path = ROOT) -> dict[str, int | str]:
             "host": parsed.netloc,
             "key": key,
             "keyLocation": cfg.abs_url(f"/{key}.txt"),
-            "urlList": urls[:100],
+            "urlList": urls[:10000],
         }
     ).encode("utf-8")
 

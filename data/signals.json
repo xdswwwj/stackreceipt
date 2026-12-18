@@ -1,20 +1,12 @@
 {
-  "updated_at": "2026-12-18T02:19:09+00:00",
-  "count": 24,
+  "updated_at": "2026-12-18T04:35:52+00:00",
+  "count": 23,
   "signals": [
-    {
-      "source": "hackernews",
-      "title": "Launch HN: Codebuff (YC F24) – CLI tool that writes code for you",
-      "points": 285,
-      "comments": 239,
-      "url": "https://news.ycombinator.com/item?id=42078536",
-      "created_at": "2024-11-07"
-    },
     {
       "source": "devto:ai",
       "title": "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)",
-      "points": 112,
-      "comments": 107,
+      "points": 116,
+      "comments": 109,
       "url": "https://dev.to/sylwia-lask/will-mcp-apps-kill-the-web-lets-find-out-live-demo-1dp2",
       "created_at": "2026-12-16"
     },
@@ -29,8 +21,8 @@
     {
       "source": "devto:ai",
       "title": "The Third Cup: Less Is More",
-      "points": 96,
-      "comments": 47,
+      "points": 97,
+      "comments": 49,
       "url": "https://dev.to/thethirdcup/the-third-cup-less-is-more-2005",
       "created_at": "2026-12-17"
     },
@@ -38,14 +30,14 @@
       "source": "devto:ai",
       "title": "The Keynote Had Me at Hello",
       "points": 80,
-      "comments": 60,
+      "comments": 63,
       "url": "https://dev.to/earlgreyhot1701d/the-keynote-had-me-at-hello-enk",
       "created_at": "2026-12-13"
     },
     {
       "source": "devto:ai",
       "title": "I Tested 40 Prompt Injection Attacks on My AWS AI SRE. 12 Worked. Then I Fixed It.",
-      "points": 65,
+      "points": 66,
       "comments": 83,
       "url": "https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl",
       "created_at": "2026-12-15"
@@ -53,8 +45,8 @@
     {
       "source": "devto:devops",
       "title": "Our Product Hunt Demo Took Blender, Claude, Four Laptops and a Farm of Strangers",
-      "points": 55,
-      "comments": 13,
+      "points": 56,
+      "comments": 14,
       "url": "https://dev.to/lovestaco/our-product-hunt-demo-took-blender-claude-four-laptops-and-a-farm-of-strangers-2j30",
       "created_at": "2026-12-13"
     },
@@ -77,8 +69,8 @@
     {
       "source": "devto:selfhosted",
       "title": "I ran an AI support bot on a local model (here's what broke)",
-      "points": 46,
-      "comments": 20,
+      "points": 47,
+      "comments": 22,
       "url": "https://dev.to/nathan_tarbert/i-ran-an-ai-support-bot-on-a-local-model-heres-what-broke-2j91",
       "created_at": "2026-12-17"
     },
@@ -99,14 +91,6 @@
       "created_at": "2026-12-15"
     },
     {
-      "source": "hackernews",
-      "title": "Show HN: Daily install trends of AI coding extensions in VS Code",
-      "points": 28,
-      "comments": 11,
-      "url": "https://bloomberry.com/coding-tools.html",
-      "created_at": "2025-10-14"
-    },
-    {
       "source": "devto:devops",
       "title": "Keeping health check noise out of a Caddy access log",
       "points": 19,
@@ -123,20 +107,20 @@
       "created_at": "2026-12-11"
     },
     {
+      "source": "devto:ai",
+      "title": "How SynthID hides a watermark in AI text (and why it skips code)",
+      "points": 12,
+      "comments": 3,
+      "url": "https://dev.to/googleai/how-synthid-hides-a-watermark-in-ai-text-and-why-it-skips-code-475d",
+      "created_at": "2026-12-17"
+    },
+    {
       "source": "devto:devops",
       "title": "GitLab prompt injection or context? The hidden AI block on issue pages, and how to check your server",
       "points": 9,
       "comments": 2,
       "url": "https://dev.to/axrisi/gitlab-prompt-injection-or-context-the-hidden-ai-block-on-issue-pages-and-how-to-check-your-server-16fe",
       "created_at": "2026-12-11"
-    },
-    {
-      "source": "devto:ai",
-      "title": "How SynthID hides a watermark in AI text (and why it skips code)",
-      "points": 8,
-      "comments": 2,
-      "url": "https://dev.to/googleai/how-synthid-hides-a-watermark-in-ai-text-and-why-it-skips-code-475d",
-      "created_at": "2026-12-17"
     },
     {
       "source": "devto:devops",
@@ -148,26 +132,18 @@
     },
     {
       "source": "devto:selfhosted",
-      "title": "Deploying OpenMetadata as a Self-Hosted Amazon Lake Formation Alternative",
-      "points": 5,
-      "comments": 0,
-      "url": "https://dev.to/vultr/deploying-openmetadata-as-a-self-hosted-amazon-lake-formation-alternative-2hog",
-      "created_at": "2026-12-18"
-    },
-    {
-      "source": "devto:selfhosted",
-      "title": "Deploying LobeHub — AI Agent Harness",
-      "points": 5,
-      "comments": 0,
-      "url": "https://dev.to/vultr/deploying-lobehub-ai-agent-harness-27ii",
-      "created_at": "2026-12-18"
-    },
-    {
-      "source": "devto:selfhosted",
       "title": "Deploying Lustre as a Self-Hosted Azure Managed Lustre Alternative",
       "points": 5,
       "comments": 0,
       "url": "https://dev.to/vultr/deploying-lustre-as-a-self-hosted-azure-managed-lustre-alternative-e4l",
+      "created_at": "2026-12-18"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "Deploying OpenMetadata as a Self-Hosted Amazon Lake Formation Alternative",
+      "points": 5,
+      "comments": 0,
+      "url": "https://dev.to/vultr/deploying-openmetadata-as-a-self-hosted-amazon-lake-formation-alternative-2hog",
       "created_at": "2026-12-18"
     },
     {
@@ -196,11 +172,19 @@
     },
     {
       "source": "devto:selfhosted",
-      "title": "Deploying Portainer — Open-Source Container Management UI",
-      "points": 5,
+      "title": "Why Letting Users Paste a docker-compose.yml Is Root Access on Your VPS (and 7 Escapes Nitrobase Blocks)",
+      "points": 2,
+      "comments": 1,
+      "url": "https://dev.to/hoagminh/why-letting-users-paste-a-docker-composeyml-is-root-access-on-your-vps-and-7-escapes-nitrobase-gcn",
+      "created_at": "2026-12-17"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "Can a small, local AI hack? Part 1: breaking out of jail",
+      "points": 1,
       "comments": 0,
-      "url": "https://dev.to/vultr/deploying-portainer-open-source-container-management-ui-3116",
-      "created_at": "2026-12-18"
+      "url": "https://dev.to/aikahub/can-a-small-local-ai-hack-part-1-breaking-out-of-jail-2hg5",
+      "created_at": "2026-12-11"
     }
   ]
 }

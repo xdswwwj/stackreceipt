@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-18T02:32:37+00:00",
+  "updated_at": "2026-12-18T04:35:52+00:00",
   "pillar_counts": {
     "ai-coding-economics": 4,
-    "local-automation": 2,
     "solo-infra": 1,
-    "offline-workflows": 4
+    "offline-workflows": 4,
+    "local-automation": 2
   },
-  "pending_count": 7,
+  "pending_count": 12,
   "published_count": 5,
   "items": [
     {
@@ -31,9 +31,142 @@
         "digitalocean"
       ],
       "status": "pending",
-      "score": 74,
+      "score": 81,
       "score_breakdown": {
         "commercial_intent": 39,
+        "pillar_balance": 25,
+        "trend_match": 7,
+        "growth_weight": 10
+      },
+      "matched_signals": [
+        "Deploying Lustre as a Self-Hosted Azure Managed Lustre Alternative",
+        "Deploying OpenMetadata as a Self-Hosted Amazon Lake Formation Alternative"
+      ]
+    },
+    {
+      "slug": "supabase-vs-neon-vs-turso-solo-saas-receipt",
+      "pillar": "solo-infra",
+      "title_en": "Supabase Pro vs Neon Launch vs Turso Cost Receipt: Real 12-Month Solo SaaS Database Bills",
+      "title_ko": "Supabase Pro vs Neon Launch vs Turso 12개월 비용 영수증: 1인 SaaS DB 선택 기준",
+      "angle": "Compare bundled Supabase Pro ($25/mo incl. Auth+Storage) vs metered Neon Launch ($0 min, $0.106/CU-hr) vs Turso ($0-$9/mo) vs self-hosted SQLite/Litestream across 3 realistic traffic tiers.",
+      "keywords": [
+        "supabase",
+        "neon",
+        "turso",
+        "postgres",
+        "saas database pricing"
+      ],
+      "commercial_intent": 43,
+      "tool_slug": "saas-stack-tco",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "supabase",
+        "neon",
+        "turso",
+        "hetzner-cloud"
+      ],
+      "status": "pending",
+      "score": 78,
+      "score_breakdown": {
+        "commercial_intent": 43,
+        "pillar_balance": 25,
+        "trend_match": 0,
+        "growth_weight": 10
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy",
+      "pillar": "local-automation",
+      "title_en": "Cloudflare Tunnel vs Tailscale vs Nginx VPS Reverse Proxy: Cost, Latency & Exposure Receipt",
+      "title_ko": "Cloudflare Tunnel vs Tailscale vs VPS 리버스 프록시: 비용·지연·보안 노출 영수증",
+      "angle": "Compare zero-port-forwarding home-lab exposure methods with free-tier caps, bandwidth rules, and failure modes.",
+      "keywords": [
+        "cloudflare tunnel",
+        "tailscale",
+        "reverse proxy",
+        "mac mini",
+        "self-hosted"
+      ],
+      "commercial_intent": 35,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
+      "go_slugs": [
+        "tailscale",
+        "cloudflare-pages",
+        "hetzner-cloud"
+      ],
+      "status": "pending",
+      "score": 77,
+      "score_breakdown": {
+        "commercial_intent": 35,
+        "pillar_balance": 25,
+        "trend_match": 7,
+        "growth_weight": 10
+      },
+      "matched_signals": [
+        "Deploying Lustre as a Self-Hosted Azure Managed Lustre Alternative",
+        "Deploying OpenMetadata as a Self-Hosted Amazon Lake Formation Alternative"
+      ]
+    },
+    {
+      "slug": "railway-vs-render-vs-hetzner-coolify-receipt",
+      "pillar": "solo-infra",
+      "title_en": "Railway vs Render vs Hetzner + Coolify: 12-Month Solo SaaS Hosting Receipt",
+      "title_ko": "Railway vs Render vs Hetzner(Coolify) 12개월 백엔드 호스팅 비용 영수증",
+      "angle": "Exact RAM/CPU cost math comparing Railway Hobby ($5)/Pro ($20), Render Starter ($7)/Standard ($25), and Hetzner 4 GB VPS (~$6) for 1 app vs 4 microservices.",
+      "keywords": [
+        "railway",
+        "render",
+        "hetzner",
+        "coolify",
+        "paas pricing"
+      ],
+      "commercial_intent": 42,
+      "tool_slug": "saas-stack-tco",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "railway",
+        "render",
+        "hetzner-cloud",
+        "digitalocean"
+      ],
+      "status": "pending",
+      "score": 77,
+      "score_breakdown": {
+        "commercial_intent": 42,
+        "pillar_balance": 25,
+        "trend_match": 0,
+        "growth_weight": 10
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "ugreen-nas-vs-synology-mac-mini-homelab-receipt",
+      "pillar": "local-automation",
+      "title_en": "UGREEN NASync DXP2800 vs Synology DS224+ vs Mac mini M4: 24-Month Home-Lab Power & TCO Receipt",
+      "title_ko": "UGREEN NASync DXP2800 vs 시놀로지 DS224+ vs 맥미니 M4: 24시간 홈서버 전기세·총비용 영수증",
+      "angle": "Hardware purchase + 2-bay HDD + 24/7 watt-draw electricity comparison for solo developers choosing between Intel N100 NAS, DSM backup NAS, and Apple Silicon local AI nodes.",
+      "keywords": [
+        "ugreen nas",
+        "synology",
+        "mac mini m4",
+        "home server",
+        "tco"
+      ],
+      "commercial_intent": 42,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "ugreen-nas",
+        "synology-nas",
+        "mac-mini-m4",
+        "tailscale"
+      ],
+      "status": "pending",
+      "score": 77,
+      "score_breakdown": {
+        "commercial_intent": 42,
         "pillar_balance": 25,
         "trend_match": 0,
         "growth_weight": 10
@@ -65,37 +198,6 @@
       "score": 73,
       "score_breakdown": {
         "commercial_intent": 38,
-        "pillar_balance": 25,
-        "trend_match": 0,
-        "growth_weight": 10
-      },
-      "matched_signals": []
-    },
-    {
-      "slug": "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy",
-      "pillar": "local-automation",
-      "title_en": "Cloudflare Tunnel vs Tailscale vs Nginx VPS Reverse Proxy: Cost, Latency & Exposure Receipt",
-      "title_ko": "Cloudflare Tunnel vs Tailscale vs VPS 리버스 프록시: 비용·지연·보안 노출 영수증",
-      "angle": "Compare zero-port-forwarding home-lab exposure methods with free-tier caps, bandwidth rules, and failure modes.",
-      "keywords": [
-        "cloudflare tunnel",
-        "tailscale",
-        "reverse proxy",
-        "mac mini",
-        "self-hosted"
-      ],
-      "commercial_intent": 35,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
-      "go_slugs": [
-        "tailscale",
-        "cloudflare-pages",
-        "hetzner-cloud"
-      ],
-      "status": "pending",
-      "score": 70,
-      "score_breakdown": {
-        "commercial_intent": 35,
         "pillar_balance": 25,
         "trend_match": 0,
         "growth_weight": 10
@@ -154,9 +256,42 @@
         "openai-pricing"
       ],
       "status": "pending",
-      "score": 60,
+      "score": 67,
       "score_breakdown": {
         "commercial_intent": 35,
+        "pillar_balance": 10,
+        "trend_match": 7,
+        "growth_weight": 15
+      },
+      "matched_signals": [
+        "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)"
+      ]
+    },
+    {
+      "slug": "firecrawl-vs-apify-ai-rag-scraping-receipt",
+      "pillar": "ai-coding-economics",
+      "title_en": "Firecrawl vs Apify vs Self-Hosted Playwright: AI Agent & RAG Web Scraping Cost Receipt",
+      "title_ko": "Firecrawl vs Apify vs 로컬 Playwright: AI 에이전트·RAG 웹 수집 비용 영수증",
+      "angle": "Compare per-1,000-page extraction costs across Firecrawl ($19/$99), Apify ($29/$199), and VPS Playwright with proxy/anti-bot break-even analysis.",
+      "keywords": [
+        "firecrawl",
+        "apify",
+        "web scraping",
+        "rag",
+        "ai agents"
+      ],
+      "commercial_intent": 42,
+      "tool_slug": "llm-cost-calculator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "firecrawl",
+        "apify",
+        "hetzner-cloud"
+      ],
+      "status": "pending",
+      "score": 67,
+      "score_breakdown": {
+        "commercial_intent": 42,
         "pillar_balance": 10,
         "trend_match": 0,
         "growth_weight": 15
@@ -185,9 +320,43 @@
         "gemini-pricing"
       ],
       "status": "pending",
-      "score": 59,
+      "score": 66,
       "score_breakdown": {
         "commercial_intent": 34,
+        "pillar_balance": 10,
+        "trend_match": 7,
+        "growth_weight": 15
+      },
+      "matched_signals": [
+        "Our Product Hunt Demo Took Blender, Claude, Four Laptops and a Farm of Strangers"
+      ]
+    },
+    {
+      "slug": "openrouter-vs-direct-api-helicone-gateway-receipt",
+      "pillar": "ai-coding-economics",
+      "title_en": "OpenRouter (5.5% Fee) vs Direct API + Helicone: LLM Gateway & Observability Cost Receipt",
+      "title_ko": "OpenRouter(5.5% 수수료) vs 직계약 API + Helicone: LLM 게이트웨이·관측성 비용 영수증",
+      "angle": "Calculate exact monthly break-even points for OpenRouter 5.5% credit fees vs direct Anthropic/Google/OpenAI keys + Helicone free (10k req) / Pro ($79/mo).",
+      "keywords": [
+        "openrouter",
+        "helicone",
+        "llm gateway",
+        "observability",
+        "api pricing"
+      ],
+      "commercial_intent": 41,
+      "tool_slug": "llm-cost-calculator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "openrouter",
+        "helicone",
+        "claude-pricing",
+        "openai-pricing"
+      ],
+      "status": "pending",
+      "score": 66,
+      "score_breakdown": {
+        "commercial_intent": 41,
         "pillar_balance": 10,
         "trend_match": 0,
         "growth_weight": 15
@@ -350,38 +519,6 @@
         "pillar_balance": 10,
         "trend_match": 0,
         "growth_weight": 15
-      },
-      "matched_signals": []
-    },
-    {
-      "slug": "mac-mini-m4-local-llm-mlx-ollama-vs-api-receipt",
-      "pillar": "local-automation",
-      "title_en": "Running Local LLMs (MLX / Ollama) on a 16 GB Mac mini M4 vs Economy Cloud APIs: Real Cost & Speed Receipt",
-      "title_ko": "16GB 맥미니 M4 로컬 LLM(MLX·Ollama) vs 저가 클라우드 API: 실속도·전력·비용 영수증",
-      "angle": "Honest math showing where 16 GB local models shine (privacy, zero-egress OCR/extraction) vs where $0.10/M Haiku/DeepSeek APIs still crush local hardware.",
-      "keywords": [
-        "ollama",
-        "mlx",
-        "local llm",
-        "mac mini m4",
-        "deepseek",
-        "haiku"
-      ],
-      "commercial_intent": 37,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
-      "go_slugs": [
-        "mac-mini-m4",
-        "claude-pricing",
-        "deepseek-pricing"
-      ],
-      "status": "published",
-      "score": 67,
-      "score_breakdown": {
-        "commercial_intent": 37,
-        "pillar_balance": 20,
-        "trend_match": 0,
-        "growth_weight": 10
       },
       "matched_signals": []
     },

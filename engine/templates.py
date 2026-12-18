@@ -499,6 +499,105 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
     </div>
   </div>
 </section>"""
+
+    if tool_slug == "saas-stack-tco":
+        dh = cfg.pricing.get("databases_hosting", {})
+        db_opts = "".join(
+            f'<option value="{_e(d["id"])}">{_e(d["name"])} (${d["monthly_usd"]:.0f}/mo)</option>'
+            for d in dh.get("databases", [])
+        )
+        host_opts = "".join(
+            f'<option value="{_e(h["id"])}">{_e(h["name"])} (${h["monthly_usd"]:.0f}/mo)</option>'
+            for h in dh.get("hosting", [])
+        )
+        return f"""
+<section class="calc-panel" data-calc="saas-stack" data-lang="{lang}">
+  <p class="eyebrow">{'1인 SaaS 데이터베이스 · 호스팅 월 고정비 계산기' if is_ko else 'SOLO SAAS INFRA & DATABASE TCO CALCULATOR'}</p>
+  <div class="calc-grid">
+    <div class="calc-controls">
+      <div class="calc-field">
+        <label>{'데이터베이스 선택' if is_ko else 'Database layer'}</label>
+        <select name="db_id">{db_opts}</select>
+      </div>
+      <div class="calc-field">
+        <label>{'웹 · 백엔드 호스팅' if is_ko else 'Hosting / PaaS layer'}</label>
+        <select name="host_id">{host_opts}</select>
+      </div>
+      <div class="calc-checks">
+        <label class="calc-check">
+          <span><strong>Resend Pro (50k emails/mo)</strong><br><small style="color:var(--ink-3)">{'월 3,000통 이하는 무료($0)' if is_ko else 'Free under 3,000 emails/mo'}</small></span>
+          <span class="mono">$20 <input type="checkbox" name="resend_pro"></span>
+        </label>
+        <label class="calc-check">
+          <span><strong>Clerk Pro (10k+ MAU Auth)</strong><br><small style="color:var(--ink-3)">{'1만 MAU 이하는 무료($0)' if is_ko else 'Free under 10,000 MAU'}</small></span>
+          <span class="mono">$25 <input type="checkbox" name="clerk_pro"></span>
+        </label>
+      </div>
+      <div class="calc-field">
+        <label>{'표시 통화' if is_ko else 'Currency'}</label>
+        <select name="currency">
+          <option value="USD">USD ($)</option>
+          <option value="KRW" {'selected' if is_ko else ''}>KRW (₩)</option>
+        </select>
+      </div>
+    </div>
+    <div class="receipt-card tone-save">
+      <div class="receipt-head"><span class="receipt-id">SAAS INFRA RECEIPT</span><span class="receipt-date">{_e(cfg.pricing["verified_date"])}</span></div>
+      <ul class="receipt-lines" data-out-lines></ul>
+      <div class="receipt-totals">
+        <div class="receipt-total-row big"><span>{_e(t["monthly_est"])}</span><span data-out-month>$0</span></div>
+        <div class="receipt-total-row"><span>{_e(t["annual_tco"])}</span><span data-out-year>$0</span></div>
+      </div>
+      <div class="receipt-stamp"><span>{_e(t["verdict_lbl"])}</span><span data-out-verdict>-</span></div>
+      <div class="receipt-actions">
+        <a class="pill-btn accent-pill" href="{_e(cfg.href('/go/supabase/'))}" target="_blank" rel="sponsored nofollow noopener">Supabase →</a>
+        <a class="pill-btn" href="{_e(cfg.href('/go/railway/'))}" target="_blank" rel="sponsored nofollow noopener">Railway →</a>
+        <button type="button" class="pill-btn" data-download-png="saas-stack-receipt.png">{'PNG 저장' if is_ko else 'Save PNG'}</button>
+        <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+    if tool_slug == "automation-roi-calculator":
+        return f"""
+<section class="calc-panel" data-calc="automation-roi" data-lang="{lang}">
+  <p class="eyebrow">{'n8n vs Make.com vs Zapier 월 실행 비용 비교 계산기' if is_ko else 'N8N VS MAKE.COM VS ZAPIER OPERATIONS COST CALCULATOR'}</p>
+  <div class="calc-grid">
+    <div class="calc-controls">
+      <div class="calc-field">
+        <label>{'월 워크플로우 실행 횟수' if is_ko else 'Monthly workflow executions'} <span data-val="runs">3,000</span></label>
+        <input type="range" name="runs" min="250" max="50000" step="250" value="3000">
+      </div>
+      <div class="calc-field">
+        <label>{'워크플로우당 평균 스텝(노드) 수' if is_ko else 'Average steps / actions per workflow'} <span data-val="steps">6</span></label>
+        <input type="range" name="steps" min="2" max="20" step="1" value="6">
+      </div>
+      <div class="calc-field">
+        <label>{'표시 통화' if is_ko else 'Currency'}</label>
+        <select name="currency">
+          <option value="USD">USD ($)</option>
+          <option value="KRW" {'selected' if is_ko else ''}>KRW (₩)</option>
+        </select>
+      </div>
+    </div>
+    <div class="receipt-card tone-save">
+      <div class="receipt-head"><span class="receipt-id">AUTOMATION RECEIPT</span><span class="receipt-date">{_e(cfg.pricing["verified_date"])}</span></div>
+      <ul class="receipt-lines" data-out-lines></ul>
+      <div class="receipt-totals">
+        <div class="receipt-total-row big"><span>{'최저 월 비용 (Self-Host n8n)' if is_ko else 'Lowest Monthly (Self-Host n8n)'}</span><span data-out-low>$6.00</span></div>
+        <div class="receipt-total-row"><span>{'Zapier 대비 연간 절감' if is_ko else 'Annual Savings vs Zapier'}</span><span data-out-save>$0</span></div>
+      </div>
+      <div class="receipt-stamp"><span>{_e(t["verdict_lbl"])}</span><span data-out-verdict>-</span></div>
+      <div class="receipt-actions">
+        <a class="pill-btn accent-pill" href="{_e(cfg.href('/go/n8n/'))}" target="_blank" rel="sponsored nofollow noopener">n8n →</a>
+        <a class="pill-btn" href="{_e(cfg.href('/go/make/'))}" target="_blank" rel="sponsored nofollow noopener">Make.com →</a>
+        <button type="button" class="pill-btn" data-download-png="automation-roi-receipt.png">{'PNG 저장' if is_ko else 'Save PNG'}</button>
+        <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
+      </div>
+    </div>
+  </div>
+</section>"""
     return ""
 
 
@@ -662,6 +761,8 @@ def render_page_shell(
           <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/tools/srt-bilingual-checker/')))}">{'오프라인 SRT 검수기' if lang == 'ko' else 'Offline SRT Checker'}</a></li>
           <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/tools/csv-diff-lite/')))}">{'오프라인 CSV 대조기' if lang == 'ko' else 'Offline CSV Diff Lite'}</a></li>
           <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/tools/shorts-saas-tco/')))}">{'쇼츠 구독 vs 1회결제' if lang == 'ko' else 'Shorts SaaS vs Local'}</a></li>
+          <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/tools/saas-stack-tco/')))}">{'1인 SaaS DB·호스팅 계산기' if lang == 'ko' else 'Solo SaaS Infra TCO'}</a></li>
+          <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/tools/automation-roi-calculator/')))}">{'n8n vs Make vs Zapier' if lang == 'ko' else 'n8n vs Make vs Zapier'}</a></li>
           <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/compare/')))}">{'1:1 비용 비교 허브' if lang == 'ko' else 'Head-to-Head Compare'}</a></li>
           <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/datasets/')))}">{'오픈 데이터셋 · SVG 배지' if lang == 'ko' else 'Open Dataset & SVG Badges'}</a></li>
           <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/toolkits/')))}">{'오프라인 실무 도구 (Gumroad)' if lang == 'ko' else 'Offline Toolkits (Gumroad)'}</a></li>
@@ -803,6 +904,9 @@ def render_post_page(
                 f'<a class="btn btn-secondary" style="width:100%;justify-content:center;padding:8px 12px;font-size:0.84rem" href="{_e(thref)}">{_e(t["open_tool"])}</a></div>'
             )
 
+    from .sponsors import render_sponsor_slot
+
+    sponsor_side = render_sponsor_slot(post.pillar, cfg, lang, compact=True)
     body = f"""
 <header class="article-header">
   <div class="wrap">
@@ -833,12 +937,13 @@ def render_post_page(
     {product_html}
     {faq_html}
     {sources_html}
-    <div class="ad-slot"><a href="{_e(cfg.href(cfg.lang_path(lang, '/sponsor/')))}">{_e(t['sponsor_slot'])}</a></div>
+    {render_sponsor_slot(post.pillar, cfg, lang, compact=False)}
   </article>
   <aside class="sidebar">
     {toc_html}
     {render_receipt_card(post, lang, compact=True)}
     {tool_side}
+    {sponsor_side}
   </aside>
 </div>
 {related_html}

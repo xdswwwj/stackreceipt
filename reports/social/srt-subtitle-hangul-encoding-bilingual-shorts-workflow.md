@@ -4,7 +4,7 @@
 - Canonical URL: https://xdswwwj.github.io/stackreceipt/posts/srt-subtitle-hangul-encoding-bilingual-shorts-workflow/
 - Tags: srt, hangul, bilingual-subtitles, offline-shorts
 
-## X / Threads (English)
+## X / Bluesky / Mastodon (English)
 Bilingual SRT Encoding & Shorts Timing Receipt: Fixing Garbled Hangul (UTF-8 BOM) at $0/mo
 
 Receipt summary (2026-12-18):
@@ -16,7 +16,7 @@ Verdict: LOCAL FOR REPEAT EDITS — $0 – $29/mo
 
 Full breakdown + live calculator: https://xdswwwj.github.io/stackreceipt/posts/srt-subtitle-hangul-encoding-bilingual-shorts-workflow/?utm_source=social&utm_medium=post
 
-## GeekNews / Threads / Disquiet (한국어)
+## Threads / GeekNews / Disquiet (한국어)
 프리미어·캡컷 SRT 한글 깨짐(UTF-8 BOM) 해결과 월 구독 0원 한영 쇼츠 자막 워크플로우
 
 핵심 영수증 (2026-12-18 공식 요금 기준):

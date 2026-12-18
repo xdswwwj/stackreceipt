@@ -1,0 +1,95 @@
+{
+  "media_kit_updated": "2026-12-18",
+  "booking_email": "dev-do@naver.com",
+  "editorial_pledge_en": "Every sponsorship is labeled clearly as Sponsored. Sponsors never dictate receipt math, official pricing figures, or independent verdicts.",
+  "editorial_pledge_ko": "모든 협찬·스폰서 슬롯은 '스폰서(Sponsored)'로 투명하게 표기하며, 공식 요금 수치나 독립 판정은 협찬 조건으로 절대 변경하지 않습니다.",
+  "packages": [
+    {
+      "id": "calculator-slot",
+      "name_en": "Interactive Calculator & Comparison Exclusive Slot",
+      "name_ko": "인터랙티브 계산기 · 1:1 비교 허브 독점 스폰서",
+      "price_en": "$350 / month (Launch Rate)",
+      "price_ko": "월 450,000원 (런칭 특가 · $350/mo)",
+      "placement_en": "Pinned Carbon-style native sponsor card inside your chosen category's live interactive calculator (EN + KO) and all matching head-to-head comparison receipts.",
+      "placement_ko": "선택한 카테고리(AI DevTools / 클라우드 DB / 자동화 / 하드웨어)의 실시간 계산기(영문+한국어)와 관련 1:1 비교 페이지 전체에 Carbon 스타일 네이티브 배너 독점 노출.",
+      "best_for_en": "Cloud DBs (Supabase, Neon, Turso), PaaS (Railway, Render), AI Gateways (OpenRouter, Helicone, Firecrawl), Workflow SaaS (n8n, Make)",
+      "best_for_ko": "클라우드 DB·호스팅, AI API·자동화 SaaS, 개발자 생산성 툴"
+    },
+    {
+      "id": "sponsored-receipt",
+      "name_en": "Reproducible Benchmark & Cost-Receipt Deep Dive",
+      "name_ko": "실측 벤치마크 · 비용 영수증 심층 리뷰 (영·국문 동시 발행)",
+      "price_en": "$600 one-time (EN + KO + Benchmark Repo)",
+      "price_ko": "건당 800,000원 (영문+한국어 동시 발행 + 재현 코드)",
+      "placement_en": "Full bilingual EN + KO cost breakdown tested with runnable code in our public GitHub repo, custom SVG chart, interactive calculator preset, and GitHub Discussions / RSS / Dev.to syndication.",
+      "placement_ko": "공개 GitHub 저장소에서 재현 가능한 실측 코드·차트·요금 비교표를 포함한 영문+한국어 심층 영수증 발행 + RSS·GitHub Discussions·멀티채널 배포.",
+      "best_for_en": "Developer tools, AI SDKs, Home-Lab / NAS hardware (UGREEN, Synology, Keychron, CalDigit, Monitors), IT education platforms",
+      "best_for_ko": "개발자 SaaS, AI 툴, NAS·미니PC·모니터·키보드 등 데브 하드웨어 브랜드 협찬"
+    },
+    {
+      "id": "feed-spotlight",
+      "name_en": "Bilingual Feed, Dataset & GitHub Release Spotlight",
+      "name_ko": "영·국문 피드 · 오픈 데이터셋 · GitHub 릴리스 스포트라이트",
+      "price_en": "$200 / campaign",
+      "price_ko": "회당 250,000원 ($200)",
+      "placement_en": "Featured sponsor blurb across EN + KO RSS/JSON feeds, Open Dataset & Live SVG Badges hub, and GitHub Release / Discussions changelog.",
+      "placement_ko": "영문+한국어 RSS·JSON 피드, 오픈 가격 데이터셋(/datasets/) 허브, GitHub Release·Discussions 공지에 단일 스폰서 스포트라이트 배치.",
+      "best_for_en": "Product launches, developer events, dev books, indie SaaS announcements",
+      "best_for_ko": "신제품 런칭, 개발자 컨퍼런스·IT 도서·강의 프로모션"
+    }
+  ],
+  "slots": {
+    "ai-coding-economics": {
+      "active": false,
+      "sponsor_name": "",
+      "tagline_en": "",
+      "tagline_ko": "",
+      "cta_en": "",
+      "cta_ko": "",
+      "url": "",
+      "house_title_en": "Sponsor our AI DevTools & LLM Calculators",
+      "house_title_ko": "AI 개발툴 · LLM 비용 계산기 스폰서 슬롯",
+      "house_desc_en": "Reach engineers comparing LLM gateways, scraping APIs, and agent costs in real time (EN + KO). Transparent Carbon-style placement.",
+      "house_desc_ko": "LLM API·게이트웨이·AI 개발툴 결제 직전 개발자들에게 영·국문 실시간 계산기 안에서 직접 노출됩니다."
+    },
+    "solo-infra": {
+      "active": false,
+      "sponsor_name": "",
+      "tagline_en": "",
+      "tagline_ko": "",
+      "cta_en": "",
+      "cta_ko": "",
+      "url": "",
+      "house_title_en": "Sponsor our Cloud DB & Solo Infra Calculators",
+      "house_title_ko": "클라우드 DB · 호스팅 계산기 스폰서 슬롯",
+      "house_desc_en": "Put your Postgres, PaaS, auth, or email API directly in front of builders running Supabase vs Neon vs Railway TCO receipts.",
+      "house_desc_ko": "Supabase·Neon·Railway·Render 비용을 직접 계산하는 1인 빌더·스타트업 CTO에게 네이티브 카드로 노출됩니다."
+    },
+    "offline-workflows": {
+      "active": false,
+      "sponsor_name": "",
+      "tagline_en": "",
+      "tagline_ko": "",
+      "cta_en": "",
+      "cta_ko": "",
+      "url": "",
+      "house_title_en": "Sponsor Automation & Creator AI Receipts",
+      "house_title_ko": "업무 자동화 · 크리에이터 AI 스폰서 슬롯",
+      "house_desc_en": "Built for workflow automation (n8n, Make), creator AI SaaS, and privacy-first productivity tools targeting solo operators.",
+      "house_desc_ko": "n8n·Make 업무 자동화와 AI 영상·생산성 툴을 비교하는 실무자·크리에이터에게 바로 닿는 슬롯입니다."
+    },
+    "local-automation": {
+      "active": false,
+      "sponsor_name": "",
+      "tagline_en": "",
+      "tagline_ko": "",
+      "cta_en": "",
+      "cta_ko": "",
+      "url": "",
+      "house_title_en": "Hardware Review & Home-Lab Sponsor Slot",
+      "house_title_ko": "개발자 하드웨어 · NAS · 데스크 협찬 슬롯",
+      "house_desc_en": "Open for reproducible watt-draw & throughput receipts: NAS, mini PCs, Thunderbolt docks, 4K monitors, UPS, and keyboards.",
+      "house_desc_ko": "NAS·미니PC·독·4K 모니터·기계식 키보드 실측(전력·속도·소음) 영수증 리뷰 및 브랜드 협찬 슬롯입니다."
+    }
+  }
+}
