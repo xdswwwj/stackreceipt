@@ -80,17 +80,17 @@ class StackReceiptTests(unittest.TestCase):
             self.assertIn("API key", joined)
 
     def test_discover_scores_underrepresented_pillars_and_signals(self) -> None:
+        base_queue = score_queue(ROOT, signals=[])
+        self.assertGreater(base_queue["pending_count"], 5)
+        target = next(x for x in base_queue["items"] if x["status"] == "pending" and x.get("keywords"))
+        kw = target["keywords"][0]
         fake_signals = [
-            {"source": "hackernews", "title": "Self-hosted n8n workflow automation vs Make.com pricing breakdown", "points": 240, "comments": 95},
-            {"source": "devto:ai", "title": "Prompt caching cuts Anthropic token costs in half", "points": 120, "comments": 30},
+            {"source": "hackernews", "title": f"Empirical {kw} pricing breakdown for solo builders", "points": 240, "comments": 95},
         ]
         queue = score_queue(ROOT, signals=fake_signals)
-        self.assertGreater(queue["pending_count"], 5)
-        pending = [x for x in queue["items"] if x["status"] == "pending"]
-        # n8n topic should match signal and score near top
-        n8n_item = next(x for x in pending if x["slug"] == "n8n-self-hosted-vs-make-vs-zapier-cost-receipt")
-        self.assertGreater(n8n_item["score_breakdown"]["trend_match"], 0)
-        self.assertTrue(n8n_item["matched_signals"])
+        matched = next(x for x in queue["items"] if x["slug"] == target["slug"])
+        self.assertGreater(matched["score_breakdown"]["trend_match"], 0)
+        self.assertTrue(matched["matched_signals"])
 
     def test_pricing_data_integrity(self) -> None:
         cfg = SiteConfig.load(ROOT)
