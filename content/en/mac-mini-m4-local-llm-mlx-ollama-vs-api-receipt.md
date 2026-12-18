@@ -13,7 +13,7 @@ total_annual: "$36.00 – $220.44/yr"
 setup_time: "45 min"
 tags: ["mac-mini-m4", "local-llm", "mlx", "ollama"]
 tool_slug: "selfhost-vs-vps"
-product_cta: ""
+product_cta: "next-session"
 receipt:
   - label: "Mac hardware allocation: $599 over 36 months"
     value: "$16.64/mo"

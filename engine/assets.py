@@ -340,6 +340,20 @@ code, pre, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-
 .issue-list li.warn { background: var(--amber-soft); color: var(--amber); }
 .issue-list li.bad { background: var(--red-soft); color: var(--red); }
 .receipt-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+.pill-btn.accent-pill {
+  background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; text-decoration: none;
+}
+.pill-btn.accent-pill:hover { opacity: 0.92; color: #fff; }
+.badge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; margin: 20px 0 32px; }
+.badge-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px; display: flex; flex-direction: column; gap: 10px;
+}
+.badge-code {
+  font-family: var(--font-mono); font-size: 0.74rem; padding: 8px 10px; border-radius: 7px;
+  background: var(--surface-alt); border: 1px solid var(--border); color: var(--ink-2);
+  overflow-x: auto; white-space: nowrap;
+}
 .share-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   margin: 22px 0; padding: 12px 16px; border-radius: 10px;
@@ -1173,6 +1187,17 @@ APP_JS = r"""
         pills.forEach((x) => x.classList.toggle("on", x === p));
         apply();
       });
+    });
+  });
+
+  // One-click Markdown snippet copy for live SVG badges
+  document.querySelectorAll("[data-copy-snippet]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const txt = btn.getAttribute("data-copy-snippet") || "";
+      const orig = btn.textContent;
+      try { await navigator.clipboard.writeText(txt); } catch (_) {}
+      btn.textContent = btn.dataset.copied || "Copied";
+      setTimeout(() => { btn.textContent = orig; }, 1600);
     });
   });
 })();

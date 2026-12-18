@@ -12,7 +12,7 @@ total_monthly: "월 $0 (구독 없음)"
 total_annual: "1회 0 ~ 4.5만 원"
 setup_time: "5분"
 tags: ["오프라인-도구", "csv-대조", "이중-자막", "상품-사진", "보안", "로컬-자동화"]
-tool_slug: ""
+tool_slug: csv-diff-lite
 product_cta: offline-ops-kit
 receipt:
   - label: "클라우드 파일 변환 SaaS 3종 구독"

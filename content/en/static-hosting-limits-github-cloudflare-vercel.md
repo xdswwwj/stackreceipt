@@ -12,8 +12,8 @@ total_monthly: "$0 – $20/mo"
 total_annual: "$0 – $240+/yr"
 setup_time: "15 min"
 tags: ["cloudflare-pages", "github-pages", "vercel", "static-hosting", "solo-infra"]
-tool_slug: ""
-product_cta: ""
+tool_slug: coding-stack-receipt
+product_cta: next-session
 receipt:
   - label: "Cloudflare Pages Free (Static Assets)"
     value: "$0/mo · Unlimited bandwidth"

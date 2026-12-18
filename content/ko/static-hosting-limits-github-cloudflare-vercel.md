@@ -12,8 +12,8 @@ total_monthly: "$0 ~ $20/월"
 total_annual: "연 0 ~ 34만 원+"
 setup_time: "15분"
 tags: ["cloudflare-pages", "github-pages", "vercel", "정적-호스팅", "1인-인프라"]
-tool_slug: ""
-product_cta: ""
+tool_slug: coding-stack-receipt
+product_cta: next-session
 receipt:
   - label: "Cloudflare Pages 무료 (정적 자산)"
     value: "$0/월 · 트래픽 무제한"

@@ -264,7 +264,7 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
       </div>
       <div class="receipt-stamp"><span>{_e(t["verdict_lbl"])}</span><span data-out-verdict>-</span></div>
       <div class="receipt-actions">
-        <button type="button" class="pill-btn" data-download-png="llm-api-receipt.png">{'영수증 PNG 저장' if is_ko else 'Save Receipt PNG'}</button>
+        <button type="button" class="pill-btn" data-download-png="selfhost-vs-vps-receipt.png">{'영수증 PNG 저장' if is_ko else 'Save Receipt PNG'}</button>
         <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
       </div>
     </div>
@@ -310,7 +310,8 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
       </div>
       <div class="receipt-stamp"><span>{_e(t["verdict_lbl"])}</span><span data-out-verdict>-</span></div>
       <div class="receipt-actions">
-        <button type="button" class="pill-btn" data-download-png="llm-api-receipt.png">{'영수증 PNG 저장' if is_ko else 'Save Receipt PNG'}</button>
+        <a class="pill-btn accent-pill" href="{_e(cfg.href('/go/buy-next-session/'))}" target="_blank" rel="sponsored nofollow noopener">{'다음 세션 키트 (₩12,000) →' if is_ko else 'Next Session Kit (₩12k) →'}</a>
+        <button type="button" class="pill-btn" data-download-png="coding-stack-receipt.png">{'영수증 PNG 저장' if is_ko else 'Save Receipt PNG'}</button>
         <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
       </div>
     </div>
@@ -355,6 +356,7 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
       </div>
       <div class="receipt-stamp"><span>{_e(t["verdict_lbl"])}</span><span data-out-verdict>-</span></div>
       <div class="receipt-actions">
+        <a class="pill-btn accent-pill" href="{_e(cfg.href('/go/buy-next-session/'))}" target="_blank" rel="sponsored nofollow noopener">{'오프라인 인수인계 풀 키트 (₩12,000) →' if is_ko else 'Full Offline Handoff Kit (₩12k) →'}</a>
         <button type="button" class="pill-btn" data-download-handoff>{'무료 인수인계 .md 받기' if is_ko else 'Free Handoff .md'}</button>
         <button type="button" class="pill-btn" data-download-png="prompt-token-receipt.png">{'영수증 PNG 저장' if is_ko else 'Save PNG'}</button>
         <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
@@ -399,6 +401,7 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
       </div>
       <ul class="issue-list" data-out-issues></ul>
       <div class="receipt-actions">
+        <a class="pill-btn accent-pill" href="{_e(cfg.href('/go/buy-long2short/'))}" target="_blank" rel="sponsored nofollow noopener">{'한영 쇼츠 편집기 (₩49,900) →' if is_ko else 'Long2Short Studio (₩49.9k) →'}</a>
         <button type="button" class="pill-btn" data-download-srt>{'자동 보정 .srt 받기 (BOM)' if is_ko else 'Auto-Fix & Download .srt'}</button>
         <button type="button" class="pill-btn" data-download-png="srt-qa-receipt.png">{'PNG 저장' if is_ko else 'Save PNG'}</button>
         <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
@@ -443,6 +446,7 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
       </div>
       <div class="receipt-stamp"><span>{_e(t["verdict_lbl"])}</span><span data-out-verdict>-</span></div>
       <div class="receipt-actions">
+        <a class="pill-btn accent-pill" href="{_e(cfg.href('/go/buy-long2short/'))}" target="_blank" rel="sponsored nofollow noopener">{'Long2Short 1회 구매 (₩49,900) →' if is_ko else 'Get Long2Short Studio (₩49.9k) →'}</a>
         <button type="button" class="pill-btn" data-download-png="shorts-tco-receipt.png">{'영수증 PNG 저장' if is_ko else 'Save Receipt PNG'}</button>
         <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
       </div>
@@ -658,7 +662,8 @@ def render_page_shell(
           <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/tools/srt-bilingual-checker/')))}">{'오프라인 SRT 검수기' if lang == 'ko' else 'Offline SRT Checker'}</a></li>
           <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/tools/csv-diff-lite/')))}">{'오프라인 CSV 대조기' if lang == 'ko' else 'Offline CSV Diff Lite'}</a></li>
           <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/tools/shorts-saas-tco/')))}">{'쇼츠 구독 vs 1회결제' if lang == 'ko' else 'Shorts SaaS vs Local'}</a></li>
-          <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/compare/')))}">{'1:1 비용 비교 (12쌍)' if lang == 'ko' else 'Head-to-Head Compare (12)'}</a></li>
+          <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/compare/')))}">{'1:1 비용 비교 허브' if lang == 'ko' else 'Head-to-Head Compare'}</a></li>
+          <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/datasets/')))}">{'오픈 데이터셋 · SVG 배지' if lang == 'ko' else 'Open Dataset & SVG Badges'}</a></li>
           <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/toolkits/')))}">{'오프라인 실무 도구 (Gumroad)' if lang == 'ko' else 'Offline Toolkits (Gumroad)'}</a></li>
           <li><a href="{_e(cfg.href('/pricing.json'))}">Open Pricing JSON</a></li>
           <li><a href="{_e(cfg.href('/ko/rss.xml' if lang == 'ko' else '/rss.xml'))}">RSS Feed</a></li>

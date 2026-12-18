@@ -13,7 +13,7 @@ total_annual: "1년차 약 86만 원(기기 포함)"
 setup_time: "45분"
 tags: ["맥미니-m4", "vps", "hetzner", "digitalocean", "홈랩", "cloudflare-tunnel"]
 tool_slug: selfhost-vs-vps
-product_cta: ""
+product_cta: next-session
 receipt:
   - label: "Mac mini M4 기본형 (16GB / 256GB)"
     value: "$599 일시불 (약 84만 원)"

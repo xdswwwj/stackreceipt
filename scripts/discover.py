@@ -28,6 +28,30 @@ HN_QUERIES = [
 # Curated high-commercial-intent evergreen backlog covering all 4 pillars
 EVERGREEN_CANDIDATES: list[dict[str, Any]] = [
     {
+        "slug": "srt-subtitle-hangul-encoding-bilingual-shorts-workflow",
+        "pillar": "offline-workflows",
+        "title_en": "Bilingual SRT Encoding & Shorts Timing Receipt: Fixing Garbled Hangul (UTF-8 BOM) at $0/mo",
+        "title_ko": "프리미어·캡컷 SRT 한글 깨짐(UTF-8 BOM) 해결과 월 구독 0원 한영 쇼츠 자막 워크플로우",
+        "angle": "Why Premiere/CapCut/DaVinci break non-BOM Korean SRT files, exact overlap/<400ms flash QA math, and 12-month cost receipt comparing OpusClip/CapCut/Vrew vs one-time ₩49,900 local Shorts editing.",
+        "keywords": ["srt", "utf-8 bom", "bilingual subtitles", "shorts", "capcut", "vrew", "opusclip"],
+        "commercial_intent": 44,
+        "tool_slug": "srt-bilingual-checker",
+        "product_cta": "long2short-studio",
+        "go_slugs": ["buy-long2short", "opusclip", "capcut", "vrew"],
+    },
+    {
+        "slug": "claude-pro-chatgpt-usage-limit-handoff-cost-receipt",
+        "pillar": "ai-coding-economics",
+        "title_en": "Beating Claude Pro & ChatGPT Plus Rate Limits: How 600-Token Handoffs Double Usable Sessions",
+        "title_ko": "클로드 프로·챗지피티 사용량 제한 2배 늘리는 법: 600토큰 인수인계로 문맥 낭비 차단 영수증",
+        "angle": "Exact multi-turn token accumulation math showing why 30-turn threads drain 5-hour Claude Pro/ChatGPT Plus quotas, how resetting with a 600-token structured handoff cuts input overhead by 87.2%, and when to stay on $20 Pro vs $100 Max.",
+        "keywords": ["claude pro", "chatgpt plus", "usage limit", "context rot", "handoff", "token cost"],
+        "commercial_intent": 43,
+        "tool_slug": "prompt-token-estimator",
+        "product_cta": "next-session",
+        "go_slugs": ["buy-next-session", "claude-pricing", "openai-pricing"],
+    },
+    {
         "slug": "prompt-caching-architecture-agent-savings",
         "pillar": "ai-coding-economics",
         "title_en": "Prompt Caching Architecture Receipt: Cutting Autonomous Agent Token Spend by 60–85%",

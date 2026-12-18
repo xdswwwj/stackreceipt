@@ -12,7 +12,7 @@ total_monthly: "$0/mo recurring"
 total_annual: "$0 – $45 one-time"
 setup_time: "5 min"
 tags: ["offline-tools", "csv-diff", "srt-subtitles", "sku-photos", "privacy", "local-first"]
-tool_slug: ""
+tool_slug: csv-diff-lite
 product_cta: offline-ops-kit
 receipt:
   - label: "Cloud File-Utility Subscriptions (3 tools)"

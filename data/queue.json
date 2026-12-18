@@ -1,14 +1,80 @@
 {
-  "updated_at": "2026-12-18T01:46:07+00:00",
+  "updated_at": "2026-12-18T02:04:09+00:00",
   "pillar_counts": {
     "ai-coding-economics": 3,
     "local-automation": 2,
     "solo-infra": 1,
     "offline-workflows": 3
   },
-  "pending_count": 7,
+  "pending_count": 9,
   "published_count": 3,
   "items": [
+    {
+      "slug": "srt-subtitle-hangul-encoding-bilingual-shorts-workflow",
+      "pillar": "offline-workflows",
+      "title_en": "Bilingual SRT Encoding & Shorts Timing Receipt: Fixing Garbled Hangul (UTF-8 BOM) at $0/mo",
+      "title_ko": "프리미어·캡컷 SRT 한글 깨짐(UTF-8 BOM) 해결과 월 구독 0원 한영 쇼츠 자막 워크플로우",
+      "angle": "Why Premiere/CapCut/DaVinci break non-BOM Korean SRT files, exact overlap/<400ms flash QA math, and 12-month cost receipt comparing OpusClip/CapCut/Vrew vs one-time ₩49,900 local Shorts editing.",
+      "keywords": [
+        "srt",
+        "utf-8 bom",
+        "bilingual subtitles",
+        "shorts",
+        "capcut",
+        "vrew",
+        "opusclip"
+      ],
+      "commercial_intent": 44,
+      "tool_slug": "srt-bilingual-checker",
+      "product_cta": "long2short-studio",
+      "go_slugs": [
+        "buy-long2short",
+        "opusclip",
+        "capcut",
+        "vrew"
+      ],
+      "status": "pending",
+      "score": 69,
+      "score_breakdown": {
+        "commercial_intent": 44,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 15
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "claude-pro-chatgpt-usage-limit-handoff-cost-receipt",
+      "pillar": "ai-coding-economics",
+      "title_en": "Beating Claude Pro & ChatGPT Plus Rate Limits: How 600-Token Handoffs Double Usable Sessions",
+      "title_ko": "클로드 프로·챗지피티 사용량 제한 2배 늘리는 법: 600토큰 인수인계로 문맥 낭비 차단 영수증",
+      "angle": "Exact multi-turn token accumulation math showing why 30-turn threads drain 5-hour Claude Pro/ChatGPT Plus quotas, how resetting with a 600-token structured handoff cuts input overhead by 87.2%, and when to stay on $20 Pro vs $100 Max.",
+      "keywords": [
+        "claude pro",
+        "chatgpt plus",
+        "usage limit",
+        "context rot",
+        "handoff",
+        "token cost"
+      ],
+      "commercial_intent": 43,
+      "tool_slug": "prompt-token-estimator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "buy-next-session",
+        "claude-pricing",
+        "openai-pricing"
+      ],
+      "status": "pending",
+      "score": 68,
+      "score_breakdown": {
+        "commercial_intent": 43,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 15
+      },
+      "matched_signals": []
+    },
     {
       "slug": "mcp-server-agent-guardrails-runaway-cost-receipt",
       "pillar": "ai-coding-economics",

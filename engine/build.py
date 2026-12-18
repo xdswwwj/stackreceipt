@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from .assets import APP_JS, STYLES_CSS
+from .badges import generate_badges, render_datasets_page
 from .charts import generate_og_image
 from .comparisons import build_comparison_specs, render_comparison_page
 from .config import CONTENT_DIR, DIST_DIR, ROOT, TOOLS_DIR, SiteConfig
@@ -628,6 +629,7 @@ def _build_llms_txt(
         [
             "",
             "## Policies, Toolkits & Structured Feeds",
+            f"- [Open Pricing Dataset & Live SVG Badges]({cfg.abs_url('/datasets/')})",
             f"- [Offline Toolkits Storefront]({cfg.abs_url('/toolkits/')})",
             f"- [Open Pricing Dataset JSON]({cfg.abs_url('/pricing.json')})",
             f"- [Measured Benchmarks JSON]({cfg.abs_url('/benchmarks.json')})",
@@ -665,6 +667,7 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, Any]
     _write(tmp, "assets/styles.css", STYLES_CSS.strip() + "\n")
     _write(tmp, "assets/app.js", APP_JS.strip() + "\n")
     _write(tmp, ".nojekyll", "")
+    badges = generate_badges(cfg, tmp)
 
     slugs_en = {p.slug for p in posts_by_lang["en"]}
     slugs_ko = {p.slug for p in posts_by_lang["ko"]}
@@ -736,6 +739,10 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, Any]
         _write(tmp, f"{prefix}toolkits/index.html", _render_toolkits_page(cfg, posts, lang))
         sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, "/toolkits/")), verified_date))
 
+        # Open Dataset & Live SVG Badges Hub (Schema.org Dataset JSON-LD)
+        _write(tmp, f"{prefix}datasets/index.html", render_datasets_page(cfg, badges, lang))
+        sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, "/datasets/")), verified_date))
+
         # Head-to-Head Comparisons Hub + 12 programmatic buyer comparison pages
         comp_cards = "".join(
             f'<a class="card" href="{html.escape(cfg.href(cfg.lang_path(lang, f"/compare/{c["slug"]}/")))}">'
@@ -750,7 +757,7 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, Any]
 <header class="article-header"><div class="wrap">
   <p class="eyebrow">HEAD-TO-HEAD COST RECEIPTS · {len(comparisons)} {'쌍' if lang == 'ko' else 'COMPARISONS'}</p>
   <h1>{'1:1 비용·성능 비교 영수증' if lang == 'ko' else 'Head-to-Head Stack Cost Comparisons'}</h1>
-  <p class="article-lead">{'결제 직전 가장 많이 비교하는 AI API·쇼츠 편집기·VPS·호스팅 12개 조합을 공식 요금표 기준으로 정면 대조합니다.' if lang == 'ko' else 'Side-by-side itemized receipts for the 12 highest-intent AI API, Shorts editor, VPS, and static hosting comparisons.'}</p>
+  <p class="article-lead">{f'결제 직전 가장 많이 비교하는 AI API·쇼츠 편집기·VPS·호스팅 {len(comparisons)}개 조합을 공식 요금표 기준으로 정면 대조합니다.' if lang == 'ko' else f'Side-by-side itemized receipts for the {len(comparisons)} highest-intent AI API, Shorts editor, VPS, and static hosting comparisons.'}</p>
 </div></header>
 <section class="section" style="border-bottom:none"><div class="wrap"><div class="grid-2">{comp_cards}</div></div></section>"""
         _write(

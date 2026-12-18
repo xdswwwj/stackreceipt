@@ -13,7 +13,7 @@ total_annual: "$615 (Yr 1 w/ HW)"
 setup_time: "45 min"
 tags: ["mac-mini-m4", "vps", "hetzner", "digitalocean", "self-hosting", "cloudflare-tunnel"]
 tool_slug: selfhost-vs-vps
-product_cta: ""
+product_cta: next-session
 receipt:
   - label: "Mac mini M4 Base (16 GB / 256 GB)"
     value: "$599 one-time"
