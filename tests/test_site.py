@@ -46,6 +46,12 @@ class StackReceiptTests(unittest.TestCase):
             self.assertTrue((out / "og/home-en.png").is_file())
             self.assertTrue((out / "og/home-ko.png").is_file())
 
+    def test_sandbox_audit_copies_data_and_passes(self) -> None:
+        sample_en = (ROOT / "content/en/llm-api-pricing-receipt-2026.md").read_text(encoding="utf-8")
+        sample_ko = (ROOT / "content/ko/llm-api-pricing-receipt-2026.md").read_text(encoding="utf-8")
+        errs = autoblog._sandbox_audit(ROOT, "llm-api-pricing-receipt-2026", sample_en, sample_ko)
+        self.assertEqual(errs, [], f"Sandbox audit failed: {errs}")
+
     def test_affiliate_router_and_nofollow(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             out = Path(td) / "dist"

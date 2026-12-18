@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-18T01:46:11+00:00",
-  "en_posts": 9,
-  "ko_posts": 9,
+  "updated_at": "2026-12-18T02:32:37+00:00",
+  "en_posts": 11,
+  "ko_posts": 11,
   "pillar_counts": {
-    "ai-coding-economics": 3,
+    "ai-coding-economics": 4,
     "local-automation": 2,
     "solo-infra": 1,
-    "offline-workflows": 3
+    "offline-workflows": 4
   },
   "last_run": {
-    "slug": "prompt-caching-architecture-agent-savings",
+    "slug": "claude-pro-chatgpt-usage-limit-handoff-cost-receipt",
     "status": "published",
     "writer": "codex",
     "critic": "agy",
     "score": 9,
-    "note": "Published EN+KO (84 total sitemap URLs)"
+    "note": "Promoted 9/10 cross-model draft after sandbox data/ fix"
   }
 }

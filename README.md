@@ -1,8 +1,16 @@
 # StackReceipt (스택영수증)
 
-**Live Publication:** [English](https://xdswwwj.github.io/stackreceipt/) · [한국어](https://xdswwwj.github.io/stackreceipt/ko/) · [Interactive Calculators](https://xdswwwj.github.io/stackreceipt/tools/) · [24 VS Comparisons](https://xdswwwj.github.io/stackreceipt/compare/) · [Offline Toolkits](https://xdswwwj.github.io/stackreceipt/toolkits/)
+[![StackReceipt Pricing](https://xdswwwj.github.io/stackreceipt/badges/verified-date.svg)](https://xdswwwj.github.io/stackreceipt/datasets/)
+[![Claude Sonnet 5.5](https://xdswwwj.github.io/stackreceipt/badges/claude-sonnet-5-5.svg)](https://xdswwwj.github.io/stackreceipt/tools/llm-cost-calculator/)
+[![Gemini 3.8 Flash](https://xdswwwj.github.io/stackreceipt/badges/gemini-3-8-flash.svg)](https://xdswwwj.github.io/stackreceipt/compare/claude-sonnet-vs-gemini-flash/)
+[![GPT-5 API](https://xdswwwj.github.io/stackreceipt/badges/gpt-5.svg)](https://xdswwwj.github.io/stackreceipt/compare/gpt5-vs-claude-sonnet/)
+[![DeepSeek V4.1 Flash](https://xdswwwj.github.io/stackreceipt/badges/deepseek-v4-flash.svg)](https://xdswwwj.github.io/stackreceipt/compare/claude-haiku-vs-deepseek-flash/)
+[![Mac mini M4 vs 16GB VPS](https://xdswwwj.github.io/stackreceipt/badges/mac-mini-m4-tco.svg)](https://xdswwwj.github.io/stackreceipt/tools/selfhost-vs-vps/)
+[![Local Shorts vs OpusClip](https://xdswwwj.github.io/stackreceipt/badges/long2short-breakeven.svg)](https://xdswwwj.github.io/stackreceipt/compare/opusclip-vs-capcut-pro/)
 
-> Real cost breakdowns, reproducible benchmarks, 24 head-to-head buyer comparisons, and zero-upload client-side calculators (with 1-click Receipt PNG export) for AI coding tools, local automation, and solo-builder stacks.
+**Live Publication:** [English](https://xdswwwj.github.io/stackreceipt/) · [한국어](https://xdswwwj.github.io/stackreceipt/ko/) · [7 Offline Calculators](https://xdswwwj.github.io/stackreceipt/tools/) · [36 VS Comparisons](https://xdswwwj.github.io/stackreceipt/compare/) · [Open Dataset & Badges](https://xdswwwj.github.io/stackreceipt/datasets/) · [Offline Toolkits](https://xdswwwj.github.io/stackreceipt/toolkits/) · [Discussions](https://github.com/xdswwwj/stackreceipt/discussions/1)
+
+> Real cost breakdowns (22 bilingual receipts), reproducible benchmarks, 36 head-to-head buyer comparisons, live SVG pricing badges, and 7 zero-upload client-side calculators (with 1-click Receipt PNG export) for AI coding tools, local automation, and solo-builder stacks.
 
 ## Free Client-Side Calculators & Offline Utilities (0 Bytes Uploaded)
 | Calculator / Utility | What It Computes / Exports | Live Link |
@@ -15,10 +23,10 @@
 | **Shorts SaaS vs One-Time TCO** | OpusClip Pro / CapCut Pro / Vrew 12-month cost vs one-time local editor break-even + Receipt PNG | [EN](https://xdswwwj.github.io/stackreceipt/tools/shorts-saas-tco/) · [KO](https://xdswwwj.github.io/stackreceipt/ko/tools/shorts-saas-tco/) |
 | **Offline CSV Key-Diff Lite** | Row-order-independent key-column diff ignoring volatile fields + Excel UTF-8 BOM `.csv` export (0 bytes uploaded) | [EN](https://xdswwwj.github.io/stackreceipt/tools/csv-diff-lite/) · [KO](https://xdswwwj.github.io/stackreceipt/ko/tools/csv-diff-lite/) |
 
-## 24 Programmatic Head-to-Head Comparisons (EN + KO)
+## 36 Programmatic Head-to-Head Comparisons (EN + KO)
 High-intent buyer receipt pages computed directly from `config/pricing-2026.json`:
-- [All 12 EN Comparisons](https://xdswwwj.github.io/stackreceipt/compare/) · [한국어 비교 영수증 12종](https://xdswwwj.github.io/stackreceipt/ko/compare/)
-- Highlights: [Claude Sonnet 5.5 vs Gemini 3.8 Flash](https://xdswwwj.github.io/stackreceipt/compare/claude-sonnet-vs-gemini-flash/) · [OpusClip Pro vs CapCut Pro](https://xdswwwj.github.io/stackreceipt/compare/opusclip-vs-capcut-pro/) · [Mac mini M4 vs Hetzner](https://xdswwwj.github.io/stackreceipt/compare/mac-mini-m4-vs-hetzner/) · [Cloudflare Pages vs Vercel Pro](https://xdswwwj.github.io/stackreceipt/compare/cloudflare-pages-vs-vercel-pro/) · [Claude Max vs API](https://xdswwwj.github.io/stackreceipt/compare/claude-max-vs-api/)
+- [All 18 EN Comparisons](https://xdswwwj.github.io/stackreceipt/compare/) · [한국어 비교 영수증 18종](https://xdswwwj.github.io/stackreceipt/ko/compare/)
+- Highlights: [GPT-5 vs Claude Sonnet 5.5](https://xdswwwj.github.io/stackreceipt/compare/gpt5-vs-claude-sonnet/) · [Claude Code vs Cursor](https://xdswwwj.github.io/stackreceipt/compare/claude-code-vs-cursor/) · [Vrew vs CapCut Pro](https://xdswwwj.github.io/stackreceipt/ko/compare/vrew-vs-capcut-pro/) · [OpusClip vs CapCut Pro](https://xdswwwj.github.io/stackreceipt/compare/opusclip-vs-capcut-pro/) · [Mac mini M4 vs Hetzner](https://xdswwwj.github.io/stackreceipt/compare/mac-mini-m4-vs-hetzner/) · [Cloudflare Pages vs Vercel Pro](https://xdswwwj.github.io/stackreceipt/compare/cloudflare-pages-vs-vercel-pro/)
 
 ## Reproducible Local Benchmarks (`benchmarks/run_benchmarks.py`)
 Run `uv run python benchmarks/run_benchmarks.py` to reproduce our measured local results (`data/benchmarks.json`):
@@ -35,7 +43,8 @@ Run `uv run python benchmarks/run_benchmarks.py` to reproduce our measured local
 - **[`stackreceipt-srt-qa-autofix.py`](https://gist.github.com/xdswwwj/f60f5ea56256f4dfa1ad9f95eceddb58)** — Offline bilingual `.srt` overlap / `<400ms` flash-cue QA & auto-fixer exporting UTF-8 BOM
 - **[`stackreceipt-ai-handoff-template.md`](https://gist.github.com/xdswwwj/78b7dab8f57a63c046c0e990c9f27ebc)** — Copy-paste 600-token 4-section AI coding session handoff protocol (87.2% lower input spend)
 
-## Open Machine-Readable Feeds (GEO / AI Search)
+## Open Machine-Readable Feeds & Live SVG Badges (GEO / AI Search)
+- [Open Dataset & Live Embeddable SVG Badges Hub](https://xdswwwj.github.io/stackreceipt/datasets/) · [한국어 데이터셋 & 배지](https://xdswwwj.github.io/stackreceipt/ko/datasets/)
 - [Open Pricing JSON](https://xdswwwj.github.io/stackreceipt/pricing.json) · [Measured Benchmarks JSON](https://xdswwwj.github.io/stackreceipt/benchmarks.json)
 - [`/llms.txt`](https://xdswwwj.github.io/stackreceipt/llms.txt) · [`/llms-full.txt`](https://xdswwwj.github.io/stackreceipt/llms-full.txt) · [RSS (EN)](https://xdswwwj.github.io/stackreceipt/rss.xml) · [RSS (KO)](https://xdswwwj.github.io/stackreceipt/ko/rss.xml) · [JSON Feed](https://xdswwwj.github.io/stackreceipt/feed.json)
 

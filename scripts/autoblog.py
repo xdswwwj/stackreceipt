@@ -312,8 +312,9 @@ Keep all valid frontmatter keys intact and output ONLY the full revised Markdown
 def _sandbox_audit(root: Path, slug: str, en_md: str, ko_md: str) -> list[str]:
     with tempfile.TemporaryDirectory(prefix="sr-stage-") as td:
         stage = Path(td) / "site"
-        for sub in ("config", "content", "tools"):
-            shutil.copytree(root / sub, stage / sub)
+        for sub in ("config", "content", "tools", "data"):
+            if (root / sub).is_dir():
+                shutil.copytree(root / sub, stage / sub)
         (stage / f"content/en/{slug}.md").write_text(en_md, encoding="utf-8")
         (stage / f"content/ko/{slug}.md").write_text(ko_md, encoding="utf-8")
         try:

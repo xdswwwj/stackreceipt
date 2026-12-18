@@ -62,6 +62,20 @@
       "date": "2026-12-18",
       "url_en": "https://xdswwwj.github.io/stackreceipt/posts/ai-session-handoff-protocol-context-rot/",
       "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/ai-session-handoff-protocol-context-rot/"
+    },
+    {
+      "slug": "srt-subtitle-hangul-encoding-bilingual-shorts-workflow",
+      "pillar": "offline-workflows",
+      "date": "2026-12-18",
+      "url_en": "https://xdswwwj.github.io/stackreceipt/posts/srt-subtitle-hangul-encoding-bilingual-shorts-workflow/",
+      "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/srt-subtitle-hangul-encoding-bilingual-shorts-workflow/"
+    },
+    {
+      "slug": "claude-pro-chatgpt-usage-limit-handoff-cost-receipt",
+      "pillar": "ai-coding-economics",
+      "date": "2026-12-18",
+      "url_en": "https://xdswwwj.github.io/stackreceipt/posts/claude-pro-chatgpt-usage-limit-handoff-cost-receipt/",
+      "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/claude-pro-chatgpt-usage-limit-handoff-cost-receipt/"
     }
   ]
 }

@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-18T02:17:42+00:00",
+  "updated_at": "2026-12-18T02:32:37+00:00",
   "pillar_counts": {
-    "ai-coding-economics": 3,
+    "ai-coding-economics": 4,
     "local-automation": 2,
     "solo-infra": 1,
-    "offline-workflows": 3
+    "offline-workflows": 4
   },
-  "pending_count": 9,
-  "published_count": 3,
+  "pending_count": 7,
+  "published_count": 5,
   "items": [
     {
       "slug": "n8n-self-hosted-vs-make-vs-zapier-cost-receipt",
@@ -31,17 +31,14 @@
         "digitalocean"
       ],
       "status": "pending",
-      "score": 76,
+      "score": 74,
       "score_breakdown": {
         "commercial_intent": 39,
-        "pillar_balance": 20,
-        "trend_match": 7,
+        "pillar_balance": 25,
+        "trend_match": 0,
         "growth_weight": 10
       },
-      "matched_signals": [
-        "Deploying OpenMetadata as a Self-Hosted Amazon Lake Formation Alternative",
-        "Deploying Lustre as a Self-Hosted Azure Managed Lustre Alternative"
-      ]
+      "matched_signals": []
     },
     {
       "slug": "railway-vs-hetzner-vs-fly-solo-backend-receipt",
@@ -96,49 +93,12 @@
         "hetzner-cloud"
       ],
       "status": "pending",
-      "score": 72,
+      "score": 70,
       "score_breakdown": {
         "commercial_intent": 35,
-        "pillar_balance": 20,
-        "trend_match": 7,
-        "growth_weight": 10
-      },
-      "matched_signals": [
-        "Deploying OpenMetadata as a Self-Hosted Amazon Lake Formation Alternative",
-        "Deploying Lustre as a Self-Hosted Azure Managed Lustre Alternative"
-      ]
-    },
-    {
-      "slug": "srt-subtitle-hangul-encoding-bilingual-shorts-workflow",
-      "pillar": "offline-workflows",
-      "title_en": "Bilingual SRT Encoding & Shorts Timing Receipt: Fixing Garbled Hangul (UTF-8 BOM) at $0/mo",
-      "title_ko": "프리미어·캡컷 SRT 한글 깨짐(UTF-8 BOM) 해결과 월 구독 0원 한영 쇼츠 자막 워크플로우",
-      "angle": "Why Premiere/CapCut/DaVinci break non-BOM Korean SRT files, exact overlap/<400ms flash QA math, and 12-month cost receipt comparing OpusClip/CapCut/Vrew vs one-time ₩49,900 local Shorts editing.",
-      "keywords": [
-        "srt",
-        "utf-8 bom",
-        "bilingual subtitles",
-        "shorts",
-        "capcut",
-        "vrew",
-        "opusclip"
-      ],
-      "commercial_intent": 44,
-      "tool_slug": "srt-bilingual-checker",
-      "product_cta": "long2short-studio",
-      "go_slugs": [
-        "buy-long2short",
-        "opusclip",
-        "capcut",
-        "vrew"
-      ],
-      "status": "pending",
-      "score": 69,
-      "score_breakdown": {
-        "commercial_intent": 44,
-        "pillar_balance": 10,
+        "pillar_balance": 25,
         "trend_match": 0,
-        "growth_weight": 15
+        "growth_weight": 10
       },
       "matched_signals": []
     },
@@ -174,38 +134,6 @@
       "matched_signals": []
     },
     {
-      "slug": "claude-pro-chatgpt-usage-limit-handoff-cost-receipt",
-      "pillar": "ai-coding-economics",
-      "title_en": "Beating Claude Pro & ChatGPT Plus Rate Limits: How 600-Token Handoffs Double Usable Sessions",
-      "title_ko": "클로드 프로·챗지피티 사용량 제한 2배 늘리는 법: 600토큰 인수인계로 문맥 낭비 차단 영수증",
-      "angle": "Exact multi-turn token accumulation math showing why 30-turn threads drain 5-hour Claude Pro/ChatGPT Plus quotas, how resetting with a 600-token structured handoff cuts input overhead by 87.2%, and when to stay on $20 Pro vs $100 Max.",
-      "keywords": [
-        "claude pro",
-        "chatgpt plus",
-        "usage limit",
-        "context rot",
-        "handoff",
-        "token cost"
-      ],
-      "commercial_intent": 43,
-      "tool_slug": "prompt-token-estimator",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "buy-next-session",
-        "claude-pricing",
-        "openai-pricing"
-      ],
-      "status": "pending",
-      "score": 68,
-      "score_breakdown": {
-        "commercial_intent": 43,
-        "pillar_balance": 10,
-        "trend_match": 0,
-        "growth_weight": 15
-      },
-      "matched_signals": []
-    },
-    {
       "slug": "mcp-server-agent-guardrails-runaway-cost-receipt",
       "pillar": "ai-coding-economics",
       "title_en": "MCP Server & Autonomous Agent Guardrails: Preventing $500 Overnight Token Spikes",
@@ -226,16 +154,14 @@
         "openai-pricing"
       ],
       "status": "pending",
-      "score": 67,
+      "score": 60,
       "score_breakdown": {
         "commercial_intent": 35,
         "pillar_balance": 10,
-        "trend_match": 7,
+        "trend_match": 0,
         "growth_weight": 15
       },
-      "matched_signals": [
-        "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)"
-      ]
+      "matched_signals": []
     },
     {
       "slug": "multi-model-code-review-pipeline-cost-receipt",
@@ -259,16 +185,14 @@
         "gemini-pricing"
       ],
       "status": "pending",
-      "score": 66,
+      "score": 59,
       "score_breakdown": {
         "commercial_intent": 34,
         "pillar_balance": 10,
-        "trend_match": 7,
+        "trend_match": 0,
         "growth_weight": 15
       },
-      "matched_signals": [
-        "Our Product Hunt Demo Took Blender, Claude, Four Laptops and a Farm of Strangers"
-      ]
+      "matched_signals": []
     },
     {
       "slug": "offline-bilingual-subtitle-srt-workflow-guide",
@@ -300,6 +224,104 @@
       "matched_signals": []
     },
     {
+      "slug": "mac-mini-m4-local-llm-mlx-ollama-vs-api-receipt",
+      "pillar": "local-automation",
+      "title_en": "Running Local LLMs (MLX / Ollama) on a 16 GB Mac mini M4 vs Economy Cloud APIs: Real Cost & Speed Receipt",
+      "title_ko": "16GB 맥미니 M4 로컬 LLM(MLX·Ollama) vs 저가 클라우드 API: 실속도·전력·비용 영수증",
+      "angle": "Honest math showing where 16 GB local models shine (privacy, zero-egress OCR/extraction) vs where $0.10/M Haiku/DeepSeek APIs still crush local hardware.",
+      "keywords": [
+        "ollama",
+        "mlx",
+        "local llm",
+        "mac mini m4",
+        "deepseek",
+        "haiku"
+      ],
+      "commercial_intent": 37,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
+      "go_slugs": [
+        "mac-mini-m4",
+        "claude-pricing",
+        "deepseek-pricing"
+      ],
+      "status": "published",
+      "score": 72,
+      "score_breakdown": {
+        "commercial_intent": 37,
+        "pillar_balance": 25,
+        "trend_match": 0,
+        "growth_weight": 10
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "srt-subtitle-hangul-encoding-bilingual-shorts-workflow",
+      "pillar": "offline-workflows",
+      "title_en": "Bilingual SRT Encoding & Shorts Timing Receipt: Fixing Garbled Hangul (UTF-8 BOM) at $0/mo",
+      "title_ko": "프리미어·캡컷 SRT 한글 깨짐(UTF-8 BOM) 해결과 월 구독 0원 한영 쇼츠 자막 워크플로우",
+      "angle": "Why Premiere/CapCut/DaVinci break non-BOM Korean SRT files, exact overlap/<400ms flash QA math, and 12-month cost receipt comparing OpusClip/CapCut/Vrew vs one-time ₩49,900 local Shorts editing.",
+      "keywords": [
+        "srt",
+        "utf-8 bom",
+        "bilingual subtitles",
+        "shorts",
+        "capcut",
+        "vrew",
+        "opusclip"
+      ],
+      "commercial_intent": 44,
+      "tool_slug": "srt-bilingual-checker",
+      "product_cta": "long2short-studio",
+      "go_slugs": [
+        "buy-long2short",
+        "opusclip",
+        "capcut",
+        "vrew"
+      ],
+      "status": "published",
+      "score": 69,
+      "score_breakdown": {
+        "commercial_intent": 44,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 15
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "claude-pro-chatgpt-usage-limit-handoff-cost-receipt",
+      "pillar": "ai-coding-economics",
+      "title_en": "Beating Claude Pro & ChatGPT Plus Rate Limits: How 600-Token Handoffs Double Usable Sessions",
+      "title_ko": "클로드 프로·챗지피티 사용량 제한 2배 늘리는 법: 600토큰 인수인계로 문맥 낭비 차단 영수증",
+      "angle": "Exact multi-turn token accumulation math showing why 30-turn threads drain 5-hour Claude Pro/ChatGPT Plus quotas, how resetting with a 600-token structured handoff cuts input overhead by 87.2%, and when to stay on $20 Pro vs $100 Max.",
+      "keywords": [
+        "claude pro",
+        "chatgpt plus",
+        "usage limit",
+        "context rot",
+        "handoff",
+        "token cost"
+      ],
+      "commercial_intent": 43,
+      "tool_slug": "prompt-token-estimator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "buy-next-session",
+        "claude-pricing",
+        "openai-pricing"
+      ],
+      "status": "published",
+      "score": 68,
+      "score_breakdown": {
+        "commercial_intent": 43,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 15
+      },
+      "matched_signals": []
+    },
+    {
       "slug": "prompt-caching-architecture-agent-savings",
       "pillar": "ai-coding-economics",
       "title_en": "Prompt Caching Architecture Receipt: Cutting Autonomous Agent Token Spend by 60–85%",
@@ -322,16 +344,14 @@
         "deepseek-pricing"
       ],
       "status": "published",
-      "score": 68,
+      "score": 61,
       "score_breakdown": {
         "commercial_intent": 36,
         "pillar_balance": 10,
-        "trend_match": 7,
+        "trend_match": 0,
         "growth_weight": 15
       },
-      "matched_signals": [
-        "Deploying LobeHub — AI Agent Harness"
-      ]
+      "matched_signals": []
     },
     {
       "slug": "mac-mini-m4-local-llm-mlx-ollama-vs-api-receipt",
