@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T02:04:09+00:00",
+  "updated_at": "2026-12-18T02:17:42+00:00",
   "pillar_counts": {
     "ai-coding-economics": 3,
     "local-automation": 2,
@@ -9,6 +9,105 @@
   "pending_count": 9,
   "published_count": 3,
   "items": [
+    {
+      "slug": "n8n-self-hosted-vs-make-vs-zapier-cost-receipt",
+      "pillar": "local-automation",
+      "title_en": "Self-Hosted n8n vs n8n Cloud vs Make.com: 50,000 Monthly Operations Cost Receipt",
+      "title_ko": "셀프호스팅 n8n vs n8n Cloud vs Make.com: 월 5만 회 실행 비용 영수증",
+      "angle": "Compare workflow execution billing across self-hosted Docker/Mac mini, Hetzner VPS, n8n Cloud, and Make.com with break-even volume.",
+      "keywords": [
+        "n8n",
+        "make.com",
+        "zapier",
+        "workflow automation",
+        "self-hosted"
+      ],
+      "commercial_intent": 39,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
+      "go_slugs": [
+        "n8n",
+        "hetzner-cloud",
+        "digitalocean"
+      ],
+      "status": "pending",
+      "score": 76,
+      "score_breakdown": {
+        "commercial_intent": 39,
+        "pillar_balance": 20,
+        "trend_match": 7,
+        "growth_weight": 10
+      },
+      "matched_signals": [
+        "Deploying OpenMetadata as a Self-Hosted Amazon Lake Formation Alternative",
+        "Deploying Lustre as a Self-Hosted Azure Managed Lustre Alternative"
+      ]
+    },
+    {
+      "slug": "railway-vs-hetzner-vs-fly-solo-backend-receipt",
+      "pillar": "solo-infra",
+      "title_en": "Railway vs Hetzner Cloud vs DigitalOcean for Solo FastAPI & Background Workers: 12-Month Receipt",
+      "title_ko": "1인 FastAPI·백그라운드 워커 배포 영수증: Railway vs Hetzner vs DigitalOcean 12개월 비용",
+      "angle": "Compare PaaS developer speed vs raw VPS predictable billing across 1 GB, 4 GB, and 8 GB memory footprints.",
+      "keywords": [
+        "railway",
+        "hetzner",
+        "digitalocean",
+        "fastapi",
+        "hosting cost"
+      ],
+      "commercial_intent": 38,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
+      "go_slugs": [
+        "railway",
+        "hetzner-cloud",
+        "digitalocean"
+      ],
+      "status": "pending",
+      "score": 73,
+      "score_breakdown": {
+        "commercial_intent": 38,
+        "pillar_balance": 25,
+        "trend_match": 0,
+        "growth_weight": 10
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy",
+      "pillar": "local-automation",
+      "title_en": "Cloudflare Tunnel vs Tailscale vs Nginx VPS Reverse Proxy: Cost, Latency & Exposure Receipt",
+      "title_ko": "Cloudflare Tunnel vs Tailscale vs VPS 리버스 프록시: 비용·지연·보안 노출 영수증",
+      "angle": "Compare zero-port-forwarding home-lab exposure methods with free-tier caps, bandwidth rules, and failure modes.",
+      "keywords": [
+        "cloudflare tunnel",
+        "tailscale",
+        "reverse proxy",
+        "mac mini",
+        "self-hosted"
+      ],
+      "commercial_intent": 35,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
+      "go_slugs": [
+        "tailscale",
+        "cloudflare-pages",
+        "hetzner-cloud"
+      ],
+      "status": "pending",
+      "score": 72,
+      "score_breakdown": {
+        "commercial_intent": 35,
+        "pillar_balance": 20,
+        "trend_match": 7,
+        "growth_weight": 10
+      },
+      "matched_signals": [
+        "Deploying OpenMetadata as a Self-Hosted Amazon Lake Formation Alternative",
+        "Deploying Lustre as a Self-Hosted Azure Managed Lustre Alternative"
+      ]
+    },
     {
       "slug": "srt-subtitle-hangul-encoding-bilingual-shorts-workflow",
       "pillar": "offline-workflows",
@@ -40,6 +139,37 @@
         "pillar_balance": 10,
         "trend_match": 0,
         "growth_weight": 15
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "sqlite-vs-postgres-vs-turso-solo-saas-cost",
+      "pillar": "solo-infra",
+      "title_en": "SQLite (Litestream) vs Managed Postgres vs Turso for Solo Micro-SaaS: 12-Month Database Receipt",
+      "title_ko": "1인 마이크로 SaaS DB 영수증: SQLite(Litestream) vs 매니지드 Postgres vs Turso 12개월 비용",
+      "angle": "Compare storage, connection limits, backup egress, and monthly billing for side projects under 50k monthly active users.",
+      "keywords": [
+        "sqlite",
+        "postgres",
+        "turso",
+        "supabase",
+        "database pricing"
+      ],
+      "commercial_intent": 34,
+      "tool_slug": "",
+      "product_cta": "",
+      "go_slugs": [
+        "hetzner-cloud",
+        "railway",
+        "digitalocean"
+      ],
+      "status": "pending",
+      "score": 69,
+      "score_breakdown": {
+        "commercial_intent": 34,
+        "pillar_balance": 25,
+        "trend_match": 0,
+        "growth_weight": 10
       },
       "matched_signals": []
     },
@@ -141,136 +271,6 @@
       ]
     },
     {
-      "slug": "n8n-self-hosted-vs-make-vs-zapier-cost-receipt",
-      "pillar": "local-automation",
-      "title_en": "Self-Hosted n8n vs n8n Cloud vs Make.com: 50,000 Monthly Operations Cost Receipt",
-      "title_ko": "셀프호스팅 n8n vs n8n Cloud vs Make.com: 월 5만 회 실행 비용 영수증",
-      "angle": "Compare workflow execution billing across self-hosted Docker/Mac mini, Hetzner VPS, n8n Cloud, and Make.com with break-even volume.",
-      "keywords": [
-        "n8n",
-        "make.com",
-        "zapier",
-        "workflow automation",
-        "self-hosted"
-      ],
-      "commercial_intent": 39,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
-      "go_slugs": [
-        "n8n",
-        "hetzner-cloud",
-        "digitalocean"
-      ],
-      "status": "pending",
-      "score": 66,
-      "score_breakdown": {
-        "commercial_intent": 39,
-        "pillar_balance": 20,
-        "trend_match": 7,
-        "growth_weight": 0
-      },
-      "matched_signals": [
-        "Deploying OpenMetadata as a Self-Hosted Amazon Lake Formation Alternative",
-        "Deploying Lustre as a Self-Hosted Azure Managed Lustre Alternative"
-      ]
-    },
-    {
-      "slug": "railway-vs-hetzner-vs-fly-solo-backend-receipt",
-      "pillar": "solo-infra",
-      "title_en": "Railway vs Hetzner Cloud vs DigitalOcean for Solo FastAPI & Background Workers: 12-Month Receipt",
-      "title_ko": "1인 FastAPI·백그라운드 워커 배포 영수증: Railway vs Hetzner vs DigitalOcean 12개월 비용",
-      "angle": "Compare PaaS developer speed vs raw VPS predictable billing across 1 GB, 4 GB, and 8 GB memory footprints.",
-      "keywords": [
-        "railway",
-        "hetzner",
-        "digitalocean",
-        "fastapi",
-        "hosting cost"
-      ],
-      "commercial_intent": 38,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
-      "go_slugs": [
-        "railway",
-        "hetzner-cloud",
-        "digitalocean"
-      ],
-      "status": "pending",
-      "score": 63,
-      "score_breakdown": {
-        "commercial_intent": 38,
-        "pillar_balance": 25,
-        "trend_match": 0,
-        "growth_weight": 0
-      },
-      "matched_signals": []
-    },
-    {
-      "slug": "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy",
-      "pillar": "local-automation",
-      "title_en": "Cloudflare Tunnel vs Tailscale vs Nginx VPS Reverse Proxy: Cost, Latency & Exposure Receipt",
-      "title_ko": "Cloudflare Tunnel vs Tailscale vs VPS 리버스 프록시: 비용·지연·보안 노출 영수증",
-      "angle": "Compare zero-port-forwarding home-lab exposure methods with free-tier caps, bandwidth rules, and failure modes.",
-      "keywords": [
-        "cloudflare tunnel",
-        "tailscale",
-        "reverse proxy",
-        "mac mini",
-        "self-hosted"
-      ],
-      "commercial_intent": 35,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
-      "go_slugs": [
-        "tailscale",
-        "cloudflare-pages",
-        "hetzner-cloud"
-      ],
-      "status": "pending",
-      "score": 62,
-      "score_breakdown": {
-        "commercial_intent": 35,
-        "pillar_balance": 20,
-        "trend_match": 7,
-        "growth_weight": 0
-      },
-      "matched_signals": [
-        "Deploying OpenMetadata as a Self-Hosted Amazon Lake Formation Alternative",
-        "Deploying Lustre as a Self-Hosted Azure Managed Lustre Alternative"
-      ]
-    },
-    {
-      "slug": "sqlite-vs-postgres-vs-turso-solo-saas-cost",
-      "pillar": "solo-infra",
-      "title_en": "SQLite (Litestream) vs Managed Postgres vs Turso for Solo Micro-SaaS: 12-Month Database Receipt",
-      "title_ko": "1인 마이크로 SaaS DB 영수증: SQLite(Litestream) vs 매니지드 Postgres vs Turso 12개월 비용",
-      "angle": "Compare storage, connection limits, backup egress, and monthly billing for side projects under 50k monthly active users.",
-      "keywords": [
-        "sqlite",
-        "postgres",
-        "turso",
-        "supabase",
-        "database pricing"
-      ],
-      "commercial_intent": 34,
-      "tool_slug": "",
-      "product_cta": "",
-      "go_slugs": [
-        "hetzner-cloud",
-        "railway",
-        "digitalocean"
-      ],
-      "status": "pending",
-      "score": 59,
-      "score_breakdown": {
-        "commercial_intent": 34,
-        "pillar_balance": 25,
-        "trend_match": 0,
-        "growth_weight": 0
-      },
-      "matched_signals": []
-    },
-    {
       "slug": "offline-bilingual-subtitle-srt-workflow-guide",
       "pillar": "offline-workflows",
       "title_en": "Bilingual SRT Subtitle Merging & Timing Sync Without Cloud Uploads: Encoding, Offset & QA Receipt",
@@ -334,6 +334,38 @@
       ]
     },
     {
+      "slug": "mac-mini-m4-local-llm-mlx-ollama-vs-api-receipt",
+      "pillar": "local-automation",
+      "title_en": "Running Local LLMs (MLX / Ollama) on a 16 GB Mac mini M4 vs Economy Cloud APIs: Real Cost & Speed Receipt",
+      "title_ko": "16GB 맥미니 M4 로컬 LLM(MLX·Ollama) vs 저가 클라우드 API: 실속도·전력·비용 영수증",
+      "angle": "Honest math showing where 16 GB local models shine (privacy, zero-egress OCR/extraction) vs where $0.10/M Haiku/DeepSeek APIs still crush local hardware.",
+      "keywords": [
+        "ollama",
+        "mlx",
+        "local llm",
+        "mac mini m4",
+        "deepseek",
+        "haiku"
+      ],
+      "commercial_intent": 37,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
+      "go_slugs": [
+        "mac-mini-m4",
+        "claude-pricing",
+        "deepseek-pricing"
+      ],
+      "status": "published",
+      "score": 67,
+      "score_breakdown": {
+        "commercial_intent": 37,
+        "pillar_balance": 20,
+        "trend_match": 0,
+        "growth_weight": 10
+      },
+      "matched_signals": []
+    },
+    {
       "slug": "ai-session-handoff-protocol-context-rot",
       "pillar": "offline-workflows",
       "title_en": "Solving AI Context Rot Across Multi-Day Coding Projects: The 4-File Handoff Receipt",
@@ -360,38 +392,6 @@
         "pillar_balance": 10,
         "trend_match": 0,
         "growth_weight": 15
-      },
-      "matched_signals": []
-    },
-    {
-      "slug": "mac-mini-m4-local-llm-mlx-ollama-vs-api-receipt",
-      "pillar": "local-automation",
-      "title_en": "Running Local LLMs (MLX / Ollama) on a 16 GB Mac mini M4 vs Economy Cloud APIs: Real Cost & Speed Receipt",
-      "title_ko": "16GB 맥미니 M4 로컬 LLM(MLX·Ollama) vs 저가 클라우드 API: 실속도·전력·비용 영수증",
-      "angle": "Honest math showing where 16 GB local models shine (privacy, zero-egress OCR/extraction) vs where $0.10/M Haiku/DeepSeek APIs still crush local hardware.",
-      "keywords": [
-        "ollama",
-        "mlx",
-        "local llm",
-        "mac mini m4",
-        "deepseek",
-        "haiku"
-      ],
-      "commercial_intent": 37,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
-      "go_slugs": [
-        "mac-mini-m4",
-        "claude-pricing",
-        "deepseek-pricing"
-      ],
-      "status": "published",
-      "score": 57,
-      "score_breakdown": {
-        "commercial_intent": 37,
-        "pillar_balance": 20,
-        "trend_match": 0,
-        "growth_weight": 0
       },
       "matched_signals": []
     }

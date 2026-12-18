@@ -1,10 +1,10 @@
 # StackReceipt Marketing & Revenue Scoreboard
 
-Updated: `2026-12-18T01:48:22+00:00`
+Updated: `2026-12-18T02:17:33+00:00`
 
 ## Inventory & Live Monetization
 - **Published Bilingual Receipts**: 9 EN + 9 KO (**18 total articles**)
-- **Head-to-Head Buyer Comparison Pages**: 24 pages (12 EN + 12 KO)
+- **Head-to-Head Buyer Comparison Pages**: 36 pages (12 EN + 12 KO)
 - **Free Interactive Browser Tools**: 7 tools (0-upload PLG magnets + PNG Receipt Cards)
 - **Live Paid First-Party Products**: 2 active Gumroad checkouts
 - **Active Third-Party Affiliate Links**: 0 configured
@@ -20,6 +20,6 @@ Updated: `2026-12-18T01:48:22+00:00`
 - Collecting initial 14-day traffic window...
 
 ## Site & Pricing Health
-- **Live URL Checks**: 20 checked · **0 broken**
+- **Live URL Checks**: 19 checked · **0 broken**
 - **Pricing Baseline Age**: 0 days (`verified_date: 2026-12-18`)
-- **Self-Learning Pillar Weights**: `{"ai-coding-economics": 15, "local-automation": 0, "solo-infra": 0, "offline-workflows": 15}`
+- **Self-Learning Pillar Weights**: `{"ai-coding-economics": 15, "local-automation": 10, "solo-infra": 10, "offline-workflows": 15}`
