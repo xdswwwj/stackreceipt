@@ -1,0 +1,14 @@
+{
+  "updated_at": "2026-12-18T00:38:04+00:00",
+  "live_products": [
+    "next-session",
+    "long2short-studio",
+    "offline-ops-kit"
+  ],
+  "pillar_bonus": {
+    "ai-coding-economics": 15,
+    "local-automation": 0,
+    "solo-infra": 0,
+    "offline-workflows": 15
+  }
+}

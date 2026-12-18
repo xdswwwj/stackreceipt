@@ -17,7 +17,7 @@ LOG_DIR = ROOT / "reports/logs"
 def build_plist() -> dict:
     uv_bin = shutil.which("uv") or "/opt/homebrew/bin/uv"
     LOG_DIR.mkdir(parents=True, exist_ok=True)
-    # Run Tue (2), Thu (4), Sat (6) at 09:20 local time (3 paired EN+KO receipts/week = 6 posts/week)
+    # Daily 09:20 local time during growth sprint (auto-discovers, writes EN+KO, cross-reviews, deploys, pings IndexNow)
     return {
         "Label": LABEL,
         "ProgramArguments": [
@@ -27,9 +27,7 @@ def build_plist() -> dict:
         ],
         "WorkingDirectory": str(ROOT),
         "StartCalendarInterval": [
-            {"Weekday": 2, "Hour": 9, "Minute": 20},
-            {"Weekday": 4, "Hour": 9, "Minute": 20},
-            {"Weekday": 6, "Hour": 9, "Minute": 20},
+            {"Hour": 9, "Minute": 20},
         ],
         "StandardOutPath": str(LOG_DIR / "autoblog.out.log"),
         "StandardErrorPath": str(LOG_DIR / "autoblog.err.log"),

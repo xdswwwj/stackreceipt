@@ -19,6 +19,7 @@ from .templates import (
     render_page_shell,
     render_post_card,
     render_post_page,
+    render_product_cta_box,
     render_receipt_card,
     render_static_policy_page,
 )
@@ -225,6 +226,129 @@ def _policy_pages(cfg: SiteConfig, lang: str) -> list[tuple[str, str, str, str]]
     ]
 
 
+def _render_toolkits_section(cfg: SiteConfig, lang: str, full_page: bool = False) -> str:
+    is_ko = lang == "ko"
+    featured_keys = ("long2short-studio", "next-session")
+    cards = []
+    for key in featured_keys:
+        prod = cfg.monetization.get("products", {}).get(key)
+        if not prod:
+            continue
+        name = prod["name_ko" if is_ko else "name_en"]
+        desc = prod["desc_ko" if is_ko else "desc_en"]
+        price = prod["price_label_ko" if is_ko else "price_label_en"]
+        roi = prod.get("roi_badge_ko" if is_ko else "roi_badge_en", "")
+        go_slug = prod.get("go_slug", "")
+        href = cfg.href(f"/go/{go_slug}/") if (prod.get("live") and go_slug) else cfg.href(cfg.lang_path(lang, "/toolkits/"))
+        cta = "Gumroad에서 바로 구매 →" if is_ko else "Get Instant Download →"
+        cards.append(
+            f'<div class="toolkit-card">'
+            f'<div><div class="card-meta"><span class="badge badge-save">{"즉시 다운로드 · LIVE" if is_ko else "LIVE · ONE-TIME"}</span>'
+            f'<span class="roi-pill">{html.escape(roi)}</span></div>'
+            f'<h3 style="margin:10px 0 8px;font-size:1.22rem">{html.escape(name)}</h3>'
+            f'<p style="margin:0;color:var(--ink-2);font-size:0.94rem">{html.escape(desc)}</p></div>'
+            f'<div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:14px;border-top:1px dashed var(--border-strong)">'
+            f'<span class="toolkit-price">{html.escape(price.split("·")[0].strip())}</span>'
+            f'<a class="btn btn-primary" href="{html.escape(href)}" target="_blank" rel="sponsored nofollow noopener">{html.escape(cta)}</a>'
+            f'</div></div>'
+        )
+    if full_page:
+        return f'<div class="grid-2">{"".join(cards)}</div>'
+    return f"""
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>{'구독료 대신 1회 결제 오프라인 실무 도구' if is_ko else 'One-Time Offline Toolkits (Live on Gumroad)'}</h2>
+        <p>{'외부 서버 업로드 0% · 월 구독 0원 · 지금 바로 내려받아 쓰는 자체 제작 실무 키트입니다.' if is_ko else 'Zero cloud uploads, zero recurring monthly fees — first-party desktop kits built from our own workflow receipts.'}</p>
+      </div>
+      <a class="pill-btn" href="{html.escape(cfg.href(cfg.lang_path(lang, '/toolkits/')))}">{'도구 비교 보기 →' if is_ko else 'Compare toolkits →'}</a>
+    </div>
+    <div class="grid-2">{"".join(cards)}</div>
+  </div>
+</section>"""
+
+
+def _render_toolkits_page(cfg: SiteConfig, posts: list[Post], lang: str) -> str:
+    is_ko = lang == "ko"
+    brand_name = cfg.site["brand"]["name_ko" if is_ko else "name"]
+    title = "오프라인 실무 도구 (1회 결제 · 구독 없음)" if is_ko else "One-Time Offline Toolkits (Zero Subscriptions)"
+    desc = (
+        "Long2Short Studio 한영 자막 쇼츠 편집기(49,900원)와 다음 세션 AI 대화 인수인계 키트(12,000원). 월 구독 없이 로컬에서 바로 씁니다."
+        if is_ko
+        else "Long2Short Studio bilingual EN/KO shorts editor (₩49,900) and Next Session AI conversation handoff kit (₩12,000). One-time purchase, 100% offline."
+    )
+    cards_html = _render_toolkits_section(cfg, lang, full_page=True)
+    disclosure = cfg.monetization["disclosure_ko" if is_ko else "disclosure_en"]
+
+    ld_products = []
+    for key in ("long2short-studio", "next-session"):
+        prod = cfg.monetization.get("products", {}).get(key)
+        if not prod or not prod.get("live"):
+            continue
+        ld_products.append(
+            {
+                "@context": "https://schema.org",
+                "@type": "Product",
+                "name": prod["name_ko" if is_ko else "name_en"],
+                "description": prod["desc_ko" if is_ko else "desc_en"],
+                "offers": {
+                    "@type": "Offer",
+                    "price": str(prod.get("price_krw", 0)),
+                    "priceCurrency": "KRW",
+                    "availability": "https://schema.org/InStock",
+                    "url": prod["live_url"],
+                },
+            }
+        )
+
+    body = f"""
+<header class="article-header">
+  <div class="wrap">
+    <p class="eyebrow">FIRST-PARTY OFFLINE SOFTWARE · VERIFIED {html.escape(cfg.pricing["verified_date"])}</p>
+    <h1>{html.escape(title)}</h1>
+    <p class="article-lead">{html.escape(desc)}</p>
+  </div>
+</header>
+<div class="wrap" style="padding:28px 22px 60px">
+  <div class="disclosure-bar" style="margin-top:0">{html.escape(disclosure)}</div>
+  {cards_html}
+  <section style="margin-top:40px">
+    <h2 style="font-size:1.35rem;margin-bottom:14px">{'구매 전 무료 브라우저 도구로 먼저 검증해 보세요' if is_ko else 'Try Our Free Companion Browser Tools First'}</h2>
+    <div class="grid-3">
+      <a class="card" href="{html.escape(cfg.href(cfg.lang_path(lang, '/tools/srt-bilingual-checker/')))}">
+        <div><div class="card-meta"><span class="badge badge-save">FREE TOOL</span></div>
+        <h3>{'오프라인 한영 SRT 자막 검수기' if is_ko else 'Offline Bilingual SRT Checker'}</h3>
+        <p>{'결제 전 내 .srt 자막의 타임코드 겹침·400ms 깜빡임·줄 길이를 0바이트 업로드로 바로 점검하세요.' if is_ko else 'Audit overlaps, <400ms flash cues, and line lengths locally before exporting Shorts.'}</p></div>
+        <div class="card-foot"><span>0-Upload</span><strong>{'열기 →' if is_ko else 'Open →'}</strong></div>
+      </a>
+      <a class="card" href="{html.escape(cfg.href(cfg.lang_path(lang, '/tools/shorts-saas-tco/')))}">
+        <div><div class="card-meta"><span class="badge badge-save">FREE TOOL</span></div>
+        <h3>{'쇼츠 편집기 구독 vs 1회결제 계산기' if is_ko else 'Shorts SaaS vs One-Time TCO'}</h3>
+        <p>{'OpusClip·CapCut·Vrew 12개월 구독 누적액과 49,900원 1회 결제의 본전 시점을 비교합니다.' if is_ko else 'Compare 12-month OpusClip/CapCut/Vrew bills against ₩49,900 one-time ownership.'}</p></div>
+        <div class="card-foot"><span>Live Math</span><strong>{'열기 →' if is_ko else 'Open →'}</strong></div>
+      </a>
+      <a class="card" href="{html.escape(cfg.href(cfg.lang_path(lang, '/tools/prompt-token-estimator/')))}">
+        <div><div class="card-meta"><span class="badge badge-save">FREE TOOL</span></div>
+        <h3>{'프롬프트 토큰·문맥 낭비 계산기' if is_ko else 'Prompt Token & Context Estimator'}</h3>
+        <p>{'긴 AI 세션을 다시 설명할 때 새는 토큰 비용을 12개 모델로 즉시 계산합니다.' if is_ko else 'Measure how many tokens and dollars unstructured chat repasting burns across 12 LLMs.'}</p></div>
+        <div class="card-foot"><span>12 Models</span><strong>{'열기 →' if is_ko else 'Open →'}</strong></div>
+      </a>
+    </div>
+  </section>
+</div>"""
+    return render_page_shell(
+        cfg,
+        lang=lang,
+        title=f"{title} · {brand_name}",
+        description=desc,
+        logical_subpath="/toolkits/",
+        body_html=body,
+        og_image_rel=f"/og/home-{lang}.png",
+        json_ld_blocks=ld_products,
+    )
+
+
 def _render_home(cfg: SiteConfig, posts: list[Post], tools: list[dict[str, Any]], lang: str) -> str:
     t = UI[lang]
     brand = cfg.site["brand"]
@@ -286,6 +410,8 @@ def _render_home(cfg: SiteConfig, posts: list[Post], tools: list[dict[str, Any]]
   </div>
 </section>
 
+{_render_toolkits_section(cfg, lang, full_page=False)}
+
 <section class="section">
   <div class="wrap">
     <div class="section-head">
@@ -340,6 +466,7 @@ def _render_tool_page(cfg: SiteConfig, tool: dict[str, Any], posts: list[Post], 
     guide_md = tool["guide_md_ko" if lang == "ko" else "guide_md_en"]
     guide_html, _ = render_markdown(guide_md, base_path=cfg.base_path)
     calc = render_calculator_widget(tool["slug"], cfg, lang)
+    product_box = render_product_cta_box(str(tool.get("product_cta") or ""), cfg, lang)
     related = [p for p in posts if p.tool_slug == tool["slug"] or p.pillar == tool.get("pillar")][:2]
     rel_html = "".join(render_post_card(p, cfg, lang) for p in related)
 
@@ -353,6 +480,7 @@ def _render_tool_page(cfg: SiteConfig, tool: dict[str, Any], posts: list[Post], 
 </header>
 <div class="wrap" style="padding:26px 22px 52px">
   {calc}
+  {product_box}
   <article class="prose" style="max-width:780px;margin-top:28px">{guide_html}</article>
   {f'<div style="margin-top:40px"><h2 style="font-size:1.35rem;margin-bottom:16px">{"관련 영수증 가이드" if lang == "ko" else "Companion Cost Receipts"}</h2><div class="grid-2">{rel_html}</div></div>' if rel_html else ''}
 </div>"""
@@ -549,15 +677,28 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, Any]
         latest_date = posts[0].updated if posts else verified_date
         sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, "/")), latest_date))
 
-        # All posts index
+        # All posts index (with instant search + pillar filter)
         all_cards = "".join(render_post_card(p, cfg, lang) for p in posts)
+        filter_pills = (
+            f'<button type="button" class="preset-btn on" data-filter-pillar="all">{"전체" if lang == "ko" else "All"} ({len(posts)})</button>'
+            + "".join(
+                f'<button type="button" class="preset-btn" data-filter-pillar="{html.escape(pl["slug"])}">{html.escape(pl["name_ko" if lang == "ko" else "name_en"])}</button>'
+                for pl in cfg.site["pillars"]
+            )
+        )
         posts_body = f"""
 <header class="article-header"><div class="wrap">
   <p class="eyebrow">ARCHIVE · {len(posts)} {'편' if lang == 'ko' else 'RECEIPTS'}</p>
   <h1>{'모든 스택 영수증' if lang == 'ko' else 'All Stack Receipts'}</h1>
   <p class="article-lead">{html.escape(UI[lang]['latest_sub'])}</p>
 </div></header>
-<section class="section" style="border-bottom:none"><div class="wrap"><div class="grid-2">{all_cards}</div></div></section>"""
+<section class="section" style="border-bottom:none"><div class="wrap" data-filter-root>
+  <div class="search-bar">
+    <input type="search" class="search-input" data-filter-input placeholder="{'키워드·도구·모델명으로 즉시 검색 (예: Claude, Mac mini, OpusClip, SRT)...' if lang == 'ko' else 'Filter receipts by tool, model, or keyword (e.g. Claude, Mac mini, OpusClip, SRT)...'}">
+    <div class="filter-pills">{filter_pills}</div>
+  </div>
+  <div class="grid-2">{all_cards}</div>
+</div></section>"""
         _write(
             tmp,
             f"{prefix}posts/index.html",
@@ -572,6 +713,10 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, Any]
             ),
         )
         sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, "/posts/")), latest_date))
+
+        # Dedicated Toolkits storefront page
+        _write(tmp, f"{prefix}toolkits/index.html", _render_toolkits_page(cfg, posts, lang))
+        sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, "/toolkits/")), verified_date))
 
         # Individual posts + per-post OG PNGs
         for p in posts:
@@ -683,6 +828,12 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, Any]
     for slug in cfg.monetization.get("links", {}):
         target_url, entry = cfg.resolve_outbound(slug)
         _write(tmp, f"go/{slug}/index.html", _render_go_redirect(cfg, slug, target_url, entry))
+
+    # Open machine-readable datasets (pricing + reproducible local benchmarks) for GEO & dev backlinks
+    _write(tmp, "pricing.json", json.dumps(cfg.pricing, ensure_ascii=False, indent=2) + "\n")
+    bench_src = root / "data/benchmarks.json"
+    if bench_src.is_file():
+        _write(tmp, "benchmarks.json", bench_src.read_text(encoding="utf-8"))
 
     # Feeds, GEO llms.txt, Sitemap, Robots, Ads.txt, IndexNow, Cloudflare Pages headers, 404
     _write(tmp, "feed.json", _build_json_feed(cfg, posts_by_lang["en"], posts_by_lang["ko"]))

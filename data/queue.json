@@ -1,102 +1,47 @@
 {
-  "updated_at": "2026-12-17T19:29:26+00:00",
+  "updated_at": "2026-12-18T00:38:10+00:00",
   "pillar_counts": {
     "ai-coding-economics": 2,
     "local-automation": 2,
     "solo-infra": 1,
-    "offline-workflows": 1
+    "offline-workflows": 3
   },
-  "pending_count": 9,
-  "published_count": 1,
+  "pending_count": 8,
+  "published_count": 2,
   "items": [
     {
-      "slug": "railway-vs-hetzner-vs-fly-solo-backend-receipt",
-      "pillar": "solo-infra",
-      "title_en": "Railway vs Hetzner Cloud vs DigitalOcean for Solo FastAPI & Background Workers: 12-Month Receipt",
-      "title_ko": "1인 FastAPI·백그라운드 워커 배포 영수증: Railway vs Hetzner vs DigitalOcean 12개월 비용",
-      "angle": "Compare PaaS developer speed vs raw VPS predictable billing across 1 GB, 4 GB, and 8 GB memory footprints.",
+      "slug": "prompt-caching-architecture-agent-savings",
+      "pillar": "ai-coding-economics",
+      "title_en": "Prompt Caching Architecture Receipt: Cutting Autonomous Agent Token Spend by 60–85%",
+      "title_ko": "프롬프트 캐싱 아키텍처 영수증: 자율 에이전트 토큰 비용을 60~85% 줄이는 구조",
+      "angle": "Exact prefix-ordering rules, TTL windows across Anthropic/OpenAI/Google/DeepSeek, and break-even math for multi-turn agent loops.",
       "keywords": [
-        "railway",
-        "hetzner",
-        "digitalocean",
-        "fastapi",
-        "hosting cost"
+        "prompt caching",
+        "anthropic",
+        "deepseek",
+        "token cost",
+        "agent"
       ],
-      "commercial_intent": 38,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
-      "go_slugs": [
-        "railway",
-        "hetzner-cloud",
-        "digitalocean"
-      ],
-      "status": "pending",
-      "score": 58,
-      "score_breakdown": {
-        "commercial_intent": 38,
-        "pillar_balance": 20,
-        "trend_match": 0
-      },
-      "matched_signals": []
-    },
-    {
-      "slug": "sqlite-vs-postgres-vs-turso-solo-saas-cost",
-      "pillar": "solo-infra",
-      "title_en": "SQLite (Litestream) vs Managed Postgres vs Turso for Solo Micro-SaaS: 12-Month Database Receipt",
-      "title_ko": "1인 마이크로 SaaS DB 영수증: SQLite(Litestream) vs 매니지드 Postgres vs Turso 12개월 비용",
-      "angle": "Compare storage, connection limits, backup egress, and monthly billing for side projects under 50k monthly active users.",
-      "keywords": [
-        "sqlite",
-        "postgres",
-        "turso",
-        "supabase",
-        "database pricing"
-      ],
-      "commercial_intent": 34,
-      "tool_slug": "",
-      "product_cta": "",
-      "go_slugs": [
-        "hetzner-cloud",
-        "railway",
-        "digitalocean"
-      ],
-      "status": "pending",
-      "score": 54,
-      "score_breakdown": {
-        "commercial_intent": 34,
-        "pillar_balance": 20,
-        "trend_match": 0
-      },
-      "matched_signals": []
-    },
-    {
-      "slug": "ai-session-handoff-protocol-context-rot",
-      "pillar": "offline-workflows",
-      "title_en": "Solving AI Context Rot Across Multi-Day Coding Projects: The 4-File Handoff Receipt",
-      "title_ko": "며칠짜리 AI 코딩에서 문맥이 무너질 때: 토큰과 시간을 아끼는 4-파일 인수인계 프로토콜",
-      "angle": "Measure token waste from re-explaining repos in fresh sessions vs structured handoff ledgers with verified invariants.",
-      "keywords": [
-        "context rot",
-        "handoff",
-        "claude code",
-        "codex",
-        "workflow"
-      ],
-      "commercial_intent": 33,
-      "tool_slug": "coding-stack-receipt",
+      "commercial_intent": 36,
+      "tool_slug": "llm-cost-calculator",
       "product_cta": "next-session",
       "go_slugs": [
         "claude-pricing",
-        "openai-pricing"
+        "gemini-pricing",
+        "openai-pricing",
+        "deepseek-pricing"
       ],
       "status": "pending",
-      "score": 53,
+      "score": 78,
       "score_breakdown": {
-        "commercial_intent": 33,
+        "commercial_intent": 36,
         "pillar_balance": 20,
-        "trend_match": 0
+        "trend_match": 7,
+        "growth_weight": 15
       },
-      "matched_signals": []
+      "matched_signals": [
+        "Deploying LobeHub — AI Agent Harness"
+      ]
     },
     {
       "slug": "mcp-server-agent-guardrails-runaway-cost-receipt",
@@ -119,43 +64,16 @@
         "openai-pricing"
       ],
       "status": "pending",
-      "score": 52,
+      "score": 77,
       "score_breakdown": {
         "commercial_intent": 35,
-        "pillar_balance": 10,
-        "trend_match": 7
+        "pillar_balance": 20,
+        "trend_match": 7,
+        "growth_weight": 15
       },
       "matched_signals": [
         "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)"
       ]
-    },
-    {
-      "slug": "offline-bilingual-subtitle-srt-workflow-guide",
-      "pillar": "offline-workflows",
-      "title_en": "Bilingual SRT Subtitle Merging & Timing Sync Without Cloud Uploads: Encoding, Offset & QA Receipt",
-      "title_ko": "클라우드 업로드 없는 한영 이중 자막(SRT) 병합·싱크 검수: 인코딩·오프셋·짧은 구간 QA 영수증",
-      "angle": "Compare recurring video SaaS subscriptions against offline SRT tooling, covering millisecond shifts, UTF-8 BOM, and <400ms cue detection.",
-      "keywords": [
-        "srt",
-        "subtitles",
-        "bilingual",
-        "offline",
-        "video workflow"
-      ],
-      "commercial_intent": 32,
-      "tool_slug": "",
-      "product_cta": "offline-ops-kit",
-      "go_slugs": [
-        "cloudflare-pages"
-      ],
-      "status": "pending",
-      "score": 52,
-      "score_breakdown": {
-        "commercial_intent": 32,
-        "pillar_balance": 20,
-        "trend_match": 0
-      },
-      "matched_signals": []
     },
     {
       "slug": "multi-model-code-review-pipeline-cost-receipt",
@@ -179,11 +97,12 @@
         "gemini-pricing"
       ],
       "status": "pending",
-      "score": 51,
+      "score": 76,
       "score_breakdown": {
         "commercial_intent": 34,
-        "pillar_balance": 10,
-        "trend_match": 7
+        "pillar_balance": 20,
+        "trend_match": 7,
+        "growth_weight": 15
       },
       "matched_signals": [
         "Our Product Hunt Demo Took Blender, Claude, Four Laptops and a Farm of Strangers"
@@ -211,42 +130,46 @@
         "digitalocean"
       ],
       "status": "pending",
-      "score": 49,
+      "score": 66,
       "score_breakdown": {
         "commercial_intent": 39,
-        "pillar_balance": 10,
-        "trend_match": 0
+        "pillar_balance": 20,
+        "trend_match": 7,
+        "growth_weight": 0
       },
-      "matched_signals": []
+      "matched_signals": [
+        "Deploying Lustre as a Self-Hosted Azure Managed Lustre Alternative",
+        "Deploying OpenMetadata as a Self-Hosted Amazon Lake Formation Alternative"
+      ]
     },
     {
-      "slug": "prompt-caching-architecture-agent-savings",
-      "pillar": "ai-coding-economics",
-      "title_en": "Prompt Caching Architecture Receipt: Cutting Autonomous Agent Token Spend by 60–85%",
-      "title_ko": "프롬프트 캐싱 아키텍처 영수증: 자율 에이전트 토큰 비용을 60~85% 줄이는 구조",
-      "angle": "Exact prefix-ordering rules, TTL windows across Anthropic/OpenAI/Google/DeepSeek, and break-even math for multi-turn agent loops.",
+      "slug": "railway-vs-hetzner-vs-fly-solo-backend-receipt",
+      "pillar": "solo-infra",
+      "title_en": "Railway vs Hetzner Cloud vs DigitalOcean for Solo FastAPI & Background Workers: 12-Month Receipt",
+      "title_ko": "1인 FastAPI·백그라운드 워커 배포 영수증: Railway vs Hetzner vs DigitalOcean 12개월 비용",
+      "angle": "Compare PaaS developer speed vs raw VPS predictable billing across 1 GB, 4 GB, and 8 GB memory footprints.",
       "keywords": [
-        "prompt caching",
-        "anthropic",
-        "deepseek",
-        "token cost",
-        "agent"
+        "railway",
+        "hetzner",
+        "digitalocean",
+        "fastapi",
+        "hosting cost"
       ],
-      "commercial_intent": 36,
-      "tool_slug": "llm-cost-calculator",
-      "product_cta": "next-session",
+      "commercial_intent": 38,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
       "go_slugs": [
-        "claude-pricing",
-        "gemini-pricing",
-        "openai-pricing",
-        "deepseek-pricing"
+        "railway",
+        "hetzner-cloud",
+        "digitalocean"
       ],
       "status": "pending",
-      "score": 46,
+      "score": 63,
       "score_breakdown": {
-        "commercial_intent": 36,
-        "pillar_balance": 10,
-        "trend_match": 0
+        "commercial_intent": 38,
+        "pillar_balance": 25,
+        "trend_match": 0,
+        "growth_weight": 0
       },
       "matched_signals": []
     },
@@ -272,11 +195,105 @@
         "hetzner-cloud"
       ],
       "status": "pending",
-      "score": 45,
+      "score": 62,
       "score_breakdown": {
         "commercial_intent": 35,
+        "pillar_balance": 20,
+        "trend_match": 7,
+        "growth_weight": 0
+      },
+      "matched_signals": [
+        "Deploying Lustre as a Self-Hosted Azure Managed Lustre Alternative",
+        "Deploying OpenMetadata as a Self-Hosted Amazon Lake Formation Alternative"
+      ]
+    },
+    {
+      "slug": "sqlite-vs-postgres-vs-turso-solo-saas-cost",
+      "pillar": "solo-infra",
+      "title_en": "SQLite (Litestream) vs Managed Postgres vs Turso for Solo Micro-SaaS: 12-Month Database Receipt",
+      "title_ko": "1인 마이크로 SaaS DB 영수증: SQLite(Litestream) vs 매니지드 Postgres vs Turso 12개월 비용",
+      "angle": "Compare storage, connection limits, backup egress, and monthly billing for side projects under 50k monthly active users.",
+      "keywords": [
+        "sqlite",
+        "postgres",
+        "turso",
+        "supabase",
+        "database pricing"
+      ],
+      "commercial_intent": 34,
+      "tool_slug": "",
+      "product_cta": "",
+      "go_slugs": [
+        "hetzner-cloud",
+        "railway",
+        "digitalocean"
+      ],
+      "status": "pending",
+      "score": 59,
+      "score_breakdown": {
+        "commercial_intent": 34,
+        "pillar_balance": 25,
+        "trend_match": 0,
+        "growth_weight": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "offline-bilingual-subtitle-srt-workflow-guide",
+      "pillar": "offline-workflows",
+      "title_en": "Bilingual SRT Subtitle Merging & Timing Sync Without Cloud Uploads: Encoding, Offset & QA Receipt",
+      "title_ko": "클라우드 업로드 없는 한영 이중 자막(SRT) 병합·싱크 검수: 인코딩·오프셋·짧은 구간 QA 영수증",
+      "angle": "Compare recurring video SaaS subscriptions against offline SRT tooling, covering millisecond shifts, UTF-8 BOM, and <400ms cue detection.",
+      "keywords": [
+        "srt",
+        "subtitles",
+        "bilingual",
+        "offline",
+        "video workflow"
+      ],
+      "commercial_intent": 32,
+      "tool_slug": "",
+      "product_cta": "offline-ops-kit",
+      "go_slugs": [
+        "cloudflare-pages"
+      ],
+      "status": "pending",
+      "score": 57,
+      "score_breakdown": {
+        "commercial_intent": 32,
         "pillar_balance": 10,
-        "trend_match": 0
+        "trend_match": 0,
+        "growth_weight": 15
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "ai-session-handoff-protocol-context-rot",
+      "pillar": "offline-workflows",
+      "title_en": "Solving AI Context Rot Across Multi-Day Coding Projects: The 4-File Handoff Receipt",
+      "title_ko": "며칠짜리 AI 코딩에서 문맥이 무너질 때: 토큰과 시간을 아끼는 4-파일 인수인계 프로토콜",
+      "angle": "Measure token waste from re-explaining repos in fresh sessions vs structured handoff ledgers with verified invariants.",
+      "keywords": [
+        "context rot",
+        "handoff",
+        "claude code",
+        "codex",
+        "workflow"
+      ],
+      "commercial_intent": 33,
+      "tool_slug": "coding-stack-receipt",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "claude-pricing",
+        "openai-pricing"
+      ],
+      "status": "published",
+      "score": 58,
+      "score_breakdown": {
+        "commercial_intent": 33,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 15
       },
       "matched_signals": []
     },
@@ -303,15 +320,14 @@
         "deepseek-pricing"
       ],
       "status": "published",
-      "score": 54,
+      "score": 57,
       "score_breakdown": {
         "commercial_intent": 37,
-        "pillar_balance": 10,
-        "trend_match": 7
+        "pillar_balance": 20,
+        "trend_match": 0,
+        "growth_weight": 0
       },
-      "matched_signals": [
-        "What Happens When Five Requests Hit a Four-Slot Local LLM Server?"
-      ]
+      "matched_signals": []
     }
   ]
 }

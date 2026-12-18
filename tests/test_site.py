@@ -23,15 +23,21 @@ class StackReceiptTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             out = Path(td) / "dist"
             stats = build_site(ROOT, out_dir=out)
-            self.assertGreaterEqual(stats["en_posts"], 5)
+            self.assertGreaterEqual(stats["en_posts"], 8)
             self.assertEqual(stats["en_posts"], stats["ko_posts"])
-            self.assertEqual(stats["tools"], 3)
+            self.assertEqual(stats["tools"], 6)
             errors, audit_stats = audit_site(ROOT, dist_dir=out)
             self.assertEqual(errors, [], f"Audit errors: {errors}")
-            self.assertGreaterEqual(audit_stats["sitemap_urls"], 38)
-            # GEO artifacts must exist and contain content
+            self.assertGreaterEqual(audit_stats["sitemap_urls"], 50)
+            # GEO & open dataset artifacts must exist
             self.assertIn("StackReceipt", (out / "llms.txt").read_text(encoding="utf-8"))
             self.assertIn("Itemized Receipt", (out / "llms-full.txt").read_text(encoding="utf-8"))
+            self.assertTrue((out / "pricing.json").is_file())
+            self.assertTrue((out / "benchmarks.json").is_file())
+            self.assertTrue((out / "toolkits/index.html").is_file())
+            self.assertTrue((out / "ko/toolkits/index.html").is_file())
+            self.assertTrue((out / "go/buy-long2short/index.html").is_file())
+            self.assertTrue((out / "go/buy-next-session/index.html").is_file())
             self.assertTrue((out / "og/home-en.png").is_file())
             self.assertTrue((out / "og/home-ko.png").is_file())
 

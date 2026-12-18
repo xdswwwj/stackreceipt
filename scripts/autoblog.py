@@ -31,7 +31,10 @@ from engine.config import SiteConfig
 from engine.content import load_all_posts, parse_frontmatter
 from scripts.audit import audit_site
 from scripts.discover import collect_public_signals, score_queue
+from scripts.growth_monitor import run_growth_monitor
 from scripts.indexnow import submit_urls
+from scripts.marketing_kit import generate_campaigns
+from scripts.sync_products import sync_products
 from scripts.syndicate import crosspost_devto, generate_social_digest
 
 PASS_SCORE = 8
@@ -338,7 +341,7 @@ def replenish_queue_if_low(root: Path, queue: dict[str, Any], signals: list[dict
     cfg = SiteConfig.load(root)
     existing = {x["slug"] for x in queue.get("items", [])}
     valid_pillars = set(cfg.pillars_by_slug())
-    valid_tools = {"", "llm-cost-calculator", "selfhost-vs-vps", "coding-stack-receipt"}
+    valid_tools = {"", "llm-cost-calculator", "selfhost-vs-vps", "coding-stack-receipt", "prompt-token-estimator", "srt-bilingual-checker", "shorts-saas-tco"}
     valid_products = {"", *cfg.monetization.get("products", {}).keys()}
     go_slugs = list(cfg.monetization.get("links", {}).keys())
 
@@ -475,6 +478,11 @@ def run_cycle(args: argparse.Namespace) -> int:
             if not dirty.stdout.strip():
                 subprocess.run(["git", "-C", str(root), "pull", "--rebase", "origin", "main"], env=env, capture_output=True, text=True)
 
+        # 0. Sync live first-party Gumroad products & update self-learning growth weights
+        if not args.offline:
+            sync_products(root)
+            run_growth_monitor(root, check_live=False)
+
         # 1. Refresh public signals and scored topic queue
         signals = [] if args.offline else collect_public_signals()
         (root / "data").mkdir(parents=True, exist_ok=True)
@@ -575,6 +583,8 @@ def run_cycle(args: argparse.Namespace) -> int:
         (root / "data/queue.json").write_text(json.dumps(updated_queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
         digest_path = generate_social_digest(slug, root)
+        generate_campaigns(root)
+        run_growth_monitor(root, check_live=False)
         _update_reports(root, slug, "published", f"Published EN+KO ({build_stats['sitemap_urls']} total sitemap URLs)", writer_en, last_critic_name, last_score)
 
         git_info = _git_sync_and_push(root, slug, do_push=not args.skip_push)

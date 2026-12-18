@@ -1,0 +1,64 @@
+{
+  "measured_at": "2026-12-18T00:31:28+00:00",
+  "environment": {
+    "os": "Darwin",
+    "arch": "arm64",
+    "python": "3.12.14"
+  },
+  "csv_key_diff": [
+    {
+      "rows": 1000,
+      "detected_changes": 80,
+      "elapsed_ms": 0.24,
+      "rows_per_sec": 4215692
+    },
+    {
+      "rows": 10000,
+      "detected_changes": 800,
+      "elapsed_ms": 2.92,
+      "rows_per_sec": 3430041
+    },
+    {
+      "rows": 25000,
+      "detected_changes": 2000,
+      "elapsed_ms": 9.61,
+      "rows_per_sec": 2600453
+    }
+  ],
+  "srt_parse_and_shift": [
+    {
+      "cues": 500,
+      "parsed": 500,
+      "short_cues": 0,
+      "overlaps": 0,
+      "elapsed_ms": 0.7
+    },
+    {
+      "cues": 2000,
+      "parsed": 2000,
+      "short_cues": 0,
+      "overlaps": 0,
+      "elapsed_ms": 2.7
+    }
+  ],
+  "prompt_handoff_savings": [
+    {
+      "turns": 20,
+      "raw_reexplain_usd": 0.1876,
+      "structured_handoff_usd": 0.024,
+      "savings_pct": 87.2
+    },
+    {
+      "turns": 50,
+      "raw_reexplain_usd": 0.469,
+      "structured_handoff_usd": 0.06,
+      "savings_pct": 87.2
+    },
+    {
+      "turns": 150,
+      "raw_reexplain_usd": 1.407,
+      "structured_handoff_usd": 0.18,
+      "savings_pct": 87.2
+    }
+  ]
+}

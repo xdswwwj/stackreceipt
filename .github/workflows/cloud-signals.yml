@@ -18,15 +18,18 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v5
 
+      - name: Run growth telemetry & live URL health check
+        run: uv run python scripts/growth_monitor.py
+
       - name: Collect public signals and re-score backlog
         run: uv run python scripts/discover.py
 
-      - name: Commit updated signals & queue if changed
+      - name: Commit updated signals, telemetry & queue if changed
         run: |
           git config user.name "stackreceipt-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/signals.json data/queue.json
+          git add data/signals.json data/queue.json data/growth-weights.json reports/growth-telemetry.json reports/marketing-dashboard.md
           if ! git diff --cached --quiet; then
-            git commit -m "chore(signals): refresh public trend queue"
+            git commit -m "chore(growth): refresh public signals, telemetry and queue weights"
             git push
           fi

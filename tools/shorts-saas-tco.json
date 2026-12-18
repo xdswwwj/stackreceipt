@@ -1,0 +1,14 @@
+{
+  "slug": "shorts-saas-tco",
+  "order": 6,
+  "pillar": "offline-workflows",
+  "product_cta": "long2short-studio",
+  "title_en": "Shorts Editor 12-Month Cost Calculator: OpusClip vs CapCut vs Vrew vs One-Time Local",
+  "title_ko": "쇼츠 편집기 12개월 비용 계산기: OpusClip · CapCut · Vrew vs 1회 결제",
+  "summary_en": "Compare 12-month and 24-month recurring bills for OpusClip Pro, CapCut Pro, and Vrew against a one-time offline bilingual shorts editor (₩49,900 once).",
+  "summary_ko": "OpusClip Pro·CapCut Pro·Vrew 월 구독 누적 비용을 1회 결제 오프라인 한영 쇼츠 편집기(49,900원)와 12·24개월 기준으로 비교하고 정확한 본전 회수 시점을 계산합니다.",
+  "badge_en": "SaaS vs 1-Time TCO",
+  "badge_ko": "구독 vs 1회결제 비교",
+  "guide_md_en": "## Verified December 2026 Shorts Editor Pricing Baseline\n\n- **OpusClip Pro**: **$29/mo** monthly billing ($348/yr) or **$174/yr** annual ($14.50/mo equiv, 300 credits/mo where 1 credit = 1 source minute).\n- **CapCut Pro**: **$19.99/mo** monthly ($239.88/yr) or **$179.99/yr** annual ($15/mo equiv).\n- **Vrew**: Credit-tiered plans starting ~$10/mo up to $36+/mo for heavy 10K-credit tiers (~$24/mo mid-tier baseline).\n- **Long2Short Studio (First-Party Local)**: **₩49,900 (~$35.64) one-time** for Windows + Mac ZIP — zero monthly recurring fees and zero cloud credit caps.\n\n### Honest Trade-Off\n\nCloud tools like OpusClip excel when you want automated cloud AI clip-scoring across dozens of raw podcasts and don't mind recurring fees or cloud uploads. If you already know which moments to cut and want bilingual EN/KO captions exported locally with zero recurring subscription, a one-time local editor pays for itself inside 2 months.",
+  "guide_md_ko": "## 2026년 12월 기준 주요 쇼츠 편집기 공식 요금 요약\n\n- **OpusClip Pro**: 월 결제 **$29/월** (연 $348) · 연간 선결제 **$174/년** (월 $14.50 환산, 원본 1분=1크레딧).\n- **CapCut Pro**: 월 결제 **$19.99/월** (연 $239.88) · 연간 선결제 **$179.99/년** (월 $15 환산).\n- **Vrew**: 월 크레딧 구간별 약 **$10~$36+/월** (중간 실무 티어 기준 약 $24/월).\n- **Long2Short Studio (자체 로컬 도구)**: **49,900원(약 $35.64) 1회 결제** (Windows + Mac 통합 ZIP, 월 크레딧 제한·구독 0원).\n\n### 솔직한 선택 기준\n\n클라우드 AI가 긴 영상에서 자동으로 하이라이트를 골라 주는 기능이 꼭 필요하다면 OpusClip·CapCut 구독이 편합니다. 반대로 원하는 구간을 직접 고르고 한영 이중 자막 쇼츠를 워터마크·월 구독·서버 업로드 없이 로컬에서 뽑고 싶다면 1회 결제 도구가 2개월 안에 본전을 넘깁니다."
+}

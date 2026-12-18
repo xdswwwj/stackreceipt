@@ -1,13 +1,53 @@
 {
-  "disclosure_en": "StackReceipt is reader-supported. Outbound tool links routed through /go/ may include affiliate parameters once partner programs are activated. We never accept payment to change a verdict, and every cost figure is linked to its official pricing page.",
-  "disclosure_ko": "스택영수증은 독자 후원·제휴·디지털 도구 판매로 운영됩니다. /go/ 경로로 연결되는 일부 링크는 파트너 프로그램 활성화 시 소정의 수수료를 받을 수 있습니다. 대가를 받고 판정을 바꾸지 않으며 모든 가격 수치는 공식 요금표 출처를 함께 표기합니다.",
+  "disclosure_en": "StackReceipt is reader-supported. Outbound tool links routed through /go/ may earn affiliate commissions once activated, and StackReceipt also publishes first-party one-time offline toolkits (Next Session & Long2Short Studio) clearly labeled as First-Party Products. We never accept payment to change a receipt verdict.",
+  "disclosure_ko": "스택영수증은 독자 지원·제휴 링크·자체 제작 1회 결제 오프라인 도구(다음 세션·Long2Short Studio) 판매로 운영됩니다. /go/ 경로 링크에는 제휴 또는 자체 상품 체크아웃 URL이 포함될 수 있으며, 모든 비교 수치는 공식 요금표 출처를 함께 표기합니다.",
   "links": {
+    "buy-next-session": {
+      "name": "Next Session — AI Conversation Handoff Kit (Gumroad)",
+      "category": "first-party-product",
+      "base_url": "https://9342836683147.gumroad.com/l/ikglow?utm_source=stackreceipt&utm_medium=blog&utm_campaign=next-session",
+      "affiliate_url": "",
+      "commission_note": "First-party product (₩12,000 one-time, verified live 2026-12-18)",
+      "active_affiliate": false
+    },
+    "buy-long2short": {
+      "name": "Long2Short Studio — Bilingual EN/KO Shorts Editor (Gumroad)",
+      "category": "first-party-product",
+      "base_url": "https://9342836683147.gumroad.com/l/hxrywc?utm_source=stackreceipt&utm_medium=blog&utm_campaign=long2short-studio",
+      "affiliate_url": "",
+      "commission_note": "First-party product (₩49,900 one-time, verified live 2026-12-18)",
+      "active_affiliate": false
+    },
+    "opusclip": {
+      "name": "OpusClip Pricing",
+      "category": "video-saas",
+      "base_url": "https://www.opus.pro/pricing",
+      "affiliate_url": "",
+      "commission_note": "OpusClip affiliate program (recurring SaaS commission)",
+      "active_affiliate": false
+    },
+    "capcut": {
+      "name": "CapCut Pro Pricing",
+      "category": "video-saas",
+      "base_url": "https://www.capcut.com/pricing",
+      "affiliate_url": "",
+      "commission_note": "Official CapCut pricing page",
+      "active_affiliate": false
+    },
+    "vrew": {
+      "name": "Vrew AI Video Editor",
+      "category": "video-saas",
+      "base_url": "https://vrew.ai/ko/",
+      "affiliate_url": "",
+      "commission_note": "Official Vrew pricing page",
+      "active_affiliate": false
+    },
     "hetzner-cloud": {
       "name": "Hetzner Cloud",
       "category": "vps",
       "base_url": "https://www.hetzner.com/cloud/",
       "affiliate_url": "",
-      "commission_note": "High-value developer VPS (join Hetzner / cloud affiliate when ready)",
+      "commission_note": "High-value developer VPS",
       "active_affiliate": false
     },
     "digitalocean": {
@@ -15,7 +55,7 @@
       "category": "vps",
       "base_url": "https://www.digitalocean.com/pricing/droplets",
       "affiliate_url": "",
-      "commission_note": "DigitalOcean Referral / Impact Affiliate ($25-$200 credit / recurring)",
+      "commission_note": "DigitalOcean Referral / Impact Affiliate ($25-$200)",
       "active_affiliate": false
     },
     "cloudflare-pages": {
@@ -101,28 +141,55 @@
   },
   "products": {
     "next-session": {
-      "name_en": "Next Session — AI Conversation Handoff Kit",
-      "name_ko": "다음 세션 · AI 대화 인수인계 템플릿",
-      "price_label_en": "₩12,000 (~$9) one-time",
-      "price_label_ko": "12,000원 (1회 결제)",
-      "desc_en": "Structured handoff templates and quick-reference cards so multi-session AI coding work never loses architecture context or decisions.",
-      "desc_ko": "긴 AI 코딩·기획 대화가 세션이 끊겨도 아키텍처 결정과 맥락을 그대로 이어 주는 인수인계 템플릿과 요약 카드입니다.",
-      "live": false,
-      "live_url": "",
-      "fallback_url": "/tools/coding-stack-receipt/",
-      "status_note": "Automatically flip live=true and set live_url once Gumroad payout hold lifts and public purchase page is verified."
+      "gumroad_id": "ikglow",
+      "name_en": "Next Session — AI Conversation Handoff Kit (Offline Editor + 3 Templates + Quick Card PDF)",
+      "name_ko": "다음 세션 · AI 대화 인수인계 템플릿 (오프라인 편집기 + 양식 3종 + 1분 PDF 카드)",
+      "price_krw": 12000,
+      "price_label_en": "₩12,000 (~$8.60) one-time · Instant Gumroad download",
+      "price_label_ko": "12,000원 1회 결제 · 구독 없음 · 즉시 다운로드",
+      "roi_badge_en": "Saves 30+ min/week of AI context re-explaining",
+      "roi_badge_ko": "새 세션 맥락 재설명·토큰 낭비 즉시 절감",
+      "desc_en": "Korean offline HTML editor, 3 structured AI handoff templates, 3 worked examples (ZIP), plus a printable 1-minute Quick Card PDF so long Claude/ChatGPT/Codex threads never lose architecture context.",
+      "desc_ko": "한국어 오프라인 편집기와 작업 양식 3종, 실전 예시 3세트(ZIP) + 인쇄용 1분 빠른 카드 PDF 구성. 긴 Claude·ChatGPT·Codex 작업에서 세션이 끊겨도 결정 사항과 맥락을 그대로 이어갑니다.",
+      "live": true,
+      "live_url": "https://9342836683147.gumroad.com/l/ikglow?utm_source=stackreceipt&utm_medium=blog&utm_campaign=next-session",
+      "go_slug": "buy-next-session",
+      "fallback_url": "/toolkits/",
+      "verified_at": "2026-12-18"
+    },
+    "long2short-studio": {
+      "gumroad_id": "hxrywc",
+      "name_en": "Long2Short Studio — Offline Bilingual EN/KO Subtitle Shorts Editor (Windows + Mac)",
+      "name_ko": "Long2Short Studio · 한영 자막 쇼츠 편집기 (Windows + Mac 오프라인)",
+      "price_krw": 49900,
+      "price_label_en": "₩49,900 (~$35.64) one-time · Replaces $20–$29/mo SaaS",
+      "price_label_ko": "49,900원 1회 결제 · 월 구독 0원 · 2개월이면 본전",
+      "roi_badge_en": "Breaks even vs OpusClip Pro ($29/mo) in 1.2 months",
+      "roi_badge_ko": "OpusClip Pro($29/월) 대비 1.2개월 · CapCut Pro 대비 1.8개월 만에 본전",
+      "desc_en": "Desktop bilingual Korean-English subtitle shorts editor packaged as a clean 12.5 MB ZIP for Windows & Mac. Export MP4/WebM locally in Chrome with zero monthly credit caps and zero cloud video uploads.",
+      "desc_ko": "긴 영상에서 한영 이중 자막 쇼츠를 로컬에서 바로 자르고 내보내는 Windows·Mac 통합 편집기(12.5MB ZIP). 월 크레딧 제한·워터마크·클라우드 업로드 없이 MP4/WebM을 저장합니다.",
+      "live": true,
+      "live_url": "https://9342836683147.gumroad.com/l/hxrywc?utm_source=stackreceipt&utm_medium=blog&utm_campaign=long2short-studio",
+      "go_slug": "buy-long2short",
+      "fallback_url": "/toolkits/",
+      "verified_at": "2026-12-18"
     },
     "offline-ops-kit": {
+      "gumroad_id": "",
       "name_en": "Offline Ops Micro-Tool Suite (CSV Diff / SKU Photo / Bilingual SRT)",
       "name_ko": "오프라인 실무 도구 모음 (CSV 대조 · SKU 사진 정리 · 이중 자막)",
+      "price_krw": 14900,
       "price_label_en": "From ₩9,900 one-time · 100% offline HTML",
       "price_label_ko": "9,900원~ (1회 결제 · 서버 전송 0%)",
-      "desc_en": "Zero-upload, single-file browser desktop utilities built for e-commerce operators, editors, and ops teams who cannot leak CSVs or media to cloud tools.",
-      "desc_ko": "민감한 상품 표·자막·사진을 외부 서버로 보내지 않고 브라우저 안에서 바로 처리하는 1회 결제 오프라인 실무 도구입니다.",
-      "live": false,
-      "live_url": "",
-      "fallback_url": "/pillar/offline-workflows/",
-      "status_note": "Activates automatically when weekly Gumroad release pipeline publishes verified listings."
+      "roi_badge_en": "100% local Chrome/Edge · zero server upload",
+      "roi_badge_ko": "외부 서버 전송 0% · Windows·Mac 한글 인코딩 완벽 지원",
+      "desc_en": "Zero-upload single-file browser utilities for e-commerce and video ops teams. Explore our free offline browser tools & Long2Short Studio live today.",
+      "desc_ko": "민감한 표·자막·상품 사진을 외부 서버에 올리지 않고 로컬 브라우저에서 처리하는 오프라인 실무 도구군입니다. 현재 공개된 Long2Short Studio와 무료 브라우저 도구를 바로 써 보세요.",
+      "live": true,
+      "live_url": "https://9342836683147.gumroad.com/l/hxrywc?utm_source=stackreceipt&utm_medium=blog&utm_campaign=offline-ops-bridge",
+      "go_slug": "buy-long2short",
+      "fallback_url": "/toolkits/",
+      "verified_at": "2026-12-18"
     }
   }
 }

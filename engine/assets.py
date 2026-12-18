@@ -303,10 +303,42 @@ code, pre, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-
 }
 .calc-field label span { font-family: var(--font-mono); color: var(--ink); }
 .calc-field input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
-.calc-field select, .calc-field input[type="number"] {
+.calc-field select, .calc-field input[type="number"], .calc-field textarea {
   width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border-strong);
-  background: var(--bg); color: var(--ink); font-family: var(--font-mono); font-size: 0.9rem;
+  background: var(--bg); color: var(--ink); font-family: var(--font-mono); font-size: 0.88rem;
 }
+.calc-field textarea { min-height: 150px; resize: vertical; line-height: 1.5; }
+.search-bar {
+  display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; align-items: center;
+}
+.search-input {
+  flex: 1; min-width: 220px; padding: 11px 14px; border-radius: 9px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+  font-family: var(--font-sans); font-size: 0.94rem;
+}
+.filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.toolkit-card {
+  background: linear-gradient(145deg, var(--surface) 0%, var(--receipt-bg) 100%);
+  border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 24px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  box-shadow: var(--shadow); position: relative;
+}
+.toolkit-card::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+  border-radius: var(--radius) var(--radius) 0 0; background: var(--accent);
+}
+.toolkit-price {
+  font-family: var(--font-mono); font-size: 1.35rem; font-weight: 800; color: var(--ink);
+}
+.roi-pill {
+  display: inline-block; padding: 4px 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent);
+  font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700;
+}
+.issue-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; font-size: 0.82rem; font-family: var(--font-mono); }
+.issue-list li { padding: 6px 9px; border-radius: 6px; background: var(--surface-alt); color: var(--ink-2); }
+.issue-list li.warn { background: var(--amber-soft); color: var(--amber); }
+.issue-list li.bad { background: var(--red-soft); color: var(--red); }
 .calc-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .preset-btn {
   padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border-strong);
@@ -614,6 +646,239 @@ APP_JS = r"""
     [...checks, apiBuf, currSel].forEach((el) => el.addEventListener("input", render));
     render();
     bindCopy(box, () => lastSummary);
+  });
+
+  // Calculator 4: Prompt Token & Context-Rot Estimator
+  document.querySelectorAll('[data-calc="prompt-tokens"]').forEach((box) => {
+    const isKo = box.dataset.lang === "ko";
+    const ta = box.querySelector('[name="prompt_text"]');
+    const turnsEl = box.querySelector('[name="turns"]');
+    const currSel = box.querySelector('[name="currency"]');
+    const outLines = box.querySelector("[data-out-lines]");
+    const outTokens = box.querySelector("[data-out-tokens]");
+    const outSonnet = box.querySelector("[data-out-sonnet]");
+    const outVerdict = box.querySelector("[data-out-verdict]");
+    let lastSummary = "";
+
+    const estimateTokens = (text) => {
+      const hangul = (text.match(/[가-힣ㄱ-ㅎㅏ-ㅣ]/g) || []).length;
+      const other = Math.max(0, text.length - hangul);
+      return Math.max(1, Math.round(hangul / 1.7 + other / 3.8));
+    };
+
+    const render = () => {
+      const text = ta.value || "";
+      const turns = Number(turnsEl.value);
+      const cur = currSel.value;
+      box.querySelector('[data-val="turns"]').textContent = turns + (isKo ? " 턴" : " turns");
+
+      const chars = text.length;
+      const tok = text.trim() ? estimateTokens(text) : 0;
+      const topIds = ["claude-haiku-5-5", "deepseek-v4-1-flash-offpeak", "gemini-3-8-flash", "gpt-5-base", "claude-sonnet-5-5", "claude-opus-5-5"];
+      const rows = [
+        [isKo ? "글자 수 / 추정 토큰" : "Chars / Est. tokens", `${chars.toLocaleString()} / ~${tok.toLocaleString()} tok`],
+      ];
+      let sonnetTurns = 0;
+      topIds.forEach((id) => {
+        const m = PRICING.llm_apis.find((x) => x.id === id);
+        if (!m) return;
+        const cost = (tok * turns / 1e6) * m.input_per_m;
+        if (id === "claude-sonnet-5-5") sonnetTurns = cost;
+        rows.push([`${m.name} (${turns}x)`, fmt(cost, cur)]);
+      });
+      outLines.innerHTML = rows.map(([k, v]) => `<li><span class="item-name">${k}</span><span class="dots"></span><span class="item-val">${v}</span></li>`).join("");
+      outTokens.textContent = `~${tok.toLocaleString()} tokens`;
+      outSonnet.textContent = fmt(sonnetTurns, cur);
+
+      if (tok > 4000) {
+        outVerdict.textContent = isKo
+          ? "4,000+ 토큰 — 매 세션 복붙 대신 600토큰 인수인계서로 압축 시 입력비 85%+ 절감"
+          : "4,000+ tokens — replace raw repasting with a 600-token structured handoff to cut input spend 85%+";
+      } else {
+        outVerdict.textContent = isKo
+          ? "적정 프롬프트 크기 — 고정 지침은 앞쪽에 배치해 캐시 적중률 확보"
+          : "Lean prompt size — pin static instructions at the top to maximize prefix cache hits";
+      }
+      lastSummary = `StackReceipt Token Estimate: ~${tok} tokens (${chars} chars), ${turns} uncached turns on Sonnet 5.5 = ${fmt(sonnetTurns, cur)}.`;
+    };
+
+    box.querySelectorAll("[data-sample-prompt]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ta.value = btn.dataset.samplePrompt;
+        render();
+      });
+    });
+    [ta, turnsEl, currSel].forEach((el) => el.addEventListener("input", render));
+    render();
+    bindCopy(box, () => lastSummary);
+  });
+
+  // Calculator 5: Offline Bilingual SRT Timing & Shorts Readability Checker
+  document.querySelectorAll('[data-calc="srt-checker"]').forEach((box) => {
+    const isKo = box.dataset.lang === "ko";
+    const ta = box.querySelector('[name="srt_text"]');
+    const fileIn = box.querySelector('[name="srt_file"]');
+    const shiftEl = box.querySelector('[name="shift_ms"]');
+    const maxLenEl = box.querySelector('[name="max_chars"]');
+    const outLines = box.querySelector("[data-out-lines]");
+    const outCues = box.querySelector("[data-out-cues]");
+    const outHealth = box.querySelector("[data-out-health]");
+    const outIssues = box.querySelector("[data-out-issues]");
+    let lastSummary = "";
+
+    const tsRe = /(\d{2}):(\d{2}):(\d{2})[,.](\d{3})\s*-->\s*(\d{2}):(\d{2}):(\d{2})[,.](\d{3})/;
+    const toMs = (h, m, s, ms) => (((+h * 3600) + (+m * 60) + (+s)) * 1000) + (+ms);
+
+    const render = () => {
+      const shift = Number(shiftEl.value);
+      const maxChars = Number(maxLenEl.value);
+      box.querySelector('[data-val="shift_ms"]').textContent = (shift >= 0 ? "+" : "") + shift + " ms";
+      box.querySelector('[data-val="max_chars"]').textContent = maxChars + (isKo ? " 자" : " chars");
+
+      const blocks = (ta.value || "").replace(/\r\n/g, "\n").trim().split(/\n{2,}/).filter(Boolean);
+      let cues = 0, shortCues = 0, overlaps = 0, longLines = 0, clipped = 0;
+      let prevEnd = -1;
+      const issueRows = [];
+
+      blocks.forEach((blk, idx) => {
+        const lines = blk.split("\n");
+        const tsLineIdx = lines.findIndex((l) => tsRe.test(l));
+        if (tsLineIdx < 0) return;
+        const m = lines[tsLineIdx].match(tsRe);
+        if (!m) return;
+        cues += 1;
+        let s = toMs(m[1], m[2], m[3], m[4]) + shift;
+        let e = toMs(m[5], m[6], m[7], m[8]) + shift;
+        if (s < 0) { clipped += 1; s = 0; }
+        if (e < 0) e = 0;
+        const dur = e - s;
+        if (dur < 400) {
+          shortCues += 1;
+          if (issueRows.length < 6) issueRows.push({ cls: "warn", msg: `#${idx + 1}: ${dur}ms (<400ms flash cue)` });
+        }
+        if (s < prevEnd) {
+          overlaps += 1;
+          if (issueRows.length < 6) issueRows.push({ cls: "bad", msg: `#${idx + 1}: timestamp overlap (${prevEnd - s}ms collision)` });
+        }
+        prevEnd = e;
+        const textLines = lines.slice(tsLineIdx + 1);
+        textLines.forEach((tl) => {
+          const clean = tl.replace(/<[^>]+>/g, "").trim();
+          if (clean.length > maxChars) {
+            longLines += 1;
+            if (issueRows.length < 6) issueRows.push({ cls: "warn", msg: `#${idx + 1}: line length ${clean.length} > ${maxChars}` });
+          }
+        });
+      });
+
+      const totalIssues = shortCues + overlaps + longLines + clipped;
+      outLines.innerHTML = [
+        [isKo ? "인식된 자막 큐" : "Parsed cues", `${cues}`],
+        [isKo ? "400ms 미만 깜빡임" : "<400ms flash cues", `${shortCues}`],
+        [isKo ? "타임코드 겹침" : "Timestamp overlaps", `${overlaps}`],
+        [isKo ? `${maxChars}자 초과 줄` : `Lines > ${maxChars} chars`, `${longLines}`],
+        [isKo ? "0초 미만 절삭" : "Clipped < 0ms", `${clipped}`],
+      ].map(([k, v]) => `<li><span class="item-name">${k}</span><span class="dots"></span><span class="item-val">${v}</span></li>`).join("");
+
+      outCues.textContent = `${cues} ${isKo ? "큐" : "cues"}`;
+      outHealth.textContent = totalIssues === 0
+        ? (isKo ? "통과 (오류 0건)" : "CLEAN (0 issues)")
+        : (isKo ? `수정 필요 ${totalIssues}건 발견` : `${totalIssues} issue(s) flagged`);
+      outIssues.innerHTML = issueRows.length
+        ? issueRows.map((x) => `<li class="${x.cls}">${x.msg}</li>`).join("")
+        : `<li>${isKo ? "검출된 자막 결함이 없습니다 (0바이트 로컬 처리)." : "No defects detected (0 bytes uploaded)."}</li>`;
+      lastSummary = `StackReceipt SRT QA: ${cues} cues, ${overlaps} overlaps, ${shortCues} <400ms cues, ${longLines} long lines.`;
+    };
+
+    if (fileIn) {
+      fileIn.addEventListener("change", () => {
+        const f = fileIn.files && fileIn.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = () => { ta.value = String(reader.result || ""); render(); };
+        reader.readAsText(f);
+      });
+    }
+    box.querySelectorAll("[data-sample-srt]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ta.value = "1\n00:00:00,200 --> 00:00:01,900\n긴 영상에서 한영 자막 쇼츠를 로컬로 뽑는 법\nHow to export bilingual shorts locally\n\n2\n00:00:01,700 --> 00:00:02,000\n짧고 겹치는 테스트 자막 (200ms 겹침 + 300ms)\nShort overlapping cue test\n\n3\n00:00:02,400 --> 00:00:05,200\n모바일 9:16 세로 화면에서 너무 긴 한 줄 자막은 3줄로 접혀서 UI와 겹치게 됩니다\nThis deliberately over-length English subtitle line exceeds 42 characters for mobile Shorts";
+        render();
+      });
+    });
+    [ta, shiftEl, maxLenEl].forEach((el) => el.addEventListener("input", render));
+    render();
+    bindCopy(box, () => lastSummary);
+  });
+
+  // Calculator 6: Shorts SaaS vs One-Time Local TCO
+  document.querySelectorAll('[data-calc="shorts-tco"]').forEach((box) => {
+    const isKo = box.dataset.lang === "ko";
+    const planSel = box.querySelector('[name="saas_plan"]');
+    const monthsEl = box.querySelector('[name="months"]');
+    const currSel = box.querySelector('[name="currency"]');
+    const outLines = box.querySelector("[data-out-lines]");
+    const outSaas = box.querySelector("[data-out-saas]");
+    const outLocal = box.querySelector("[data-out-local]");
+    const outVerdict = box.querySelector("[data-out-verdict]");
+    let lastSummary = "";
+
+    const render = () => {
+      const editors = PRICING.shorts_editors || [];
+      const saas = editors.find((x) => x.id === planSel.value) || editors[0];
+      const local = editors.find((x) => x.id === "long2short-studio") || { one_time_usd: 35.64, one_time_krw: 49900 };
+      const m = Number(monthsEl.value);
+      const cur = currSel.value;
+      box.querySelector('[data-val="months"]').textContent = m + (isKo ? "개월" : " mo");
+
+      const saasTotal = saas.monthly_usd * m;
+      const localUsd = local.one_time_usd;
+      const savings = saasTotal - localUsd;
+      const breakEven = saas.monthly_usd > 0 ? localUsd / saas.monthly_usd : 0;
+
+      outLines.innerHTML = [
+        [isKo ? "비교 클라우드 SaaS" : "Cloud SaaS plan", saas.name],
+        [isKo ? "SaaS 월 환산 단가" : "SaaS monthly rate", fmt(saas.monthly_usd, cur) + (isKo ? "/월" : "/mo")],
+        [isKo ? "Long2Short Studio (1회)" : "Long2Short Studio (1x)", cur === "KRW" ? "₩49,900" : fmt(localUsd, cur)],
+        [isKo ? "본전 회수 시점" : "Break-even point", `${breakEven.toFixed(1)} ${isKo ? "개월" : "months"}`],
+        [isKo ? `${m}개월 순절감액` : `${m}-mo net savings`, savings >= 0 ? fmt(savings, cur) : "-" + fmt(-savings, cur)],
+      ].map(([k, v]) => `<li><span class="item-name">${k}</span><span class="dots"></span><span class="item-val">${v}</span></li>`).join("");
+
+      outSaas.textContent = fmt(saasTotal, cur);
+      outLocal.textContent = cur === "KRW" ? "₩49,900" : fmt(localUsd, cur);
+      outVerdict.textContent = savings > 0
+        ? (isKo ? `1회 결제 승 — ${m}개월 기준 ${fmt(savings, cur)} 절감` : `One-time wins — saves ${fmt(savings, cur)} over ${m} mo`)
+        : (isKo ? "초단기 1개월 테스트는 월 구독 검토" : "1-month test favors monthly billing");
+      lastSummary = `StackReceipt Shorts TCO (${m}mo): ${saas.name} ${fmt(saasTotal, cur)} vs Long2Short Studio ₩49,900 (Break-even: ${breakEven.toFixed(1)} mo).`;
+    };
+
+    [planSel, monthsEl, currSel].forEach((el) => el.addEventListener("input", render));
+    render();
+    bindCopy(box, () => lastSummary);
+  });
+
+  // Instant Archive Search & Pillar Filter
+  document.querySelectorAll("[data-filter-root]").forEach((rootEl) => {
+    const input = rootEl.querySelector("[data-filter-input]");
+    const pills = Array.from(rootEl.querySelectorAll("[data-filter-pillar]"));
+    const cards = Array.from(rootEl.querySelectorAll("[data-card-item]"));
+    let activePillar = "all";
+
+    const apply = () => {
+      const q = (input ? input.value : "").trim().toLowerCase();
+      cards.forEach((card) => {
+        const matchPillar = activePillar === "all" || card.dataset.pillar === activePillar;
+        const matchQ = !q || (card.dataset.search || "").toLowerCase().includes(q);
+        card.style.display = (matchPillar && matchQ) ? "" : "none";
+      });
+    };
+    if (input) input.addEventListener("input", apply);
+    pills.forEach((p) => {
+      p.addEventListener("click", () => {
+        activePillar = p.dataset.filterPillar;
+        pills.forEach((x) => x.classList.toggle("on", x === p));
+        apply();
+      });
+    });
   });
 })();
 """

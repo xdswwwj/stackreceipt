@@ -1,0 +1,14 @@
+{
+  "slug": "srt-bilingual-checker",
+  "order": 5,
+  "pillar": "offline-workflows",
+  "product_cta": "long2short-studio",
+  "title_en": "Offline Bilingual SRT Timing & Shorts Readability Checker",
+  "title_ko": "무료 오프라인 한영 자막(SRT) 싱크·가독성 검수기",
+  "summary_en": "Inspect .srt subtitle files 100% locally in your browser: detect overlapping timestamps, sub-400ms flash cues, over-length Shorts lines (>42 chars), and preview millisecond offset shifts.",
+  "summary_ko": "서버 전송 없이 브라우저에서 .srt 자막 파일을 바로 검수합니다. 타임코드 겹침, 0.4초 미만 깜빡임 자막, 쇼츠 화면 초과 줄 길이(>42자), 밀리초 오프셋 이동을 즉시 확인합니다.",
+  "badge_en": "0-Upload · SRT QA",
+  "badge_ko": "서버전송 0% · SRT 검수",
+  "guide_md_en": "## What Breaks Vertical Shorts & Bilingual Subtitles Most Often\n\nWhen repurposing long videos into vertical 9:16 YouTube Shorts, Reels, or TikToks, three subtitle defects hurt retention immediately:\n\n1. **Sub-400 ms flash cues**: Automated transcription often splits words into 150–350 ms blips that viewers cannot read.\n2. **Overlapping timecodes**: Merging Korean and English tracks without collision checks causes double-stacked flicker.\n3. **Lines exceeding 38–42 characters**: On mobile screens, long lines wrap awkwardly into 3–4 rows and collide with platform UI overlays.\n\n### Need Full Local Video Cutting + Bilingual Export?\n\nThis free checker audits `.srt` tracks right in your browser. When you need full offline clip cutting, bilingual caption styling, and local MP4/WebM export without monthly SaaS credits, check out **Long2Short Studio** below.",
+  "guide_md_ko": "## 세로 쇼츠 한영 자막에서 가장 자주 터지는 3가지 문제\n\n긴 영상을 9:16 유튜브 쇼츠·릴스·틱톡으로 자를 때 시청 지속률을 깎아먹는 대표 오류는 세 가지입니다.\n\n1. **0.4초(400ms) 미만 깜빡임 자막**: 자동 받아쓰기가 짧은 어절을 0.2초짜리 블록으로 쪼개 눈이 따라가지 못합니다.\n2. **타임코드 겹침**: 앞 자막이 끝나기 전에 다음 자막이 시작되면 한영 2줄 자막이 화면에서 겹쳐 흔들립니다.\n3. **모바일 1줄 42자 초과**: 세로 화면에서 3~4줄로 접히면서 하단 UI 버튼과 겹칩니다.\n\n### 영상 컷 편집과 한영 자막 MP4 내보내기까지 로컬로 끝내려면?\n\n이 무료 도구로 `.srt` 오류를 먼저 점검한 뒤, 월 구독 없이 Windows·Mac에서 직접 쇼츠 영상을 내보내고 싶다면 아래 **Long2Short Studio**를 확인해 보세요."
+}

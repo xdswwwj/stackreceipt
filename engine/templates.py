@@ -14,6 +14,7 @@ UI = {
     "en": {
         "nav_guides": "Receipts",
         "nav_tools": "Calculators",
+        "nav_toolkits": "Toolkits",
         "nav_method": "Methodology",
         "nav_sponsor": "Sponsor",
         "nav_about": "About",
@@ -64,6 +65,7 @@ UI = {
     "ko": {
         "nav_guides": "영수증 글",
         "nav_tools": "비용 계산기",
+        "nav_toolkits": "실무 도구",
         "nav_method": "검증 기준",
         "nav_sponsor": "협찬·제휴",
         "nav_about": "소개",
@@ -309,7 +311,162 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
     </div>
   </div>
 </section>"""
+
+    if tool_slug == "prompt-token-estimator":
+        sample_txt = html.escape(
+            "You are a senior engineer. Review the architecture constraints, database schema, migration history, and failed experiments from the past 5 sessions before editing code.\n"
+            "이전 5개 세션의 아키텍처 제약과 실패 기록을 모두 확인하고 코드를 수정하세요."
+        )
+        return f"""
+<section class="calc-panel" data-calc="prompt-tokens" data-lang="{lang}">
+  <p class="eyebrow">{'실시간 프롬프트 토큰 · 12개 모델 비용 추정기' if is_ko else 'LIVE PROMPT TOKEN & 12-MODEL COST ESTIMATOR'}</p>
+  <div class="calc-presets">
+    <button type="button" class="preset-btn" data-sample-prompt="{sample_txt}">{'예시 프롬프트 불러오기' if is_ko else 'Load Sample Bilingual Prompt'}</button>
+  </div>
+  <div class="calc-grid">
+    <div class="calc-controls">
+      <div class="calc-field">
+        <label>{'프롬프트 / 대화 로그 붙여넣기 (100% 브라우저 로컬 계산)' if is_ko else 'Paste prompt or chat history (100% local in browser)'}</label>
+        <textarea name="prompt_text" placeholder="{'여기에 프롬프트나 대화 내용을 붙여 넣으세요...' if is_ko else 'Paste system prompt, code context, or chat log here...'}">{sample_txt}</textarea>
+      </div>
+      <div class="calc-field">
+        <label>{'세션당 누적 재전송 턴 수' if is_ko else 'Turns re-sending this prefix'} <span data-val="turns">50 {'턴' if is_ko else 'turns'}</span></label>
+        <input type="range" name="turns" min="1" max="200" step="1" value="50">
+      </div>
+      <div class="calc-field">
+        <label>{'표시 통화' if is_ko else 'Currency'}</label>
+        <select name="currency">
+          <option value="USD">USD ($)</option>
+          <option value="KRW" {'selected' if is_ko else ''}>KRW (₩)</option>
+        </select>
+      </div>
+    </div>
+    <div class="receipt-card tone-save">
+      <div class="receipt-head"><span class="receipt-id">TOKEN RECEIPT // 12 MODELS</span><span class="receipt-date">{_e(cfg.pricing["verified_date"])}</span></div>
+      <ul class="receipt-lines" data-out-lines></ul>
+      <div class="receipt-totals">
+        <div class="receipt-total-row big"><span>{'추정 토큰 수' if is_ko else 'Estimated Tokens'}</span><span data-out-tokens>0</span></div>
+        <div class="receipt-total-row"><span>{'Sonnet 5.5 미캐시 합계' if is_ko else 'Sonnet 5.5 Uncached'}</span><span data-out-sonnet>$0.00</span></div>
+      </div>
+      <div class="receipt-stamp"><span>{_e(t["verdict_lbl"])}</span><span data-out-verdict>-</span></div>
+      <div style="margin-top:12px;text-align:right">
+        <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+    if tool_slug == "srt-bilingual-checker":
+        default_srt = "1\n00:00:00,200 --> 00:00:02,100\n서버 전송 없이 한영 자막 오류를 바로 검수하세요\nInspect bilingual SRT cues 100% offline\n\n2\n00:00:02,200 --> 00:00:04,500\n타임코드 겹침과 0.4초 미만 깜빡임 자막을 자동으로 찾습니다\nDetects overlaps, <400ms flashes, and long lines"
+        return f"""
+<section class="calc-panel" data-calc="srt-checker" data-lang="{lang}">
+  <p class="eyebrow">{'오프라인 한영 SRT 자막 검수기 (서버 전송 0%)' if is_ko else 'OFFLINE BILINGUAL SRT TIMING & READABILITY QA (0-UPLOAD)'}</p>
+  <div class="calc-presets">
+    <button type="button" class="preset-btn on" data-sample-srt>{'오류 포함 샘플 SRT 불러오기' if is_ko else 'Load Sample SRT With Defects'}</button>
+  </div>
+  <div class="calc-grid">
+    <div class="calc-controls">
+      <div class="calc-field">
+        <label>{'.srt 파일 열기 (선택 · 로컬 브라우저에서만 읽음)' if is_ko else 'Open local .srt file (optional · stays on device)'}</label>
+        <input type="file" name="srt_file" accept=".srt,.txt">
+      </div>
+      <div class="calc-field">
+        <label>{'SRT 내용 직접 붙여넣기' if is_ko else 'Or paste SRT cues directly'}</label>
+        <textarea name="srt_text">{html.escape(default_srt)}</textarea>
+      </div>
+      <div class="calc-field">
+        <label>{'싱크 오프셋 미리보기 (ms)' if is_ko else 'Offset preview shift (ms)'} <span data-val="shift_ms">0 ms</span></label>
+        <input type="range" name="shift_ms" min="-2000" max="2000" step="50" value="0">
+      </div>
+      <div class="calc-field">
+        <label>{'쇼츠 1줄 권장 최대 글자수' if is_ko else 'Max chars per mobile line'} <span data-val="max_chars">42 {'자' if is_ko else 'chars'}</span></label>
+        <input type="range" name="max_chars" min="20" max="60" step="2" value="42">
+      </div>
+    </div>
+    <div class="receipt-card tone-save">
+      <div class="receipt-head"><span class="receipt-id">SRT QA RECEIPT // LOCAL</span><span class="receipt-date">0 BYTES SENT</span></div>
+      <ul class="receipt-lines" data-out-lines></ul>
+      <div class="receipt-totals">
+        <div class="receipt-total-row big"><span>{'검사 큐 수' if is_ko else 'Total Cues'}</span><span data-out-cues>0</span></div>
+        <div class="receipt-total-row"><span>{'진단 결과' if is_ko else 'QA Status'}</span><span data-out-health>-</span></div>
+      </div>
+      <ul class="issue-list" data-out-issues></ul>
+      <div style="margin-top:12px;text-align:right">
+        <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+    if tool_slug == "shorts-saas-tco":
+        saas_opts = "".join(
+            f'<option value="{_e(e["id"])}">{_e(e["name"])} (${e["monthly_usd"]:.2f}/mo)</option>'
+            for e in cfg.pricing.get("shorts_editors", [])
+            if e.get("billing") != "one_time"
+        )
+        return f"""
+<section class="calc-panel" data-calc="shorts-tco" data-lang="{lang}">
+  <p class="eyebrow">{'쇼츠 자막 편집기 구독 vs 1회 결제 비용 계산기' if is_ko else 'SHORTS EDITOR SAAS VS ONE-TIME LOCAL TCO CALCULATOR'}</p>
+  <div class="calc-grid">
+    <div class="calc-controls">
+      <div class="calc-field">
+        <label>{'비교할 클라우드 쇼츠 구독 플랜 (2026-12 공식가)' if is_ko else 'Cloud Shorts SaaS Plan (Verified Dec 2026)'}</label>
+        <select name="saas_plan">{saas_opts}</select>
+      </div>
+      <div class="calc-field">
+        <label>{'사용 기간' if is_ko else 'Operating Horizon'} <span data-val="months">12 {'개월' if is_ko else 'mo'}</span></label>
+        <input type="range" name="months" min="1" max="36" step="1" value="12">
+      </div>
+      <div class="calc-field">
+        <label>{'표시 통화' if is_ko else 'Currency'}</label>
+        <select name="currency">
+          <option value="USD">USD ($)</option>
+          <option value="KRW" {'selected' if is_ko else ''}>KRW (₩)</option>
+        </select>
+      </div>
+    </div>
+    <div class="receipt-card tone-save">
+      <div class="receipt-head"><span class="receipt-id">SHORTS TCO RECEIPT</span><span class="receipt-date">{_e(cfg.pricing["verified_date"])}</span></div>
+      <ul class="receipt-lines" data-out-lines></ul>
+      <div class="receipt-totals">
+        <div class="receipt-total-row big"><span>{'클라우드 SaaS 누적' if is_ko else 'Cloud SaaS Cumulative'}</span><span data-out-saas>$0</span></div>
+        <div class="receipt-total-row big"><span>{'Long2Short Studio (1회)' if is_ko else 'Long2Short Studio (1x)'}</span><span data-out-local>₩49,900</span></div>
+      </div>
+      <div class="receipt-stamp"><span>{_e(t["verdict_lbl"])}</span><span data-out-verdict>-</span></div>
+      <div style="margin-top:12px;text-align:right">
+        <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
+      </div>
+    </div>
+  </div>
+</section>"""
     return ""
+
+
+def render_product_cta_box(product_key: str, cfg: SiteConfig, lang: str) -> str:
+    if not product_key or product_key not in cfg.monetization.get("products", {}):
+        return ""
+    t = UI[lang]
+    prod = cfg.monetization["products"][product_key]
+    p_name = prod["name_ko" if lang == "ko" else "name_en"]
+    p_desc = prod["desc_ko" if lang == "ko" else "desc_en"]
+    p_price = prod["price_label_ko" if lang == "ko" else "price_label_en"]
+    roi_badge = prod.get("roi_badge_ko" if lang == "ko" else "roi_badge_en", "")
+    is_live = bool(prod.get("live") and prod.get("live_url"))
+    if is_live and prod.get("go_slug"):
+        target_href = cfg.href(f"/go/{prod['go_slug']}/")
+    elif is_live:
+        target_href = prod["live_url"]
+    else:
+        target_href = cfg.href(cfg.lang_path(lang, prod["fallback_url"]))
+    cta_txt = ("Gumroad에서 바로 받기 →" if lang == "ko" else "Get Instant Download →") if is_live else t["product_preview_cta"]
+    ext = ' target="_blank" rel="sponsored nofollow noopener"' if is_live else ""
+    roi_html = f'<span class="roi-pill" style="margin-bottom:8px">{_e(roi_badge)}</span>' if roi_badge else ""
+    return (
+        f'<section class="product-box"><div>'
+        f'<p class="eyebrow" style="margin-bottom:4px">{_e(t["product_eyebrow"])} · {_e(p_price)}</p>'
+        f'{roi_html}<h3>{_e(p_name)}</h3><p>{_e(p_desc)}</p></div>'
+        f'<a class="btn btn-primary" href="{_e(target_href)}"{ext}>{_e(cta_txt)}</a></section>'
+    )
 
 
 def render_page_shell(
@@ -412,6 +569,7 @@ def render_page_shell(
     <nav class="nav-links" aria-label="Main navigation">
       <a href="{_e(cfg.href(cfg.lang_path(lang, '/posts/')))}">{_e(t['nav_guides'])}</a>
       <a href="{_e(cfg.href(cfg.lang_path(lang, '/tools/')))}">{_e(t['nav_tools'])}</a>
+      <a href="{_e(cfg.href(cfg.lang_path(lang, '/toolkits/')))}">{_e(t['nav_toolkits'])}</a>
       <a href="{_e(cfg.href(cfg.lang_path(lang, '/methodology/')))}">{_e(t['nav_method'])}</a>
       <a href="{_e(cfg.href(cfg.lang_path(lang, '/sponsor/')))}">{_e(t['nav_sponsor'])}</a>
       <a href="{_e(cfg.href(cfg.lang_path(lang, '/about/')))}">{_e(t['nav_about'])}</a>
@@ -440,9 +598,12 @@ def render_page_shell(
         <ul>
           <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/tools/llm-cost-calculator/')))}">{'LLM API 비용 계산기' if lang == 'ko' else 'LLM API Calculator'}</a></li>
           <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/tools/selfhost-vs-vps/')))}">{'맥미니 vs VPS 계산기' if lang == 'ko' else 'Mac mini vs VPS TCO'}</a></li>
-          <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/tools/coding-stack-receipt/')))}">{'AI 코딩 스택 영수증' if lang == 'ko' else 'Coding Stack Receipt'}</a></li>
+          <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/tools/prompt-token-estimator/')))}">{'프롬프트 토큰 추정기' if lang == 'ko' else 'Prompt Token Estimator'}</a></li>
+          <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/tools/srt-bilingual-checker/')))}">{'오프라인 SRT 검수기' if lang == 'ko' else 'Offline SRT Checker'}</a></li>
+          <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/tools/shorts-saas-tco/')))}">{'쇼츠 구독 vs 1회결제' if lang == 'ko' else 'Shorts SaaS vs Local'}</a></li>
+          <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/toolkits/')))}">{'오프라인 실무 도구 (Gumroad)' if lang == 'ko' else 'Offline Toolkits (Gumroad)'}</a></li>
+          <li><a href="{_e(cfg.href('/pricing.json'))}">Open Pricing JSON</a></li>
           <li><a href="{_e(cfg.href('/ko/rss.xml' if lang == 'ko' else '/rss.xml'))}">RSS Feed</a></li>
-          <li><a href="{_e(cfg.href('/feed.json'))}">JSON Feed</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -474,8 +635,9 @@ def render_post_card(post: Post, cfg: SiteConfig, lang: str) -> str:
     pillar_name = pillar.get("name_ko" if lang == "ko" else "name_en", post.pillar)
     tone = post.verdict_tone if post.verdict_tone in ("save", "hybrid", "skip") else "save"
     href = cfg.href(cfg.lang_path(lang, f"/posts/{post.slug}/"))
+    search_blob = f"{post.title} {post.summary} {' '.join(post.tags)} {post.verdict} {pillar_name}"
     return (
-        f'<a class="card" href="{_e(href)}">'
+        f'<a class="card" href="{_e(href)}" data-card-item data-pillar="{_e(post.pillar)}" data-search="{_e(search_blob)}">'
         f'<div><div class="card-meta"><span class="badge">{_e(pillar_name)}</span>'
         f'<span class="badge badge-{tone}">{_e(post.verdict)}</span></div>'
         f'<h3>{_e(post.title)}</h3><p>{_e(post.summary)}</p></div>'
@@ -507,22 +669,7 @@ def render_post_page(
     chart_html = render_cost_chart_svg(post.chart)
     calc_html = render_calculator_widget(post.tool_slug, cfg, lang) if post.tool_slug else ""
 
-    product_html = ""
-    if post.product_cta and post.product_cta in cfg.monetization.get("products", {}):
-        prod = cfg.monetization["products"][post.product_cta]
-        p_name = prod["name_ko" if lang == "ko" else "name_en"]
-        p_desc = prod["desc_ko" if lang == "ko" else "desc_en"]
-        p_price = prod["price_label_ko" if lang == "ko" else "price_label_en"]
-        is_live = bool(prod.get("live") and prod.get("live_url"))
-        target_href = prod["live_url"] if is_live else cfg.href(cfg.lang_path(lang, prod["fallback_url"]))
-        cta_txt = t["product_live_cta"] if is_live else t["product_preview_cta"]
-        ext = ' target="_blank" rel="noopener"' if is_live else ""
-        product_html = (
-            f'<section class="product-box"><div>'
-            f'<p class="eyebrow" style="margin-bottom:4px">{_e(t["product_eyebrow"])} · {_e(p_price)}</p>'
-            f'<h3>{_e(p_name)}</h3><p>{_e(p_desc)}</p></div>'
-            f'<a class="btn btn-primary" href="{_e(target_href)}"{ext}>{_e(cta_txt)}</a></section>'
-        )
+    product_html = render_product_cta_box(post.product_cta, cfg, lang)
 
     faq_html = ""
     if post.faqs:

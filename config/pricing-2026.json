@@ -158,5 +158,69 @@
       {"id": "do-basic-4g", "name": "DigitalOcean Basic (2 vCPU / 4 GB)", "monthly_usd": 24.0, "ram_gb": 4, "source_url": "https://www.digitalocean.com/pricing/droplets"},
       {"id": "vps-16g-mid", "name": "Cloud VPS Equivalent (4–8 vCPU / 16 GB)", "monthly_usd": 64.0, "ram_gb": 16, "source_url": "https://www.digitalocean.com/pricing/droplets"}
     ]
-  }
+  },
+  "shorts_editors": [
+    {
+      "id": "opusclip-pro-monthly",
+      "name": "OpusClip Pro (Monthly)",
+      "billing": "monthly",
+      "monthly_usd": 29.0,
+      "annual_usd": 348.0,
+      "credits_note_en": "300 credits/mo (1 credit = 1 source minute)",
+      "credits_note_ko": "월 300크레딧 (원본 영상 1분 = 1크레딧)",
+      "source_url": "https://www.opus.pro/pricing"
+    },
+    {
+      "id": "opusclip-pro-annual",
+      "name": "OpusClip Pro (Annual)",
+      "billing": "annual",
+      "monthly_usd": 14.5,
+      "annual_usd": 174.0,
+      "credits_note_en": "3,600 credits/yr billed upfront ($174/yr)",
+      "credits_note_ko": "연 3,600크레딧 일시불 ($174/년)",
+      "source_url": "https://www.opus.pro/pricing"
+    },
+    {
+      "id": "capcut-pro-monthly",
+      "name": "CapCut Pro (Monthly)",
+      "billing": "monthly",
+      "monthly_usd": 19.99,
+      "annual_usd": 239.88,
+      "credits_note_en": "1,200 AI credits/mo + cloud assets",
+      "credits_note_ko": "월 1,200 AI 크레딧 + 클라우드 자산",
+      "source_url": "https://www.capcut.com/pricing"
+    },
+    {
+      "id": "capcut-pro-annual",
+      "name": "CapCut Pro (Annual)",
+      "billing": "annual",
+      "monthly_usd": 15.0,
+      "annual_usd": 179.99,
+      "credits_note_en": "Billed $179.99/yr upfront",
+      "credits_note_ko": "연 $179.99 일시불 결제",
+      "source_url": "https://www.capcut.com/pricing"
+    },
+    {
+      "id": "vrew-standard",
+      "name": "Vrew Standard (Mid Credit Tier)",
+      "billing": "monthly",
+      "monthly_usd": 24.0,
+      "annual_usd": 288.0,
+      "credits_note_en": "Credit-tiered ($10–$36+/mo depending on volume)",
+      "credits_note_ko": "크레딧 구간별 월 $10~$36+ (중간 구간 기준)",
+      "source_url": "https://vrew.ai/ko/"
+    },
+    {
+      "id": "long2short-studio",
+      "name": "Long2Short Studio (One-Time Local)",
+      "billing": "one_time",
+      "one_time_krw": 49900,
+      "one_time_usd": 35.64,
+      "monthly_usd": 0.0,
+      "annual_usd": 35.64,
+      "credits_note_en": "₩49,900 (~$35.64) once · 0 monthly credits · Windows + Mac",
+      "credits_note_ko": "49,900원 1회 결제 · 월 크레딧 제한 없음 · Windows + Mac",
+      "source_url": "https://9342836683147.gumroad.com/l/hxrywc"
+    }
+  ]
 }

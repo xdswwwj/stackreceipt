@@ -1,0 +1,14 @@
+{
+  "slug": "prompt-token-estimator",
+  "order": 4,
+  "pillar": "ai-coding-economics",
+  "product_cta": "next-session",
+  "title_en": "Prompt Token & Context-Rot Cost Estimator (12 Models)",
+  "title_ko": "프롬프트 토큰 · 문맥 낭비 비용 계산기 (12개 모델 비교)",
+  "summary_en": "Paste any prompt, system instruction, or chat log to estimate EN/KO tokens and compare exact per-call and 100-turn agent costs across 12 verified Dec 2026 LLMs.",
+  "summary_ko": "프롬프트나 대화 기록을 붙여 넣으면 영·한 토큰 수와 12개 주요 LLM의 1회·100턴 에이전트 호출 비용, 세션 초기화로 새는 재전송 비용까지 브라우저에서 바로 계산합니다.",
+  "badge_en": "EN+KO Tokens · 12 LLMs",
+  "badge_ko": "한영 토큰 · 12개 모델",
+  "guide_md_en": "## Why Korean & Multi-Turn Contexts Burn More Tokens Than Expected\n\nEnglish text typically averages ~4 characters per token, whereas Korean Hangul averages ~1.5–2.0 characters per token across BPE tokenizers. When a multi-day coding session hits context limits and you re-paste 8,000 tokens of history across 50 turns, uncached prefix overhead compounds rapidly.\n\n### Practical Reduction Checklist\n\n- **Pin static instructions at the top** so prompt caching hits 70%–90% of input tokens.\n- **Start fresh sessions with a 500-token structured handoff** instead of pasting raw 15,000-token chat logs.\n- **Compare raw text locally**—nothing you paste into this estimator leaves your browser.",
+  "guide_md_ko": "## 한국어 프롬프트와 긴 세션이 생각보다 토큰을 빨리 태우는 이유\n\n영어는 평균 4글자당 1토큰이지만, 한국어 한글은 BPE 토크나이저 기준 보통 **1.5~2.0글자당 1토큰**을 차지합니다. 세션이 끊겨 긴 대화 기록을 다시 붙여 넣고 50턴을 이어 가면, 캐시가 깨질 때마다 입력 비용이 기하급수적으로 불어납니다.\n\n### 실전 절감 체크리스트\n\n- **변하지 않는 규칙은 맨 앞에 고정**해 캐시 적중률을 70~90%로 유지하세요.\n- **1만 토큰짜리 대화 로그 대신 500토큰짜리 구조화 인수인계서**로 새 세션을 여세요.\n- 이 도구에 붙여 넣은 텍스트는 100% 브라우저 안에서만 계산되며 외부 서버로 전송되지 않습니다."
+}
