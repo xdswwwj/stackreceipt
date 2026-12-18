@@ -30,6 +30,11 @@ Run `uv run python benchmarks/run_benchmarks.py` to reproduce our measured local
 - **[Long2Short Studio (Windows + Mac)](https://9342836683147.gumroad.com/l/hxrywc?utm_source=github&utm_medium=readme&utm_campaign=long2short-studio)** — Offline bilingual Korean-English subtitle Shorts editor (`₩49,900` once · breaks even in <2 months vs OpusClip/CapCut Pro)
 - **[Next Session — AI Conversation Handoff Kit](https://9342836683147.gumroad.com/l/ikglow?utm_source=github&utm_medium=readme&utm_campaign=next-session)** — Offline Korean editor + 3 handoff templates + 3 examples + printable 1-minute Quick Card PDF (`₩12,000` once)
 
+## Standalone Zero-Dependency Developer Gists
+- **[`stackreceipt-llm-cost-2026.py`](https://gist.github.com/xdswwwj/7b1e5b144576502017faea2abba903a3)** — CLI calculator for 12 verified Dec 2026 LLM models + prompt caching + 50% Batch discount (`--live` pulls `/pricing.json`)
+- **[`stackreceipt-srt-qa-autofix.py`](https://gist.github.com/xdswwwj/f60f5ea56256f4dfa1ad9f95eceddb58)** — Offline bilingual `.srt` overlap / `<400ms` flash-cue QA & auto-fixer exporting UTF-8 BOM
+- **[`stackreceipt-ai-handoff-template.md`](https://gist.github.com/xdswwwj/78b7dab8f57a63c046c0e990c9f27ebc)** — Copy-paste 600-token 4-section AI coding session handoff protocol (87.2% lower input spend)
+
 ## Open Machine-Readable Feeds (GEO / AI Search)
 - [Open Pricing JSON](https://xdswwwj.github.io/stackreceipt/pricing.json) · [Measured Benchmarks JSON](https://xdswwwj.github.io/stackreceipt/benchmarks.json)
 - [`/llms.txt`](https://xdswwwj.github.io/stackreceipt/llms.txt) · [`/llms-full.txt`](https://xdswwwj.github.io/stackreceipt/llms-full.txt) · [RSS (EN)](https://xdswwwj.github.io/stackreceipt/rss.xml) · [RSS (KO)](https://xdswwwj.github.io/stackreceipt/ko/rss.xml) · [JSON Feed](https://xdswwwj.github.io/stackreceipt/feed.json)

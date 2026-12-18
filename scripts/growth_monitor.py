@@ -79,6 +79,10 @@ def run_growth_monitor(root: Path = ROOT, check_live: bool = True) -> dict[str, 
             cfg.abs_url("/go/buy-next-session/"),
             cfg.abs_url("/go/buy-long2short/"),
         ]
+        if posts_by_lang["en"]:
+            check_targets.append(cfg.abs_url(f"/posts/{posts_by_lang['en'][0].slug}/"))
+        if posts_by_lang["ko"]:
+            check_targets.append(cfg.abs_url(f"/ko/posts/{posts_by_lang['ko'][0].slug}/"))
         for prod in cfg.monetization.get("products", {}).values():
             if prod.get("live") and prod.get("live_url"):
                 check_targets.append(prod["live_url"])
