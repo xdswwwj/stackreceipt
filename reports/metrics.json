@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-17T19:29:26+00:00",
-  "en_posts": 6,
-  "ko_posts": 6,
+  "updated_at": "2026-12-18T01:46:11+00:00",
+  "en_posts": 9,
+  "ko_posts": 9,
   "pillar_counts": {
-    "ai-coding-economics": 2,
+    "ai-coding-economics": 3,
     "local-automation": 2,
     "solo-infra": 1,
-    "offline-workflows": 1
+    "offline-workflows": 3
   },
   "last_run": {
-    "slug": "mac-mini-m4-local-llm-mlx-ollama-vs-api-receipt",
+    "slug": "prompt-caching-architecture-agent-savings",
     "status": "published",
     "writer": "codex",
-    "critic": "codex",
+    "critic": "agy",
     "score": 9,
-    "note": "Published EN+KO (42 total sitemap URLs)"
+    "note": "Published EN+KO (84 total sitemap URLs)"
   }
 }

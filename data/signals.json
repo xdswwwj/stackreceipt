@@ -1,20 +1,12 @@
 {
-  "updated_at": "2026-12-18T00:39:14+00:00",
-  "count": 25,
+  "updated_at": "2026-12-18T01:39:43+00:00",
+  "count": 24,
   "signals": [
-    {
-      "source": "hackernews",
-      "title": "Launch HN: Codebuff (YC F24) – CLI tool that writes code for you",
-      "points": 285,
-      "comments": 239,
-      "url": "https://news.ycombinator.com/item?id=42078536",
-      "created_at": "2024-11-07"
-    },
     {
       "source": "devto:ai",
       "title": "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)",
-      "points": 110,
-      "comments": 106,
+      "points": 112,
+      "comments": 107,
       "url": "https://dev.to/sylwia-lask/will-mcp-apps-kill-the-web-lets-find-out-live-demo-1dp2",
       "created_at": "2026-12-16"
     },
@@ -45,8 +37,8 @@
     {
       "source": "devto:ai",
       "title": "I Tested 40 Prompt Injection Attacks on My AWS AI SRE. 12 Worked. Then I Fixed It.",
-      "points": 62,
-      "comments": 82,
+      "points": 65,
+      "comments": 83,
       "url": "https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl",
       "created_at": "2026-12-15"
     },
@@ -140,16 +132,8 @@
     },
     {
       "source": "devto:selfhosted",
-      "title": "Deploying Lustre as a Self-Hosted Azure Managed Lustre Alternative",
-      "points": 0,
-      "comments": 0,
-      "url": "https://dev.to/vultr/deploying-lustre-as-a-self-hosted-azure-managed-lustre-alternative-e4l",
-      "created_at": "2026-12-18"
-    },
-    {
-      "source": "devto:selfhosted",
       "title": "Deploying OpenMetadata as a Self-Hosted Amazon Lake Formation Alternative",
-      "points": 0,
+      "points": 5,
       "comments": 0,
       "url": "https://dev.to/vultr/deploying-openmetadata-as-a-self-hosted-amazon-lake-formation-alternative-2hog",
       "created_at": "2026-12-18"
@@ -157,23 +141,39 @@
     {
       "source": "devto:selfhosted",
       "title": "Deploying LobeHub — AI Agent Harness",
-      "points": 0,
+      "points": 5,
       "comments": 0,
       "url": "https://dev.to/vultr/deploying-lobehub-ai-agent-harness-27ii",
       "created_at": "2026-12-18"
     },
     {
       "source": "devto:selfhosted",
-      "title": "Deploying Stirling — PDF Open-Source PDF Editing Platform",
-      "points": 0,
+      "title": "Deploying Lustre as a Self-Hosted Azure Managed Lustre Alternative",
+      "points": 5,
       "comments": 0,
-      "url": "https://dev.to/vultr/deploying-stirling-pdf-open-source-pdf-editing-platform-33a1",
+      "url": "https://dev.to/vultr/deploying-lustre-as-a-self-hosted-azure-managed-lustre-alternative-e4l",
+      "created_at": "2026-12-18"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "Deploying NocoBase — Open-Source AI No-Code Platform",
+      "points": 5,
+      "comments": 0,
+      "url": "https://dev.to/vultr/deploying-nocobase-open-source-ai-no-code-platform-17ck",
+      "created_at": "2026-12-18"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "Deploying Docmost — Open-Source Collaborative Wiki and Documentation Software",
+      "points": 5,
+      "comments": 0,
+      "url": "https://dev.to/vultr/deploying-docmost-open-source-collaborative-wiki-and-documentation-software-bjh",
       "created_at": "2026-12-18"
     },
     {
       "source": "devto:selfhosted",
       "title": "Deploying Keycloak — Open-Source Identity and Access Management",
-      "points": 0,
+      "points": 5,
       "comments": 0,
       "url": "https://dev.to/vultr/deploying-keycloak-open-source-identity-and-access-management-3mi2",
       "created_at": "2026-12-18"
@@ -181,23 +181,15 @@
     {
       "source": "devto:selfhosted",
       "title": "Deploying Portainer — Open-Source Container Management UI",
-      "points": 0,
+      "points": 5,
       "comments": 0,
       "url": "https://dev.to/vultr/deploying-portainer-open-source-container-management-ui-3116",
       "created_at": "2026-12-18"
     },
     {
       "source": "devto:selfhosted",
-      "title": "Deploying Docmost — Open-Source Collaborative Wiki and Documentation Software",
-      "points": 0,
-      "comments": 0,
-      "url": "https://dev.to/vultr/deploying-docmost-open-source-collaborative-wiki-and-documentation-software-bjh",
-      "created_at": "2026-12-18"
-    },
-    {
-      "source": "devto:selfhosted",
       "title": "Deploying AnythingLLM — All-in-One AI Application",
-      "points": 0,
+      "points": 5,
       "comments": 0,
       "url": "https://dev.to/vultr/deploying-anythingllm-all-in-one-ai-application-1pfm",
       "created_at": "2026-12-18"

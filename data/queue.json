@@ -1,48 +1,14 @@
 {
-  "updated_at": "2026-12-18T00:39:15+00:00",
+  "updated_at": "2026-12-18T01:46:07+00:00",
   "pillar_counts": {
-    "ai-coding-economics": 2,
+    "ai-coding-economics": 3,
     "local-automation": 2,
     "solo-infra": 1,
     "offline-workflows": 3
   },
-  "pending_count": 8,
-  "published_count": 2,
+  "pending_count": 7,
+  "published_count": 3,
   "items": [
-    {
-      "slug": "prompt-caching-architecture-agent-savings",
-      "pillar": "ai-coding-economics",
-      "title_en": "Prompt Caching Architecture Receipt: Cutting Autonomous Agent Token Spend by 60–85%",
-      "title_ko": "프롬프트 캐싱 아키텍처 영수증: 자율 에이전트 토큰 비용을 60~85% 줄이는 구조",
-      "angle": "Exact prefix-ordering rules, TTL windows across Anthropic/OpenAI/Google/DeepSeek, and break-even math for multi-turn agent loops.",
-      "keywords": [
-        "prompt caching",
-        "anthropic",
-        "deepseek",
-        "token cost",
-        "agent"
-      ],
-      "commercial_intent": 36,
-      "tool_slug": "llm-cost-calculator",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "claude-pricing",
-        "gemini-pricing",
-        "openai-pricing",
-        "deepseek-pricing"
-      ],
-      "status": "pending",
-      "score": 78,
-      "score_breakdown": {
-        "commercial_intent": 36,
-        "pillar_balance": 20,
-        "trend_match": 7,
-        "growth_weight": 15
-      },
-      "matched_signals": [
-        "Deploying LobeHub — AI Agent Harness"
-      ]
-    },
     {
       "slug": "mcp-server-agent-guardrails-runaway-cost-receipt",
       "pillar": "ai-coding-economics",
@@ -64,10 +30,10 @@
         "openai-pricing"
       ],
       "status": "pending",
-      "score": 77,
+      "score": 67,
       "score_breakdown": {
         "commercial_intent": 35,
-        "pillar_balance": 20,
+        "pillar_balance": 10,
         "trend_match": 7,
         "growth_weight": 15
       },
@@ -97,10 +63,10 @@
         "gemini-pricing"
       ],
       "status": "pending",
-      "score": 76,
+      "score": 66,
       "score_breakdown": {
         "commercial_intent": 34,
-        "pillar_balance": 20,
+        "pillar_balance": 10,
         "trend_match": 7,
         "growth_weight": 15
       },
@@ -138,8 +104,8 @@
         "growth_weight": 0
       },
       "matched_signals": [
-        "Deploying Lustre as a Self-Hosted Azure Managed Lustre Alternative",
-        "Deploying OpenMetadata as a Self-Hosted Amazon Lake Formation Alternative"
+        "Deploying OpenMetadata as a Self-Hosted Amazon Lake Formation Alternative",
+        "Deploying Lustre as a Self-Hosted Azure Managed Lustre Alternative"
       ]
     },
     {
@@ -203,8 +169,8 @@
         "growth_weight": 0
       },
       "matched_signals": [
-        "Deploying Lustre as a Self-Hosted Azure Managed Lustre Alternative",
-        "Deploying OpenMetadata as a Self-Hosted Amazon Lake Formation Alternative"
+        "Deploying OpenMetadata as a Self-Hosted Amazon Lake Formation Alternative",
+        "Deploying Lustre as a Self-Hosted Azure Managed Lustre Alternative"
       ]
     },
     {
@@ -266,6 +232,40 @@
         "growth_weight": 15
       },
       "matched_signals": []
+    },
+    {
+      "slug": "prompt-caching-architecture-agent-savings",
+      "pillar": "ai-coding-economics",
+      "title_en": "Prompt Caching Architecture Receipt: Cutting Autonomous Agent Token Spend by 60–85%",
+      "title_ko": "프롬프트 캐싱 아키텍처 영수증: 자율 에이전트 토큰 비용을 60~85% 줄이는 구조",
+      "angle": "Exact prefix-ordering rules, TTL windows across Anthropic/OpenAI/Google/DeepSeek, and break-even math for multi-turn agent loops.",
+      "keywords": [
+        "prompt caching",
+        "anthropic",
+        "deepseek",
+        "token cost",
+        "agent"
+      ],
+      "commercial_intent": 36,
+      "tool_slug": "llm-cost-calculator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "claude-pricing",
+        "gemini-pricing",
+        "openai-pricing",
+        "deepseek-pricing"
+      ],
+      "status": "published",
+      "score": 68,
+      "score_breakdown": {
+        "commercial_intent": 36,
+        "pillar_balance": 10,
+        "trend_match": 7,
+        "growth_weight": 15
+      },
+      "matched_signals": [
+        "Deploying LobeHub — AI Agent Harness"
+      ]
     },
     {
       "slug": "ai-session-handoff-protocol-context-rot",

@@ -41,6 +41,27 @@
       "date": "2026-12-17",
       "url_en": "https://xdswwwj.github.io/stackreceipt/posts/mac-mini-m4-local-llm-mlx-ollama-vs-api-receipt/",
       "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/mac-mini-m4-local-llm-mlx-ollama-vs-api-receipt/"
+    },
+    {
+      "slug": "prompt-caching-architecture-agent-savings",
+      "pillar": "ai-coding-economics",
+      "date": "2026-12-18",
+      "url_en": "https://xdswwwj.github.io/stackreceipt/posts/prompt-caching-architecture-agent-savings/",
+      "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/prompt-caching-architecture-agent-savings/"
+    },
+    {
+      "slug": "opusclip-capcut-vrew-vs-offline-shorts-receipt",
+      "pillar": "offline-workflows",
+      "date": "2026-12-18",
+      "url_en": "https://xdswwwj.github.io/stackreceipt/posts/opusclip-capcut-vrew-vs-offline-shorts-receipt/",
+      "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/opusclip-capcut-vrew-vs-offline-shorts-receipt/"
+    },
+    {
+      "slug": "ai-session-handoff-protocol-context-rot",
+      "pillar": "offline-workflows",
+      "date": "2026-12-18",
+      "url_en": "https://xdswwwj.github.io/stackreceipt/posts/ai-session-handoff-protocol-context-rot/",
+      "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/ai-session-handoff-protocol-context-rot/"
     }
   ]
 }
