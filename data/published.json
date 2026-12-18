@@ -76,6 +76,13 @@
       "date": "2026-12-18",
       "url_en": "https://xdswwwj.github.io/stackreceipt/posts/claude-pro-chatgpt-usage-limit-handoff-cost-receipt/",
       "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/claude-pro-chatgpt-usage-limit-handoff-cost-receipt/"
+    },
+    {
+      "slug": "n8n-self-hosted-vs-make-vs-zapier-cost-receipt",
+      "pillar": "local-automation",
+      "date": "2026-12-18",
+      "url_en": "https://xdswwwj.github.io/stackreceipt/posts/n8n-self-hosted-vs-make-vs-zapier-cost-receipt/",
+      "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/n8n-self-hosted-vs-make-vs-zapier-cost-receipt/"
     }
   ]
 }

@@ -4,7 +4,7 @@
 - Canonical URL: https://xdswwwj.github.io/stackreceipt/posts/llm-api-pricing-receipt-2026/
 - Tags: llm-pricing, claude, gemini, openai
 
-## X / Threads (English)
+## X / Bluesky / Mastodon (English)
 LLM API Pricing Receipt (Dec 2026): Claude 5.5 vs Gemini 4 vs GPT-5 vs DeepSeek V4
 
 Receipt summary (2026-12-18):
@@ -16,7 +16,7 @@ Verdict: ROUTE + CACHE — $12.69 – $149.40/mo
 
 Full breakdown + live calculator: https://xdswwwj.github.io/stackreceipt/posts/llm-api-pricing-receipt-2026/?utm_source=social&utm_medium=post
 
-## GeekNews / Threads / Disquiet (한국어)
+## Threads / GeekNews / Disquiet (한국어)
 LLM API 가격 영수증 (2026년 12월): Claude 5.5 vs Gemini 4 vs GPT-5 vs DeepSeek V4
 
 핵심 영수증 (2026-12-18 공식 요금 기준):

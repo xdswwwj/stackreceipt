@@ -4,7 +4,7 @@
 - Canonical URL: https://xdswwwj.github.io/stackreceipt/posts/mac-mini-m4-local-llm-mlx-ollama-vs-api-receipt/
 - Tags: mac-mini-m4, local-llm, mlx, ollama
 
-## X / Threads (English)
+## X / Bluesky / Mastodon (English)
 Running Local LLMs (MLX / Ollama) on a 16 GB Mac mini M4 vs Economy Cloud APIs: Calculated Costs & Illustrative Queue Behavior
 
 Receipt summary (2026-12-18):
@@ -16,7 +16,7 @@ Verdict: Privacy local, API value — $3.00 – $18.37/mo
 
 Full breakdown + live calculator: https://xdswwwj.github.io/stackreceipt/posts/mac-mini-m4-local-llm-mlx-ollama-vs-api-receipt/?utm_source=social&utm_medium=post
 
-## GeekNews / Threads / Disquiet (한국어)
+## Threads / GeekNews / Disquiet (한국어)
 16GB 맥미니 M4 로컬 LLM(MLX·Ollama) vs 저가 클라우드 API: 비용 계산·메모리 한계·대기열 가정
 
 핵심 영수증 (2026-12-18 공식 요금 기준):

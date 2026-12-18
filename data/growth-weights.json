@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-18T02:37:28+00:00",
+  "updated_at": "2026-12-18T04:42:28+00:00",
   "live_products": [
     "next-session",
     "long2short-studio"
   ],
   "pillar_bonus": {
     "ai-coding-economics": 15,
-    "local-automation": 10,
     "solo-infra": 10,
-    "offline-workflows": 15
+    "offline-workflows": 15,
+    "local-automation": 10
   }
 }

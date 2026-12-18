@@ -4,7 +4,7 @@
 - Canonical URL: https://xdswwwj.github.io/stackreceipt/posts/ai-session-handoff-protocol-context-rot/
 - Tags: context-rot, handoff, claude-code, codex
 
-## X / Threads (English)
+## X / Bluesky / Mastodon (English)
 Solving AI Context Rot in Claude Code & Codex: The 4-File Handoff Protocol & 87% Token Savings Receipt
 
 Receipt summary (2026-12-18):
@@ -16,7 +16,7 @@ Verdict: STRUCTURED HANDOFF — 87.2% input token reduction
 
 Full breakdown + live calculator: https://xdswwwj.github.io/stackreceipt/posts/ai-session-handoff-protocol-context-rot/?utm_source=social&utm_medium=post
 
-## GeekNews / Threads / Disquiet (한국어)
+## Threads / GeekNews / Disquiet (한국어)
 며칠짜리 AI 코딩에서 문맥이 무너질 때: 입력 토큰 87%를 아끼는 4-파일 인수인계 프로토콜 영수증
 
 핵심 영수증 (2026-12-18 공식 요금 기준):

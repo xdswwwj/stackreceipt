@@ -4,7 +4,7 @@
 - Canonical URL: https://xdswwwj.github.io/stackreceipt/posts/mac-mini-m4-vs-cloud-vps-ai-agents/
 - Tags: mac-mini-m4, vps, hetzner, digitalocean
 
-## X / Threads (English)
+## X / Bluesky / Mastodon (English)
 Mac mini M4 vs Cloud VPS for 24/7 AI Agents: Exact 24-Month Electricity & TCO Receipt
 
 Receipt summary (2026-12-18):
@@ -16,7 +16,7 @@ Verdict: MAC MINI AT 16GB — $0.53 – $1.31/mo power
 
 Full breakdown + live calculator: https://xdswwwj.github.io/stackreceipt/posts/mac-mini-m4-vs-cloud-vps-ai-agents/?utm_source=social&utm_medium=post
 
-## GeekNews / Threads / Disquiet (한국어)
+## Threads / GeekNews / Disquiet (한국어)
 맥미니 M4 vs 클라우드 VPS 24시간 운영 영수증: 전기요금 실측과 24개월 손익분기
 
 핵심 영수증 (2026-12-18 공식 요금 기준):

@@ -4,7 +4,7 @@
 - Canonical URL: https://xdswwwj.github.io/stackreceipt/posts/claude-pro-chatgpt-usage-limit-handoff-cost-receipt/
 - Tags: usage-limits, context-management, token-economics, ai-coding
 
-## X / Threads (English)
+## X / Bluesky / Mastodon (English)
 Beating Claude Pro & ChatGPT Plus Rate Limits: How 600-Token Handoffs Can Double Usable Sessions
 
 Receipt summary (2026-12-18):
@@ -16,7 +16,7 @@ Verdict: HANDOFF BEFORE UPGRADE — $20 – $100/mo
 
 Full breakdown + live calculator: https://xdswwwj.github.io/stackreceipt/posts/claude-pro-chatgpt-usage-limit-handoff-cost-receipt/?utm_source=social&utm_medium=post
 
-## GeekNews / Threads / Disquiet (한국어)
+## Threads / GeekNews / Disquiet (한국어)
 클로드 프로·챗지피티 사용 가능 세션 2배로 늘리는 법: 600토큰 인수인계로 문맥 낭비 차단 영수증
 
 핵심 영수증 (2026-12-18 공식 요금 기준):

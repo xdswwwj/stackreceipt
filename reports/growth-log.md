@@ -7,3 +7,4 @@
 - **2026-12-18 02:31 UTC** · `held_draft` · `claude-pro-chatgpt-usage-limit-handoff-cost-receipt` · writer=`codex` critic=`agy` score=`9/10` — Failed quality gate (3 issues)
 - **2026-12-18 02:32 UTC** · `published` · `srt-subtitle-hangul-encoding-bilingual-shorts-workflow` · writer=`codex` critic=`agy` score=`9/10` — Promoted 9/10 cross-model draft after sandbox data/ fix
 - **2026-12-18 02:32 UTC** · `published` · `claude-pro-chatgpt-usage-limit-handoff-cost-receipt` · writer=`codex` critic=`agy` score=`9/10` — Promoted 9/10 cross-model draft after sandbox data/ fix
+- **2026-12-18 04:42 UTC** · `published` · `n8n-self-hosted-vs-make-vs-zapier-cost-receipt` · writer=`codex` critic=`agy` score=`9/10` — Published EN+KO (120 total sitemap URLs)

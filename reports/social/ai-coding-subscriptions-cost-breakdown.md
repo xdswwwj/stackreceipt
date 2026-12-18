@@ -4,7 +4,7 @@
 - Canonical URL: https://xdswwwj.github.io/stackreceipt/posts/ai-coding-subscriptions-cost-breakdown/
 - Tags: claude-code, codex, cursor, windsurf
 
-## X / Threads (English)
+## X / Bluesky / Mastodon (English)
 AI Coding Subscriptions Cost Receipt (Dec 2026): Claude Pro/Max, ChatGPT Plus/Pro, Cursor & Windsurf
 
 Receipt summary (2026-12-18):
@@ -16,7 +16,7 @@ Verdict: 1 PRIMARY + 1 CROSS-CHECK — $40 – $120/mo
 
 Full breakdown + live calculator: https://xdswwwj.github.io/stackreceipt/posts/ai-coding-subscriptions-cost-breakdown/?utm_source=social&utm_medium=post
 
-## GeekNews / Threads / Disquiet (한국어)
+## Threads / GeekNews / Disquiet (한국어)
 AI 코딩 구독 비용 영수증 (2026년 12월): Claude Pro/Max · ChatGPT Plus/Pro · Cursor · Windsurf
 
 핵심 영수증 (2026-12-18 공식 요금 기준):

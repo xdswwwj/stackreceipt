@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-18T02:32:37+00:00",
-  "en_posts": 11,
-  "ko_posts": 11,
+  "updated_at": "2026-12-18T04:42:30+00:00",
+  "en_posts": 12,
+  "ko_posts": 12,
   "pillar_counts": {
     "ai-coding-economics": 4,
-    "local-automation": 2,
     "solo-infra": 1,
-    "offline-workflows": 4
+    "offline-workflows": 4,
+    "local-automation": 3
   },
   "last_run": {
-    "slug": "claude-pro-chatgpt-usage-limit-handoff-cost-receipt",
+    "slug": "n8n-self-hosted-vs-make-vs-zapier-cost-receipt",
     "status": "published",
     "writer": "codex",
     "critic": "agy",
     "score": 9,
-    "note": "Promoted 9/10 cross-model draft after sandbox data/ fix"
+    "note": "Published EN+KO (120 total sitemap URLs)"
   }
 }
