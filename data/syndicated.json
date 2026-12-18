@@ -46,5 +46,21 @@
       "number": 7,
       "at": "2026-12-18T04:42:31+00:00"
     }
+  },
+  "mac-mini-m4-vs-cloud-vps-ai-agents": {
+    "github_discussions": {
+      "status": "published",
+      "url": "https://github.com/xdswwwj/stackreceipt/discussions/8",
+      "number": 8,
+      "at": "2026-12-18T04:42:48+00:00"
+    }
+  },
+  "llm-api-pricing-receipt-2026": {
+    "github_discussions": {
+      "status": "published",
+      "url": "https://github.com/xdswwwj/stackreceipt/discussions/9",
+      "number": 9,
+      "at": "2026-12-18T04:42:49+00:00"
+    }
   }
 }
