@@ -133,7 +133,17 @@ def call_llm(prompt: str, *, backend: str, allow_web: bool = False, cwd: Path | 
                     if ans:
                         return ans, "codex"
             else:  # agy
-                cmd = [binary, "-p", prompt, "--print-timeout", f"{CLI_TIMEOUT}s"]
+                cmd = [
+                    binary,
+                    "--disable-slash-commands",
+                    "--output-format",
+                    "text",
+                    "--effort",
+                    "medium",
+                    "--print-timeout",
+                    f"{CLI_TIMEOUT}s",
+                    f"--print={prompt}",
+                ]
                 proc = subprocess.run(
                     cmd,
                     text=True,
