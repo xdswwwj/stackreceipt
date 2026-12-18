@@ -13,6 +13,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from engine.comparisons import build_comparison_specs
 from engine.config import SiteConfig
 from engine.content import load_all_posts
 
@@ -67,6 +68,11 @@ def run_growth_monitor(root: Path = ROOT, check_live: bool = True) -> dict[str, 
             cfg.abs_url("/toolkits/"),
             cfg.abs_url("/ko/toolkits/"),
             cfg.abs_url("/tools/"),
+            cfg.abs_url("/tools/csv-diff-lite/"),
+            cfg.abs_url("/ko/tools/csv-diff-lite/"),
+            cfg.abs_url("/compare/"),
+            cfg.abs_url("/ko/compare/"),
+            cfg.abs_url("/ko/compare/opusclip-vs-capcut-pro/"),
             cfg.abs_url("/pricing.json"),
             cfg.abs_url("/llms.txt"),
             cfg.abs_url("/sitemap.xml"),
@@ -112,12 +118,14 @@ def run_growth_monitor(root: Path = ROOT, check_live: bool = True) -> dict[str, 
     verified_dt = datetime.fromisoformat(cfg.pricing["verified_date"]).replace(tzinfo=timezone.utc)
     pricing_age_days = max(0, (now - verified_dt).days)
 
+    comparisons_count = len(build_comparison_specs(cfg)) * 2
     telemetry = {
         "updated_at": now.isoformat(timespec="seconds"),
         "content": {
             "en_posts": len(posts_by_lang["en"]),
             "ko_posts": len(posts_by_lang["ko"]),
             "total_articles": len(posts_by_lang["en"]) + len(posts_by_lang["ko"]),
+            "comparisons": comparisons_count,
             "tools": len(list((root / "tools").glob("*.json"))),
             "live_paid_products": len({v.get("gumroad_id") for v in cfg.monetization.get("products", {}).values() if v.get("live") and v.get("gumroad_id")}),
             "active_affiliates": sum(1 for v in cfg.monetization.get("links", {}).values() if v.get("active_affiliate")),
@@ -155,7 +163,8 @@ Updated: `{telemetry['updated_at']}`
 
 ## Inventory & Live Monetization
 - **Published Bilingual Receipts**: {telemetry['content']['en_posts']} EN + {telemetry['content']['ko_posts']} KO (**{telemetry['content']['total_articles']} total articles**)
-- **Free Interactive Browser Tools**: {telemetry['content']['tools']} tools (0-upload PLG magnets)
+- **Head-to-Head Buyer Comparison Pages**: {telemetry['content']['comparisons']} pages (12 EN + 12 KO)
+- **Free Interactive Browser Tools**: {telemetry['content']['tools']} tools (0-upload PLG magnets + PNG Receipt Cards)
 - **Live Paid First-Party Products**: {telemetry['content']['live_paid_products']} active Gumroad checkouts
 - **Active Third-Party Affiliate Links**: {telemetry['content']['active_affiliates']} configured
 

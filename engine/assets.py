@@ -339,6 +339,28 @@ code, pre, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-
 .issue-list li { padding: 6px 9px; border-radius: 6px; background: var(--surface-alt); color: var(--ink-2); }
 .issue-list li.warn { background: var(--amber-soft); color: var(--amber); }
 .issue-list li.bad { background: var(--red-soft); color: var(--red); }
+.receipt-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+.share-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  margin: 22px 0; padding: 12px 16px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--border);
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-3);
+}
+.share-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.mid-cta {
+  margin: 26px 0; padding: 16px 20px; border-radius: var(--radius);
+  background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.mid-cta p { margin: 0; color: var(--ink); font-size: 0.92rem; line-height: 1.45; }
+.mid-cta small { display: block; color: var(--ink-2); font-size: 0.82rem; margin-top: 3px; }
+.diff-table-wrap { margin-top: 14px; max-height: 260px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
+.diff-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.78rem; }
+.diff-table th, .diff-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+.diff-table th { background: var(--surface-alt); position: sticky; top: 0; }
+.tag-add { color: var(--accent); font-weight: 700; }
+.tag-edit { color: var(--amber); font-weight: 700; }
+.tag-remove { color: var(--red); font-weight: 700; }
 .calc-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .preset-btn {
   padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border-strong);
@@ -450,6 +472,147 @@ APP_JS = r"""
       } catch (_) {}
     });
   };
+
+  const downloadBlob = (filename, content, mime) => {
+    const blob = content instanceof Blob ? content : new Blob([content], { type: mime || "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  // Viral 1-Click Thermal Receipt PNG Generator (pure Canvas, zero external libs)
+  const renderReceiptPng = (cardEl, filename) => {
+    const headerId = cardEl.querySelector(".receipt-id")?.textContent?.trim() || "STACKRECEIPT";
+    const headerDate = cardEl.querySelector(".receipt-date")?.textContent?.trim() || "";
+    const lines = Array.from(cardEl.querySelectorAll(".receipt-lines li")).map((li) => [
+      li.querySelector(".item-name")?.textContent?.trim() || "",
+      li.querySelector(".item-val")?.textContent?.trim() || "",
+    ]);
+    const totals = Array.from(cardEl.querySelectorAll(".receipt-total-row")).map((row) => {
+      const spans = row.querySelectorAll("span");
+      return [spans[0]?.textContent?.trim() || "", spans[1]?.textContent?.trim() || ""];
+    });
+    const stampSpans = cardEl.querySelectorAll(".receipt-stamp span");
+    const verdict = stampSpans[1]?.textContent?.trim() || stampSpans[0]?.textContent?.trim() || "";
+
+    const w = 1080;
+    const h = Math.max(760, 420 + lines.length * 56 + totals.length * 60);
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    ctx.fillStyle = "#0B0D12";
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle grid
+    ctx.strokeStyle = "#161B26";
+    ctx.lineWidth = 1;
+    for (let x = 0; x < w; x += 54) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 0; y < h; y += 54) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+    // Card shell
+    ctx.fillStyle = "#141925";
+    ctx.strokeStyle = "#364159";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(56, 56, w - 112, h - 112, 22);
+    ctx.fill();
+    ctx.stroke();
+
+    // Emerald top bar
+    ctx.fillStyle = "#10B981";
+    ctx.fillRect(56, 56, w - 112, 10);
+
+    const mono = '600 24px ui-monospace, SFMono-Regular, Menlo, monospace';
+    const sans = '600 26px "Pretendard Variable", Pretendard, -apple-system, sans-serif';
+    const bold = '700 32px "Pretendard Variable", Pretendard, -apple-system, sans-serif';
+
+    ctx.fillStyle = "#94A3B8";
+    ctx.font = mono;
+    ctx.fillText(headerId, 96, 128);
+    ctx.textAlign = "right";
+    ctx.fillText(headerDate, w - 96, 128);
+    ctx.textAlign = "left";
+
+    ctx.strokeStyle = "#334155";
+    ctx.setLineDash([8, 8]);
+    ctx.beginPath(); ctx.moveTo(96, 156); ctx.lineTo(w - 96, 156); ctx.stroke();
+    ctx.setLineDash([]);
+
+    let y = 216;
+    lines.forEach(([k, v]) => {
+      ctx.font = sans;
+      ctx.fillStyle = "#CBD2DF";
+      ctx.fillText(k.slice(0, 34), 96, y);
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#F8FAFC";
+      ctx.fillText(v.slice(0, 28), w - 96, y);
+      ctx.textAlign = "left";
+      y += 56;
+    });
+
+    y += 10;
+    ctx.strokeStyle = "#334155";
+    ctx.setLineDash([8, 8]);
+    ctx.beginPath(); ctx.moveTo(96, y); ctx.lineTo(w - 96, y); ctx.stroke();
+    ctx.setLineDash([]);
+    y += 56;
+
+    totals.forEach(([k, v]) => {
+      ctx.font = bold;
+      ctx.fillStyle = "#F8FAFC";
+      ctx.fillText(k.slice(0, 24), 96, y);
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#10B981";
+      ctx.fillText(v.slice(0, 26), w - 96, y);
+      ctx.textAlign = "left";
+      y += 58;
+    });
+
+    if (verdict) {
+      ctx.fillStyle = "rgba(16,185,129,0.16)";
+      ctx.beginPath();
+      ctx.roundRect(96, y, w - 192, 72, 12);
+      ctx.fill();
+      ctx.fillStyle = "#10B981";
+      ctx.font = '700 24px "Pretendard Variable", Pretendard, -apple-system, sans-serif';
+      ctx.fillText(verdict.slice(0, 48), 120, y + 45);
+    }
+
+    ctx.fillStyle = "#8A95A8";
+    ctx.font = '600 20px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillText("STACKRECEIPT  ·  xdswwwj.github.io/stackreceipt", 96, h - 86);
+
+    canvas.toBlob((blob) => {
+      if (blob) downloadBlob(filename || "stackreceipt.png", blob, "image/png");
+    }, "image/png");
+  };
+
+  document.querySelectorAll("[data-download-png]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const card = btn.closest(".receipt-card") || document.querySelector(".receipt-card");
+      if (card) renderReceiptPng(card, btn.dataset.downloadPng || "stackreceipt.png");
+    });
+  });
+
+  // Universal Share Bar
+  document.querySelectorAll("[data-share-copy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        const orig = btn.textContent;
+        btn.textContent = btn.dataset.copied || "Copied!";
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      } catch (_) {}
+    });
+  });
 
   // Calculator 1: LLM API & Prompt Caching Cost Calculator
   document.querySelectorAll('[data-calc="llm-cost"]').forEach((box) => {
@@ -708,6 +871,15 @@ APP_JS = r"""
         render();
       });
     });
+    const dlHandoff = box.querySelector("[data-download-handoff]");
+    if (dlHandoff) {
+      dlHandoff.addEventListener("click", () => {
+        const tpl = isKo
+          ? "# HANDOFF: <작업명> (2026-12-18)\n\n## 1. 목표 및 완료 기준\n- 목표:\n- 통과 명령:\n\n## 2. 절대 깨면 안 되는 제약(Invariants)\n- <파일경로:줄번호 — 규칙>\n\n## 3. 실패해서 버린 접근(반복 금지)\n- <시도> -> <실패 이유>\n\n## 4. 다음 세션 첫 실행\n- 실행 명령 / 수정 파일:\n\n<!-- Generated by StackReceipt: https://xdswwwj.github.io/stackreceipt/ko/toolkits/ -->\n"
+          : "# HANDOFF: <feature-or-bug> (2026-12-18)\n\n## 1. Goal & Done Criteria\n- Target:\n- Verification command:\n\n## 2. Locked Invariants (Do Not Break)\n- <path:line — contract>\n\n## 3. Rejected Approaches (Do Not Repeat)\n- Tried <X> -> failed because <reason>\n\n## 4. Next Immediate Step\n- Run `<cmd>` and edit `<file>`\n\n<!-- Generated by StackReceipt: https://xdswwwj.github.io/stackreceipt/toolkits/ -->\n";
+        downloadBlob("stackreceipt-handoff-template.md", tpl, "text/markdown;charset=utf-8");
+      });
+    }
     [ta, turnsEl, currSel].forEach((el) => el.addEventListener("input", render));
     render();
     bindCopy(box, () => lastSummary);
@@ -728,6 +900,15 @@ APP_JS = r"""
 
     const tsRe = /(\d{2}):(\d{2}):(\d{2})[,.](\d{3})\s*-->\s*(\d{2}):(\d{2}):(\d{2})[,.](\d{3})/;
     const toMs = (h, m, s, ms) => (((+h * 3600) + (+m * 60) + (+s)) * 1000) + (+ms);
+    const fmtMs = (ms) => {
+      const clamped = Math.max(0, Math.round(ms));
+      const hh = String(Math.floor(clamped / 3600000)).padStart(2, "0");
+      const mm = String(Math.floor((clamped % 3600000) / 60000)).padStart(2, "0");
+      const ss = String(Math.floor((clamped % 60000) / 1000)).padStart(2, "0");
+      const mmm = String(clamped % 1000).padStart(3, "0");
+      return `${hh}:${mm}:${ss},${mmm}`;
+    };
+    let lastFixedSrt = "";
 
     const render = () => {
       const shift = Number(shiftEl.value);
@@ -739,6 +920,7 @@ APP_JS = r"""
       let cues = 0, shortCues = 0, overlaps = 0, longLines = 0, clipped = 0;
       let prevEnd = -1;
       const issueRows = [];
+      const parsedBlocks = [];
 
       blocks.forEach((blk, idx) => {
         const lines = blk.split("\n");
@@ -762,6 +944,7 @@ APP_JS = r"""
         }
         prevEnd = e;
         const textLines = lines.slice(tsLineIdx + 1);
+        parsedBlocks.push({ s, e, text: textLines.join("\r\n") });
         textLines.forEach((tl) => {
           const clean = tl.replace(/<[^>]+>/g, "").trim();
           if (clean.length > maxChars) {
@@ -770,6 +953,17 @@ APP_JS = r"""
           }
         });
       });
+
+      // Build cleaned non-overlapping UTF-8 BOM + CRLF SRT for 1-click download
+      for (let i = 0; i < parsedBlocks.length; i++) {
+        if (i + 1 < parsedBlocks.length && parsedBlocks[i].e > parsedBlocks[i + 1].s) {
+          parsedBlocks[i].e = Math.max(parsedBlocks[i].s + 400, parsedBlocks[i + 1].s - 10);
+        }
+        if (parsedBlocks[i].e - parsedBlocks[i].s < 400) {
+          parsedBlocks[i].e = parsedBlocks[i].s + 400;
+        }
+      }
+      lastFixedSrt = "\uFEFF" + parsedBlocks.map((b, i) => `${i + 1}\r\n${fmtMs(b.s)} --> ${fmtMs(b.e)}\r\n${b.text}`).join("\r\n\r\n") + "\r\n";
 
       const totalIssues = shortCues + overlaps + longLines + clipped;
       outLines.innerHTML = [
@@ -805,7 +999,108 @@ APP_JS = r"""
         render();
       });
     });
+    const dlSrt = box.querySelector("[data-download-srt]");
+    if (dlSrt) {
+      dlSrt.addEventListener("click", () => {
+        if (lastFixedSrt.trim()) downloadBlob("cleaned-bilingual-bom.srt", lastFixedSrt, "text/plain;charset=utf-8");
+      });
+    }
     [ta, shiftEl, maxLenEl].forEach((el) => el.addEventListener("input", render));
+    render();
+    bindCopy(box, () => lastSummary);
+  });
+
+  // Calculator 7: Offline CSV Key-Diff Lite + Excel UTF-8 BOM Export
+  document.querySelectorAll('[data-calc="csv-diff"]').forEach((box) => {
+    const isKo = box.dataset.lang === "ko";
+    const oldEl = box.querySelector('[name="csv_old"]');
+    const newEl = box.querySelector('[name="csv_new"]');
+    const keyEl = box.querySelector('[name="key_col"]');
+    const ignEl = box.querySelector('[name="ignore_cols"]');
+    const outLines = box.querySelector("[data-out-lines]");
+    const outTotal = box.querySelector("[data-out-total]");
+    const outVerdict = box.querySelector("[data-out-verdict]");
+    const outTbody = box.querySelector("[data-out-tbody]");
+    let lastSummary = "";
+    let lastDiffCsv = "";
+
+    const parseCsv = (raw) => {
+      const lines = (raw || "").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").trim().split("\n").filter(Boolean);
+      if (!lines.length) return { headers: [], rows: [] };
+      const splitRow = (line) => line.split(",").map((c) => c.trim().replace(/^"|"$/g, ""));
+      const headers = splitRow(lines[0]);
+      const rows = lines.slice(1, 1001).map((l) => {
+        const vals = splitRow(l);
+        const obj = {};
+        headers.forEach((h, i) => { obj[h] = vals[i] ?? ""; });
+        return obj;
+      });
+      return { headers, rows };
+    };
+
+    const render = () => {
+      const a = parseCsv(oldEl.value);
+      const b = parseCsv(newEl.value);
+      const key = (keyEl.value || a.headers[0] || "sku").trim();
+      const ignore = new Set((ignEl.value || "").split(",").map((x) => x.trim()).filter(Boolean));
+
+      const prev = new Map(a.rows.map((r) => [r[key], r]));
+      const changes = [];
+      let adds = 0, edits = 0, removes = 0;
+
+      b.rows.forEach((row) => {
+        const k = row[key];
+        const before = prev.get(k);
+        if (!before) {
+          adds += 1;
+          changes.push({ type: "ADD", key: k, col: "*", from: "", to: JSON.stringify(row).slice(0, 60) });
+          return;
+        }
+        prev.delete(k);
+        const cols = Array.from(new Set([...Object.keys(before), ...Object.keys(row)]));
+        cols.forEach((col) => {
+          if (col === key || ignore.has(col)) return;
+          if ((before[col] ?? "") !== (row[col] ?? "")) {
+            edits += 1;
+            changes.push({ type: "EDIT", key: k, col, from: before[col] ?? "", to: row[col] ?? "" });
+          }
+        });
+      });
+      prev.forEach((_, k) => {
+        removes += 1;
+        changes.push({ type: "REMOVE", key: k, col: "*", from: "exists", to: "deleted" });
+      });
+
+      outLines.innerHTML = [
+        [isKo ? "기준 키 열" : "Key column", key],
+        [isKo ? "이전 / 새 행 수" : "Old / New rows", `${a.rows.length} / ${b.rows.length}`],
+        [isKo ? "추가 (ADD)" : "Added (ADD)", `${adds}`],
+        [isKo ? "변경 셀 (EDIT)" : "Edited cells (EDIT)", `${edits}`],
+        [isKo ? "삭제 (REMOVE)" : "Removed (REMOVE)", `${removes}`],
+      ].map(([k, v]) => `<li><span class="item-name">${k}</span><span class="dots"></span><span class="item-val">${v}</span></li>`).join("");
+
+      outTotal.textContent = `${changes.length} ${isKo ? "건" : "changes"}`;
+      outVerdict.textContent = changes.length
+        ? (isKo ? `변경 ${changes.length}건 검출 · 엑셀 BOM CSV 내보내기 가능` : `${changes.length} diff(s) detected · Ready for Excel BOM export`)
+        : (isKo ? "두 표의 실질 데이터가 동일합니다" : "Tables match on all tracked columns");
+
+      outTbody.innerHTML = changes.slice(0, 40).map((c) => {
+        const cls = c.type === "ADD" ? "tag-add" : (c.type === "REMOVE" ? "tag-remove" : "tag-edit");
+        return `<tr><td class="${cls}">${c.type}</td><td>${c.key}</td><td>${c.col}</td><td>${c.from}</td><td>${c.to}</td></tr>`;
+      }).join("") || `<tr><td colspan="5" style="color:var(--ink-3)">${isKo ? "차이 없음" : "No differences"}</td></tr>`;
+
+      const esc = (s) => '"' + String(s ?? "").replace(/"/g, '""') + '"';
+      lastDiffCsv = "\uFEFFtype,key,column,before,after\r\n" + changes.map((c) => [c.type, c.key, c.col, c.from, c.to].map(esc).join(",")).join("\r\n") + "\r\n";
+      lastSummary = `StackReceipt CSV Diff (${key}): ${adds} ADD, ${edits} EDIT, ${removes} REMOVE (0 bytes uploaded).`;
+    };
+
+    const dlCsv = box.querySelector("[data-download-csv]");
+    if (dlCsv) {
+      dlCsv.addEventListener("click", () => {
+        if (lastDiffCsv) downloadBlob("stackreceipt-csv-diff-bom.csv", lastDiffCsv, "text/csv;charset=utf-8");
+      });
+    }
+    [oldEl, newEl, keyEl, ignEl].forEach((el) => el.addEventListener("input", render));
     render();
     bindCopy(box, () => lastSummary);
   });

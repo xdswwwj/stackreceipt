@@ -1,0 +1,14 @@
+{
+  "slug": "csv-diff-lite",
+  "order": 7,
+  "pillar": "offline-workflows",
+  "product_cta": "offline-ops-kit",
+  "title_en": "Free Offline CSV Key-Diff Tool (Excel UTF-8 BOM Export · 0-Upload)",
+  "title_ko": "무료 오프라인 CSV 변경 대조기 Lite (엑셀 한글 깨짐 방지 · 서버전송 0%)",
+  "summary_en": "Compare two CSV tables by primary key (SKU/ID) 100% locally in your browser—even when row order changes. Ignore volatile timestamp columns and export an Excel-ready UTF-8 BOM diff CSV.",
+  "summary_ko": "행 순서가 뒤바뀐 두 CSV 표를 품번(SKU)·ID 기준으로 브라우저에서 즉시 대조합니다. 외부 서버로 파일이 나가지 않으며, 변경된 셀만 모아 엑셀 한글 깨짐 없는 UTF-8 BOM CSV로 내려받습니다.",
+  "badge_en": "0-Upload · Excel BOM CSV",
+  "badge_ko": "서버전송 0% · 엑셀 BOM 내보내기",
+  "guide_md_en": "## Why Naive Line-by-Line Diff Fails on Real Spreadsheets\n\nStandard text diff tools flag every line as changed the moment a supplier sorts rows differently or updates an `updated_at` timestamp column. Key-indexed diffing hashes rows by a unique identifier (`sku`, `id`, `code`), skips volatile columns, and reports only true `ADD`, `REMOVE`, and cell-level `EDIT` changes.\n\n### Reproducible Speed & Privacy\n\n- **0 bytes uploaded**: Sensitive supplier cost sheets and client lists stay inside your browser tab.\n- **Windows + macOS Excel safe**: Exported CSV files prepend UTF-8 BOM (`\\uFEFF`) with `CRLF` line endings so Korean and UTF-8 headers open cleanly in Microsoft Excel.\n- **Measured benchmark**: Our open Python benchmark (`benchmarks/run_benchmarks.py`) diffs **25,000 rows in 9.61 ms** locally.",
+  "guide_md_ko": "## 일반 텍스트 비교(diff)로 재고·단가 CSV를 비교하면 실패하는 이유\n\n거래처 엑셀이나 쇼핑몰 CSV는 행 정렬 순서만 바뀌거나 `updated_at` 시각 열이 갱신되어도 일반 줄 비교 도구에서는 전체가 바뀐 것처럼 표시됩니다. 기준 키(`sku`, `id` 등)로 행을 매핑하고 변동 열을 제외하면 실제 추가(`ADD`)·삭제(`REMOVE`)·수정(`EDIT`) 셀만 정확히 뽑을 수 있습니다.\n\n### 실무 안전 기준\n\n- **외부 서버 전송 0바이트**: 거래처 단가표·고객 목록이 브라우저 밖으로 나가지 않습니다.\n- **한국 Windows 엑셀 한글 깨짐 방지**: 내보내기 CSV 맨 앞에 UTF-8 BOM(`\\uFEFF`)과 `CRLF` 줄바꿈을 자동 적용합니다.\n- **공개 벤치마크 실측**: `benchmarks/run_benchmarks.py` 기준 25,000행 키 기반 대조 소요 시간은 **9.61ms**입니다."
+}

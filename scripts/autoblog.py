@@ -36,6 +36,7 @@ from scripts.indexnow import submit_urls
 from scripts.marketing_kit import generate_campaigns
 from scripts.sync_products import sync_products
 from scripts.syndicate import crosspost_devto, generate_social_digest
+from scripts.websub import ping_websub
 
 PASS_SCORE = 8
 MAX_ROUNDS = 2
@@ -341,7 +342,7 @@ def replenish_queue_if_low(root: Path, queue: dict[str, Any], signals: list[dict
     cfg = SiteConfig.load(root)
     existing = {x["slug"] for x in queue.get("items", [])}
     valid_pillars = set(cfg.pillars_by_slug())
-    valid_tools = {"", "llm-cost-calculator", "selfhost-vs-vps", "coding-stack-receipt", "prompt-token-estimator", "srt-bilingual-checker", "shorts-saas-tco"}
+    valid_tools = {"", "llm-cost-calculator", "selfhost-vs-vps", "coding-stack-receipt", "prompt-token-estimator", "srt-bilingual-checker", "shorts-saas-tco", "csv-diff-lite"}
     valid_products = {"", *cfg.monetization.get("products", {}).keys()}
     go_slugs = list(cfg.monetization.get("links", {}).keys())
 
@@ -592,6 +593,7 @@ def run_cycle(args: argparse.Namespace) -> int:
         devto_info = {}
         if not args.offline and not args.skip_push:
             indexnow_info = submit_urls([cfg.abs_url(f"/posts/{slug}/"), cfg.abs_url(f"/ko/posts/{slug}/")], root)
+            ping_websub(root)
             devto_info = crosspost_devto(slug, root)
 
         print(

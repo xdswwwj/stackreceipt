@@ -1,18 +1,24 @@
 # StackReceipt (스택영수증)
 
-**Live Publication:** [English](https://xdswwwj.github.io/stackreceipt/) · [한국어](https://xdswwwj.github.io/stackreceipt/ko/) · [Interactive Calculators](https://xdswwwj.github.io/stackreceipt/tools/) · [Offline Toolkits](https://xdswwwj.github.io/stackreceipt/toolkits/)
+**Live Publication:** [English](https://xdswwwj.github.io/stackreceipt/) · [한국어](https://xdswwwj.github.io/stackreceipt/ko/) · [Interactive Calculators](https://xdswwwj.github.io/stackreceipt/tools/) · [24 VS Comparisons](https://xdswwwj.github.io/stackreceipt/compare/) · [Offline Toolkits](https://xdswwwj.github.io/stackreceipt/toolkits/)
 
-> Real cost breakdowns, reproducible benchmarks, and zero-upload client-side calculators for AI coding tools, local automation, and solo-builder stacks.
+> Real cost breakdowns, reproducible benchmarks, 24 head-to-head buyer comparisons, and zero-upload client-side calculators (with 1-click Receipt PNG export) for AI coding tools, local automation, and solo-builder stacks.
 
-## Free Client-Side Calculators (0 Bytes Uploaded)
-| Calculator | What It Computes | Live Link |
+## Free Client-Side Calculators & Offline Utilities (0 Bytes Uploaded)
+| Calculator / Utility | What It Computes / Exports | Live Link |
 | --- | --- | --- |
-| **LLM API & Prompt Cache Calculator** | Exact monthly/annual spend across 12 verified Dec 2026 models (Claude 5.5, Gemini 4, GPT-5, DeepSeek V4) + 50% Batch discount | [EN](https://xdswwwj.github.io/stackreceipt/tools/llm-cost-calculator/) · [KO](https://xdswwwj.github.io/stackreceipt/ko/tools/llm-cost-calculator/) |
-| **Mac mini M4 vs Cloud VPS TCO** | Upfront $599 + wall-plug electricity (W × kWh) vs Hetzner & DigitalOcean monthly break-even | [EN](https://xdswwwj.github.io/stackreceipt/tools/selfhost-vs-vps/) · [KO](https://xdswwwj.github.io/stackreceipt/ko/tools/selfhost-vs-vps/) |
-| **AI Coding Subscription Auditor** | Spot overlapping spend across Claude Pro/Max, ChatGPT Plus/Pro, Cursor, and Windsurf | [EN](https://xdswwwj.github.io/stackreceipt/tools/coding-stack-receipt/) · [KO](https://xdswwwj.github.io/stackreceipt/ko/tools/coding-stack-receipt/) |
-| **Prompt Token & Context-Rot Estimator** | Paste EN/KO prompts to estimate token cost across 12 models + multi-turn bloat | [EN](https://xdswwwj.github.io/stackreceipt/tools/prompt-token-estimator/) · [KO](https://xdswwwj.github.io/stackreceipt/ko/tools/prompt-token-estimator/) |
-| **Offline Bilingual SRT Checker** | Audit `.srt` overlaps, `<400ms` flash cues, mobile line lengths, and ms drift 100% locally | [EN](https://xdswwwj.github.io/stackreceipt/tools/srt-bilingual-checker/) · [KO](https://xdswwwj.github.io/stackreceipt/ko/tools/srt-bilingual-checker/) |
-| **Shorts SaaS vs One-Time TCO** | OpusClip Pro / CapCut Pro / Vrew 12-month cost vs one-time local editor break-even | [EN](https://xdswwwj.github.io/stackreceipt/tools/shorts-saas-tco/) · [KO](https://xdswwwj.github.io/stackreceipt/ko/tools/shorts-saas-tco/) |
+| **LLM API & Prompt Cache Calculator** | Exact monthly/annual spend across 12 verified Dec 2026 models (Claude 5.5, Gemini 4, GPT-5, DeepSeek V4) + 50% Batch discount + Receipt PNG | [EN](https://xdswwwj.github.io/stackreceipt/tools/llm-cost-calculator/) · [KO](https://xdswwwj.github.io/stackreceipt/ko/tools/llm-cost-calculator/) |
+| **Mac mini M4 vs Cloud VPS TCO** | Upfront $599 + wall-plug electricity (W × kWh) vs Hetzner & DigitalOcean monthly break-even + Receipt PNG | [EN](https://xdswwwj.github.io/stackreceipt/tools/selfhost-vs-vps/) · [KO](https://xdswwwj.github.io/stackreceipt/ko/tools/selfhost-vs-vps/) |
+| **AI Coding Subscription Auditor** | Spot overlapping spend across Claude Pro/Max, ChatGPT Plus/Pro, Cursor, and Windsurf + Receipt PNG | [EN](https://xdswwwj.github.io/stackreceipt/tools/coding-stack-receipt/) · [KO](https://xdswwwj.github.io/stackreceipt/ko/tools/coding-stack-receipt/) |
+| **Prompt Token & Context-Rot Estimator** | Estimate EN/KO token cost across 12 models, multi-turn bloat, and 1-click Free Handoff `.md` template download | [EN](https://xdswwwj.github.io/stackreceipt/tools/prompt-token-estimator/) · [KO](https://xdswwwj.github.io/stackreceipt/ko/tools/prompt-token-estimator/) |
+| **Offline Bilingual SRT Checker & Auto-Fix** | Audit `.srt` overlaps, `<400ms` flash cues, mobile line lengths, and export Auto-Fixed UTF-8 BOM `.srt` 100% locally | [EN](https://xdswwwj.github.io/stackreceipt/tools/srt-bilingual-checker/) · [KO](https://xdswwwj.github.io/stackreceipt/ko/tools/srt-bilingual-checker/) |
+| **Shorts SaaS vs One-Time TCO** | OpusClip Pro / CapCut Pro / Vrew 12-month cost vs one-time local editor break-even + Receipt PNG | [EN](https://xdswwwj.github.io/stackreceipt/tools/shorts-saas-tco/) · [KO](https://xdswwwj.github.io/stackreceipt/ko/tools/shorts-saas-tco/) |
+| **Offline CSV Key-Diff Lite** | Row-order-independent key-column diff ignoring volatile fields + Excel UTF-8 BOM `.csv` export (0 bytes uploaded) | [EN](https://xdswwwj.github.io/stackreceipt/tools/csv-diff-lite/) · [KO](https://xdswwwj.github.io/stackreceipt/ko/tools/csv-diff-lite/) |
+
+## 24 Programmatic Head-to-Head Comparisons (EN + KO)
+High-intent buyer receipt pages computed directly from `config/pricing-2026.json`:
+- [All 12 EN Comparisons](https://xdswwwj.github.io/stackreceipt/compare/) · [한국어 비교 영수증 12종](https://xdswwwj.github.io/stackreceipt/ko/compare/)
+- Highlights: [Claude Sonnet 5.5 vs Gemini 3.8 Flash](https://xdswwwj.github.io/stackreceipt/compare/claude-sonnet-vs-gemini-flash/) · [OpusClip Pro vs CapCut Pro](https://xdswwwj.github.io/stackreceipt/compare/opusclip-vs-capcut-pro/) · [Mac mini M4 vs Hetzner](https://xdswwwj.github.io/stackreceipt/compare/mac-mini-m4-vs-hetzner/) · [Cloudflare Pages vs Vercel Pro](https://xdswwwj.github.io/stackreceipt/compare/cloudflare-pages-vs-vercel-pro/) · [Claude Max vs API](https://xdswwwj.github.io/stackreceipt/compare/claude-max-vs-api/)
 
 ## Reproducible Local Benchmarks (`benchmarks/run_benchmarks.py`)
 Run `uv run python benchmarks/run_benchmarks.py` to reproduce our measured local results (`data/benchmarks.json`):

@@ -11,6 +11,7 @@ from typing import Any
 
 from .assets import APP_JS, STYLES_CSS
 from .charts import generate_og_image
+from .comparisons import build_comparison_specs, render_comparison_page
 from .config import CONTENT_DIR, DIST_DIR, ROOT, TOOLS_DIR, SiteConfig
 from .content import Post, load_all_posts, render_markdown
 from .templates import (
@@ -548,10 +549,13 @@ def _build_rss(cfg: SiteConfig, posts: list[Post], lang: str) -> str:
             f"<description>{html.escape(p.summary)} [{html.escape(p.verdict)} | {html.escape(p.total_monthly)}]</description>"
             f"<pubDate>{format_datetime(dt)}</pubDate></item>"
         )
+    self_rss = cfg.abs_url("/ko/rss.xml" if lang == "ko" else "/rss.xml")
     return (
         '<?xml version="1.0" encoding="UTF-8"?>'
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
         f"<title>{html.escape(title)}</title><link>{html.escape(link)}</link>"
+        f'<atom:link href="{html.escape(self_rss)}" rel="self" type="application/rss+xml"/>'
+        f'<atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>'
         f"<description>{html.escape(desc)}</description><language>{lang}</language>"
         f"{''.join(items)}</channel></rss>"
     )
@@ -591,7 +595,13 @@ def _build_json_feed(cfg: SiteConfig, posts_en: list[Post], posts_ko: list[Post]
     return json.dumps(payload, ensure_ascii=False, indent=2)
 
 
-def _build_llms_txt(cfg: SiteConfig, posts_en: list[Post], posts_ko: list[Post], tools: list[dict[str, Any]]) -> tuple[str, str]:
+def _build_llms_txt(
+    cfg: SiteConfig,
+    posts_en: list[Post],
+    posts_ko: list[Post],
+    tools: list[dict[str, Any]],
+    comparisons: list[dict[str, Any]],
+) -> tuple[str, str]:
     brand = cfg.site["brand"]
     lines = [
         f"# {brand['name']} ({brand['name_ko']})",
@@ -604,6 +614,10 @@ def _build_llms_txt(cfg: SiteConfig, posts_en: list[Post], posts_ko: list[Post],
     for tool in tools:
         t_url = cfg.abs_url(f"/tools/{tool['slug']}/")
         lines.append(f"- [{tool['title_en']}]({t_url}): {tool['summary_en']}")
+    lines.extend(["", "## Head-to-Head Cost Comparisons"])
+    for c in comparisons:
+        c_url = cfg.abs_url(f"/compare/{c['slug']}/")
+        lines.append(f"- [{c['title_en']}]({c_url}): {c['summary_en']} | Verdict: {c['verdict_en']}")
     lines.extend(["", "## English Cost Receipts"])
     for p in posts_en:
         lines.append(f"- [{p.title}]({cfg.abs_url(f'/posts/{p.slug}/')}): {p.summary} | Verdict: {p.verdict} | Est: {p.total_monthly}")
@@ -613,7 +627,10 @@ def _build_llms_txt(cfg: SiteConfig, posts_en: list[Post], posts_ko: list[Post],
     lines.extend(
         [
             "",
-            "## Policies & Structured Feeds",
+            "## Policies, Toolkits & Structured Feeds",
+            f"- [Offline Toolkits Storefront]({cfg.abs_url('/toolkits/')})",
+            f"- [Open Pricing Dataset JSON]({cfg.abs_url('/pricing.json')})",
+            f"- [Measured Benchmarks JSON]({cfg.abs_url('/benchmarks.json')})",
             f"- [Methodology]({cfg.abs_url('/methodology/')})",
             f"- [Affiliate & AI Disclosure]({cfg.abs_url('/disclosure/')})",
             f"- [JSON Feed]({cfg.abs_url('/feed.json')})",
@@ -638,6 +655,7 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, Any]
     cfg = SiteConfig.load(root)
     posts_by_lang = load_all_posts(root / "content", base_path=cfg.base_path)
     tools = _load_tools(root / "tools")
+    comparisons = build_comparison_specs(cfg)
     target = out_dir or (root / "dist")
     tmp = target.parent / f".{target.name}-tmp"
     shutil.rmtree(tmp, ignore_errors=True)
@@ -717,6 +735,52 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, Any]
         # Dedicated Toolkits storefront page
         _write(tmp, f"{prefix}toolkits/index.html", _render_toolkits_page(cfg, posts, lang))
         sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, "/toolkits/")), verified_date))
+
+        # Head-to-Head Comparisons Hub + 12 programmatic buyer comparison pages
+        comp_cards = "".join(
+            f'<a class="card" href="{html.escape(cfg.href(cfg.lang_path(lang, f"/compare/{c["slug"]}/")))}">'
+            f'<div><div class="card-meta"><span class="badge">VS RECEIPT</span>'
+            f'<span class="badge badge-{html.escape(c.get("verdict_tone", "save"))}">{html.escape(c["verdict_ko" if lang == "ko" else "verdict_en"])}</span></div>'
+            f'<h3>{html.escape(c["title_ko" if lang == "ko" else "title_en"])}</h3>'
+            f'<p>{html.escape(c["summary_ko" if lang == "ko" else "summary_en"])}</p></div>'
+            f'<div class="card-foot"><span>{html.escape(verified_date)}</span><strong>{"비교 보기 →" if lang == "ko" else "Compare →"}</strong></div></a>'
+            for c in comparisons
+        )
+        comp_hub_body = f"""
+<header class="article-header"><div class="wrap">
+  <p class="eyebrow">HEAD-TO-HEAD COST RECEIPTS · {len(comparisons)} {'쌍' if lang == 'ko' else 'COMPARISONS'}</p>
+  <h1>{'1:1 비용·성능 비교 영수증' if lang == 'ko' else 'Head-to-Head Stack Cost Comparisons'}</h1>
+  <p class="article-lead">{'결제 직전 가장 많이 비교하는 AI API·쇼츠 편집기·VPS·호스팅 12개 조합을 공식 요금표 기준으로 정면 대조합니다.' if lang == 'ko' else 'Side-by-side itemized receipts for the 12 highest-intent AI API, Shorts editor, VPS, and static hosting comparisons.'}</p>
+</div></header>
+<section class="section" style="border-bottom:none"><div class="wrap"><div class="grid-2">{comp_cards}</div></div></section>"""
+        _write(
+            tmp,
+            f"{prefix}compare/index.html",
+            render_page_shell(
+                cfg,
+                lang=lang,
+                title=f"{'1:1 비용 비교' if lang == 'ko' else 'Head-to-Head Cost Comparisons'} · {brand_name}",
+                description="Side-by-side verified Dec 2026 cost receipts across AI APIs, Shorts SaaS, VPS, and static hosting." if lang == "en" else "AI API·쇼츠 편집기·VPS·호스팅 12개 조합의 2026년 12월 공식 요금 1:1 비교 영수증.",
+                logical_subpath="/compare/",
+                body_html=comp_hub_body,
+                og_image_rel=f"/og/home-{lang}.png",
+            ),
+        )
+        sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, "/compare/")), verified_date))
+
+        for comp in comparisons:
+            generate_og_image(
+                tmp / f"og/vs-{comp['slug']}-{lang}.png",
+                title=comp["title_ko" if lang == "ko" else "title_en"],
+                pillar_label="HEAD-TO-HEAD RECEIPT" if lang == "en" else "1:1 비용 비교 영수증",
+                verdict=comp["verdict_ko" if lang == "ko" else "verdict_en"],
+                verdict_tone=comp.get("verdict_tone", "save"),
+                total_monthly=f"Verified {verified_date}",
+                verified_date=verified_date,
+                lang=lang,
+            )
+            _write(tmp, f"{prefix}compare/{comp['slug']}/index.html", render_comparison_page(comp, cfg, lang))
+            sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, f"/compare/{comp['slug']}/")), verified_date))
 
         # Individual posts + per-post OG PNGs
         for p in posts:
@@ -837,7 +901,7 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, Any]
 
     # Feeds, GEO llms.txt, Sitemap, Robots, Ads.txt, IndexNow, Cloudflare Pages headers, 404
     _write(tmp, "feed.json", _build_json_feed(cfg, posts_by_lang["en"], posts_by_lang["ko"]))
-    llms_short, llms_full = _build_llms_txt(cfg, posts_by_lang["en"], posts_by_lang["ko"], tools)
+    llms_short, llms_full = _build_llms_txt(cfg, posts_by_lang["en"], posts_by_lang["ko"], tools, comparisons)
     _write(tmp, "llms.txt", llms_short)
     _write(tmp, "llms-full.txt", llms_full)
 
@@ -914,6 +978,7 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, Any]
     return {
         "en_posts": len(posts_by_lang["en"]),
         "ko_posts": len(posts_by_lang["ko"]),
+        "comparisons": len(comparisons) * 2,
         "tools": len(tools),
         "sitemap_urls": len(sitemap_entries),
         "out_dir": str(target),

@@ -25,10 +25,11 @@ class StackReceiptTests(unittest.TestCase):
             stats = build_site(ROOT, out_dir=out)
             self.assertGreaterEqual(stats["en_posts"], 8)
             self.assertEqual(stats["en_posts"], stats["ko_posts"])
-            self.assertEqual(stats["tools"], 6)
+            self.assertEqual(stats["tools"], 7)
+            self.assertEqual(stats["comparisons"], 24)
             errors, audit_stats = audit_site(ROOT, dist_dir=out)
             self.assertEqual(errors, [], f"Audit errors: {errors}")
-            self.assertGreaterEqual(audit_stats["sitemap_urls"], 50)
+            self.assertGreaterEqual(audit_stats["sitemap_urls"], 80)
             # GEO & open dataset artifacts must exist
             self.assertIn("StackReceipt", (out / "llms.txt").read_text(encoding="utf-8"))
             self.assertIn("Itemized Receipt", (out / "llms-full.txt").read_text(encoding="utf-8"))

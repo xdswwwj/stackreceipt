@@ -13,6 +13,7 @@ from .content import Post
 UI = {
     "en": {
         "nav_guides": "Receipts",
+        "nav_compare": "Compare",
         "nav_tools": "Calculators",
         "nav_toolkits": "Toolkits",
         "nav_method": "Methodology",
@@ -64,6 +65,7 @@ UI = {
     },
     "ko": {
         "nav_guides": "영수증 글",
+        "nav_compare": "1:1 비교",
         "nav_tools": "비용 계산기",
         "nav_toolkits": "실무 도구",
         "nav_method": "검증 기준",
@@ -211,7 +213,8 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
         <div class="receipt-total-row"><span>{_e(t["annual_tco"])}</span><span data-out-year>$0.00</span></div>
       </div>
       <div class="receipt-stamp"><span>{_e(t["verdict_lbl"])}</span><span data-out-verdict>-</span></div>
-      <div style="margin-top:12px;text-align:right">
+      <div class="receipt-actions">
+        <button type="button" class="pill-btn" data-download-png="llm-api-receipt.png">{'영수증 PNG 저장' if is_ko else 'Save Receipt PNG'}</button>
         <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
       </div>
     </div>
@@ -260,7 +263,8 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
         <div class="receipt-total-row big"><span>{'클라우드 VPS 총비용' if is_ko else 'Cloud VPS Total'}</span><span data-out-cloud>$0</span></div>
       </div>
       <div class="receipt-stamp"><span>{_e(t["verdict_lbl"])}</span><span data-out-verdict>-</span></div>
-      <div style="margin-top:12px;text-align:right">
+      <div class="receipt-actions">
+        <button type="button" class="pill-btn" data-download-png="llm-api-receipt.png">{'영수증 PNG 저장' if is_ko else 'Save Receipt PNG'}</button>
         <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
       </div>
     </div>
@@ -305,7 +309,8 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
         <div class="receipt-total-row"><span>{_e(t["annual_tco"])}</span><span data-out-year>$0</span></div>
       </div>
       <div class="receipt-stamp"><span>{_e(t["verdict_lbl"])}</span><span data-out-verdict>-</span></div>
-      <div style="margin-top:12px;text-align:right">
+      <div class="receipt-actions">
+        <button type="button" class="pill-btn" data-download-png="llm-api-receipt.png">{'영수증 PNG 저장' if is_ko else 'Save Receipt PNG'}</button>
         <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
       </div>
     </div>
@@ -349,7 +354,9 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
         <div class="receipt-total-row"><span>{'Sonnet 5.5 미캐시 합계' if is_ko else 'Sonnet 5.5 Uncached'}</span><span data-out-sonnet>$0.00</span></div>
       </div>
       <div class="receipt-stamp"><span>{_e(t["verdict_lbl"])}</span><span data-out-verdict>-</span></div>
-      <div style="margin-top:12px;text-align:right">
+      <div class="receipt-actions">
+        <button type="button" class="pill-btn" data-download-handoff>{'무료 인수인계 .md 받기' if is_ko else 'Free Handoff .md'}</button>
+        <button type="button" class="pill-btn" data-download-png="prompt-token-receipt.png">{'영수증 PNG 저장' if is_ko else 'Save PNG'}</button>
         <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
       </div>
     </div>
@@ -391,7 +398,9 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
         <div class="receipt-total-row"><span>{'진단 결과' if is_ko else 'QA Status'}</span><span data-out-health>-</span></div>
       </div>
       <ul class="issue-list" data-out-issues></ul>
-      <div style="margin-top:12px;text-align:right">
+      <div class="receipt-actions">
+        <button type="button" class="pill-btn" data-download-srt>{'자동 보정 .srt 받기 (BOM)' if is_ko else 'Auto-Fix & Download .srt'}</button>
+        <button type="button" class="pill-btn" data-download-png="srt-qa-receipt.png">{'PNG 저장' if is_ko else 'Save PNG'}</button>
         <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
       </div>
     </div>
@@ -433,7 +442,54 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
         <div class="receipt-total-row big"><span>{'Long2Short Studio (1회)' if is_ko else 'Long2Short Studio (1x)'}</span><span data-out-local>₩49,900</span></div>
       </div>
       <div class="receipt-stamp"><span>{_e(t["verdict_lbl"])}</span><span data-out-verdict>-</span></div>
-      <div style="margin-top:12px;text-align:right">
+      <div class="receipt-actions">
+        <button type="button" class="pill-btn" data-download-png="shorts-tco-receipt.png">{'영수증 PNG 저장' if is_ko else 'Save Receipt PNG'}</button>
+        <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+    if tool_slug == "csv-diff-lite":
+        sample_old = "sku,name,price,stock,updated_at\nA001,에코백 블랙,15000,40,2026-12-01\nB002,머그컵 화이트,12000,112,2026-12-01\nC003,노트북 파우치,24000,15,2026-12-01"
+        sample_new = "sku,name,price,stock,updated_at\nB002,머그컵 화이트,12000,92,2026-12-18\nA001,에코백 블랙,16500,40,2026-12-18\nD004,키보드 파우치,19900,30,2026-12-18"
+        return f"""
+<section class="calc-panel" data-calc="csv-diff" data-lang="{lang}">
+  <p class="eyebrow">{'오프라인 CSV 변경 대조기 Lite (서버 전송 0%)' if is_ko else 'OFFLINE CSV KEY-DIFF LITE (0-UPLOAD · EXCEL BOM EXPORT)'}</p>
+  <div class="calc-grid">
+    <div class="calc-controls">
+      <div class="calc-field">
+        <label>{'이전 CSV 표 붙여넣기 (첫 줄 = 열 이름)' if is_ko else 'Old CSV table (header in row 1)'}</label>
+        <textarea name="csv_old" style="min-height:110px">{html.escape(sample_old)}</textarea>
+      </div>
+      <div class="calc-field">
+        <label>{'새 CSV 표 붙여넣기 (행 순서가 달라도 자동 매칭)' if is_ko else 'New CSV table (row order independent)'}</label>
+        <textarea name="csv_new" style="min-height:110px">{html.escape(sample_new)}</textarea>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="calc-field">
+          <label>{'기준 키 열 이름' if is_ko else 'Primary key column'}</label>
+          <input type="text" name="key_col" value="sku" style="width:100%;padding:9px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg);color:var(--ink);font-family:var(--font-mono)">
+        </div>
+        <div class="calc-field">
+          <label>{'비교 제외 열 (쉼표 구분)' if is_ko else 'Ignore columns (comma)'}</label>
+          <input type="text" name="ignore_cols" value="updated_at" style="width:100%;padding:9px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg);color:var(--ink);font-family:var(--font-mono)">
+        </div>
+      </div>
+    </div>
+    <div class="receipt-card tone-save">
+      <div class="receipt-head"><span class="receipt-id">CSV DIFF RECEIPT // LOCAL</span><span class="receipt-date">0 BYTES SENT</span></div>
+      <ul class="receipt-lines" data-out-lines></ul>
+      <div class="receipt-totals">
+        <div class="receipt-total-row big"><span>{'검출된 변경 내역' if is_ko else 'Detected Changes'}</span><span data-out-total>0</span></div>
+      </div>
+      <div class="receipt-stamp"><span>{_e(t["verdict_lbl"])}</span><span data-out-verdict>-</span></div>
+      <div class="diff-table-wrap">
+        <table class="diff-table"><thead><tr><th>TYPE</th><th>KEY</th><th>COL</th><th>FROM</th><th>TO</th></tr></thead><tbody data-out-tbody></tbody></table>
+      </div>
+      <div class="receipt-actions">
+        <button type="button" class="pill-btn" data-download-csv>{'변경내역 CSV 받기 (BOM)' if is_ko else 'Export Diff CSV (BOM)'}</button>
+        <button type="button" class="pill-btn" data-download-png="csv-diff-receipt.png">{'PNG 저장' if is_ko else 'Save PNG'}</button>
         <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
       </div>
     </div>
@@ -568,11 +624,11 @@ def render_page_shell(
     </a>
     <nav class="nav-links" aria-label="Main navigation">
       <a href="{_e(cfg.href(cfg.lang_path(lang, '/posts/')))}">{_e(t['nav_guides'])}</a>
+      <a href="{_e(cfg.href(cfg.lang_path(lang, '/compare/')))}">{_e(t['nav_compare'])}</a>
       <a href="{_e(cfg.href(cfg.lang_path(lang, '/tools/')))}">{_e(t['nav_tools'])}</a>
       <a href="{_e(cfg.href(cfg.lang_path(lang, '/toolkits/')))}">{_e(t['nav_toolkits'])}</a>
       <a href="{_e(cfg.href(cfg.lang_path(lang, '/methodology/')))}">{_e(t['nav_method'])}</a>
       <a href="{_e(cfg.href(cfg.lang_path(lang, '/sponsor/')))}">{_e(t['nav_sponsor'])}</a>
-      <a href="{_e(cfg.href(cfg.lang_path(lang, '/about/')))}">{_e(t['nav_about'])}</a>
     </nav>
     <div class="header-actions">
       <a class="pill-btn" href="{_e(switch_href)}" hreflang="{_e(other_lang)}">{_e(t['other_lang'])}</a>
@@ -600,7 +656,9 @@ def render_page_shell(
           <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/tools/selfhost-vs-vps/')))}">{'맥미니 vs VPS 계산기' if lang == 'ko' else 'Mac mini vs VPS TCO'}</a></li>
           <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/tools/prompt-token-estimator/')))}">{'프롬프트 토큰 추정기' if lang == 'ko' else 'Prompt Token Estimator'}</a></li>
           <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/tools/srt-bilingual-checker/')))}">{'오프라인 SRT 검수기' if lang == 'ko' else 'Offline SRT Checker'}</a></li>
+          <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/tools/csv-diff-lite/')))}">{'오프라인 CSV 대조기' if lang == 'ko' else 'Offline CSV Diff Lite'}</a></li>
           <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/tools/shorts-saas-tco/')))}">{'쇼츠 구독 vs 1회결제' if lang == 'ko' else 'Shorts SaaS vs Local'}</a></li>
+          <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/compare/')))}">{'1:1 비용 비교 (12쌍)' if lang == 'ko' else 'Head-to-Head Compare (12)'}</a></li>
           <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/toolkits/')))}">{'오프라인 실무 도구 (Gumroad)' if lang == 'ko' else 'Offline Toolkits (Gumroad)'}</a></li>
           <li><a href="{_e(cfg.href('/pricing.json'))}">Open Pricing JSON</a></li>
           <li><a href="{_e(cfg.href('/ko/rss.xml' if lang == 'ko' else '/rss.xml'))}">RSS Feed</a></li>
@@ -668,8 +726,37 @@ def render_post_page(
     disclosure = cfg.monetization["disclosure_ko" if lang == "ko" else "disclosure_en"]
     chart_html = render_cost_chart_svg(post.chart)
     calc_html = render_calculator_widget(post.tool_slug, cfg, lang) if post.tool_slug else ""
-
     product_html = render_product_cta_box(post.product_cta, cfg, lang)
+
+    # High-converting mid-article contextual offer strip for readers who don't reach footer
+    mid_cta_html = ""
+    if post.product_cta and post.product_cta in cfg.monetization.get("products", {}):
+        mp = cfg.monetization["products"][post.product_cta]
+        if mp.get("live") and mp.get("go_slug"):
+            mp_name = mp["name_ko" if lang == "ko" else "name_en"].split("(")[0].strip()
+            mp_roi = mp.get("roi_badge_ko" if lang == "ko" else "roi_badge_en", "")
+            mp_href = cfg.href(f"/go/{mp['go_slug']}/")
+            mid_cta_html = (
+                f'<div class="mid-cta"><p><strong>{_e(mp_name)}</strong>'
+                f'<small>{_e(mp_roi)} · {_e(mp["price_label_ko" if lang == "ko" else "price_label_en"].split("·")[0].strip())}</small></p>'
+                f'<a class="btn btn-primary" style="padding:9px 14px;font-size:0.86rem" href="{_e(mp_href)}" target="_blank" rel="sponsored nofollow noopener">'
+                f'{"바로 보기 →" if lang == "ko" else "View Kit →"}</a></div>'
+            )
+
+    canonical_post_url = cfg.abs_url(cfg.lang_path(lang, f"/posts/{post.slug}/"))
+    from urllib.parse import quote as _q
+
+    share_text = _q(f"{post.title} — {post.verdict} ({post.total_monthly})")
+    share_url = _q(canonical_post_url)
+    share_bar_html = (
+        f'<div class="share-bar"><span>{"이 영수증 공유하기" if lang == "ko" else "SHARE THIS RECEIPT"}</span>'
+        f'<div class="share-btns">'
+        f'<button type="button" class="pill-btn" data-download-png="receipt-{_e(post.slug)}.png">{"영수증 PNG 저장" if lang == "ko" else "Save PNG"}</button>'
+        f'<button type="button" class="pill-btn" data-share-copy data-copied="{_e(t["copied"])}">{"링크 복사" if lang == "ko" else "Copy Link"}</button>'
+        f'<a class="pill-btn" href="https://twitter.com/intent/tweet?text={share_text}&url={share_url}" target="_blank" rel="noopener">X</a>'
+        f'<a class="pill-btn" href="https://www.threads.net/intent/post?text={share_text}%20{share_url}" target="_blank" rel="noopener">Threads</a>'
+        f"</div></div>"
+    )
 
     faq_html = ""
     if post.faqs:
@@ -732,8 +819,10 @@ def render_post_page(
 <div class="wrap article-layout">
   <article class="prose">
     {render_receipt_card(post, lang, compact=False)}
+    {share_bar_html}
     <div class="disclosure-bar">{_e(disclosure)}</div>
     {chart_html}
+    {mid_cta_html}
     {post.body_html}
     {calc_html}
     {product_html}
