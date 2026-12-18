@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T01:46:07+00:00",
+  "updated_at": "2026-12-18T01:48:22+00:00",
   "content": {
     "en_posts": 9,
     "ko_posts": 9,
@@ -17,7 +17,7 @@
     "top_referrers": []
   },
   "health": {
-    "checked_urls": 0,
+    "checked_urls": 20,
     "broken_urls": [],
     "pricing_age_days": 0,
     "pricing_refresh_due": false
