@@ -62,5 +62,13 @@
       "number": 9,
       "at": "2026-12-18T04:42:49+00:00"
     }
+  },
+  "supabase-vs-neon-vs-turso-solo-saas-receipt": {
+    "github_discussions": {
+      "status": "published",
+      "url": "https://github.com/xdswwwj/stackreceipt/discussions/10",
+      "number": 10,
+      "at": "2026-12-19T00:25:46+00:00"
+    }
   }
 }

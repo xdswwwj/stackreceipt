@@ -1,46 +1,14 @@
 {
-  "updated_at": "2026-12-18T04:42:27+00:00",
+  "updated_at": "2026-12-19T00:25:40+00:00",
   "pillar_counts": {
     "ai-coding-economics": 4,
-    "solo-infra": 1,
+    "solo-infra": 2,
     "offline-workflows": 4,
     "local-automation": 3
   },
-  "pending_count": 11,
-  "published_count": 6,
+  "pending_count": 10,
+  "published_count": 7,
   "items": [
-    {
-      "slug": "supabase-vs-neon-vs-turso-solo-saas-receipt",
-      "pillar": "solo-infra",
-      "title_en": "Supabase Pro vs Neon Launch vs Turso Cost Receipt: Real 12-Month Solo SaaS Database Bills",
-      "title_ko": "Supabase Pro vs Neon Launch vs Turso 12개월 비용 영수증: 1인 SaaS DB 선택 기준",
-      "angle": "Compare bundled Supabase Pro ($25/mo incl. Auth+Storage) vs metered Neon Launch ($0 min, $0.106/CU-hr) vs Turso ($0-$9/mo) vs self-hosted SQLite/Litestream across 3 realistic traffic tiers.",
-      "keywords": [
-        "supabase",
-        "neon",
-        "turso",
-        "postgres",
-        "saas database pricing"
-      ],
-      "commercial_intent": 43,
-      "tool_slug": "saas-stack-tco",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "supabase",
-        "neon",
-        "turso",
-        "hetzner-cloud"
-      ],
-      "status": "pending",
-      "score": 78,
-      "score_breakdown": {
-        "commercial_intent": 43,
-        "pillar_balance": 25,
-        "trend_match": 0,
-        "growth_weight": 10
-      },
-      "matched_signals": []
-    },
     {
       "slug": "railway-vs-render-vs-hetzner-coolify-receipt",
       "pillar": "solo-infra",
@@ -64,14 +32,16 @@
         "digitalocean"
       ],
       "status": "pending",
-      "score": 77,
+      "score": 84,
       "score_breakdown": {
         "commercial_intent": 42,
         "pillar_balance": 25,
-        "trend_match": 0,
+        "trend_match": 7,
         "growth_weight": 10
       },
-      "matched_signals": []
+      "matched_signals": [
+        "Coolify vs Dokploy: Running Both in Production"
+      ]
     },
     {
       "slug": "railway-vs-hetzner-vs-fly-solo-backend-receipt",
@@ -95,47 +65,48 @@
         "digitalocean"
       ],
       "status": "pending",
-      "score": 73,
+      "score": 80,
       "score_breakdown": {
         "commercial_intent": 38,
         "pillar_balance": 25,
-        "trend_match": 0,
-        "growth_weight": 10
-      },
-      "matched_signals": []
-    },
-    {
-      "slug": "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy",
-      "pillar": "local-automation",
-      "title_en": "Cloudflare Tunnel vs Tailscale vs Nginx VPS Reverse Proxy: Cost, Latency & Exposure Receipt",
-      "title_ko": "Cloudflare Tunnel vs Tailscale vs VPS 리버스 프록시: 비용·지연·보안 노출 영수증",
-      "angle": "Compare zero-port-forwarding home-lab exposure methods with free-tier caps, bandwidth rules, and failure modes.",
-      "keywords": [
-        "cloudflare tunnel",
-        "tailscale",
-        "reverse proxy",
-        "mac mini",
-        "self-hosted"
-      ],
-      "commercial_intent": 35,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
-      "go_slugs": [
-        "tailscale",
-        "cloudflare-pages",
-        "hetzner-cloud"
-      ],
-      "status": "pending",
-      "score": 72,
-      "score_breakdown": {
-        "commercial_intent": 35,
-        "pillar_balance": 20,
         "trend_match": 7,
         "growth_weight": 10
       },
       "matched_signals": [
-        "Deploying Lustre as a Self-Hosted Azure Managed Lustre Alternative",
-        "Deploying OpenMetadata as a Self-Hosted Amazon Lake Formation Alternative"
+        "Checking DigitalOcean's new pricing API against a real Droplet"
+      ]
+    },
+    {
+      "slug": "sqlite-vs-postgres-vs-turso-solo-saas-cost",
+      "pillar": "solo-infra",
+      "title_en": "SQLite (Litestream) vs Managed Postgres vs Turso for Solo Micro-SaaS: 12-Month Database Receipt",
+      "title_ko": "1인 마이크로 SaaS DB 영수증: SQLite(Litestream) vs 매니지드 Postgres vs Turso 12개월 비용",
+      "angle": "Compare storage, connection limits, backup egress, and monthly billing for side projects under 50k monthly active users.",
+      "keywords": [
+        "sqlite",
+        "postgres",
+        "turso",
+        "supabase",
+        "database pricing"
+      ],
+      "commercial_intent": 34,
+      "tool_slug": "",
+      "product_cta": "",
+      "go_slugs": [
+        "hetzner-cloud",
+        "railway",
+        "digitalocean"
+      ],
+      "status": "pending",
+      "score": 76,
+      "score_breakdown": {
+        "commercial_intent": 34,
+        "pillar_balance": 25,
+        "trend_match": 7,
+        "growth_weight": 10
+      },
+      "matched_signals": [
+        "Postgres Is Healthy. Can My Agent Use Its Database Yet?"
       ]
     },
     {
@@ -171,37 +142,6 @@
       "matched_signals": []
     },
     {
-      "slug": "sqlite-vs-postgres-vs-turso-solo-saas-cost",
-      "pillar": "solo-infra",
-      "title_en": "SQLite (Litestream) vs Managed Postgres vs Turso for Solo Micro-SaaS: 12-Month Database Receipt",
-      "title_ko": "1인 마이크로 SaaS DB 영수증: SQLite(Litestream) vs 매니지드 Postgres vs Turso 12개월 비용",
-      "angle": "Compare storage, connection limits, backup egress, and monthly billing for side projects under 50k monthly active users.",
-      "keywords": [
-        "sqlite",
-        "postgres",
-        "turso",
-        "supabase",
-        "database pricing"
-      ],
-      "commercial_intent": 34,
-      "tool_slug": "",
-      "product_cta": "",
-      "go_slugs": [
-        "hetzner-cloud",
-        "railway",
-        "digitalocean"
-      ],
-      "status": "pending",
-      "score": 69,
-      "score_breakdown": {
-        "commercial_intent": 34,
-        "pillar_balance": 25,
-        "trend_match": 0,
-        "growth_weight": 10
-      },
-      "matched_signals": []
-    },
-    {
       "slug": "mcp-server-agent-guardrails-runaway-cost-receipt",
       "pillar": "ai-coding-economics",
       "title_en": "MCP Server & Autonomous Agent Guardrails: Preventing $500 Overnight Token Spikes",
@@ -230,7 +170,8 @@
         "growth_weight": 15
       },
       "matched_signals": [
-        "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)"
+        "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)",
+        "My 24/7 AI support bot kept lying to users after I closed my laptop — so I built a shared project memory MCP server"
       ]
     },
     {
@@ -330,6 +271,37 @@
       "matched_signals": []
     },
     {
+      "slug": "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy",
+      "pillar": "local-automation",
+      "title_en": "Cloudflare Tunnel vs Tailscale vs Nginx VPS Reverse Proxy: Cost, Latency & Exposure Receipt",
+      "title_ko": "Cloudflare Tunnel vs Tailscale vs VPS 리버스 프록시: 비용·지연·보안 노출 영수증",
+      "angle": "Compare zero-port-forwarding home-lab exposure methods with free-tier caps, bandwidth rules, and failure modes.",
+      "keywords": [
+        "cloudflare tunnel",
+        "tailscale",
+        "reverse proxy",
+        "mac mini",
+        "self-hosted"
+      ],
+      "commercial_intent": 35,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
+      "go_slugs": [
+        "tailscale",
+        "cloudflare-pages",
+        "hetzner-cloud"
+      ],
+      "status": "pending",
+      "score": 65,
+      "score_breakdown": {
+        "commercial_intent": 35,
+        "pillar_balance": 20,
+        "trend_match": 0,
+        "growth_weight": 10
+      },
+      "matched_signals": []
+    },
+    {
       "slug": "offline-bilingual-subtitle-srt-workflow-guide",
       "pillar": "offline-workflows",
       "title_en": "Bilingual SRT Subtitle Merging & Timing Sync Without Cloud Uploads: Encoding, Offset & QA Receipt",
@@ -359,6 +331,40 @@
       "matched_signals": []
     },
     {
+      "slug": "supabase-vs-neon-vs-turso-solo-saas-receipt",
+      "pillar": "solo-infra",
+      "title_en": "Supabase Pro vs Neon Launch vs Turso Cost Receipt: Real 12-Month Solo SaaS Database Bills",
+      "title_ko": "Supabase Pro vs Neon Launch vs Turso 12개월 비용 영수증: 1인 SaaS DB 선택 기준",
+      "angle": "Compare bundled Supabase Pro ($25/mo incl. Auth+Storage) vs metered Neon Launch ($0 min, $0.106/CU-hr) vs Turso ($0-$9/mo) vs self-hosted SQLite/Litestream across 3 realistic traffic tiers.",
+      "keywords": [
+        "supabase",
+        "neon",
+        "turso",
+        "postgres",
+        "saas database pricing"
+      ],
+      "commercial_intent": 43,
+      "tool_slug": "saas-stack-tco",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "supabase",
+        "neon",
+        "turso",
+        "hetzner-cloud"
+      ],
+      "status": "published",
+      "score": 85,
+      "score_breakdown": {
+        "commercial_intent": 43,
+        "pillar_balance": 25,
+        "trend_match": 7,
+        "growth_weight": 10
+      },
+      "matched_signals": [
+        "Postgres Is Healthy. Can My Agent Use Its Database Yet?"
+      ]
+    },
+    {
       "slug": "n8n-self-hosted-vs-make-vs-zapier-cost-receipt",
       "pillar": "local-automation",
       "title_en": "Self-Hosted n8n vs n8n Cloud vs Make.com: 50,000 Monthly Operations Cost Receipt",
@@ -380,17 +386,14 @@
         "digitalocean"
       ],
       "status": "published",
-      "score": 76,
+      "score": 69,
       "score_breakdown": {
         "commercial_intent": 39,
         "pillar_balance": 20,
-        "trend_match": 7,
+        "trend_match": 0,
         "growth_weight": 10
       },
-      "matched_signals": [
-        "Deploying Lustre as a Self-Hosted Azure Managed Lustre Alternative",
-        "Deploying OpenMetadata as a Self-Hosted Amazon Lake Formation Alternative"
-      ]
+      "matched_signals": []
     },
     {
       "slug": "srt-subtitle-hangul-encoding-bilingual-shorts-workflow",
@@ -459,6 +462,40 @@
       "matched_signals": []
     },
     {
+      "slug": "prompt-caching-architecture-agent-savings",
+      "pillar": "ai-coding-economics",
+      "title_en": "Prompt Caching Architecture Receipt: Cutting Autonomous Agent Token Spend by 60–85%",
+      "title_ko": "프롬프트 캐싱 아키텍처 영수증: 자율 에이전트 토큰 비용을 60~85% 줄이는 구조",
+      "angle": "Exact prefix-ordering rules, TTL windows across Anthropic/OpenAI/Google/DeepSeek, and break-even math for multi-turn agent loops.",
+      "keywords": [
+        "prompt caching",
+        "anthropic",
+        "deepseek",
+        "token cost",
+        "agent"
+      ],
+      "commercial_intent": 36,
+      "tool_slug": "llm-cost-calculator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "claude-pricing",
+        "gemini-pricing",
+        "openai-pricing",
+        "deepseek-pricing"
+      ],
+      "status": "published",
+      "score": 68,
+      "score_breakdown": {
+        "commercial_intent": 36,
+        "pillar_balance": 10,
+        "trend_match": 7,
+        "growth_weight": 15
+      },
+      "matched_signals": [
+        "Postgres Is Healthy. Can My Agent Use Its Database Yet?"
+      ]
+    },
+    {
       "slug": "mac-mini-m4-local-llm-mlx-ollama-vs-api-receipt",
       "pillar": "local-automation",
       "title_en": "Running Local LLMs (MLX / Ollama) on a 16 GB Mac mini M4 vs Economy Cloud APIs: Real Cost & Speed Receipt",
@@ -487,38 +524,6 @@
         "pillar_balance": 20,
         "trend_match": 0,
         "growth_weight": 10
-      },
-      "matched_signals": []
-    },
-    {
-      "slug": "prompt-caching-architecture-agent-savings",
-      "pillar": "ai-coding-economics",
-      "title_en": "Prompt Caching Architecture Receipt: Cutting Autonomous Agent Token Spend by 60–85%",
-      "title_ko": "프롬프트 캐싱 아키텍처 영수증: 자율 에이전트 토큰 비용을 60~85% 줄이는 구조",
-      "angle": "Exact prefix-ordering rules, TTL windows across Anthropic/OpenAI/Google/DeepSeek, and break-even math for multi-turn agent loops.",
-      "keywords": [
-        "prompt caching",
-        "anthropic",
-        "deepseek",
-        "token cost",
-        "agent"
-      ],
-      "commercial_intent": 36,
-      "tool_slug": "llm-cost-calculator",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "claude-pricing",
-        "gemini-pricing",
-        "openai-pricing",
-        "deepseek-pricing"
-      ],
-      "status": "published",
-      "score": 61,
-      "score_breakdown": {
-        "commercial_intent": 36,
-        "pillar_balance": 10,
-        "trend_match": 0,
-        "growth_weight": 15
       },
       "matched_signals": []
     },

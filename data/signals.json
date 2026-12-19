@@ -1,27 +1,35 @@
 {
-  "updated_at": "2026-12-18T04:37:50+00:00",
-  "count": 23,
+  "updated_at": "2026-12-19T00:20:14+00:00",
+  "count": 24,
   "signals": [
+    {
+      "source": "hackernews",
+      "title": "Launch HN: Codebuff (YC F24) – CLI tool that writes code for you",
+      "points": 285,
+      "comments": 239,
+      "url": "https://news.ycombinator.com/item?id=42078536",
+      "created_at": "2024-11-07"
+    },
     {
       "source": "devto:ai",
       "title": "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)",
-      "points": 116,
-      "comments": 109,
+      "points": 156,
+      "comments": 140,
       "url": "https://dev.to/sylwia-lask/will-mcp-apps-kill-the-web-lets-find-out-live-demo-1dp2",
       "created_at": "2026-12-16"
     },
     {
       "source": "devto:ai",
       "title": "I Just Wanted a Browser Translator That Felt Right ☕",
-      "points": 101,
-      "comments": 75,
+      "points": 102,
+      "comments": 77,
       "url": "https://dev.to/thethirdcup/i-just-wanted-a-browser-translator-that-felt-right-4dki",
       "created_at": "2026-12-14"
     },
     {
       "source": "devto:ai",
       "title": "The Third Cup: Less Is More",
-      "points": 97,
+      "points": 98,
       "comments": 49,
       "url": "https://dev.to/thethirdcup/the-third-cup-less-is-more-2005",
       "created_at": "2026-12-17"
@@ -29,18 +37,34 @@
     {
       "source": "devto:ai",
       "title": "The Keynote Had Me at Hello",
-      "points": 80,
-      "comments": 63,
+      "points": 81,
+      "comments": 65,
       "url": "https://dev.to/earlgreyhot1701d/the-keynote-had-me-at-hello-enk",
       "created_at": "2026-12-13"
     },
     {
       "source": "devto:ai",
       "title": "I Tested 40 Prompt Injection Attacks on My AWS AI SRE. 12 Worked. Then I Fixed It.",
-      "points": 66,
-      "comments": 83,
+      "points": 75,
+      "comments": 96,
       "url": "https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl",
       "created_at": "2026-12-15"
+    },
+    {
+      "source": "devto:ai",
+      "title": "Execution Is Cheap Now. Attention Isn't.",
+      "points": 56,
+      "comments": 22,
+      "url": "https://dev.to/dannwaneri/execution-is-cheap-now-attention-isnt-5dgl",
+      "created_at": "2026-12-18"
+    },
+    {
+      "source": "devto:devops",
+      "title": "Nobody Orders the Documentation ☕",
+      "points": 56,
+      "comments": 21,
+      "url": "https://dev.to/thethirdcup/nobody-orders-the-documentation-1m1o",
+      "created_at": "2026-12-16"
     },
     {
       "source": "devto:devops",
@@ -51,44 +75,28 @@
       "created_at": "2026-12-13"
     },
     {
-      "source": "devto:ai",
-      "title": "Losing a Hackathon Is Cheap: Study the Winners",
-      "points": 53,
-      "comments": 29,
-      "url": "https://dev.to/dannwaneri/losing-a-hackathon-is-cheap-study-the-winners-25ig",
-      "created_at": "2026-12-11"
-    },
-    {
-      "source": "devto:devops",
-      "title": "Nobody Orders the Documentation ☕",
-      "points": 51,
-      "comments": 18,
-      "url": "https://dev.to/thethirdcup/nobody-orders-the-documentation-1m1o",
-      "created_at": "2026-12-16"
-    },
-    {
       "source": "devto:selfhosted",
       "title": "I ran an AI support bot on a local model (here's what broke)",
-      "points": 47,
-      "comments": 22,
+      "points": 48,
+      "comments": 35,
       "url": "https://dev.to/nathan_tarbert/i-ran-an-ai-support-bot-on-a-local-model-heres-what-broke-2j91",
-      "created_at": "2026-12-17"
-    },
-    {
-      "source": "devto:devops",
-      "title": "Local Kubernetes on your Mac, without Docker Desktop",
-      "points": 41,
-      "comments": 4,
-      "url": "https://dev.to/necoz/local-kubernetes-on-your-mac-without-docker-desktop-1l34",
       "created_at": "2026-12-17"
     },
     {
       "source": "devto:ai",
       "title": "I ask this question 1 year ago and still no one is able to answer it: \"We Automated Writing Code. But WHO Is Going to Understand the System?\"",
-      "points": 33,
-      "comments": 26,
+      "points": 34,
+      "comments": 29,
       "url": "https://dev.to/marcosomma/i-ask-this-question-1-year-ago-and-still-no-one-is-able-to-answer-it-we-automated-writing-code-4cgb",
       "created_at": "2026-12-15"
+    },
+    {
+      "source": "devto:ai",
+      "title": "How SynthID hides a watermark in AI text (and why it skips code)",
+      "points": 31,
+      "comments": 8,
+      "url": "https://dev.to/googleai/how-synthid-hides-a-watermark-in-ai-text-and-why-it-skips-code-475d",
+      "created_at": "2026-12-17"
     },
     {
       "source": "devto:devops",
@@ -100,50 +108,42 @@
     },
     {
       "source": "devto:devops",
-      "title": "Switching a Node script to ES modules cost more than I expected",
-      "points": 12,
-      "comments": 6,
-      "url": "https://dev.to/alexgeorgiev17/switching-a-node-script-to-es-modules-cost-more-than-i-expected-358c",
-      "created_at": "2026-12-11"
-    },
-    {
-      "source": "devto:ai",
-      "title": "How SynthID hides a watermark in AI text (and why it skips code)",
-      "points": 12,
-      "comments": 3,
-      "url": "https://dev.to/googleai/how-synthid-hides-a-watermark-in-ai-text-and-why-it-skips-code-475d",
-      "created_at": "2026-12-17"
+      "title": "Postgres Is Healthy. Can My Agent Use Its Database Yet?",
+      "points": 16,
+      "comments": 4,
+      "url": "https://dev.to/gde/postgres-is-healthy-can-my-agent-use-its-database-yet-3133",
+      "created_at": "2026-12-18"
     },
     {
       "source": "devto:devops",
-      "title": "GitLab prompt injection or context? The hidden AI block on issue pages, and how to check your server",
-      "points": 9,
-      "comments": 2,
-      "url": "https://dev.to/axrisi/gitlab-prompt-injection-or-context-the-hidden-ai-block-on-issue-pages-and-how-to-check-your-server-16fe",
-      "created_at": "2026-12-11"
+      "title": "Managed Kafka disaster recovery across regions: one address, one approval, every confirmed message delivered",
+      "points": 15,
+      "comments": 6,
+      "url": "https://dev.to/gde/managed-kafka-disaster-recovery-across-regions-one-address-one-approval-every-confirmed-message-14bb",
+      "created_at": "2026-12-18"
     },
     {
       "source": "devto:devops",
       "title": "What happened when I pointed a Valkey replica at my Redis primary",
-      "points": 8,
-      "comments": 2,
+      "points": 14,
+      "comments": 3,
       "url": "https://dev.to/alexgeorgiev17/what-happened-when-i-pointed-a-valkey-replica-at-my-redis-primary-32i9",
       "created_at": "2026-12-17"
     },
     {
-      "source": "devto:selfhosted",
-      "title": "Deploying Lustre as a Self-Hosted Azure Managed Lustre Alternative",
-      "points": 5,
-      "comments": 0,
-      "url": "https://dev.to/vultr/deploying-lustre-as-a-self-hosted-azure-managed-lustre-alternative-e4l",
-      "created_at": "2026-12-18"
+      "source": "devto:devops",
+      "title": "Checking DigitalOcean's new pricing API against a real Droplet",
+      "points": 12,
+      "comments": 1,
+      "url": "https://dev.to/alexgeorgiev17/checking-digitaloceans-new-pricing-api-against-a-real-droplet-55fg",
+      "created_at": "2026-12-17"
     },
     {
       "source": "devto:selfhosted",
-      "title": "Deploying OpenMetadata as a Self-Hosted Amazon Lake Formation Alternative",
+      "title": "Deploying Docmost — Open-Source Collaborative Wiki and Documentation Software",
       "points": 5,
       "comments": 0,
-      "url": "https://dev.to/vultr/deploying-openmetadata-as-a-self-hosted-amazon-lake-formation-alternative-2hog",
+      "url": "https://dev.to/vultr/deploying-docmost-open-source-collaborative-wiki-and-documentation-software-bjh",
       "created_at": "2026-12-18"
     },
     {
@@ -156,22 +156,6 @@
     },
     {
       "source": "devto:selfhosted",
-      "title": "Deploying Docmost — Open-Source Collaborative Wiki and Documentation Software",
-      "points": 5,
-      "comments": 0,
-      "url": "https://dev.to/vultr/deploying-docmost-open-source-collaborative-wiki-and-documentation-software-bjh",
-      "created_at": "2026-12-18"
-    },
-    {
-      "source": "devto:selfhosted",
-      "title": "Deploying NocoBase — Open-Source AI No-Code Platform",
-      "points": 5,
-      "comments": 0,
-      "url": "https://dev.to/vultr/deploying-nocobase-open-source-ai-no-code-platform-17ck",
-      "created_at": "2026-12-18"
-    },
-    {
-      "source": "devto:selfhosted",
       "title": "Why Letting Users Paste a docker-compose.yml Is Root Access on Your VPS (and 7 Escapes Nitrobase Blocks)",
       "points": 2,
       "comments": 1,
@@ -180,11 +164,35 @@
     },
     {
       "source": "devto:selfhosted",
-      "title": "Can a small, local AI hack? Part 1: breaking out of jail",
-      "points": 1,
+      "title": "I built an open-source app store you can host yourself",
+      "points": 0,
       "comments": 0,
-      "url": "https://dev.to/aikahub/can-a-small-local-ai-hack-part-1-breaking-out-of-jail-2hg5",
-      "created_at": "2026-12-11"
+      "url": "https://dev.to/vineetjk/i-built-an-open-source-app-store-you-can-host-yourself-2c4",
+      "created_at": "2026-12-18"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "Serving Qwen4-35B-A3B on a 24 GB card: one llama.cpp flag decides where 11.5 GB lives",
+      "points": 0,
+      "comments": 0,
+      "url": "https://dev.to/inferencekey/serving-qwen4-35b-a3b-on-a-24-gb-card-one-llamacpp-flag-decides-where-115-gb-lives-344m",
+      "created_at": "2026-12-16"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "Coolify vs Dokploy: Running Both in Production",
+      "points": 0,
+      "comments": 0,
+      "url": "https://dev.to/taoufiqlotfi/coolify-vs-dokploy-running-both-in-production-3jea",
+      "created_at": "2026-12-17"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "My 24/7 AI support bot kept lying to users after I closed my laptop — so I built a shared project memory MCP server",
+      "points": 0,
+      "comments": 0,
+      "url": "https://dev.to/yafeiml/my-247-ai-support-bot-kept-lying-to-users-after-i-closed-my-laptop-so-i-built-a-shared-project-44mf",
+      "created_at": "2026-12-16"
     }
   ]
 }
