@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T00:25:41+00:00",
+  "updated_at": "2026-12-19T02:06:33+00:00",
   "content": {
     "en_posts": 13,
     "ko_posts": 13,
@@ -12,12 +12,12 @@
   "github_traffic_14d": {
     "views": 0,
     "unique_visitors": 0,
-    "clones": 39,
+    "clones": 0,
     "stars": 0,
     "top_referrers": []
   },
   "health": {
-    "checked_urls": 0,
+    "checked_urls": 30,
     "broken_urls": [],
     "pricing_age_days": 1,
     "pricing_refresh_due": false

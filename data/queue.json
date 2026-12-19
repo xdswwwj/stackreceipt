@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T00:25:40+00:00",
+  "updated_at": "2026-12-19T02:06:38+00:00",
   "pillar_counts": {
     "ai-coding-economics": 4,
     "solo-infra": 2,
@@ -110,6 +110,40 @@
       ]
     },
     {
+      "slug": "mcp-server-agent-guardrails-runaway-cost-receipt",
+      "pillar": "ai-coding-economics",
+      "title_en": "MCP Server & Autonomous Agent Guardrails: Preventing $500 Overnight Token Spikes",
+      "title_ko": "MCP 서버와 자율 에이전트 안전장치: 하룻밤 70만 원 토큰 폭탄을 막는 비용·권한 가드레일",
+      "angle": "Hard spend caps, max-turn budgets, read-only tool scopes, and retry-circuit-breaker code patterns for autonomous agents.",
+      "keywords": [
+        "mcp",
+        "ai agents",
+        "guardrails",
+        "token limit",
+        "claude code"
+      ],
+      "commercial_intent": 35,
+      "tool_slug": "llm-cost-calculator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "claude-pricing",
+        "openai-pricing"
+      ],
+      "status": "pending",
+      "score": 74,
+      "score_breakdown": {
+        "commercial_intent": 35,
+        "pillar_balance": 10,
+        "trend_match": 14,
+        "growth_weight": 15
+      },
+      "matched_signals": [
+        "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)",
+        "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told",
+        "My 24/7 AI support bot kept lying to users after I closed my laptop — so I built a shared project memory MCP server"
+      ]
+    },
+    {
       "slug": "ugreen-nas-vs-synology-mac-mini-homelab-receipt",
       "pillar": "local-automation",
       "title_en": "UGREEN NASync DXP2800 vs Synology DS224+ vs Mac mini M4: 24-Month Home-Lab Power & TCO Receipt",
@@ -140,39 +174,6 @@
         "growth_weight": 10
       },
       "matched_signals": []
-    },
-    {
-      "slug": "mcp-server-agent-guardrails-runaway-cost-receipt",
-      "pillar": "ai-coding-economics",
-      "title_en": "MCP Server & Autonomous Agent Guardrails: Preventing $500 Overnight Token Spikes",
-      "title_ko": "MCP 서버와 자율 에이전트 안전장치: 하룻밤 70만 원 토큰 폭탄을 막는 비용·권한 가드레일",
-      "angle": "Hard spend caps, max-turn budgets, read-only tool scopes, and retry-circuit-breaker code patterns for autonomous agents.",
-      "keywords": [
-        "mcp",
-        "ai agents",
-        "guardrails",
-        "token limit",
-        "claude code"
-      ],
-      "commercial_intent": 35,
-      "tool_slug": "llm-cost-calculator",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "claude-pricing",
-        "openai-pricing"
-      ],
-      "status": "pending",
-      "score": 67,
-      "score_breakdown": {
-        "commercial_intent": 35,
-        "pillar_balance": 10,
-        "trend_match": 7,
-        "growth_weight": 15
-      },
-      "matched_signals": [
-        "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)",
-        "My 24/7 AI support bot kept lying to users after I closed my laptop — so I built a shared project memory MCP server"
-      ]
     },
     {
       "slug": "firecrawl-vs-apify-ai-rag-scraping-receipt",
@@ -492,6 +493,7 @@
         "growth_weight": 15
       },
       "matched_signals": [
+        "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told",
         "Postgres Is Healthy. Can My Agent Use Its Database Yet?"
       ]
     },

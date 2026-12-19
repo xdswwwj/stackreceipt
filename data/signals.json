@@ -1,20 +1,12 @@
 {
-  "updated_at": "2026-12-19T00:20:14+00:00",
-  "count": 24,
+  "updated_at": "2026-12-19T02:06:38+00:00",
+  "count": 23,
   "signals": [
-    {
-      "source": "hackernews",
-      "title": "Launch HN: Codebuff (YC F24) – CLI tool that writes code for you",
-      "points": 285,
-      "comments": 239,
-      "url": "https://news.ycombinator.com/item?id=42078536",
-      "created_at": "2024-11-07"
-    },
     {
       "source": "devto:ai",
       "title": "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)",
       "points": 156,
-      "comments": 140,
+      "comments": 141,
       "url": "https://dev.to/sylwia-lask/will-mcp-apps-kill-the-web-lets-find-out-live-demo-1dp2",
       "created_at": "2026-12-16"
     },
@@ -51,18 +43,10 @@
       "created_at": "2026-12-15"
     },
     {
-      "source": "devto:ai",
-      "title": "Execution Is Cheap Now. Attention Isn't.",
-      "points": 56,
-      "comments": 22,
-      "url": "https://dev.to/dannwaneri/execution-is-cheap-now-attention-isnt-5dgl",
-      "created_at": "2026-12-18"
-    },
-    {
       "source": "devto:devops",
       "title": "Nobody Orders the Documentation ☕",
       "points": 56,
-      "comments": 21,
+      "comments": 22,
       "url": "https://dev.to/thethirdcup/nobody-orders-the-documentation-1m1o",
       "created_at": "2026-12-16"
     },
@@ -73,6 +57,14 @@
       "comments": 14,
       "url": "https://dev.to/lovestaco/our-product-hunt-demo-took-blender-claude-four-laptops-and-a-farm-of-strangers-2j30",
       "created_at": "2026-12-13"
+    },
+    {
+      "source": "devto:ai",
+      "title": "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told",
+      "points": 53,
+      "comments": 16,
+      "url": "https://dev.to/thethirdcup/ai-agent-guardrails-the-cafes-new-barista-did-exactly-what-it-was-told-430",
+      "created_at": "2026-12-18"
     },
     {
       "source": "devto:selfhosted",
@@ -109,8 +101,8 @@
     {
       "source": "devto:devops",
       "title": "Postgres Is Healthy. Can My Agent Use Its Database Yet?",
-      "points": 16,
-      "comments": 4,
+      "points": 17,
+      "comments": 5,
       "url": "https://dev.to/gde/postgres-is-healthy-can-my-agent-use-its-database-yet-3133",
       "created_at": "2026-12-18"
     },

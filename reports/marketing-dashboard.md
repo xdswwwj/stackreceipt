@@ -1,6 +1,6 @@
 # StackReceipt Marketing & Revenue Scoreboard
 
-Updated: `2026-12-19T00:25:41+00:00`
+Updated: `2026-12-19T02:06:33+00:00`
 
 ## Inventory & Live Monetization
 - **Published Bilingual Receipts**: 13 EN + 13 KO (**26 total articles**)
@@ -15,11 +15,11 @@ Updated: `2026-12-19T00:25:41+00:00`
 
 ## 14-Day GitHub Discovery & Traffic
 - **Views**: 0 (0 uniques)
-- **Clones**: 39 · **Stars**: 0
+- **Clones**: 0 · **Stars**: 0
 - **Top Referrers**:
 - Collecting initial 14-day traffic window...
 
 ## Site & Pricing Health
-- **Live URL Checks**: 0 checked · **0 broken**
+- **Live URL Checks**: 30 checked · **0 broken**
 - **Pricing Baseline Age**: 1 days (`verified_date: 2026-12-18`)
 - **Self-Learning Pillar Weights**: `{"ai-coding-economics": 15, "solo-infra": 10, "offline-workflows": 15, "local-automation": 10}`
