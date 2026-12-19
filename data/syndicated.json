@@ -70,5 +70,21 @@
       "number": 10,
       "at": "2026-12-19T00:25:46+00:00"
     }
+  },
+  "claude-pro-chatgpt-usage-limit-handoff-cost-receipt": {
+    "github_discussions": {
+      "status": "published",
+      "url": "https://github.com/xdswwwj/stackreceipt/discussions/11",
+      "number": 11,
+      "at": "2026-12-19T00:26:07+00:00"
+    }
+  },
+  "ai-session-handoff-protocol-context-rot": {
+    "github_discussions": {
+      "status": "published",
+      "url": "https://github.com/xdswwwj/stackreceipt/discussions/12",
+      "number": 12,
+      "at": "2026-12-19T00:26:08+00:00"
+    }
   }
 }
