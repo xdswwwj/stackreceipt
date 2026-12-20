@@ -90,6 +90,13 @@
       "date": "2026-12-19",
       "url_en": "https://xdswwwj.github.io/stackreceipt/posts/supabase-vs-neon-vs-turso-solo-saas-receipt/",
       "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/supabase-vs-neon-vs-turso-solo-saas-receipt/"
+    },
+    {
+      "slug": "railway-vs-hetzner-vs-fly-solo-backend-receipt",
+      "pillar": "solo-infra",
+      "date": "2026-12-20",
+      "url_en": "https://xdswwwj.github.io/stackreceipt/posts/railway-vs-hetzner-vs-fly-solo-backend-receipt/",
+      "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/railway-vs-hetzner-vs-fly-solo-backend-receipt/"
     }
   ]
 }

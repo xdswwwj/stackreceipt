@@ -9,3 +9,4 @@
 - **2026-12-18 02:32 UTC** · `published` · `claude-pro-chatgpt-usage-limit-handoff-cost-receipt` · writer=`codex` critic=`agy` score=`9/10` — Promoted 9/10 cross-model draft after sandbox data/ fix
 - **2026-12-18 04:42 UTC** · `published` · `n8n-self-hosted-vs-make-vs-zapier-cost-receipt` · writer=`codex` critic=`agy` score=`9/10` — Published EN+KO (120 total sitemap URLs)
 - **2026-12-19 00:25 UTC** · `published` · `supabase-vs-neon-vs-turso-solo-saas-receipt` · writer=`codex` critic=`agy` score=`9/10` — Published EN+KO (122 total sitemap URLs)
+- **2026-12-20 00:25 UTC** · `published` · `railway-vs-hetzner-vs-fly-solo-backend-receipt` · writer=`codex` critic=`agy` score=`9/10` — Published EN+KO (124 total sitemap URLs)

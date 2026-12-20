@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-19T02:06:38+00:00",
+  "updated_at": "2026-12-20T00:20:14+00:00",
   "count": 23,
   "signals": [
     {
       "source": "devto:ai",
       "title": "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)",
-      "points": 156,
-      "comments": 141,
+      "points": 167,
+      "comments": 163,
       "url": "https://dev.to/sylwia-lask/will-mcp-apps-kill-the-web-lets-find-out-live-demo-1dp2",
       "created_at": "2026-12-16"
     },
@@ -14,39 +14,47 @@
       "source": "devto:ai",
       "title": "I Just Wanted a Browser Translator That Felt Right ☕",
       "points": 102,
-      "comments": 77,
+      "comments": 105,
       "url": "https://dev.to/thethirdcup/i-just-wanted-a-browser-translator-that-felt-right-4dki",
       "created_at": "2026-12-14"
     },
     {
       "source": "devto:ai",
       "title": "The Third Cup: Less Is More",
-      "points": 98,
-      "comments": 49,
+      "points": 99,
+      "comments": 53,
       "url": "https://dev.to/thethirdcup/the-third-cup-less-is-more-2005",
       "created_at": "2026-12-17"
     },
     {
       "source": "devto:ai",
+      "title": "I Tested 40 Prompt Injection Attacks on My AWS AI SRE. 12 Worked. Then I Fixed It.",
+      "points": 85,
+      "comments": 120,
+      "url": "https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl",
+      "created_at": "2026-12-15"
+    },
+    {
+      "source": "devto:ai",
       "title": "The Keynote Had Me at Hello",
       "points": 81,
-      "comments": 65,
+      "comments": 67,
       "url": "https://dev.to/earlgreyhot1701d/the-keynote-had-me-at-hello-enk",
       "created_at": "2026-12-13"
     },
     {
       "source": "devto:ai",
-      "title": "I Tested 40 Prompt Injection Attacks on My AWS AI SRE. 12 Worked. Then I Fixed It.",
-      "points": 75,
-      "comments": 96,
-      "url": "https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl",
-      "created_at": "2026-12-15"
+      "title": "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told",
+      "points": 77,
+      "comments": 77,
+      "url": "https://dev.to/thethirdcup/ai-agent-guardrails-the-cafes-new-barista-did-exactly-what-it-was-told-430",
+      "created_at": "2026-12-18"
     },
     {
       "source": "devto:devops",
       "title": "Nobody Orders the Documentation ☕",
-      "points": 56,
-      "comments": 22,
+      "points": 57,
+      "comments": 23,
       "url": "https://dev.to/thethirdcup/nobody-orders-the-documentation-1m1o",
       "created_at": "2026-12-16"
     },
@@ -59,36 +67,36 @@
       "created_at": "2026-12-13"
     },
     {
-      "source": "devto:ai",
-      "title": "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told",
-      "points": 53,
-      "comments": 16,
-      "url": "https://dev.to/thethirdcup/ai-agent-guardrails-the-cafes-new-barista-did-exactly-what-it-was-told-430",
-      "created_at": "2026-12-18"
-    },
-    {
       "source": "devto:selfhosted",
       "title": "I ran an AI support bot on a local model (here's what broke)",
-      "points": 48,
-      "comments": 35,
+      "points": 49,
+      "comments": 36,
       "url": "https://dev.to/nathan_tarbert/i-ran-an-ai-support-bot-on-a-local-model-heres-what-broke-2j91",
+      "created_at": "2026-12-17"
+    },
+    {
+      "source": "devto:ai",
+      "title": "How SynthID hides a watermark in AI text (and why it skips code)",
+      "points": 39,
+      "comments": 11,
+      "url": "https://dev.to/googleai/how-synthid-hides-a-watermark-in-ai-text-and-why-it-skips-code-475d",
       "created_at": "2026-12-17"
     },
     {
       "source": "devto:ai",
       "title": "I ask this question 1 year ago and still no one is able to answer it: \"We Automated Writing Code. But WHO Is Going to Understand the System?\"",
       "points": 34,
-      "comments": 29,
+      "comments": 32,
       "url": "https://dev.to/marcosomma/i-ask-this-question-1-year-ago-and-still-no-one-is-able-to-answer-it-we-automated-writing-code-4cgb",
       "created_at": "2026-12-15"
     },
     {
-      "source": "devto:ai",
-      "title": "How SynthID hides a watermark in AI text (and why it skips code)",
-      "points": 31,
+      "source": "devto:devops",
+      "title": "Postgres Is Healthy. Can My Agent Use Its Database Yet?",
+      "points": 23,
       "comments": 8,
-      "url": "https://dev.to/googleai/how-synthid-hides-a-watermark-in-ai-text-and-why-it-skips-code-475d",
-      "created_at": "2026-12-17"
+      "url": "https://dev.to/gde/postgres-is-healthy-can-my-agent-use-its-database-yet-3133",
+      "created_at": "2026-12-18"
     },
     {
       "source": "devto:devops",
@@ -100,17 +108,9 @@
     },
     {
       "source": "devto:devops",
-      "title": "Postgres Is Healthy. Can My Agent Use Its Database Yet?",
-      "points": 17,
-      "comments": 5,
-      "url": "https://dev.to/gde/postgres-is-healthy-can-my-agent-use-its-database-yet-3133",
-      "created_at": "2026-12-18"
-    },
-    {
-      "source": "devto:devops",
       "title": "Managed Kafka disaster recovery across regions: one address, one approval, every confirmed message delivered",
-      "points": 15,
-      "comments": 6,
+      "points": 16,
+      "comments": 7,
       "url": "https://dev.to/gde/managed-kafka-disaster-recovery-across-regions-one-address-one-approval-every-confirmed-message-14bb",
       "created_at": "2026-12-18"
     },
@@ -118,7 +118,7 @@
       "source": "devto:devops",
       "title": "What happened when I pointed a Valkey replica at my Redis primary",
       "points": 14,
-      "comments": 3,
+      "comments": 4,
       "url": "https://dev.to/alexgeorgiev17/what-happened-when-i-pointed-a-valkey-replica-at-my-redis-primary-32i9",
       "created_at": "2026-12-17"
     },
@@ -132,14 +132,6 @@
     },
     {
       "source": "devto:selfhosted",
-      "title": "Deploying Docmost — Open-Source Collaborative Wiki and Documentation Software",
-      "points": 5,
-      "comments": 0,
-      "url": "https://dev.to/vultr/deploying-docmost-open-source-collaborative-wiki-and-documentation-software-bjh",
-      "created_at": "2026-12-18"
-    },
-    {
-      "source": "devto:selfhosted",
       "title": "Deploying AnythingLLM — All-in-One AI Application",
       "points": 5,
       "comments": 0,
@@ -148,11 +140,27 @@
     },
     {
       "source": "devto:selfhosted",
+      "title": "Deploying Docmost — Open-Source Collaborative Wiki and Documentation Software",
+      "points": 5,
+      "comments": 0,
+      "url": "https://dev.to/vultr/deploying-docmost-open-source-collaborative-wiki-and-documentation-software-bjh",
+      "created_at": "2026-12-18"
+    },
+    {
+      "source": "devto:selfhosted",
       "title": "Why Letting Users Paste a docker-compose.yml Is Root Access on Your VPS (and 7 Escapes Nitrobase Blocks)",
       "points": 2,
-      "comments": 1,
+      "comments": 2,
       "url": "https://dev.to/hoagminh/why-letting-users-paste-a-docker-composeyml-is-root-access-on-your-vps-and-7-escapes-nitrobase-gcn",
       "created_at": "2026-12-17"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "I played the hostile server operator against my own password manager: what I could and could not read",
+      "points": 1,
+      "comments": 0,
+      "url": "https://dev.to/backmeupplz/i-played-the-hostile-server-operator-against-my-own-password-manager-what-i-could-and-could-not-k82",
+      "created_at": "2026-12-18"
     },
     {
       "source": "devto:selfhosted",
@@ -164,27 +172,19 @@
     },
     {
       "source": "devto:selfhosted",
-      "title": "Serving Qwen4-35B-A3B on a 24 GB card: one llama.cpp flag decides where 11.5 GB lives",
+      "title": "depends_on doesn't wait for your database. Here's what does.",
       "points": 0,
       "comments": 0,
-      "url": "https://dev.to/inferencekey/serving-qwen4-35b-a3b-on-a-24-gb-card-one-llamacpp-flag-decides-where-115-gb-lives-344m",
-      "created_at": "2026-12-16"
+      "url": "https://dev.to/thewhiz84/dependson-doesnt-wait-for-your-database-heres-what-does-465p",
+      "created_at": "2026-12-15"
     },
     {
       "source": "devto:selfhosted",
-      "title": "Coolify vs Dokploy: Running Both in Production",
+      "title": "Self-Hosting Trigger.dev v4 in Production",
       "points": 0,
       "comments": 0,
-      "url": "https://dev.to/taoufiqlotfi/coolify-vs-dokploy-running-both-in-production-3jea",
+      "url": "https://dev.to/taoufiqlotfi/self-hosting-triggerdev-v4-in-production-5ac3",
       "created_at": "2026-12-17"
-    },
-    {
-      "source": "devto:selfhosted",
-      "title": "My 24/7 AI support bot kept lying to users after I closed my laptop — so I built a shared project memory MCP server",
-      "points": 0,
-      "comments": 0,
-      "url": "https://dev.to/yafeiml/my-247-ai-support-bot-kept-lying-to-users-after-i-closed-my-laptop-so-i-built-a-shared-project-44mf",
-      "created_at": "2026-12-16"
     }
   ]
 }

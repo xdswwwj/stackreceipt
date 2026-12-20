@@ -86,5 +86,13 @@
       "number": 12,
       "at": "2026-12-19T00:26:08+00:00"
     }
+  },
+  "railway-vs-hetzner-vs-fly-solo-backend-receipt": {
+    "github_discussions": {
+      "status": "published",
+      "url": "https://github.com/xdswwwj/stackreceipt/discussions/13",
+      "number": 13,
+      "at": "2026-12-20T00:25:23+00:00"
+    }
   }
 }

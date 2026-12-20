@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-19T00:25:45+00:00",
-  "en_posts": 13,
-  "ko_posts": 13,
+  "updated_at": "2026-12-20T00:25:21+00:00",
+  "en_posts": 14,
+  "ko_posts": 14,
   "pillar_counts": {
     "ai-coding-economics": 4,
-    "solo-infra": 2,
+    "solo-infra": 3,
     "offline-workflows": 4,
     "local-automation": 3
   },
   "last_run": {
-    "slug": "supabase-vs-neon-vs-turso-solo-saas-receipt",
+    "slug": "railway-vs-hetzner-vs-fly-solo-backend-receipt",
     "status": "published",
     "writer": "codex",
     "critic": "agy",
     "score": 9,
-    "note": "Published EN+KO (122 total sitemap URLs)"
+    "note": "Published EN+KO (124 total sitemap URLs)"
   }
 }

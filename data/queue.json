@@ -1,114 +1,14 @@
 {
-  "updated_at": "2026-12-19T02:06:38+00:00",
+  "updated_at": "2026-12-20T00:25:16+00:00",
   "pillar_counts": {
     "ai-coding-economics": 4,
-    "solo-infra": 2,
+    "solo-infra": 3,
     "offline-workflows": 4,
     "local-automation": 3
   },
-  "pending_count": 10,
-  "published_count": 7,
+  "pending_count": 9,
+  "published_count": 8,
   "items": [
-    {
-      "slug": "railway-vs-render-vs-hetzner-coolify-receipt",
-      "pillar": "solo-infra",
-      "title_en": "Railway vs Render vs Hetzner + Coolify: 12-Month Solo SaaS Hosting Receipt",
-      "title_ko": "Railway vs Render vs Hetzner(Coolify) 12개월 백엔드 호스팅 비용 영수증",
-      "angle": "Exact RAM/CPU cost math comparing Railway Hobby ($5)/Pro ($20), Render Starter ($7)/Standard ($25), and Hetzner 4 GB VPS (~$6) for 1 app vs 4 microservices.",
-      "keywords": [
-        "railway",
-        "render",
-        "hetzner",
-        "coolify",
-        "paas pricing"
-      ],
-      "commercial_intent": 42,
-      "tool_slug": "saas-stack-tco",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "railway",
-        "render",
-        "hetzner-cloud",
-        "digitalocean"
-      ],
-      "status": "pending",
-      "score": 84,
-      "score_breakdown": {
-        "commercial_intent": 42,
-        "pillar_balance": 25,
-        "trend_match": 7,
-        "growth_weight": 10
-      },
-      "matched_signals": [
-        "Coolify vs Dokploy: Running Both in Production"
-      ]
-    },
-    {
-      "slug": "railway-vs-hetzner-vs-fly-solo-backend-receipt",
-      "pillar": "solo-infra",
-      "title_en": "Railway vs Hetzner Cloud vs DigitalOcean for Solo FastAPI & Background Workers: 12-Month Receipt",
-      "title_ko": "1인 FastAPI·백그라운드 워커 배포 영수증: Railway vs Hetzner vs DigitalOcean 12개월 비용",
-      "angle": "Compare PaaS developer speed vs raw VPS predictable billing across 1 GB, 4 GB, and 8 GB memory footprints.",
-      "keywords": [
-        "railway",
-        "hetzner",
-        "digitalocean",
-        "fastapi",
-        "hosting cost"
-      ],
-      "commercial_intent": 38,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
-      "go_slugs": [
-        "railway",
-        "hetzner-cloud",
-        "digitalocean"
-      ],
-      "status": "pending",
-      "score": 80,
-      "score_breakdown": {
-        "commercial_intent": 38,
-        "pillar_balance": 25,
-        "trend_match": 7,
-        "growth_weight": 10
-      },
-      "matched_signals": [
-        "Checking DigitalOcean's new pricing API against a real Droplet"
-      ]
-    },
-    {
-      "slug": "sqlite-vs-postgres-vs-turso-solo-saas-cost",
-      "pillar": "solo-infra",
-      "title_en": "SQLite (Litestream) vs Managed Postgres vs Turso for Solo Micro-SaaS: 12-Month Database Receipt",
-      "title_ko": "1인 마이크로 SaaS DB 영수증: SQLite(Litestream) vs 매니지드 Postgres vs Turso 12개월 비용",
-      "angle": "Compare storage, connection limits, backup egress, and monthly billing for side projects under 50k monthly active users.",
-      "keywords": [
-        "sqlite",
-        "postgres",
-        "turso",
-        "supabase",
-        "database pricing"
-      ],
-      "commercial_intent": 34,
-      "tool_slug": "",
-      "product_cta": "",
-      "go_slugs": [
-        "hetzner-cloud",
-        "railway",
-        "digitalocean"
-      ],
-      "status": "pending",
-      "score": 76,
-      "score_breakdown": {
-        "commercial_intent": 34,
-        "pillar_balance": 25,
-        "trend_match": 7,
-        "growth_weight": 10
-      },
-      "matched_signals": [
-        "Postgres Is Healthy. Can My Agent Use Its Database Yet?"
-      ]
-    },
     {
       "slug": "mcp-server-agent-guardrails-runaway-cost-receipt",
       "pillar": "ai-coding-economics",
@@ -139,9 +39,40 @@
       },
       "matched_signals": [
         "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)",
-        "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told",
-        "My 24/7 AI support bot kept lying to users after I closed my laptop — so I built a shared project memory MCP server"
+        "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told"
       ]
+    },
+    {
+      "slug": "railway-vs-render-vs-hetzner-coolify-receipt",
+      "pillar": "solo-infra",
+      "title_en": "Railway vs Render vs Hetzner + Coolify: 12-Month Solo SaaS Hosting Receipt",
+      "title_ko": "Railway vs Render vs Hetzner(Coolify) 12개월 백엔드 호스팅 비용 영수증",
+      "angle": "Exact RAM/CPU cost math comparing Railway Hobby ($5)/Pro ($20), Render Starter ($7)/Standard ($25), and Hetzner 4 GB VPS (~$6) for 1 app vs 4 microservices.",
+      "keywords": [
+        "railway",
+        "render",
+        "hetzner",
+        "coolify",
+        "paas pricing"
+      ],
+      "commercial_intent": 42,
+      "tool_slug": "saas-stack-tco",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "railway",
+        "render",
+        "hetzner-cloud",
+        "digitalocean"
+      ],
+      "status": "pending",
+      "score": 72,
+      "score_breakdown": {
+        "commercial_intent": 42,
+        "pillar_balance": 20,
+        "trend_match": 0,
+        "growth_weight": 10
+      },
+      "matched_signals": []
     },
     {
       "slug": "ugreen-nas-vs-synology-mac-mini-homelab-receipt",
@@ -174,6 +105,39 @@
         "growth_weight": 10
       },
       "matched_signals": []
+    },
+    {
+      "slug": "sqlite-vs-postgres-vs-turso-solo-saas-cost",
+      "pillar": "solo-infra",
+      "title_en": "SQLite (Litestream) vs Managed Postgres vs Turso for Solo Micro-SaaS: 12-Month Database Receipt",
+      "title_ko": "1인 마이크로 SaaS DB 영수증: SQLite(Litestream) vs 매니지드 Postgres vs Turso 12개월 비용",
+      "angle": "Compare storage, connection limits, backup egress, and monthly billing for side projects under 50k monthly active users.",
+      "keywords": [
+        "sqlite",
+        "postgres",
+        "turso",
+        "supabase",
+        "database pricing"
+      ],
+      "commercial_intent": 34,
+      "tool_slug": "",
+      "product_cta": "",
+      "go_slugs": [
+        "hetzner-cloud",
+        "railway",
+        "digitalocean"
+      ],
+      "status": "pending",
+      "score": 71,
+      "score_breakdown": {
+        "commercial_intent": 34,
+        "pillar_balance": 20,
+        "trend_match": 7,
+        "growth_weight": 10
+      },
+      "matched_signals": [
+        "Postgres Is Healthy. Can My Agent Use Its Database Yet?"
+      ]
     },
     {
       "slug": "firecrawl-vs-apify-ai-rag-scraping-receipt",
@@ -354,15 +318,48 @@
         "hetzner-cloud"
       ],
       "status": "published",
-      "score": 85,
+      "score": 80,
       "score_breakdown": {
         "commercial_intent": 43,
-        "pillar_balance": 25,
+        "pillar_balance": 20,
         "trend_match": 7,
         "growth_weight": 10
       },
       "matched_signals": [
         "Postgres Is Healthy. Can My Agent Use Its Database Yet?"
+      ]
+    },
+    {
+      "slug": "railway-vs-hetzner-vs-fly-solo-backend-receipt",
+      "pillar": "solo-infra",
+      "title_en": "Railway vs Hetzner Cloud vs DigitalOcean for Solo FastAPI & Background Workers: 12-Month Receipt",
+      "title_ko": "1인 FastAPI·백그라운드 워커 배포 영수증: Railway vs Hetzner vs DigitalOcean 12개월 비용",
+      "angle": "Compare PaaS developer speed vs raw VPS predictable billing across 1 GB, 4 GB, and 8 GB memory footprints.",
+      "keywords": [
+        "railway",
+        "hetzner",
+        "digitalocean",
+        "fastapi",
+        "hosting cost"
+      ],
+      "commercial_intent": 38,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
+      "go_slugs": [
+        "railway",
+        "hetzner-cloud",
+        "digitalocean"
+      ],
+      "status": "published",
+      "score": 75,
+      "score_breakdown": {
+        "commercial_intent": 38,
+        "pillar_balance": 20,
+        "trend_match": 7,
+        "growth_weight": 10
+      },
+      "matched_signals": [
+        "Checking DigitalOcean's new pricing API against a real Droplet"
       ]
     },
     {
