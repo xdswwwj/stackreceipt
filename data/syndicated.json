@@ -94,5 +94,21 @@
       "number": 13,
       "at": "2026-12-20T00:25:23+00:00"
     }
+  },
+  "ai-coding-subscriptions-cost-breakdown": {
+    "github_discussions": {
+      "status": "published",
+      "url": "https://github.com/xdswwwj/stackreceipt/discussions/14",
+      "number": 14,
+      "at": "2026-12-20T00:25:44+00:00"
+    }
+  },
+  "mac-mini-m4-local-llm-mlx-ollama-vs-api-receipt": {
+    "github_discussions": {
+      "status": "published",
+      "url": "https://github.com/xdswwwj/stackreceipt/discussions/15",
+      "number": 15,
+      "at": "2026-12-20T00:25:45+00:00"
+    }
   }
 }
