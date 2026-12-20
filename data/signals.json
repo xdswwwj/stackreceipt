@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-20T00:20:14+00:00",
+  "updated_at": "2026-12-20T01:54:18+00:00",
   "count": 23,
   "signals": [
     {
       "source": "devto:ai",
       "title": "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)",
-      "points": 167,
-      "comments": 163,
+      "points": 168,
+      "comments": 164,
       "url": "https://dev.to/sylwia-lask/will-mcp-apps-kill-the-web-lets-find-out-live-demo-1dp2",
       "created_at": "2026-12-16"
     },
@@ -14,7 +14,7 @@
       "source": "devto:ai",
       "title": "I Just Wanted a Browser Translator That Felt Right ☕",
       "points": 102,
-      "comments": 105,
+      "comments": 106,
       "url": "https://dev.to/thethirdcup/i-just-wanted-a-browser-translator-that-felt-right-4dki",
       "created_at": "2026-12-14"
     },
@@ -30,7 +30,7 @@
       "source": "devto:ai",
       "title": "I Tested 40 Prompt Injection Attacks on My AWS AI SRE. 12 Worked. Then I Fixed It.",
       "points": 85,
-      "comments": 120,
+      "comments": 121,
       "url": "https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl",
       "created_at": "2026-12-15"
     },
@@ -45,7 +45,7 @@
     {
       "source": "devto:ai",
       "title": "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told",
-      "points": 77,
+      "points": 80,
       "comments": 77,
       "url": "https://dev.to/thethirdcup/ai-agent-guardrails-the-cafes-new-barista-did-exactly-what-it-was-told-430",
       "created_at": "2026-12-18"
@@ -78,7 +78,7 @@
       "source": "devto:ai",
       "title": "How SynthID hides a watermark in AI text (and why it skips code)",
       "points": 39,
-      "comments": 11,
+      "comments": 12,
       "url": "https://dev.to/googleai/how-synthid-hides-a-watermark-in-ai-text-and-why-it-skips-code-475d",
       "created_at": "2026-12-17"
     },
