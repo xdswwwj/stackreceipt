@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "stackreceipt"
-version = "2.1.0"
+version = "2.2.0"
 description = "Verified 2026 LLM API, Cloud DB, Workflow Automation (n8n/Make/Zapier) & Solo-Infra TCO CLI, calculators, and open pricing dataset."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -21,6 +21,7 @@ Documentation = "https://xdswwwj.github.io/stackreceipt/datasets/"
 
 [project.scripts]
 stackreceipt = "stackreceipt_cli.cli:main"
+stackreceipt-mcp = "stackreceipt_cli.mcp_server:main"
 
 [tool.setuptools.packages.find]
 include = ["stackreceipt_cli*"]

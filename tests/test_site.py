@@ -54,9 +54,14 @@ class StackReceiptTests(unittest.TestCase):
 
     def test_cli_entry_point_runs_cleanly(self) -> None:
         from stackreceipt_cli.cli import main as cli_main
+        from stackreceipt_cli.mcp_server import handle_rpc
         self.assertEqual(cli_main(["llm", "--calls", "100"]), 0)
         self.assertEqual(cli_main(["automation", "--runs", "2000", "--steps", "5"]), 0)
         self.assertEqual(cli_main(["saas"]), 0)
+        init_res = handle_rpc({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
+        self.assertEqual(init_res["result"]["serverInfo"]["name"], "stackreceipt-mcp")
+        call_res = handle_rpc({"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "compare_automation_cost", "arguments": {"runs_per_month": 3000, "steps_per_run": 6}}})
+        self.assertIn("Self-Hosted n8n", call_res["result"]["content"][0]["text"])
 
     def test_sandbox_audit_copies_data_and_passes(self) -> None:
         sample_en = (ROOT / "content/en/llm-api-pricing-receipt-2026.md").read_text(encoding="utf-8")

@@ -12,14 +12,19 @@
 
 > Sponsor-ready verified cost breakdowns, installable `uvx` CLI, reproducible benchmarks, 48 head-to-head buyer comparisons, live SVG pricing badges, embeddable calculator iframes, and 10 zero-upload calculators (including the viral **My Tech Stack Receipt PNG Generator**).
 
-## Run Directly From Your Terminal (`uvx` Zero-Setup CLI)
+## Run Directly From Your Terminal (`uvx` Zero-Setup CLI & MCP Server)
 ```bash
+# CLI calculators & offline utilities
 uvx --from git+https://github.com/xdswwwj/stackreceipt stackreceipt llm --calls 150 --cache 0.70
 uvx --from git+https://github.com/xdswwwj/stackreceipt stackreceipt automation --runs 3000 --steps 6
 uvx --from git+https://github.com/xdswwwj/stackreceipt stackreceipt saas
 uvx --from git+https://github.com/xdswwwj/stackreceipt stackreceipt srt input.srt -o fixed-bom.srt
 uvx --from git+https://github.com/xdswwwj/stackreceipt stackreceipt csv old.csv new.csv --key sku -o diff-bom.csv
+
+# Model Context Protocol (MCP) stdio server for Claude Desktop / Cursor / Codex
+uvx --from git+https://github.com/xdswwwj/stackreceipt stackreceipt-mcp
 ```
+Or download the zero-internet single-file offline HTML bundle from **[GitHub Releases](https://github.com/xdswwwj/stackreceipt/releases/latest)**.
 
 ## Free Client-Side Calculators & Offline Utilities (0 Bytes Uploaded)
 | Calculator / Utility | What It Computes / Exports | Live Link |
