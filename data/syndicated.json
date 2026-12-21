@@ -110,5 +110,13 @@
       "number": 15,
       "at": "2026-12-20T00:25:45+00:00"
     }
+  },
+  "mcp-server-agent-guardrails-runaway-cost-receipt": {
+    "github_discussions": {
+      "status": "published",
+      "url": "https://github.com/xdswwwj/stackreceipt/discussions/16",
+      "number": 16,
+      "at": "2026-12-21T00:40:25+00:00"
+    }
   }
 }

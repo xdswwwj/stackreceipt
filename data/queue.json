@@ -1,47 +1,14 @@
 {
-  "updated_at": "2026-12-20T01:54:18+00:00",
+  "updated_at": "2026-12-21T00:40:18+00:00",
   "pillar_counts": {
-    "ai-coding-economics": 4,
+    "ai-coding-economics": 5,
     "solo-infra": 3,
     "offline-workflows": 4,
     "local-automation": 3
   },
-  "pending_count": 9,
-  "published_count": 8,
+  "pending_count": 8,
+  "published_count": 9,
   "items": [
-    {
-      "slug": "mcp-server-agent-guardrails-runaway-cost-receipt",
-      "pillar": "ai-coding-economics",
-      "title_en": "MCP Server & Autonomous Agent Guardrails: Preventing $500 Overnight Token Spikes",
-      "title_ko": "MCP 서버와 자율 에이전트 안전장치: 하룻밤 70만 원 토큰 폭탄을 막는 비용·권한 가드레일",
-      "angle": "Hard spend caps, max-turn budgets, read-only tool scopes, and retry-circuit-breaker code patterns for autonomous agents.",
-      "keywords": [
-        "mcp",
-        "ai agents",
-        "guardrails",
-        "token limit",
-        "claude code"
-      ],
-      "commercial_intent": 35,
-      "tool_slug": "llm-cost-calculator",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "claude-pricing",
-        "openai-pricing"
-      ],
-      "status": "pending",
-      "score": 74,
-      "score_breakdown": {
-        "commercial_intent": 35,
-        "pillar_balance": 10,
-        "trend_match": 14,
-        "growth_weight": 15
-      },
-      "matched_signals": [
-        "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)",
-        "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told"
-      ]
-    },
     {
       "slug": "railway-vs-render-vs-hetzner-coolify-receipt",
       "pillar": "solo-infra",
@@ -65,10 +32,10 @@
         "digitalocean"
       ],
       "status": "pending",
-      "score": 72,
+      "score": 77,
       "score_breakdown": {
         "commercial_intent": 42,
-        "pillar_balance": 20,
+        "pillar_balance": 25,
         "trend_match": 0,
         "growth_weight": 10
       },
@@ -97,10 +64,10 @@
         "tailscale"
       ],
       "status": "pending",
-      "score": 72,
+      "score": 77,
       "score_breakdown": {
         "commercial_intent": 42,
-        "pillar_balance": 20,
+        "pillar_balance": 25,
         "trend_match": 0,
         "growth_weight": 10
       },
@@ -128,16 +95,47 @@
         "digitalocean"
       ],
       "status": "pending",
-      "score": 71,
+      "score": 76,
       "score_breakdown": {
         "commercial_intent": 34,
-        "pillar_balance": 20,
+        "pillar_balance": 25,
         "trend_match": 7,
         "growth_weight": 10
       },
       "matched_signals": [
         "Postgres Is Healthy. Can My Agent Use Its Database Yet?"
       ]
+    },
+    {
+      "slug": "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy",
+      "pillar": "local-automation",
+      "title_en": "Cloudflare Tunnel vs Tailscale vs Nginx VPS Reverse Proxy: Cost, Latency & Exposure Receipt",
+      "title_ko": "Cloudflare Tunnel vs Tailscale vs VPS 리버스 프록시: 비용·지연·보안 노출 영수증",
+      "angle": "Compare zero-port-forwarding home-lab exposure methods with free-tier caps, bandwidth rules, and failure modes.",
+      "keywords": [
+        "cloudflare tunnel",
+        "tailscale",
+        "reverse proxy",
+        "mac mini",
+        "self-hosted"
+      ],
+      "commercial_intent": 35,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
+      "go_slugs": [
+        "tailscale",
+        "cloudflare-pages",
+        "hetzner-cloud"
+      ],
+      "status": "pending",
+      "score": 70,
+      "score_breakdown": {
+        "commercial_intent": 35,
+        "pillar_balance": 25,
+        "trend_match": 0,
+        "growth_weight": 10
+      },
+      "matched_signals": []
     },
     {
       "slug": "firecrawl-vs-apify-ai-rag-scraping-receipt",
@@ -171,37 +169,33 @@
       "matched_signals": []
     },
     {
-      "slug": "multi-model-code-review-pipeline-cost-receipt",
-      "pillar": "ai-coding-economics",
-      "title_en": "Cross-Model Adversarial Code Review (Claude + Codex + Gemini): Cost Per PR & Catch-Rate Receipt",
-      "title_ko": "교차 AI 코드·콘텐츠 검수 파이프라인(Claude+Codex+Gemini): 건당 비용과 환각 차단 설계",
-      "angle": "How pairing distinct model families in a fail-closed CLI gate catches factual and race-condition bugs at pennies per run.",
+      "slug": "offline-bilingual-subtitle-srt-workflow-guide",
+      "pillar": "offline-workflows",
+      "title_en": "Bilingual SRT Subtitle Merging & Timing Sync Without Cloud Uploads: Encoding, Offset & QA Receipt",
+      "title_ko": "클라우드 업로드 없는 한영 이중 자막(SRT) 병합·싱크 검수: 인코딩·오프셋·짧은 구간 QA 영수증",
+      "angle": "Compare recurring video SaaS subscriptions against offline SRT tooling, covering millisecond shifts, UTF-8 BOM, and <400ms cue detection.",
       "keywords": [
-        "code review",
-        "claude",
-        "codex",
-        "gemini",
-        "multi-model"
+        "srt",
+        "subtitles",
+        "bilingual",
+        "offline",
+        "video workflow"
       ],
-      "commercial_intent": 34,
-      "tool_slug": "llm-cost-calculator",
-      "product_cta": "next-session",
+      "commercial_intent": 32,
+      "tool_slug": "",
+      "product_cta": "offline-ops-kit",
       "go_slugs": [
-        "claude-pricing",
-        "openai-pricing",
-        "gemini-pricing"
+        "cloudflare-pages"
       ],
       "status": "pending",
-      "score": 66,
+      "score": 67,
       "score_breakdown": {
-        "commercial_intent": 34,
-        "pillar_balance": 10,
-        "trend_match": 7,
+        "commercial_intent": 32,
+        "pillar_balance": 20,
+        "trend_match": 0,
         "growth_weight": 15
       },
-      "matched_signals": [
-        "Our Product Hunt Demo Took Blender, Claude, Four Laptops and a Farm of Strangers"
-      ]
+      "matched_signals": []
     },
     {
       "slug": "openrouter-vs-direct-api-helicone-gateway-receipt",
@@ -236,59 +230,30 @@
       "matched_signals": []
     },
     {
-      "slug": "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy",
-      "pillar": "local-automation",
-      "title_en": "Cloudflare Tunnel vs Tailscale vs Nginx VPS Reverse Proxy: Cost, Latency & Exposure Receipt",
-      "title_ko": "Cloudflare Tunnel vs Tailscale vs VPS 리버스 프록시: 비용·지연·보안 노출 영수증",
-      "angle": "Compare zero-port-forwarding home-lab exposure methods with free-tier caps, bandwidth rules, and failure modes.",
+      "slug": "multi-model-code-review-pipeline-cost-receipt",
+      "pillar": "ai-coding-economics",
+      "title_en": "Cross-Model Adversarial Code Review (Claude + Codex + Gemini): Cost Per PR & Catch-Rate Receipt",
+      "title_ko": "교차 AI 코드·콘텐츠 검수 파이프라인(Claude+Codex+Gemini): 건당 비용과 환각 차단 설계",
+      "angle": "How pairing distinct model families in a fail-closed CLI gate catches factual and race-condition bugs at pennies per run.",
       "keywords": [
-        "cloudflare tunnel",
-        "tailscale",
-        "reverse proxy",
-        "mac mini",
-        "self-hosted"
+        "code review",
+        "claude",
+        "codex",
+        "gemini",
+        "multi-model"
       ],
-      "commercial_intent": 35,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
+      "commercial_intent": 34,
+      "tool_slug": "llm-cost-calculator",
+      "product_cta": "next-session",
       "go_slugs": [
-        "tailscale",
-        "cloudflare-pages",
-        "hetzner-cloud"
+        "claude-pricing",
+        "openai-pricing",
+        "gemini-pricing"
       ],
       "status": "pending",
-      "score": 65,
+      "score": 59,
       "score_breakdown": {
-        "commercial_intent": 35,
-        "pillar_balance": 20,
-        "trend_match": 0,
-        "growth_weight": 10
-      },
-      "matched_signals": []
-    },
-    {
-      "slug": "offline-bilingual-subtitle-srt-workflow-guide",
-      "pillar": "offline-workflows",
-      "title_en": "Bilingual SRT Subtitle Merging & Timing Sync Without Cloud Uploads: Encoding, Offset & QA Receipt",
-      "title_ko": "클라우드 업로드 없는 한영 이중 자막(SRT) 병합·싱크 검수: 인코딩·오프셋·짧은 구간 QA 영수증",
-      "angle": "Compare recurring video SaaS subscriptions against offline SRT tooling, covering millisecond shifts, UTF-8 BOM, and <400ms cue detection.",
-      "keywords": [
-        "srt",
-        "subtitles",
-        "bilingual",
-        "offline",
-        "video workflow"
-      ],
-      "commercial_intent": 32,
-      "tool_slug": "",
-      "product_cta": "offline-ops-kit",
-      "go_slugs": [
-        "cloudflare-pages"
-      ],
-      "status": "pending",
-      "score": 57,
-      "score_breakdown": {
-        "commercial_intent": 32,
+        "commercial_intent": 34,
         "pillar_balance": 10,
         "trend_match": 0,
         "growth_weight": 15
@@ -318,10 +283,10 @@
         "hetzner-cloud"
       ],
       "status": "published",
-      "score": 80,
+      "score": 85,
       "score_breakdown": {
         "commercial_intent": 43,
-        "pillar_balance": 20,
+        "pillar_balance": 25,
         "trend_match": 7,
         "growth_weight": 10
       },
@@ -351,47 +316,16 @@
         "digitalocean"
       ],
       "status": "published",
-      "score": 75,
+      "score": 80,
       "score_breakdown": {
         "commercial_intent": 38,
-        "pillar_balance": 20,
+        "pillar_balance": 25,
         "trend_match": 7,
         "growth_weight": 10
       },
       "matched_signals": [
         "Checking DigitalOcean's new pricing API against a real Droplet"
       ]
-    },
-    {
-      "slug": "n8n-self-hosted-vs-make-vs-zapier-cost-receipt",
-      "pillar": "local-automation",
-      "title_en": "Self-Hosted n8n vs n8n Cloud vs Make.com: 50,000 Monthly Operations Cost Receipt",
-      "title_ko": "셀프호스팅 n8n vs n8n Cloud vs Make.com: 월 5만 회 실행 비용 영수증",
-      "angle": "Compare workflow execution billing across self-hosted Docker/Mac mini, Hetzner VPS, n8n Cloud, and Make.com with break-even volume.",
-      "keywords": [
-        "n8n",
-        "make.com",
-        "zapier",
-        "workflow automation",
-        "self-hosted"
-      ],
-      "commercial_intent": 39,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
-      "go_slugs": [
-        "n8n",
-        "hetzner-cloud",
-        "digitalocean"
-      ],
-      "status": "published",
-      "score": 69,
-      "score_breakdown": {
-        "commercial_intent": 39,
-        "pillar_balance": 20,
-        "trend_match": 0,
-        "growth_weight": 10
-      },
-      "matched_signals": []
     },
     {
       "slug": "srt-subtitle-hangul-encoding-bilingual-shorts-workflow",
@@ -418,12 +352,108 @@
         "vrew"
       ],
       "status": "published",
-      "score": 69,
+      "score": 79,
       "score_breakdown": {
         "commercial_intent": 44,
-        "pillar_balance": 10,
+        "pillar_balance": 20,
         "trend_match": 0,
         "growth_weight": 15
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "mcp-server-agent-guardrails-runaway-cost-receipt",
+      "pillar": "ai-coding-economics",
+      "title_en": "MCP Server & Autonomous Agent Guardrails: Preventing $500 Overnight Token Spikes",
+      "title_ko": "MCP 서버와 자율 에이전트 안전장치: 하룻밤 70만 원 토큰 폭탄을 막는 비용·권한 가드레일",
+      "angle": "Hard spend caps, max-turn budgets, read-only tool scopes, and retry-circuit-breaker code patterns for autonomous agents.",
+      "keywords": [
+        "mcp",
+        "ai agents",
+        "guardrails",
+        "token limit",
+        "claude code"
+      ],
+      "commercial_intent": 35,
+      "tool_slug": "llm-cost-calculator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "claude-pricing",
+        "openai-pricing"
+      ],
+      "status": "published",
+      "score": 74,
+      "score_breakdown": {
+        "commercial_intent": 35,
+        "pillar_balance": 10,
+        "trend_match": 14,
+        "growth_weight": 15
+      },
+      "matched_signals": [
+        "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)",
+        "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told"
+      ]
+    },
+    {
+      "slug": "n8n-self-hosted-vs-make-vs-zapier-cost-receipt",
+      "pillar": "local-automation",
+      "title_en": "Self-Hosted n8n vs n8n Cloud vs Make.com: 50,000 Monthly Operations Cost Receipt",
+      "title_ko": "셀프호스팅 n8n vs n8n Cloud vs Make.com: 월 5만 회 실행 비용 영수증",
+      "angle": "Compare workflow execution billing across self-hosted Docker/Mac mini, Hetzner VPS, n8n Cloud, and Make.com with break-even volume.",
+      "keywords": [
+        "n8n",
+        "make.com",
+        "zapier",
+        "workflow automation",
+        "self-hosted"
+      ],
+      "commercial_intent": 39,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
+      "go_slugs": [
+        "n8n",
+        "hetzner-cloud",
+        "digitalocean"
+      ],
+      "status": "published",
+      "score": 74,
+      "score_breakdown": {
+        "commercial_intent": 39,
+        "pillar_balance": 25,
+        "trend_match": 0,
+        "growth_weight": 10
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "mac-mini-m4-local-llm-mlx-ollama-vs-api-receipt",
+      "pillar": "local-automation",
+      "title_en": "Running Local LLMs (MLX / Ollama) on a 16 GB Mac mini M4 vs Economy Cloud APIs: Real Cost & Speed Receipt",
+      "title_ko": "16GB 맥미니 M4 로컬 LLM(MLX·Ollama) vs 저가 클라우드 API: 실속도·전력·비용 영수증",
+      "angle": "Honest math showing where 16 GB local models shine (privacy, zero-egress OCR/extraction) vs where $0.10/M Haiku/DeepSeek APIs still crush local hardware.",
+      "keywords": [
+        "ollama",
+        "mlx",
+        "local llm",
+        "mac mini m4",
+        "deepseek",
+        "haiku"
+      ],
+      "commercial_intent": 37,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
+      "go_slugs": [
+        "mac-mini-m4",
+        "claude-pricing",
+        "deepseek-pricing"
+      ],
+      "status": "published",
+      "score": 72,
+      "score_breakdown": {
+        "commercial_intent": 37,
+        "pillar_balance": 25,
+        "trend_match": 0,
+        "growth_weight": 10
       },
       "matched_signals": []
     },
@@ -491,40 +521,9 @@
       },
       "matched_signals": [
         "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told",
-        "Postgres Is Healthy. Can My Agent Use Its Database Yet?"
+        "Postgres Is Healthy. Can My Agent Use Its Database Yet?",
+        "Four months running an autonomous AI agent on a VPS: what worked and what broke"
       ]
-    },
-    {
-      "slug": "mac-mini-m4-local-llm-mlx-ollama-vs-api-receipt",
-      "pillar": "local-automation",
-      "title_en": "Running Local LLMs (MLX / Ollama) on a 16 GB Mac mini M4 vs Economy Cloud APIs: Real Cost & Speed Receipt",
-      "title_ko": "16GB 맥미니 M4 로컬 LLM(MLX·Ollama) vs 저가 클라우드 API: 실속도·전력·비용 영수증",
-      "angle": "Honest math showing where 16 GB local models shine (privacy, zero-egress OCR/extraction) vs where $0.10/M Haiku/DeepSeek APIs still crush local hardware.",
-      "keywords": [
-        "ollama",
-        "mlx",
-        "local llm",
-        "mac mini m4",
-        "deepseek",
-        "haiku"
-      ],
-      "commercial_intent": 37,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
-      "go_slugs": [
-        "mac-mini-m4",
-        "claude-pricing",
-        "deepseek-pricing"
-      ],
-      "status": "published",
-      "score": 67,
-      "score_breakdown": {
-        "commercial_intent": 37,
-        "pillar_balance": 20,
-        "trend_match": 0,
-        "growth_weight": 10
-      },
-      "matched_signals": []
     },
     {
       "slug": "ai-session-handoff-protocol-context-rot",
@@ -547,10 +546,10 @@
         "openai-pricing"
       ],
       "status": "published",
-      "score": 58,
+      "score": 68,
       "score_breakdown": {
         "commercial_intent": 33,
-        "pillar_balance": 10,
+        "pillar_balance": 20,
         "trend_match": 0,
         "growth_weight": 15
       },
