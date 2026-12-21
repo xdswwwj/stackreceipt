@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-21T00:40:24+00:00",
-  "en_posts": 15,
-  "ko_posts": 15,
+  "updated_at": "2026-12-21T01:37:38+00:00",
+  "en_posts": 16,
+  "ko_posts": 16,
   "pillar_counts": {
-    "ai-coding-economics": 5,
+    "ai-coding-economics": 6,
     "solo-infra": 3,
     "offline-workflows": 4,
     "local-automation": 3
   },
   "last_run": {
-    "slug": "mcp-server-agent-guardrails-runaway-cost-receipt",
+    "slug": "firecrawl-vs-apify-ai-rag-scraping-receipt",
     "status": "published",
     "writer": "codex",
     "critic": "agy",
     "score": 9,
-    "note": "Published EN+KO (126 total sitemap URLs)"
+    "note": "Published EN+KO (132 total sitemap URLs)"
   }
 }

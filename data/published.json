@@ -104,6 +104,13 @@
       "date": "2026-12-21",
       "url_en": "https://xdswwwj.github.io/stackreceipt/posts/mcp-server-agent-guardrails-runaway-cost-receipt/",
       "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/mcp-server-agent-guardrails-runaway-cost-receipt/"
+    },
+    {
+      "slug": "firecrawl-vs-apify-ai-rag-scraping-receipt",
+      "pillar": "ai-coding-economics",
+      "date": "2026-12-21",
+      "url_en": "https://xdswwwj.github.io/stackreceipt/posts/firecrawl-vs-apify-ai-rag-scraping-receipt/",
+      "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/firecrawl-vs-apify-ai-rag-scraping-receipt/"
     }
   ]
 }

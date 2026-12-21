@@ -11,3 +11,4 @@
 - **2026-12-19 00:25 UTC** · `published` · `supabase-vs-neon-vs-turso-solo-saas-receipt` · writer=`codex` critic=`agy` score=`9/10` — Published EN+KO (122 total sitemap URLs)
 - **2026-12-20 00:25 UTC** · `published` · `railway-vs-hetzner-vs-fly-solo-backend-receipt` · writer=`codex` critic=`agy` score=`9/10` — Published EN+KO (124 total sitemap URLs)
 - **2026-12-21 00:40 UTC** · `published` · `mcp-server-agent-guardrails-runaway-cost-receipt` · writer=`codex` critic=`agy` score=`9/10` — Published EN+KO (126 total sitemap URLs)
+- **2026-12-21 01:37 UTC** · `published` · `firecrawl-vs-apify-ai-rag-scraping-receipt` · writer=`codex` critic=`agy` score=`9/10` — Published EN+KO (132 total sitemap URLs)

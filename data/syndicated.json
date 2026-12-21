@@ -118,5 +118,13 @@
       "number": 16,
       "at": "2026-12-21T00:40:25+00:00"
     }
+  },
+  "firecrawl-vs-apify-ai-rag-scraping-receipt": {
+    "github_discussions": {
+      "status": "published",
+      "url": "https://github.com/xdswwwj/stackreceipt/discussions/17",
+      "number": 17,
+      "at": "2026-12-21T01:37:39+00:00"
+    }
   }
 }

@@ -1,15 +1,7 @@
 {
-  "updated_at": "2026-12-21T00:34:50+00:00",
-  "count": 24,
+  "updated_at": "2026-12-21T01:33:11+00:00",
+  "count": 23,
   "signals": [
-    {
-      "source": "hackernews",
-      "title": "Launch HN: Codebuff (YC F24) – CLI tool that writes code for you",
-      "points": 285,
-      "comments": 239,
-      "url": "https://news.ycombinator.com/item?id=42078536",
-      "created_at": "2024-11-07"
-    },
     {
       "source": "devto:ai",
       "title": "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)",
@@ -54,7 +46,7 @@
       "source": "devto:ai",
       "title": "Can you prove why your AI declined a customer?",
       "points": 80,
-      "comments": 90,
+      "comments": 91,
       "url": "https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00",
       "created_at": "2026-12-19"
     },
@@ -77,7 +69,7 @@
     {
       "source": "devto:ai",
       "title": "How SynthID hides a watermark in AI text (and why it skips code)",
-      "points": 43,
+      "points": 44,
       "comments": 15,
       "url": "https://dev.to/googleai/how-synthid-hides-a-watermark-in-ai-text-and-why-it-skips-code-475d",
       "created_at": "2026-12-17"
@@ -93,7 +85,7 @@
     {
       "source": "devto:ai",
       "title": "I ask this question 1 year ago and still no one is able to answer it: \"We Automated Writing Code. But WHO Is Going to Understand the System?\"",
-      "points": 35,
+      "points": 36,
       "comments": 32,
       "url": "https://dev.to/marcosomma/i-ask-this-question-1-year-ago-and-still-no-one-is-able-to-answer-it-we-automated-writing-code-4cgb",
       "created_at": "2026-12-15"
