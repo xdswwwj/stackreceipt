@@ -10,3 +10,4 @@ reports/.autoblog.lock
 drafts/
 .env
 .env.local
+*.egg-info/
