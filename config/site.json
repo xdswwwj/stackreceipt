@@ -24,8 +24,12 @@
     "publisher_slug": ""
   },
   "analytics": {
+    "live_hits_beacon": true,
+    "ga4_measurement_id": "",
     "plausible_domain": "",
-    "cloudflare_beacon_token": ""
+    "cloudflare_beacon_token": "",
+    "google_site_verification": "",
+    "naver_site_verification": ""
   },
   "indexnow_key": "8f4b2e7c9d1a4f6e8b3c5d7a9e1f2b4c",
   "pillars": [

@@ -1,0 +1,22 @@
+name: Request Comparison or Sponsor Slot
+description: Request a new head-to-head cost comparison or inquire about sponsoring a calculator slot
+title: "[Request] "
+labels: ["comparison-request"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Request Type
+      options:
+        - Head-to-Head Cost Comparison (/compare/)
+        - New Interactive Calculator (/tools/)
+        - Sponsor / Hardware Review Inquiry (/sponsor/)
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Tools / Brands to Compare & Official Pricing Links
+      placeholder: List the products, tiers, and official pricing pages
+    validations:
+      required: true

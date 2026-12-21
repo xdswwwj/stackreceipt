@@ -598,6 +598,68 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
     </div>
   </div>
 </section>"""
+
+    if tool_slug == "my-stack-receipt":
+        presets = [
+            ("claude-pro", "Claude Pro (+ Claude Code)", 20.0, "ai", True),
+            ("chatgpt-plus", "ChatGPT Plus (+ Codex)", 20.0, "ai", True),
+            ("cursor-prem", "Cursor Premium", 30.0, "ai", False),
+            ("claude-max", "Claude Max (5x)", 100.0, "ai", False),
+            ("supabase-pro", "Supabase Pro (DB+Auth)", 25.0, "infra", True),
+            ("neon-launch", "Neon Launch (Serverless PG)", 12.0, "infra", False),
+            ("railway-hobby", "Railway Hobby PaaS", 5.0, "infra", True),
+            ("vercel-pro", "Vercel Pro (Commercial)", 20.0, "infra", False),
+            ("hetzner-cx", "Hetzner CX 4GB VPS", 6.0, "infra", False),
+            ("n8n-cloud", "n8n Cloud Starter", 24.0, "auto", False),
+            ("make-core", "Make.com Core (10k ops)", 10.59, "auto", False),
+            ("zapier-pro", "Zapier Professional", 29.99, "auto", False),
+            ("opusclip-pro", "OpusClip Pro (Shorts)", 29.0, "creator", False),
+            ("capcut-pro", "CapCut Pro (Shorts)", 19.99, "creator", False),
+            ("vrew-std", "Vrew Paid Mid-Tier", 24.0, "creator", False),
+        ]
+        checks_html = "".join(
+            f'<label class="calc-check"><span><strong>{_e(lbl)}</strong></span>'
+            f'<span class="mono">${price:.2f} <input type="checkbox" data-stack-item="{_e(lbl)}" data-stack-price="{price}" data-stack-cat="{cat}" {"checked" if on else ""}></span></label>'
+            for _id, lbl, price, cat, on in presets
+        )
+        return f"""
+<section class="calc-panel" data-calc="my-stack-receipt" data-lang="{lang}">
+  <p class="eyebrow">{'내 AI · 클라우드 · 자동화 월 구독 영수증 PNG 생성기' if is_ko else 'MY TECH STACK RECEIPT PNG GENERATOR & OVERPAY AUDITOR'}</p>
+  <div class="calc-grid">
+    <div class="calc-controls">
+      <div class="calc-field">
+        <label>{'영수증 상단 내 닉네임 / 프로젝트명' if is_ko else 'Your handle / project name on receipt'}</label>
+        <input type="text" name="handle" value="@solo-builder" style="width:100%;padding:9px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg);color:var(--ink);font-family:var(--font-mono)">
+      </div>
+      <div class="calc-checks" style="max-height:330px;overflow:auto;padding-right:4px">{checks_html}</div>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:8px">
+        <input type="text" name="custom_name" placeholder="{'직접 추가 (예: Notion Plus)' if is_ko else 'Custom tool (e.g. Linear)'}" style="padding:8px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg);color:var(--ink);font-family:var(--font-mono);font-size:0.82rem">
+        <input type="number" name="custom_price" placeholder="$/mo" min="0" step="1" value="0" style="padding:8px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg);color:var(--ink);font-family:var(--font-mono);font-size:0.82rem">
+      </div>
+      <div class="calc-field">
+        <label>{'표시 통화' if is_ko else 'Currency'}</label>
+        <select name="currency">
+          <option value="USD">USD ($)</option>
+          <option value="KRW" {'selected' if is_ko else ''}>KRW (₩)</option>
+        </select>
+      </div>
+    </div>
+    <div class="receipt-card tone-save">
+      <div class="receipt-head"><span class="receipt-id" data-out-handle>STACK RECEIPT // @SOLO-BUILDER</span><span class="receipt-date">{_e(cfg.pricing["verified_date"])}</span></div>
+      <ul class="receipt-lines" data-out-lines></ul>
+      <div class="receipt-totals">
+        <div class="receipt-total-row big"><span>{_e(t["monthly_est"])}</span><span data-out-month>$0</span></div>
+        <div class="receipt-total-row"><span>{_e(t["annual_tco"])}</span><span data-out-year>$0</span></div>
+      </div>
+      <div class="receipt-stamp"><span>{'과지출 진단' if is_ko else 'Audit'}</span><span data-out-verdict>-</span></div>
+      <ul class="issue-list" data-out-tips></ul>
+      <div class="receipt-actions">
+        <button type="button" class="pill-btn accent-pill" data-download-png="my-2026-stack-receipt.png">{'1080px 영수증 PNG 저장' if is_ko else 'Download Receipt PNG'}</button>
+        <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
+      </div>
+    </div>
+  </div>
+</section>"""
     return ""
 
 
@@ -662,6 +724,26 @@ def render_page_shell(
             f'<link rel="alternate" hreflang="x-default" href="{_e(cfg.abs_url(en_path))}">'
         )
 
+    analytics = cfg.site.get("analytics", {})
+    extra_head_tags: list[str] = []
+    if analytics.get("google_site_verification"):
+        extra_head_tags.append(f'<meta name="google-site-verification" content="{_e(analytics["google_site_verification"])}">')
+    if analytics.get("naver_site_verification"):
+        extra_head_tags.append(f'<meta name="naver-site-verification" content="{_e(analytics["naver_site_verification"])}">')
+    if analytics.get("ga4_measurement_id"):
+        gid = _e(analytics["ga4_measurement_id"])
+        extra_head_tags.append(
+            f'<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>'
+            f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","{gid}");</script>'
+        )
+    if analytics.get("cloudflare_beacon_token"):
+        tok = _e(analytics["cloudflare_beacon_token"])
+        extra_head_tags.append(f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{tok}"}}\'></script>')
+    if analytics.get("plausible_domain"):
+        dom = _e(analytics["plausible_domain"])
+        extra_head_tags.append(f'<script defer data-domain="{dom}" src="https://plausible.io/js/script.js"></script>')
+    extra_head_html = "\n".join(extra_head_tags)
+
     adsense_tag = ""
     if cfg.site.get("adsense", {}).get("enabled"):
         pub = cfg.site["adsense"]["publisher_id"]
@@ -715,6 +797,7 @@ def render_page_shell(
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="{_e(cfg.href('/assets/styles.css'))}">
 {adsense_tag}
+{extra_head_html}
 {ld_html}
 </head>
 <body>
@@ -778,6 +861,7 @@ def render_page_shell(
           <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/disclosure/')))}">{_e(t['disclosure'])}</a></li>
           <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/privacy/')))}">{_e(t['privacy'])}</a></li>
           <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/sponsor/')))}">{_e(t['nav_sponsor'])}</a></li>
+          <li><a href="{_e(cfg.href(cfg.lang_path(lang, '/stats/')))}">{'공개 지표 · 통계' if lang == 'ko' else 'Open Live Stats'}</a></li>
         </ul>
       </div>
     </div>
@@ -904,7 +988,25 @@ def render_post_page(
                 f'<a class="btn btn-secondary" style="width:100%;justify-content:center;padding:8px 12px;font-size:0.84rem" href="{_e(thref)}">{_e(t["open_tool"])}</a></div>'
             )
 
+    from .comparisons import build_comparison_specs
     from .sponsors import render_sponsor_slot
+
+    pillar_vs = [c for c in build_comparison_specs(cfg) if c.get("pillar") == post.pillar][:4]
+    vs_mesh_html = ""
+    if pillar_vs:
+        vs_links = "".join(
+            f'<a class="card" style="padding:14px 16px" href="{_e(cfg.href(cfg.lang_path(lang, f"/compare/{c["slug"]}/")))}">'
+            f'<div><div class="card-meta"><span class="badge">VS RECEIPT</span>'
+            f'<span class="badge badge-{_e(c.get("verdict_tone", "save"))}">{_e(c["verdict_ko" if lang == "ko" else "verdict_en"])}</span></div>'
+            f'<h3 style="font-size:0.96rem;margin:6px 0 4px">{_e(c["title_ko" if lang == "ko" else "title_en"])}</h3></div>'
+            f'<div class="card-foot"><span>{"1:1 비교" if lang == "ko" else "Compare"}</span><strong>→</strong></div></a>'
+            for c in pillar_vs
+        )
+        vs_mesh_html = (
+            f'<section style="margin:30px 0 18px">'
+            f'<h2 style="font-size:1.18rem;margin-bottom:12px">{"관련 1:1 비용 비교 영수증" if lang == "ko" else "Related Head-to-Head Cost Comparisons"}</h2>'
+            f'<div class="grid-2">{vs_links}</div></section>'
+        )
 
     sponsor_side = render_sponsor_slot(post.pillar, cfg, lang, compact=True)
     body = f"""
@@ -935,6 +1037,7 @@ def render_post_page(
     {post.body_html}
     {calc_html}
     {product_html}
+    {vs_mesh_html}
     {faq_html}
     {sources_html}
     {render_sponsor_slot(post.pillar, cfg, lang, compact=False)}

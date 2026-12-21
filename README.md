@@ -8,13 +8,23 @@
 [![Mac mini M4 vs 16GB VPS](https://xdswwwj.github.io/stackreceipt/badges/mac-mini-m4-tco.svg)](https://xdswwwj.github.io/stackreceipt/tools/selfhost-vs-vps/)
 [![Local Shorts vs OpusClip](https://xdswwwj.github.io/stackreceipt/badges/long2short-breakeven.svg)](https://xdswwwj.github.io/stackreceipt/compare/opusclip-vs-capcut-pro/)
 
-**Live Publication:** [English](https://xdswwwj.github.io/stackreceipt/) · [한국어](https://xdswwwj.github.io/stackreceipt/ko/) · [9 Offline Calculators](https://xdswwwj.github.io/stackreceipt/tools/) · [48 VS Comparisons](https://xdswwwj.github.io/stackreceipt/compare/) · [Open Dataset & Badges](https://xdswwwj.github.io/stackreceipt/datasets/) · [Sponsor Media Kit](https://xdswwwj.github.io/stackreceipt/sponsor/) · [Offline Toolkits](https://xdswwwj.github.io/stackreceipt/toolkits/) · [Discussions](https://github.com/xdswwwj/stackreceipt/discussions)
+**Live Publication:** [English](https://xdswwwj.github.io/stackreceipt/) · [한국어](https://xdswwwj.github.io/stackreceipt/ko/) · [10 Offline Calculators](https://xdswwwj.github.io/stackreceipt/tools/) · [48 VS Comparisons](https://xdswwwj.github.io/stackreceipt/compare/) · [Open Dataset & Badges](https://xdswwwj.github.io/stackreceipt/datasets/) · [Live Open Stats](https://xdswwwj.github.io/stackreceipt/stats/) · [Sponsor Media Kit](https://xdswwwj.github.io/stackreceipt/sponsor/) · [Offline Toolkits](https://xdswwwj.github.io/stackreceipt/toolkits/) · [Discussions](https://github.com/xdswwwj/stackreceipt/discussions)
 
-> Sponsor-ready verified cost breakdowns, reproducible benchmarks, 48 head-to-head buyer comparisons, live SVG pricing badges, embeddable calculator iframes, and 9 zero-upload calculators for AI DevTools, Cloud DBs, Workflow Automation, and Dev Hardware.
+> Sponsor-ready verified cost breakdowns, installable `uvx` CLI, reproducible benchmarks, 48 head-to-head buyer comparisons, live SVG pricing badges, embeddable calculator iframes, and 10 zero-upload calculators (including the viral **My Tech Stack Receipt PNG Generator**).
+
+## Run Directly From Your Terminal (`uvx` Zero-Setup CLI)
+```bash
+uvx --from git+https://github.com/xdswwwj/stackreceipt stackreceipt llm --calls 150 --cache 0.70
+uvx --from git+https://github.com/xdswwwj/stackreceipt stackreceipt automation --runs 3000 --steps 6
+uvx --from git+https://github.com/xdswwwj/stackreceipt stackreceipt saas
+uvx --from git+https://github.com/xdswwwj/stackreceipt stackreceipt srt input.srt -o fixed-bom.srt
+uvx --from git+https://github.com/xdswwwj/stackreceipt stackreceipt csv old.csv new.csv --key sku -o diff-bom.csv
+```
 
 ## Free Client-Side Calculators & Offline Utilities (0 Bytes Uploaded)
 | Calculator / Utility | What It Computes / Exports | Live Link |
 | --- | --- | --- |
+| **My Tech Stack Receipt PNG Generator** | Check off your AI, Cloud DB, Hosting, Automation & Shorts plans to export a 1080px thermal receipt PNG + overpay audit | [EN](https://xdswwwj.github.io/stackreceipt/tools/my-stack-receipt/) · [KO](https://xdswwwj.github.io/stackreceipt/ko/tools/my-stack-receipt/) |
 | **LLM API & Prompt Cache Calculator** | Exact monthly/annual spend across 12 verified Dec 2026 models (Claude 5.5, Gemini 4, GPT-5, DeepSeek V4) + 50% Batch discount + Receipt PNG | [EN](https://xdswwwj.github.io/stackreceipt/tools/llm-cost-calculator/) · [KO](https://xdswwwj.github.io/stackreceipt/ko/tools/llm-cost-calculator/) |
 | **Mac mini M4 vs Cloud VPS TCO** | Upfront $599 + wall-plug electricity (W × kWh) vs Hetzner & DigitalOcean monthly break-even + Receipt PNG | [EN](https://xdswwwj.github.io/stackreceipt/tools/selfhost-vs-vps/) · [KO](https://xdswwwj.github.io/stackreceipt/ko/tools/selfhost-vs-vps/) |
 | **AI Coding Subscription Auditor** | Spot overlapping spend across Claude Pro/Max, ChatGPT Plus/Pro, Cursor, and Windsurf + Receipt PNG | [EN](https://xdswwwj.github.io/stackreceipt/tools/coding-stack-receipt/) · [KO](https://xdswwwj.github.io/stackreceipt/ko/tools/coding-stack-receipt/) |

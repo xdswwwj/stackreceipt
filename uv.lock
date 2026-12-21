@@ -176,8 +176,8 @@ wheels = [
 
 [[package]]
 name = "stackreceipt"
-version = "1.0.0"
-source = { virtual = "." }
+version = "2.1.0"
+source = { editable = "." }
 dependencies = [
     { name = "markdown" },
     { name = "pillow" },

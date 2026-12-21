@@ -1,0 +1,1 @@
+stackreceipt_cli

@@ -25,12 +25,12 @@ class StackReceiptTests(unittest.TestCase):
             stats = build_site(ROOT, out_dir=out)
             self.assertGreaterEqual(stats["en_posts"], 8)
             self.assertEqual(stats["en_posts"], stats["ko_posts"])
-            self.assertEqual(stats["tools"], 9)
+            self.assertEqual(stats["tools"], 10)
             self.assertEqual(stats["comparisons"], 48)
             errors, audit_stats = audit_site(ROOT, dist_dir=out)
             self.assertEqual(errors, [], f"Audit errors: {errors}")
-            self.assertGreaterEqual(audit_stats["sitemap_urls"], 116)
-            # GEO, open dataset, live SVG badge, sponsor media kit & embed iframe artifacts must exist
+            self.assertGreaterEqual(audit_stats["sitemap_urls"], 124)
+            # GEO, open dataset, live SVG badge, sponsor media kit, /stats/, Tool #10 & embed iframe artifacts must exist
             self.assertIn("StackReceipt", (out / "llms.txt").read_text(encoding="utf-8"))
             self.assertIn("Itemized Receipt", (out / "llms-full.txt").read_text(encoding="utf-8"))
             self.assertTrue((out / "pricing.json").is_file())
@@ -38,7 +38,11 @@ class StackReceiptTests(unittest.TestCase):
             self.assertTrue((out / "badges/claude-sonnet-5-5.svg").is_file())
             self.assertTrue((out / "datasets/index.html").is_file())
             self.assertTrue((out / "ko/datasets/index.html").is_file())
+            self.assertTrue((out / "stats/index.html").is_file())
+            self.assertTrue((out / "ko/stats/index.html").is_file())
+            self.assertTrue((out / "tools/my-stack-receipt/index.html").is_file())
             self.assertTrue((out / "embed/saas-stack-tco/index.html").is_file())
+            self.assertIn('id="sr-pricing-data"', (out / "embed/saas-stack-tco/index.html").read_text(encoding="utf-8"))
             self.assertIn("SPONSOR MEDIA KIT", (out / "sponsor/index.html").read_text(encoding="utf-8"))
             self.assertIn('"@type": "Dataset"', (out / "datasets/index.html").read_text(encoding="utf-8"))
             self.assertTrue((out / "toolkits/index.html").is_file())
@@ -47,6 +51,12 @@ class StackReceiptTests(unittest.TestCase):
             self.assertTrue((out / "go/buy-next-session/index.html").is_file())
             self.assertTrue((out / "og/home-en.png").is_file())
             self.assertTrue((out / "og/home-ko.png").is_file())
+
+    def test_cli_entry_point_runs_cleanly(self) -> None:
+        from stackreceipt_cli.cli import main as cli_main
+        self.assertEqual(cli_main(["llm", "--calls", "100"]), 0)
+        self.assertEqual(cli_main(["automation", "--runs", "2000", "--steps", "5"]), 0)
+        self.assertEqual(cli_main(["saas"]), 0)
 
     def test_sandbox_audit_copies_data_and_passes(self) -> None:
         sample_en = (ROOT / "content/en/llm-api-pricing-receipt-2026.md").read_text(encoding="utf-8")

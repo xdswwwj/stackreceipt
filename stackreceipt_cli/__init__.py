@@ -1,0 +1,1 @@
+"""StackReceipt CLI package."""

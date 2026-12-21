@@ -1272,6 +1272,65 @@ APP_JS = r"""
     bindCopy(box, () => lastSummary);
   });
 
+  // Calculator 10: Viral My Tech Stack Receipt PNG Generator & Overpay Auditor
+  document.querySelectorAll('[data-calc="my-stack-receipt"]').forEach((box) => {
+    const isKo = box.dataset.lang === "ko";
+    const handleEl = box.querySelector('[name="handle"]');
+    const customName = box.querySelector('[name="custom_name"]');
+    const customPrice = box.querySelector('[name="custom_price"]');
+    const currSel = box.querySelector('[name="currency"]');
+    const checks = Array.from(box.querySelectorAll("[data-stack-item]"));
+    const outHandle = box.querySelector("[data-out-handle]");
+    const outLines = box.querySelector("[data-out-lines]");
+    const outMonth = box.querySelector("[data-out-month]");
+    const outYear = box.querySelector("[data-out-year]");
+    const outVerdict = box.querySelector("[data-out-verdict]");
+    const outTips = box.querySelector("[data-out-tips]");
+    let lastSummary = "";
+
+    const render = () => {
+      const cur = currSel.value;
+      const handle = (handleEl.value || "@solo-builder").trim().toUpperCase().slice(0, 22);
+      outHandle.textContent = `STACK RECEIPT // ${handle}`;
+      const picked = checks.filter((c) => c.checked).map((c) => ({
+        name: c.dataset.stackItem,
+        price: Number(c.dataset.stackPrice || 0),
+        cat: c.dataset.stackCat,
+      }));
+      const cp = Number(customPrice.value || 0);
+      if (cp > 0) {
+        picked.push({ name: (customName.value || (isKo ? "사용자 추가 구독" : "Custom Tool")).trim(), price: cp, cat: "custom" });
+      }
+      const total = picked.reduce((acc, x) => acc + x.price, 0);
+      outLines.innerHTML = picked.length
+        ? picked.map((x) => `<li><span class="item-name">${x.name}</span><span class="dots"></span><span class="item-val">${fmt(x.price, cur)}/mo</span></li>`).join("")
+        : `<li><span class="item-name">${isKo ? "선택된 구독 없음" : "No subscriptions selected"}</span><span class="dots"></span><span class="item-val">$0</span></li>`;
+      outMonth.textContent = fmt(total, cur) + (isKo ? "/월" : "/mo");
+      outYear.textContent = fmt(total * 12, cur) + (isKo ? "/년" : "/yr");
+
+      const tips = [];
+      const hasCreator = picked.some((x) => x.cat === "creator");
+      const hasZapOrMake = picked.some((x) => x.name.includes("Zapier") || x.name.includes("Make") || x.name.includes("n8n Cloud"));
+      const hasVercel = picked.some((x) => x.name.includes("Vercel Pro"));
+      const aiCount = picked.filter((x) => x.cat === "ai").length;
+      if (hasCreator) tips.push({ cls: "warn", msg: isKo ? "쇼츠 월 구독 감지 → Long2Short Studio(49,900원 1회) 전환 시 연 20~44만 원 절감" : "Shorts SaaS detected → ₩49,900 one-time local editor breaks even in <2 mo" });
+      if (hasZapOrMake) tips.push({ cls: "warn", msg: isKo ? "자동화 구독 감지 → 월 $6 Hetzner VPS 셀프호스팅 n8n으로 스텝 과금 제거 가능" : "Workflow SaaS detected → Self-hosted n8n on $6 VPS removes step fees" });
+      if (hasVercel) tips.push({ cls: "warn", msg: isKo ? "정적 사이트라면 Vercel Pro($20) → Cloudflare Pages($0·상업용 허용) 전환 검토" : "Static site? Cloudflare Pages ($0, commercial OK) replaces $20 Vercel Pro" });
+      if (aiCount >= 3) tips.push({ cls: "bad", msg: isKo ? `AI 코딩 구독 ${aiCount}개 중복 — 핵심 1~2개 + 600토큰 인수인계로 정리 권장` : `${aiCount} overlapping AI plans — trim to 1-2 + 600-token handoffs` });
+
+      outTips.innerHTML = tips.length
+        ? tips.map((t) => `<li class="${t.cls}">${t.msg}</li>`).join("")
+        : `<li>${isKo ? "불필요한 중복 구독이 없는 깔끔한 1인 스택입니다." : "Clean, lean solo-builder stack — no obvious subscription leaks."}</li>`;
+      outVerdict.textContent = total <= 50
+        ? (isKo ? "슬림 1인 스택 (월 $50 이하)" : "LEAN SOLO STACK")
+        : (total <= 120 ? (isKo ? "중간 지출 — 중복 1개 점검" : "MODERATE BURN — AUDIT 1 TOOL") : (isKo ? "고지출 주의 — 연 절감 여지 큼" : "HIGH BURN — CUT OVERLAP"));
+      lastSummary = `My 2026 StackReceipt (${handle}): ${picked.length} tools = ${fmt(total, cur)}/mo (${fmt(total * 12, cur)}/yr) — built at https://xdswwwj.github.io/stackreceipt/tools/my-stack-receipt/`;
+    };
+    [handleEl, customName, customPrice, currSel, ...checks].forEach((el) => el.addEventListener("input", render));
+    render();
+    bindCopy(box, () => lastSummary);
+  });
+
   // Instant Archive Search & Pillar Filter
   document.querySelectorAll("[data-filter-root]").forEach((rootEl) => {
     const input = rootEl.querySelector("[data-filter-input]");
@@ -1307,5 +1366,47 @@ APP_JS = r"""
       setTimeout(() => { btn.textContent = orig; }, 1600);
     });
   });
+
+  // Cookieless, bot-filtered real-time pageview & conversion click telemetry (hits.sh)
+  (() => {
+    try {
+      if (navigator.webdriver || navigator.doNotTrack === "1") return;
+      const host = location.hostname;
+      if (host !== "xdswwwj.github.io") return;
+      const p = location.pathname;
+      if (p.includes("/stats/")) return;
+      const ping = (key) => {
+        const img = new Image();
+        img.referrerPolicy = "no-referrer";
+        img.src = `https://hits.sh/xdswwwj.github.io/stackreceipt/${key}.svg?t=${Date.now()}`;
+      };
+      ping("pv-all");
+      ping(p.includes("/ko/") ? "pv-ko" : "pv-en");
+      if (p.includes("/tools/")) ping("pv-tools");
+      else if (p.includes("/compare/")) ping("pv-compare");
+      else if (p.includes("/sponsor/")) ping("pv-sponsor");
+      else if (p.includes("/toolkits/")) ping("pv-toolkits");
+      else if (p.includes("/posts/")) ping("pv-posts");
+
+      let usedCalc = false;
+      document.addEventListener("input", (ev) => {
+        if (!usedCalc && ev.target && ev.target.closest && ev.target.closest("[data-calc]")) {
+          usedCalc = true;
+          ping("ev-tool-use");
+        }
+      }, { passive: true });
+
+      document.addEventListener("click", (ev) => {
+        const a = ev.target && ev.target.closest ? ev.target.closest("a,button") : null;
+        if (!a) return;
+        const href = a.getAttribute("href") || "";
+        if (href.includes("/go/buy-long2short/")) ping("ev-buy-long2short");
+        else if (href.includes("/go/buy-next-session/")) ping("ev-buy-next-session");
+        else if (href.includes("/go/")) ping("ev-go-outbound");
+        else if (href.startsWith("mailto:")) ping("ev-sponsor-inquiry");
+        else if (a.hasAttribute("data-download-png")) ping("ev-png-save");
+      }, { passive: true });
+    } catch (_) {}
+  })();
 })();
 """

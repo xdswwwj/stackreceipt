@@ -16,6 +16,7 @@ from .comparisons import build_comparison_specs, render_comparison_page
 from .config import CONTENT_DIR, DIST_DIR, ROOT, TOOLS_DIR, SiteConfig
 from .content import Post, load_all_posts, render_markdown
 from .sponsors import render_media_kit_page, render_sponsor_slot
+from .stats_page import render_stats_page
 from .templates import (
     UI,
     render_calculator_widget,
@@ -434,10 +435,15 @@ def _render_home(cfg: SiteConfig, posts: list[Post], tools: list[dict[str, Any]]
   </div>
 </section>
 """
+    home_title = (
+        f"{brand_name} — 2026 AI API·클라우드 DB·n8n·쇼츠 비용 계산기 & 영수증"
+        if lang == "ko"
+        else f"{brand_name} Ledger — 2026 AI API, Cloud DB, n8n & Solo-Infra TCO Calculators"
+    )
     return render_page_shell(
         cfg,
         lang=lang,
-        title=f"{brand_name} — {t['hero_title']}",
+        title=home_title,
         description=tagline,
         logical_subpath="/",
         body_html=body,
@@ -757,6 +763,22 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, Any]
         _write(tmp, f"{prefix}datasets/index.html", render_datasets_page(cfg, badges, lang))
         sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, "/datasets/")), verified_date))
 
+        # Open Live Metrics & Conversion Transparency Page
+        _write(
+            tmp,
+            f"{prefix}stats/index.html",
+            render_stats_page(
+                cfg,
+                lang=lang,
+                en_posts=len(posts_by_lang["en"]),
+                ko_posts=len(posts_by_lang["ko"]),
+                tools_count=len(tools),
+                comparisons_count=len(comparisons) * 2,
+                sitemap_urls=len(posts_by_lang["en"]) * 2 + len(comparisons) * 2 + len(tools) * 2 + 24,
+            ),
+        )
+        sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, "/stats/")), verified_date))
+
         # Head-to-Head Comparisons Hub + 12 programmatic buyer comparison pages
         comp_cards = "".join(
             f'<a class="card" href="{html.escape(cfg.href(cfg.lang_path(lang, f"/compare/{c["slug"]}/")))}">'
@@ -774,6 +796,20 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, Any]
   <p class="article-lead">{f'결제 직전 가장 많이 비교하는 AI API·쇼츠 편집기·VPS·호스팅 {len(comparisons)}개 조합을 공식 요금표 기준으로 정면 대조합니다.' if lang == 'ko' else f'Side-by-side itemized receipts for the {len(comparisons)} highest-intent AI API, Shorts editor, VPS, and static hosting comparisons.'}</p>
 </div></header>
 <section class="section" style="border-bottom:none"><div class="wrap"><div class="grid-2">{comp_cards}</div></div></section>"""
+        comp_item_list = {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": "Head-to-Head Stack Cost Comparisons" if lang == "en" else "1:1 비용 비교 영수증",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": idx,
+                    "name": c["title_ko" if lang == "ko" else "title_en"],
+                    "url": cfg.abs_url(cfg.lang_path(lang, f"/compare/{c['slug']}/")),
+                }
+                for idx, c in enumerate(comparisons, 1)
+            ],
+        }
         _write(
             tmp,
             f"{prefix}compare/index.html",
@@ -781,10 +817,11 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, Any]
                 cfg,
                 lang=lang,
                 title=f"{'1:1 비용 비교' if lang == 'ko' else 'Head-to-Head Cost Comparisons'} · {brand_name}",
-                description="Side-by-side verified Dec 2026 cost receipts across AI APIs, Shorts SaaS, VPS, and static hosting." if lang == "en" else "AI API·쇼츠 편집기·VPS·호스팅 12개 조합의 2026년 12월 공식 요금 1:1 비교 영수증.",
+                description="Side-by-side verified Dec 2026 cost receipts across AI APIs, Cloud DBs, n8n/Make, Shorts SaaS, VPS, and Dev Hardware." if lang == "en" else "AI API·클라우드 DB·n8n·쇼츠 편집기·NAS·VPS 24개 조합의 2026년 12월 공식 요금 1:1 비교 영수증.",
                 logical_subpath="/compare/",
                 body_html=comp_hub_body,
                 og_image_rel=f"/og/home-{lang}.png",
+                json_ld_blocks=[comp_item_list],
             ),
         )
         sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, "/compare/")), verified_date))
@@ -868,6 +905,20 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, Any]
   <p class="article-lead">{html.escape(UI[lang]["tools_sub"])}</p>
 </div></header>
 <section class="section" style="border-bottom:none"><div class="wrap"><div class="grid-3">{tool_cards}</div></div></section>"""
+        tools_item_list = {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": UI[lang]["tools_title"],
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": idx,
+                    "name": tool["title_ko" if lang == "ko" else "title_en"],
+                    "url": cfg.abs_url(cfg.lang_path(lang, f"/tools/{tool['slug']}/")),
+                }
+                for idx, tool in enumerate(tools, 1)
+            ],
+        }
         _write(
             tmp,
             f"{prefix}tools/index.html",
@@ -879,6 +930,7 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, Any]
                 logical_subpath="/tools/",
                 body_html=tools_body,
                 og_image_rel=f"/og/home-{lang}.png",
+                json_ld_blocks=[tools_item_list],
             ),
         )
         sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, "/tools/")), verified_date))
@@ -910,7 +962,7 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, Any]
                 f'<div style="text-align:right;margin-top:8px;font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-3)">'
                 f'Powered by <a href="{html.escape(tool_abs_url)}" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--accent)">StackReceipt</a>'
                 f' · <a href="{html.escape(sponsor_abs_url)}" target="_blank" rel="noopener" style="text-decoration:underline">{"스폰서 안내" if lang == "ko" else "Sponsor"}</a></div>'
-                f'<script id="sr-pricing" type="application/json">{json.dumps(cfg.pricing, ensure_ascii=False)}</script>'
+                f'<script id="sr-pricing-data" type="application/json">{json.dumps(cfg.pricing, ensure_ascii=False)}</script>'
                 f'<script src="{html.escape(cfg.href("/assets/app.js"))}" defer></script></body></html>'
             )
             _write(tmp, f"{prefix}embed/{tool['slug']}/index.html", embed_html)

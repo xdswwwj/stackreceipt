@@ -1,0 +1,26 @@
+name: Report Official Pricing Update
+description: Flag a vendor rate change or new model tier for config/pricing-2026.json
+title: "[Pricing Update] "
+labels: ["pricing-update"]
+body:
+  - type: input
+    id: vendor
+    attributes:
+      label: Vendor / Model / Plan Name
+      placeholder: e.g. Supabase Pro, n8n Cloud Starter, Claude Sonnet 5.5
+    validations:
+      required: true
+  - type: input
+    id: official_url
+    attributes:
+      label: Official Pricing URL
+      placeholder: https://...
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Exact Change Observed
+      placeholder: Old rate vs new rate and effective date
+    validations:
+      required: true
