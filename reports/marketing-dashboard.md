@@ -1,6 +1,6 @@
 # StackReceipt Marketing & Revenue Scoreboard
 
-Updated: `2026-12-21T01:46:24+00:00`
+Updated: `2026-12-21T02:00:32+00:00`
 
 ## Inventory & Live Monetization
 - **Published Bilingual Receipts**: 17 EN + 17 KO (**34 total articles**)
@@ -14,8 +14,8 @@ Updated: `2026-12-21T01:46:24+00:00`
 - **Long2Short Studio · 한영 자막 쇼츠 편집기 (Windows + Mac 오프라인)** (`₩49,900`) — `LIVE` · https://9342836683147.gumroad.com/l/hxrywc?utm_source=stackreceipt&utm_medium=blog&utm_campaign=long2short-studio
 
 ## 14-Day GitHub Discovery & Traffic
-- **Views**: 5 (3 uniques)
-- **Clones**: 299 · **Stars**: 0
+- **Views**: 0 (0 uniques)
+- **Clones**: 0 · **Stars**: 0
 - **Top Referrers**:
 - Collecting initial 14-day traffic window...
 
