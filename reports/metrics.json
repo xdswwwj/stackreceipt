@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-21T01:42:46+00:00",
-  "en_posts": 17,
-  "ko_posts": 17,
+  "updated_at": "2026-12-22T00:25:34+00:00",
+  "en_posts": 18,
+  "ko_posts": 18,
   "pillar_counts": {
     "ai-coding-economics": 6,
-    "solo-infra": 3,
+    "solo-infra": 4,
     "offline-workflows": 4,
     "local-automation": 4
   },
   "last_run": {
-    "slug": "ugreen-nas-vs-synology-mac-mini-homelab-receipt",
+    "slug": "railway-vs-render-vs-hetzner-coolify-receipt",
     "status": "published",
     "writer": "codex",
     "critic": "agy",
     "score": 9,
-    "note": "Published EN+KO (134 total sitemap URLs)"
+    "note": "Published EN+KO (136 total sitemap URLs)"
   }
 }

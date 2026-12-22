@@ -1,46 +1,14 @@
 {
-  "updated_at": "2026-12-21T02:01:21+00:00",
+  "updated_at": "2026-12-22T00:25:27+00:00",
   "pillar_counts": {
     "ai-coding-economics": 6,
-    "solo-infra": 3,
+    "solo-infra": 4,
     "offline-workflows": 4,
     "local-automation": 4
   },
-  "pending_count": 6,
-  "published_count": 11,
+  "pending_count": 5,
+  "published_count": 12,
   "items": [
-    {
-      "slug": "railway-vs-render-vs-hetzner-coolify-receipt",
-      "pillar": "solo-infra",
-      "title_en": "Railway vs Render vs Hetzner + Coolify: 12-Month Solo SaaS Hosting Receipt",
-      "title_ko": "Railway vs Render vs Hetzner(Coolify) 12개월 백엔드 호스팅 비용 영수증",
-      "angle": "Exact RAM/CPU cost math comparing Railway Hobby ($5)/Pro ($20), Render Starter ($7)/Standard ($25), and Hetzner 4 GB VPS (~$6) for 1 app vs 4 microservices.",
-      "keywords": [
-        "railway",
-        "render",
-        "hetzner",
-        "coolify",
-        "paas pricing"
-      ],
-      "commercial_intent": 42,
-      "tool_slug": "saas-stack-tco",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "railway",
-        "render",
-        "hetzner-cloud",
-        "digitalocean"
-      ],
-      "status": "pending",
-      "score": 77,
-      "score_breakdown": {
-        "commercial_intent": 42,
-        "pillar_balance": 25,
-        "trend_match": 0,
-        "growth_weight": 10
-      },
-      "matched_signals": []
-    },
     {
       "slug": "sqlite-vs-postgres-vs-turso-solo-saas-cost",
       "pillar": "solo-infra",
@@ -295,8 +263,41 @@
         "growth_weight": 10
       },
       "matched_signals": [
+        "I fired a burst of requests at DigitalOcean's new quota endpoint",
         "Checking DigitalOcean's new pricing API against a real Droplet"
       ]
+    },
+    {
+      "slug": "railway-vs-render-vs-hetzner-coolify-receipt",
+      "pillar": "solo-infra",
+      "title_en": "Railway vs Render vs Hetzner + Coolify: 12-Month Solo SaaS Hosting Receipt",
+      "title_ko": "Railway vs Render vs Hetzner(Coolify) 12개월 백엔드 호스팅 비용 영수증",
+      "angle": "Exact RAM/CPU cost math comparing Railway Hobby ($5)/Pro ($20), Render Starter ($7)/Standard ($25), and Hetzner 4 GB VPS (~$6) for 1 app vs 4 microservices.",
+      "keywords": [
+        "railway",
+        "render",
+        "hetzner",
+        "coolify",
+        "paas pricing"
+      ],
+      "commercial_intent": 42,
+      "tool_slug": "saas-stack-tco",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "railway",
+        "render",
+        "hetzner-cloud",
+        "digitalocean"
+      ],
+      "status": "published",
+      "score": 77,
+      "score_breakdown": {
+        "commercial_intent": 42,
+        "pillar_balance": 25,
+        "trend_match": 0,
+        "growth_weight": 10
+      },
+      "matched_signals": []
     },
     {
       "slug": "ugreen-nas-vs-synology-mac-mini-homelab-receipt",
