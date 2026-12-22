@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T00:20:16+00:00",
+  "updated_at": "2026-12-22T03:54:55+00:00",
   "count": 23,
   "signals": [
     {
@@ -13,7 +13,7 @@
     {
       "source": "devto:ai",
       "title": "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told",
-      "points": 123,
+      "points": 124,
       "comments": 146,
       "url": "https://dev.to/thethirdcup/ai-agent-guardrails-the-cafes-new-barista-did-exactly-what-it-was-told-430",
       "created_at": "2026-12-18"
@@ -21,7 +21,7 @@
     {
       "source": "devto:ai",
       "title": "The Third Cup: Less Is More",
-      "points": 116,
+      "points": 117,
       "comments": 60,
       "url": "https://dev.to/thethirdcup/the-third-cup-less-is-more-2005",
       "created_at": "2026-12-17"
@@ -29,8 +29,8 @@
     {
       "source": "devto:ai",
       "title": "Can you prove why your AI declined a customer?",
-      "points": 111,
-      "comments": 151,
+      "points": 112,
+      "comments": 152,
       "url": "https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00",
       "created_at": "2026-12-19"
     },
@@ -45,7 +45,7 @@
     {
       "source": "devto:ai",
       "title": "Execution Is Cheap Now. Attention Isn't.",
-      "points": 67,
+      "points": 68,
       "comments": 45,
       "url": "https://dev.to/dannwaneri/execution-is-cheap-now-attention-isnt-5dgl",
       "created_at": "2026-12-18"
@@ -59,19 +59,19 @@
       "created_at": "2026-12-16"
     },
     {
+      "source": "devto:ai",
+      "title": "How SynthID hides a watermark in AI text (and why it skips code)",
+      "points": 50,
+      "comments": 21,
+      "url": "https://dev.to/googleai/how-synthid-hides-a-watermark-in-ai-text-and-why-it-skips-code-475d",
+      "created_at": "2026-12-17"
+    },
+    {
       "source": "devto:selfhosted",
       "title": "I ran an AI support bot on a local model (here's what broke)",
       "points": 49,
       "comments": 44,
       "url": "https://dev.to/nathan_tarbert/i-ran-an-ai-support-bot-on-a-local-model-heres-what-broke-2j91",
-      "created_at": "2026-12-17"
-    },
-    {
-      "source": "devto:ai",
-      "title": "How SynthID hides a watermark in AI text (and why it skips code)",
-      "points": 49,
-      "comments": 20,
-      "url": "https://dev.to/googleai/how-synthid-hides-a-watermark-in-ai-text-and-why-it-skips-code-475d",
       "created_at": "2026-12-17"
     },
     {
@@ -94,7 +94,7 @@
       "source": "devto:devops",
       "title": "Postgres Is Healthy. Can My Agent Use Its Database Yet?",
       "points": 28,
-      "comments": 33,
+      "comments": 35,
       "url": "https://dev.to/gde/postgres-is-healthy-can-my-agent-use-its-database-yet-3133",
       "created_at": "2026-12-18"
     },
