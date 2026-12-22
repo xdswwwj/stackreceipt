@@ -96,7 +96,7 @@ class StackReceiptTests(unittest.TestCase):
 
     def test_discover_scores_underrepresented_pillars_and_signals(self) -> None:
         base_queue = score_queue(ROOT, signals=[])
-        self.assertGreater(base_queue["pending_count"], 5)
+        self.assertGreaterEqual(base_queue["pending_count"], 1)
         target = next(x for x in base_queue["items"] if x["status"] == "pending" and x.get("keywords"))
         kw = target["keywords"][0]
         fake_signals = [

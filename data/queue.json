@@ -1,14 +1,107 @@
 {
-  "updated_at": "2026-12-22T03:54:55+00:00",
+  "updated_at": "2026-12-22T17:41:57+00:00",
   "pillar_counts": {
     "ai-coding-economics": 6,
     "solo-infra": 4,
     "offline-workflows": 4,
     "local-automation": 4
   },
-  "pending_count": 5,
+  "pending_count": 10,
   "published_count": 12,
   "items": [
+    {
+      "slug": "polar-vs-paddle-vs-lemonsqueezy-vs-gumroad-fees-receipt",
+      "pillar": "offline-workflows",
+      "title_en": "Polar.sh vs Paddle vs Lemon Squeezy vs Gumroad: Merchant-of-Record Fee Receipt on $1,000–$10,000 Sales",
+      "title_ko": "Polar vs Paddle vs Lemon Squeezy vs Gumroad: 해외 결제 MoR 수수료 실수령액 영수증",
+      "angle": "Exact payout math comparing Gumroad (10% + $0.50), Lemon Squeezy / Paddle (5% + $0.50), and Polar.sh (4% + $0.40) for solo digital products & micro-SaaS.",
+      "keywords": [
+        "polar",
+        "paddle",
+        "gumroad",
+        "lemon squeezy",
+        "merchant of record"
+      ],
+      "commercial_intent": 43,
+      "tool_slug": "my-stack-receipt",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "polar",
+        "buy-next-session",
+        "buy-long2short"
+      ],
+      "status": "pending",
+      "score": 83,
+      "score_breakdown": {
+        "commercial_intent": 43,
+        "pillar_balance": 25,
+        "trend_match": 0,
+        "growth_weight": 15
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "elevenlabs-vs-heygen-vs-local-tts-creator-ai-receipt",
+      "pillar": "offline-workflows",
+      "title_en": "ElevenLabs vs HeyGen vs Local TTS: Monthly AI Voice & Video Creator Cost Receipt",
+      "title_ko": "ElevenLabs vs HeyGen vs 로컬 음성·자막: AI 크리에이터 월 구독 비용 영수증",
+      "angle": "Compare recurring voice/avatar SaaS subscriptions against hybrid local Shorts editing for YouTube & Reels creators.",
+      "keywords": [
+        "elevenlabs",
+        "heygen",
+        "ai voice",
+        "shorts",
+        "creator pricing"
+      ],
+      "commercial_intent": 42,
+      "tool_slug": "shorts-saas-tco",
+      "product_cta": "long2short-studio",
+      "go_slugs": [
+        "elevenlabs",
+        "opusclip",
+        "buy-long2short"
+      ],
+      "status": "pending",
+      "score": 82,
+      "score_breakdown": {
+        "commercial_intent": 42,
+        "pillar_balance": 25,
+        "trend_match": 0,
+        "growth_weight": 15
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "clerk-vs-supabase-auth-vs-betterauth-cost-receipt",
+      "pillar": "solo-infra",
+      "title_en": "Clerk vs Supabase Auth vs Better Auth: 10k to 50k MAU SaaS Authentication Receipt",
+      "title_ko": "Clerk vs Supabase Auth vs Better Auth: MAU 1만~5만 명 SaaS 인증 비용 영수증",
+      "angle": "Exact MAU cliff math: Clerk Free (10k MAU) / Pro ($25 + $0.02/MAU) vs Supabase Pro (100k MAU bundled in $25) vs self-hosted Better Auth ($0).",
+      "keywords": [
+        "clerk",
+        "supabase auth",
+        "better auth",
+        "mau pricing",
+        "saas auth"
+      ],
+      "commercial_intent": 42,
+      "tool_slug": "saas-stack-tco",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "clerk",
+        "supabase",
+        "neon"
+      ],
+      "status": "pending",
+      "score": 77,
+      "score_breakdown": {
+        "commercial_intent": 42,
+        "pillar_balance": 25,
+        "trend_match": 0,
+        "growth_weight": 10
+      },
+      "matched_signals": []
+    },
     {
       "slug": "sqlite-vs-postgres-vs-turso-solo-saas-cost",
       "pillar": "solo-infra",
@@ -41,6 +134,66 @@
       "matched_signals": [
         "Postgres Is Healthy. Can My Agent Use Its Database Yet?"
       ]
+    },
+    {
+      "slug": "resend-vs-postmark-vs-ses-transactional-email-receipt",
+      "pillar": "solo-infra",
+      "title_en": "Resend vs Postmark vs Amazon SES: 50,000 Monthly Transactional Email Cost Receipt",
+      "title_ko": "Resend vs Postmark vs Amazon SES: 월 5만 통 트랜잭션 이메일 비용 영수증",
+      "angle": "Compare Resend Free (3k)/Pro ($20/50k), Postmark ($15–$55), and Amazon SES ($5/50k) with deliverability setup time and solo-SaaS break-even.",
+      "keywords": [
+        "resend",
+        "postmark",
+        "amazon ses",
+        "email api",
+        "saas pricing"
+      ],
+      "commercial_intent": 41,
+      "tool_slug": "saas-stack-tco",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "resend",
+        "supabase"
+      ],
+      "status": "pending",
+      "score": 76,
+      "score_breakdown": {
+        "commercial_intent": 41,
+        "pillar_balance": 25,
+        "trend_match": 0,
+        "growth_weight": 10
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "setapp-vs-standalone-macos-dev-tools-cost-receipt",
+      "pillar": "local-automation",
+      "title_en": "Setapp ($9.99/mo) vs Buying macOS Developer Utilities One-Time: 24-Month Break-Even Receipt",
+      "title_ko": "Setapp(월 $9.99) vs macOS 개발 유틸리티 개별 영구 구매: 24개월 본전 계산 영수증",
+      "angle": "Compare Setapp's $120/yr subscription against one-time utilities and free open-source equivalents for MacBook & Mac mini developers.",
+      "keywords": [
+        "setapp",
+        "macos",
+        "developer tools",
+        "raycast",
+        "subscription"
+      ],
+      "commercial_intent": 40,
+      "tool_slug": "my-stack-receipt",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "setapp",
+        "mac-mini-m4"
+      ],
+      "status": "pending",
+      "score": 75,
+      "score_breakdown": {
+        "commercial_intent": 40,
+        "pillar_balance": 25,
+        "trend_match": 0,
+        "growth_weight": 10
+      },
+      "matched_signals": []
     },
     {
       "slug": "offline-bilingual-subtitle-srt-workflow-guide",
@@ -332,6 +485,42 @@
       "matched_signals": []
     },
     {
+      "slug": "prompt-caching-architecture-agent-savings",
+      "pillar": "ai-coding-economics",
+      "title_en": "Prompt Caching Architecture Receipt: Cutting Autonomous Agent Token Spend by 60–85%",
+      "title_ko": "프롬프트 캐싱 아키텍처 영수증: 자율 에이전트 토큰 비용을 60~85% 줄이는 구조",
+      "angle": "Exact prefix-ordering rules, TTL windows across Anthropic/OpenAI/Google/DeepSeek, and break-even math for multi-turn agent loops.",
+      "keywords": [
+        "prompt caching",
+        "anthropic",
+        "deepseek",
+        "token cost",
+        "agent"
+      ],
+      "commercial_intent": 36,
+      "tool_slug": "llm-cost-calculator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "claude-pricing",
+        "gemini-pricing",
+        "openai-pricing",
+        "deepseek-pricing"
+      ],
+      "status": "published",
+      "score": 75,
+      "score_breakdown": {
+        "commercial_intent": 36,
+        "pillar_balance": 10,
+        "trend_match": 14,
+        "growth_weight": 15
+      },
+      "matched_signals": [
+        "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told",
+        "12,000 Reactions to Deleting It: What Went Wrong With Anthropic's New Language",
+        "Postgres Is Healthy. Can My Agent Use Its Database Yet?"
+      ]
+    },
+    {
       "slug": "mcp-server-agent-guardrails-runaway-cost-receipt",
       "pillar": "ai-coding-economics",
       "title_en": "MCP Server & Autonomous Agent Guardrails: Preventing $500 Overnight Token Spikes",
@@ -488,42 +677,6 @@
         "growth_weight": 15
       },
       "matched_signals": []
-    },
-    {
-      "slug": "prompt-caching-architecture-agent-savings",
-      "pillar": "ai-coding-economics",
-      "title_en": "Prompt Caching Architecture Receipt: Cutting Autonomous Agent Token Spend by 60–85%",
-      "title_ko": "프롬프트 캐싱 아키텍처 영수증: 자율 에이전트 토큰 비용을 60~85% 줄이는 구조",
-      "angle": "Exact prefix-ordering rules, TTL windows across Anthropic/OpenAI/Google/DeepSeek, and break-even math for multi-turn agent loops.",
-      "keywords": [
-        "prompt caching",
-        "anthropic",
-        "deepseek",
-        "token cost",
-        "agent"
-      ],
-      "commercial_intent": 36,
-      "tool_slug": "llm-cost-calculator",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "claude-pricing",
-        "gemini-pricing",
-        "openai-pricing",
-        "deepseek-pricing"
-      ],
-      "status": "published",
-      "score": 68,
-      "score_breakdown": {
-        "commercial_intent": 36,
-        "pillar_balance": 10,
-        "trend_match": 7,
-        "growth_weight": 15
-      },
-      "matched_signals": [
-        "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told",
-        "Postgres Is Healthy. Can My Agent Use Its Database Yet?",
-        "Four months running an autonomous AI agent on a VPS: what worked and what broke"
-      ]
     },
     {
       "slug": "firecrawl-vs-apify-ai-rag-scraping-receipt",
