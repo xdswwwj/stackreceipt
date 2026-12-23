@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T17:41:57+00:00",
+  "updated_at": "2026-12-23T03:19:08+00:00",
   "pillar_counts": {
     "ai-coding-economics": 6,
     "solo-infra": 4,
@@ -387,6 +387,40 @@
       "matched_signals": []
     },
     {
+      "slug": "ugreen-nas-vs-synology-mac-mini-homelab-receipt",
+      "pillar": "local-automation",
+      "title_en": "UGREEN NASync DXP2800 vs Synology DS224+ vs Mac mini M4: 24-Month Home-Lab Power & TCO Receipt",
+      "title_ko": "UGREEN NASync DXP2800 vs 시놀로지 DS224+ vs 맥미니 M4: 24시간 홈서버 전기세·총비용 영수증",
+      "angle": "Hardware purchase + 2-bay HDD + 24/7 watt-draw electricity comparison for solo developers choosing between Intel N100 NAS, DSM backup NAS, and Apple Silicon local AI nodes.",
+      "keywords": [
+        "ugreen nas",
+        "synology",
+        "mac mini m4",
+        "home server",
+        "tco"
+      ],
+      "commercial_intent": 42,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "ugreen-nas",
+        "synology-nas",
+        "mac-mini-m4",
+        "tailscale"
+      ],
+      "status": "published",
+      "score": 84,
+      "score_breakdown": {
+        "commercial_intent": 42,
+        "pillar_balance": 25,
+        "trend_match": 7,
+        "growth_weight": 10
+      },
+      "matched_signals": [
+        "Run your own apps on a Synology NAS with Levelrail"
+      ]
+    },
+    {
       "slug": "railway-vs-hetzner-vs-fly-solo-backend-receipt",
       "pillar": "solo-infra",
       "title_en": "Railway vs Hetzner Cloud vs DigitalOcean for Solo FastAPI & Background Workers: 12-Month Receipt",
@@ -441,38 +475,6 @@
         "render",
         "hetzner-cloud",
         "digitalocean"
-      ],
-      "status": "published",
-      "score": 77,
-      "score_breakdown": {
-        "commercial_intent": 42,
-        "pillar_balance": 25,
-        "trend_match": 0,
-        "growth_weight": 10
-      },
-      "matched_signals": []
-    },
-    {
-      "slug": "ugreen-nas-vs-synology-mac-mini-homelab-receipt",
-      "pillar": "local-automation",
-      "title_en": "UGREEN NASync DXP2800 vs Synology DS224+ vs Mac mini M4: 24-Month Home-Lab Power & TCO Receipt",
-      "title_ko": "UGREEN NASync DXP2800 vs 시놀로지 DS224+ vs 맥미니 M4: 24시간 홈서버 전기세·총비용 영수증",
-      "angle": "Hardware purchase + 2-bay HDD + 24/7 watt-draw electricity comparison for solo developers choosing between Intel N100 NAS, DSM backup NAS, and Apple Silicon local AI nodes.",
-      "keywords": [
-        "ugreen nas",
-        "synology",
-        "mac mini m4",
-        "home server",
-        "tco"
-      ],
-      "commercial_intent": 42,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "ugreen-nas",
-        "synology-nas",
-        "mac-mini-m4",
-        "tailscale"
       ],
       "status": "published",
       "score": 77,
