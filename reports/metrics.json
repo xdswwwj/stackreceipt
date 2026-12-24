@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T00:25:34+00:00",
+  "updated_at": "2026-12-24T04:27:38+00:00",
   "en_posts": 18,
   "ko_posts": 18,
   "pillar_counts": {
@@ -9,11 +9,11 @@
     "local-automation": 4
   },
   "last_run": {
-    "slug": "railway-vs-render-vs-hetzner-coolify-receipt",
-    "status": "published",
-    "writer": "codex",
-    "critic": "agy",
-    "score": 9,
-    "note": "Published EN+KO (136 total sitemap URLs)"
+    "slug": "polar-vs-paddle-vs-lemonsqueezy-vs-gumroad-fees-receipt",
+    "status": "held_draft",
+    "writer": "agy",
+    "critic": "codex",
+    "score": 7,
+    "note": "Failed quality gate (9 issues)"
   }
 }

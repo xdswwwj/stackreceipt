@@ -383,6 +383,15 @@ def score_queue(
         except ValueError:
             pass
 
+    failed_counts: dict[str, int] = {}
+    fail_file = root / "data/failed-topics.json"
+    if fail_file.is_file():
+        try:
+            raw_fails = json.loads(fail_file.read_text(encoding="utf-8"))
+            failed_counts = {k: int((v or {}).get("count", 0)) for k, v in raw_fails.items() if isinstance(v, dict)}
+        except ValueError:
+            pass
+
     signal_corpus = "\n".join(s["title"].lower() for s in (signals or []))
 
     # Preserve existing queue items if any custom ones were added
@@ -430,7 +439,8 @@ def score_queue(
         trend_bonus = min(25, kw_hits * 7)
         commercial = int(item.get("commercial_intent", 30))
         growth_bonus = int(growth_bonus_by_pillar.get(item.get("pillar", ""), 0))
-        total_score = commercial + balance_bonus + trend_bonus + growth_bonus
+        failure_penalty = failed_counts.get(slug, 0) * 35
+        total_score = commercial + balance_bonus + trend_bonus + growth_bonus - failure_penalty
 
         scored_items.append(
             {
@@ -441,6 +451,7 @@ def score_queue(
                     "pillar_balance": balance_bonus,
                     "trend_match": trend_bonus,
                     "growth_weight": growth_bonus,
+                    "failure_penalty": -failure_penalty,
                 },
                 "matched_signals": matched_signals,
             }

@@ -579,7 +579,20 @@ def run_cycle(args: argparse.Namespace) -> int:
             (rej_dir / f"{slug}.en.md").write_text(en_md, encoding="utf-8")
             (rej_dir / f"{slug}.ko.md").write_text(ko_md, encoding="utf-8")
             (rej_dir / "audit-notes.json").write_text(json.dumps({"score": last_score, "issues": last_issues}, ensure_ascii=False, indent=2), encoding="utf-8")
-            _update_reports(root, slug, "held_draft", f"Failed quality gate ({len(last_issues)} issues)", writer_en, last_critic_name, last_score)
+            # Penalize failed topic so it rotates to the back of the queue instead of blocking future runs
+            fail_file = root / "data/failed-topics.json"
+            fails: dict[str, Any] = {}
+            if fail_file.is_file():
+                try:
+                    fails = json.loads(fail_file.read_text(encoding="utf-8"))
+                except ValueError:
+                    fails = {}
+            prev_cnt = int((fails.get(slug) or {}).get("count", 0))
+            fails[slug] = {"count": prev_cnt + 1, "last_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "last_score": last_score}
+            fail_file.write_text(json.dumps(fails, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            updated_queue = score_queue(root, signals=signals)
+            (root / "data/queue.json").write_text(json.dumps(updated_queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            _update_reports(root, slug, "held_draft", f"Failed quality gate ({len(last_issues)} issues; rotated back)", writer_en, last_critic_name, last_score)
             print(json.dumps({"status": "held_draft", "slug": slug, "score": last_score, "issues": last_issues[:6]}, ensure_ascii=False))
             return 0
 

@@ -14,3 +14,5 @@
 - **2026-12-21 01:37 UTC** · `published` · `firecrawl-vs-apify-ai-rag-scraping-receipt` · writer=`codex` critic=`agy` score=`9/10` — Published EN+KO (132 total sitemap URLs)
 - **2026-12-21 01:42 UTC** · `published` · `ugreen-nas-vs-synology-mac-mini-homelab-receipt` · writer=`codex` critic=`agy` score=`9/10` — Published EN+KO (134 total sitemap URLs)
 - **2026-12-22 00:25 UTC** · `published` · `railway-vs-render-vs-hetzner-coolify-receipt` · writer=`codex` critic=`agy` score=`9/10` — Published EN+KO (136 total sitemap URLs)
+- **2026-12-23 05:04 UTC** · `held_draft` · `polar-vs-paddle-vs-lemonsqueezy-vs-gumroad-fees-receipt` · writer=`agy` critic=`codex` score=`8/10` — Failed quality gate (10 issues)
+- **2026-12-24 04:27 UTC** · `held_draft` · `polar-vs-paddle-vs-lemonsqueezy-vs-gumroad-fees-receipt` · writer=`agy` critic=`codex` score=`7/10` — Failed quality gate (9 issues)

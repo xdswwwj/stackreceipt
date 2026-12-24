@@ -1,38 +1,30 @@
 {
-  "updated_at": "2026-12-24T03:14:12+00:00",
-  "count": 25,
+  "updated_at": "2026-12-24T07:19:35+00:00",
+  "count": 24,
   "signals": [
-    {
-      "source": "hackernews",
-      "title": "Launch HN: Codebuff (YC F24) – CLI tool that writes code for you",
-      "points": 285,
-      "comments": 239,
-      "url": "https://news.ycombinator.com/item?id=42078536",
-      "created_at": "2024-11-07"
-    },
     {
       "source": "devto:ai",
       "title": "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told",
       "points": 156,
-      "comments": 191,
+      "comments": 192,
       "url": "https://dev.to/thethirdcup/ai-agent-guardrails-the-cafes-new-barista-did-exactly-what-it-was-told-430",
       "created_at": "2026-12-18"
     },
     {
       "source": "devto:ai",
       "title": "Can you prove why your AI declined a customer?",
-      "points": 147,
-      "comments": 262,
+      "points": 144,
+      "comments": 275,
       "url": "https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00",
       "created_at": "2026-12-19"
     },
     {
       "source": "devto:ai",
-      "title": "The Third Cup: Less Is More",
-      "points": 117,
-      "comments": 60,
-      "url": "https://dev.to/thethirdcup/the-third-cup-less-is-more-2005",
-      "created_at": "2026-12-17"
+      "title": "I got tired of my AI chatbot either knowing too much or too little about my project",
+      "points": 85,
+      "comments": 42,
+      "url": "https://dev.to/necoz/i-got-tired-of-my-ai-chatbot-either-knowing-too-much-or-too-little-about-my-project-5djf",
+      "created_at": "2026-12-20"
     },
     {
       "source": "devto:ai",
@@ -46,22 +38,22 @@
       "source": "devto:ai",
       "title": "The Third Cup: My Build Passed, My First Video Didn't",
       "points": 74,
-      "comments": 49,
+      "comments": 50,
       "url": "https://dev.to/thethirdcup/the-third-cup-my-build-passed-my-first-video-didnt-4fhc",
       "created_at": "2026-12-21"
     },
     {
       "source": "devto:ai",
       "title": "I gave an AI agent delete rights in my AWS account. It went for prod 6 times.",
-      "points": 61,
-      "comments": 87,
+      "points": 62,
+      "comments": 89,
       "url": "https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0",
       "created_at": "2026-12-22"
     },
     {
       "source": "devto:ai",
       "title": "Don't Copy My CLAUDE.md — Install the Synthetic Scars Sourdough Starter Kit Instead",
-      "points": 57,
+      "points": 58,
       "comments": 97,
       "url": "https://dev.to/gde/dont-copy-my-claudemd-install-the-synthetic-scars-sourdough-starter-kit-instead-4kdb",
       "created_at": "2026-12-20"
@@ -69,8 +61,8 @@
     {
       "source": "devto:ai",
       "title": "12,000 Reactions to Deleting It: What Went Wrong With Anthropic's New Language",
-      "points": 53,
-      "comments": 41,
+      "points": 55,
+      "comments": 44,
       "url": "https://dev.to/varshithvhegde/12000-reactions-to-deleting-it-what-went-wrong-with-anthropics-new-language-54h",
       "created_at": "2026-12-21"
     },
@@ -89,6 +81,14 @@
       "comments": 10,
       "url": "https://dev.to/necoz/local-kubernetes-on-your-mac-without-docker-desktop-1l34",
       "created_at": "2026-12-17"
+    },
+    {
+      "source": "devto:devops",
+      "title": "CloudWatch now speaks OpenTelemetry. You might not need that Collector",
+      "points": 38,
+      "comments": 12,
+      "url": "https://dev.to/ndcodes/cloudwatch-now-speaks-opentelemetry-you-might-not-need-that-collector-d6i",
+      "created_at": "2026-12-23"
     },
     {
       "source": "devto:devops",
@@ -156,11 +156,11 @@
     },
     {
       "source": "devto:selfhosted",
-      "title": "Deploying AnythingLLM — All-in-One AI Application",
+      "title": "Levelrail 2.0: a self-hosted Coolify alternative",
       "points": 5,
-      "comments": 0,
-      "url": "https://dev.to/vultr/deploying-anythingllm-all-in-one-ai-application-1pfm",
-      "created_at": "2026-12-18"
+      "comments": 2,
+      "url": "https://dev.to/thegdsks/levelrail-20-a-self-hosted-coolify-alternative-1bjn",
+      "created_at": "2026-12-24"
     },
     {
       "source": "devto:selfhosted",
@@ -168,6 +168,14 @@
       "points": 5,
       "comments": 0,
       "url": "https://dev.to/vultr/deploying-docmost-open-source-collaborative-wiki-and-documentation-software-bjh",
+      "created_at": "2026-12-18"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "Deploying AnythingLLM — All-in-One AI Application",
+      "points": 5,
+      "comments": 0,
+      "url": "https://dev.to/vultr/deploying-anythingllm-all-in-one-ai-application-1pfm",
       "created_at": "2026-12-18"
     },
     {

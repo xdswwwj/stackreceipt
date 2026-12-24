@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T03:14:13+00:00",
+  "updated_at": "2026-12-24T07:19:35+00:00",
   "pillar_counts": {
     "ai-coding-economics": 6,
     "solo-infra": 4,
@@ -9,37 +9,6 @@
   "pending_count": 10,
   "published_count": 12,
   "items": [
-    {
-      "slug": "polar-vs-paddle-vs-lemonsqueezy-vs-gumroad-fees-receipt",
-      "pillar": "offline-workflows",
-      "title_en": "Polar.sh vs Paddle vs Lemon Squeezy vs Gumroad: Merchant-of-Record Fee Receipt on $1,000–$10,000 Sales",
-      "title_ko": "Polar vs Paddle vs Lemon Squeezy vs Gumroad: 해외 결제 MoR 수수료 실수령액 영수증",
-      "angle": "Exact payout math comparing Gumroad (10% + $0.50), Lemon Squeezy / Paddle (5% + $0.50), and Polar.sh (4% + $0.40) for solo digital products & micro-SaaS.",
-      "keywords": [
-        "polar",
-        "paddle",
-        "gumroad",
-        "lemon squeezy",
-        "merchant of record"
-      ],
-      "commercial_intent": 43,
-      "tool_slug": "my-stack-receipt",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "polar",
-        "buy-next-session",
-        "buy-long2short"
-      ],
-      "status": "pending",
-      "score": 83,
-      "score_breakdown": {
-        "commercial_intent": 43,
-        "pillar_balance": 25,
-        "trend_match": 0,
-        "growth_weight": 15
-      },
-      "matched_signals": []
-    },
     {
       "slug": "elevenlabs-vs-heygen-vs-local-tts-creator-ai-receipt",
       "pillar": "offline-workflows",
@@ -67,7 +36,8 @@
         "commercial_intent": 42,
         "pillar_balance": 25,
         "trend_match": 0,
-        "growth_weight": 15
+        "growth_weight": 15,
+        "failure_penalty": 0
       },
       "matched_signals": []
     },
@@ -98,9 +68,44 @@
         "commercial_intent": 42,
         "pillar_balance": 25,
         "trend_match": 0,
-        "growth_weight": 10
+        "growth_weight": 10,
+        "failure_penalty": 0
       },
       "matched_signals": []
+    },
+    {
+      "slug": "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy",
+      "pillar": "local-automation",
+      "title_en": "Cloudflare Tunnel vs Tailscale vs Nginx VPS Reverse Proxy: Cost, Latency & Exposure Receipt",
+      "title_ko": "Cloudflare Tunnel vs Tailscale vs VPS 리버스 프록시: 비용·지연·보안 노출 영수증",
+      "angle": "Compare zero-port-forwarding home-lab exposure methods with free-tier caps, bandwidth rules, and failure modes.",
+      "keywords": [
+        "cloudflare tunnel",
+        "tailscale",
+        "reverse proxy",
+        "mac mini",
+        "self-hosted"
+      ],
+      "commercial_intent": 35,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
+      "go_slugs": [
+        "tailscale",
+        "cloudflare-pages",
+        "hetzner-cloud"
+      ],
+      "status": "pending",
+      "score": 77,
+      "score_breakdown": {
+        "commercial_intent": 35,
+        "pillar_balance": 25,
+        "trend_match": 7,
+        "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": [
+        "Levelrail 2.0: a self-hosted Coolify alternative"
+      ]
     },
     {
       "slug": "sqlite-vs-postgres-vs-turso-solo-saas-cost",
@@ -129,7 +134,8 @@
         "commercial_intent": 34,
         "pillar_balance": 25,
         "trend_match": 7,
-        "growth_weight": 10
+        "growth_weight": 10,
+        "failure_penalty": 0
       },
       "matched_signals": [
         "Postgres Is Healthy. Can My Agent Use Its Database Yet?"
@@ -161,7 +167,8 @@
         "commercial_intent": 41,
         "pillar_balance": 25,
         "trend_match": 0,
-        "growth_weight": 10
+        "growth_weight": 10,
+        "failure_penalty": 0
       },
       "matched_signals": []
     },
@@ -191,7 +198,8 @@
         "commercial_intent": 40,
         "pillar_balance": 25,
         "trend_match": 0,
-        "growth_weight": 10
+        "growth_weight": 10,
+        "failure_penalty": 0
       },
       "matched_signals": []
     },
@@ -220,38 +228,8 @@
         "commercial_intent": 32,
         "pillar_balance": 25,
         "trend_match": 0,
-        "growth_weight": 15
-      },
-      "matched_signals": []
-    },
-    {
-      "slug": "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy",
-      "pillar": "local-automation",
-      "title_en": "Cloudflare Tunnel vs Tailscale vs Nginx VPS Reverse Proxy: Cost, Latency & Exposure Receipt",
-      "title_ko": "Cloudflare Tunnel vs Tailscale vs VPS 리버스 프록시: 비용·지연·보안 노출 영수증",
-      "angle": "Compare zero-port-forwarding home-lab exposure methods with free-tier caps, bandwidth rules, and failure modes.",
-      "keywords": [
-        "cloudflare tunnel",
-        "tailscale",
-        "reverse proxy",
-        "mac mini",
-        "self-hosted"
-      ],
-      "commercial_intent": 35,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
-      "go_slugs": [
-        "tailscale",
-        "cloudflare-pages",
-        "hetzner-cloud"
-      ],
-      "status": "pending",
-      "score": 70,
-      "score_breakdown": {
-        "commercial_intent": 35,
-        "pillar_balance": 25,
-        "trend_match": 0,
-        "growth_weight": 10
+        "growth_weight": 15,
+        "failure_penalty": 0
       },
       "matched_signals": []
     },
@@ -283,7 +261,8 @@
         "commercial_intent": 41,
         "pillar_balance": 10,
         "trend_match": 0,
-        "growth_weight": 15
+        "growth_weight": 15,
+        "failure_penalty": 0
       },
       "matched_signals": []
     },
@@ -314,7 +293,42 @@
         "commercial_intent": 34,
         "pillar_balance": 10,
         "trend_match": 7,
-        "growth_weight": 15
+        "growth_weight": 15,
+        "failure_penalty": 0
+      },
+      "matched_signals": [
+        "Don't Copy My CLAUDE.md — Install the Synthetic Scars Sourdough Starter Kit Instead"
+      ]
+    },
+    {
+      "slug": "polar-vs-paddle-vs-lemonsqueezy-vs-gumroad-fees-receipt",
+      "pillar": "offline-workflows",
+      "title_en": "Polar.sh vs Paddle vs Lemon Squeezy vs Gumroad: Merchant-of-Record Fee Receipt on $1,000–$10,000 Sales",
+      "title_ko": "Polar vs Paddle vs Lemon Squeezy vs Gumroad: 해외 결제 MoR 수수료 실수령액 영수증",
+      "angle": "Exact payout math comparing Gumroad (10% + $0.50), Lemon Squeezy / Paddle (5% + $0.50), and Polar.sh (4% + $0.40) for solo digital products & micro-SaaS.",
+      "keywords": [
+        "polar",
+        "paddle",
+        "gumroad",
+        "lemon squeezy",
+        "merchant of record"
+      ],
+      "commercial_intent": 43,
+      "tool_slug": "my-stack-receipt",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "polar",
+        "buy-next-session",
+        "buy-long2short"
+      ],
+      "status": "pending",
+      "score": 13,
+      "score_breakdown": {
+        "commercial_intent": 43,
+        "pillar_balance": 25,
+        "trend_match": 0,
+        "growth_weight": 15,
+        "failure_penalty": -70
       },
       "matched_signals": [
         "Don't Copy My CLAUDE.md — Install the Synthetic Scars Sourdough Starter Kit Instead"
@@ -348,7 +362,8 @@
         "commercial_intent": 43,
         "pillar_balance": 25,
         "trend_match": 7,
-        "growth_weight": 10
+        "growth_weight": 10,
+        "failure_penalty": 0
       },
       "matched_signals": [
         "Postgres Is Healthy. Can My Agent Use Its Database Yet?"
@@ -384,9 +399,79 @@
         "commercial_intent": 44,
         "pillar_balance": 25,
         "trend_match": 0,
-        "growth_weight": 15
+        "growth_weight": 15,
+        "failure_penalty": 0
       },
       "matched_signals": []
+    },
+    {
+      "slug": "railway-vs-render-vs-hetzner-coolify-receipt",
+      "pillar": "solo-infra",
+      "title_en": "Railway vs Render vs Hetzner + Coolify: 12-Month Solo SaaS Hosting Receipt",
+      "title_ko": "Railway vs Render vs Hetzner(Coolify) 12개월 백엔드 호스팅 비용 영수증",
+      "angle": "Exact RAM/CPU cost math comparing Railway Hobby ($5)/Pro ($20), Render Starter ($7)/Standard ($25), and Hetzner 4 GB VPS (~$6) for 1 app vs 4 microservices.",
+      "keywords": [
+        "railway",
+        "render",
+        "hetzner",
+        "coolify",
+        "paas pricing"
+      ],
+      "commercial_intent": 42,
+      "tool_slug": "saas-stack-tco",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "railway",
+        "render",
+        "hetzner-cloud",
+        "digitalocean"
+      ],
+      "status": "published",
+      "score": 84,
+      "score_breakdown": {
+        "commercial_intent": 42,
+        "pillar_balance": 25,
+        "trend_match": 7,
+        "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": [
+        "Levelrail 2.0: a self-hosted Coolify alternative"
+      ]
+    },
+    {
+      "slug": "n8n-self-hosted-vs-make-vs-zapier-cost-receipt",
+      "pillar": "local-automation",
+      "title_en": "Self-Hosted n8n vs n8n Cloud vs Make.com: 50,000 Monthly Operations Cost Receipt",
+      "title_ko": "셀프호스팅 n8n vs n8n Cloud vs Make.com: 월 5만 회 실행 비용 영수증",
+      "angle": "Compare workflow execution billing across self-hosted Docker/Mac mini, Hetzner VPS, n8n Cloud, and Make.com with break-even volume.",
+      "keywords": [
+        "n8n",
+        "make.com",
+        "zapier",
+        "workflow automation",
+        "self-hosted"
+      ],
+      "commercial_intent": 39,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
+      "go_slugs": [
+        "n8n",
+        "hetzner-cloud",
+        "digitalocean"
+      ],
+      "status": "published",
+      "score": 81,
+      "score_breakdown": {
+        "commercial_intent": 39,
+        "pillar_balance": 25,
+        "trend_match": 7,
+        "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": [
+        "Levelrail 2.0: a self-hosted Coolify alternative"
+      ]
     },
     {
       "slug": "railway-vs-hetzner-vs-fly-solo-backend-receipt",
@@ -415,7 +500,8 @@
         "commercial_intent": 38,
         "pillar_balance": 25,
         "trend_match": 7,
-        "growth_weight": 10
+        "growth_weight": 10,
+        "failure_penalty": 0
       },
       "matched_signals": [
         "I fired a burst of requests at DigitalOcean's new quota endpoint",
@@ -450,7 +536,8 @@
         "commercial_intent": 42,
         "pillar_balance": 25,
         "trend_match": 0,
-        "growth_weight": 10
+        "growth_weight": 10,
+        "failure_penalty": 0
       },
       "matched_signals": []
     },
@@ -514,44 +601,14 @@
         "commercial_intent": 36,
         "pillar_balance": 10,
         "trend_match": 14,
-        "growth_weight": 15
+        "growth_weight": 15,
+        "failure_penalty": 0
       },
       "matched_signals": [
         "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told",
         "I gave an AI agent delete rights in my AWS account. It went for prod 6 times.",
         "12,000 Reactions to Deleting It: What Went Wrong With Anthropic's New Language"
       ]
-    },
-    {
-      "slug": "n8n-self-hosted-vs-make-vs-zapier-cost-receipt",
-      "pillar": "local-automation",
-      "title_en": "Self-Hosted n8n vs n8n Cloud vs Make.com: 50,000 Monthly Operations Cost Receipt",
-      "title_ko": "셀프호스팅 n8n vs n8n Cloud vs Make.com: 월 5만 회 실행 비용 영수증",
-      "angle": "Compare workflow execution billing across self-hosted Docker/Mac mini, Hetzner VPS, n8n Cloud, and Make.com with break-even volume.",
-      "keywords": [
-        "n8n",
-        "make.com",
-        "zapier",
-        "workflow automation",
-        "self-hosted"
-      ],
-      "commercial_intent": 39,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
-      "go_slugs": [
-        "n8n",
-        "hetzner-cloud",
-        "digitalocean"
-      ],
-      "status": "published",
-      "score": 74,
-      "score_breakdown": {
-        "commercial_intent": 39,
-        "pillar_balance": 25,
-        "trend_match": 0,
-        "growth_weight": 10
-      },
-      "matched_signals": []
     },
     {
       "slug": "ai-session-handoff-protocol-context-rot",
@@ -579,7 +636,8 @@
         "commercial_intent": 33,
         "pillar_balance": 25,
         "trend_match": 0,
-        "growth_weight": 15
+        "growth_weight": 15,
+        "failure_penalty": 0
       },
       "matched_signals": []
     },
@@ -611,7 +669,8 @@
         "commercial_intent": 37,
         "pillar_balance": 25,
         "trend_match": 0,
-        "growth_weight": 10
+        "growth_weight": 10,
+        "failure_penalty": 0
       },
       "matched_signals": []
     },
@@ -643,7 +702,8 @@
         "commercial_intent": 43,
         "pillar_balance": 10,
         "trend_match": 0,
-        "growth_weight": 15
+        "growth_weight": 15,
+        "failure_penalty": 0
       },
       "matched_signals": []
     },
@@ -673,7 +733,8 @@
         "commercial_intent": 35,
         "pillar_balance": 10,
         "trend_match": 7,
-        "growth_weight": 15
+        "growth_weight": 15,
+        "failure_penalty": 0
       },
       "matched_signals": [
         "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told"
@@ -706,7 +767,8 @@
         "commercial_intent": 42,
         "pillar_balance": 10,
         "trend_match": 0,
-        "growth_weight": 15
+        "growth_weight": 15,
+        "failure_penalty": 0
       },
       "matched_signals": []
     }
