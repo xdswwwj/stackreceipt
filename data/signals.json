@@ -1,28 +1,28 @@
 {
-  "updated_at": "2026-12-23T03:19:08+00:00",
-  "count": 24,
+  "updated_at": "2026-12-24T03:14:12+00:00",
+  "count": 25,
   "signals": [
     {
-      "source": "devto:ai",
-      "title": "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)",
-      "points": 195,
-      "comments": 204,
-      "url": "https://dev.to/sylwia-lask/will-mcp-apps-kill-the-web-lets-find-out-live-demo-1dp2",
-      "created_at": "2026-12-16"
+      "source": "hackernews",
+      "title": "Launch HN: Codebuff (YC F24) – CLI tool that writes code for you",
+      "points": 285,
+      "comments": 239,
+      "url": "https://news.ycombinator.com/item?id=42078536",
+      "created_at": "2024-11-07"
     },
     {
       "source": "devto:ai",
       "title": "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told",
-      "points": 146,
-      "comments": 173,
+      "points": 156,
+      "comments": 191,
       "url": "https://dev.to/thethirdcup/ai-agent-guardrails-the-cafes-new-barista-did-exactly-what-it-was-told-430",
       "created_at": "2026-12-18"
     },
     {
       "source": "devto:ai",
       "title": "Can you prove why your AI declined a customer?",
-      "points": 133,
-      "comments": 197,
+      "points": 147,
+      "comments": 262,
       "url": "https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00",
       "created_at": "2026-12-19"
     },
@@ -36,57 +36,57 @@
     },
     {
       "source": "devto:ai",
-      "title": "I got tired of my AI chatbot either knowing too much or too little about my project",
-      "points": 85,
-      "comments": 41,
-      "url": "https://dev.to/necoz/i-got-tired-of-my-ai-chatbot-either-knowing-too-much-or-too-little-about-my-project-5djf",
-      "created_at": "2026-12-20"
-    },
-    {
-      "source": "devto:ai",
       "title": "Execution Is Cheap Now. Attention Isn't.",
-      "points": 74,
-      "comments": 49,
+      "points": 76,
+      "comments": 60,
       "url": "https://dev.to/dannwaneri/execution-is-cheap-now-attention-isnt-5dgl",
       "created_at": "2026-12-18"
     },
     {
       "source": "devto:ai",
       "title": "The Third Cup: My Build Passed, My First Video Didn't",
-      "points": 72,
-      "comments": 47,
+      "points": 74,
+      "comments": 49,
       "url": "https://dev.to/thethirdcup/the-third-cup-my-build-passed-my-first-video-didnt-4fhc",
       "created_at": "2026-12-21"
     },
     {
-      "source": "devto:devops",
-      "title": "Nobody Orders the Documentation ☕",
-      "points": 58,
-      "comments": 29,
-      "url": "https://dev.to/thethirdcup/nobody-orders-the-documentation-1m1o",
-      "created_at": "2026-12-16"
+      "source": "devto:ai",
+      "title": "I gave an AI agent delete rights in my AWS account. It went for prod 6 times.",
+      "points": 61,
+      "comments": 87,
+      "url": "https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0",
+      "created_at": "2026-12-22"
+    },
+    {
+      "source": "devto:ai",
+      "title": "Don't Copy My CLAUDE.md — Install the Synthetic Scars Sourdough Starter Kit Instead",
+      "points": 57,
+      "comments": 97,
+      "url": "https://dev.to/gde/dont-copy-my-claudemd-install-the-synthetic-scars-sourdough-starter-kit-instead-4kdb",
+      "created_at": "2026-12-20"
+    },
+    {
+      "source": "devto:ai",
+      "title": "12,000 Reactions to Deleting It: What Went Wrong With Anthropic's New Language",
+      "points": 53,
+      "comments": 41,
+      "url": "https://dev.to/varshithvhegde/12000-reactions-to-deleting-it-what-went-wrong-with-anthropics-new-language-54h",
+      "created_at": "2026-12-21"
     },
     {
       "source": "devto:selfhosted",
       "title": "I ran an AI support bot on a local model (here's what broke)",
       "points": 49,
-      "comments": 44,
+      "comments": 45,
       "url": "https://dev.to/nathan_tarbert/i-ran-an-ai-support-bot-on-a-local-model-heres-what-broke-2j91",
       "created_at": "2026-12-17"
-    },
-    {
-      "source": "devto:ai",
-      "title": "12,000 Reactions to Deleting It: What Went Wrong With Anthropic's New Language",
-      "points": 44,
-      "comments": 34,
-      "url": "https://dev.to/varshithvhegde/12000-reactions-to-deleting-it-what-went-wrong-with-anthropics-new-language-54h",
-      "created_at": "2026-12-21"
     },
     {
       "source": "devto:devops",
       "title": "Local Kubernetes on your Mac, without Docker Desktop",
       "points": 42,
-      "comments": 5,
+      "comments": 10,
       "url": "https://dev.to/necoz/local-kubernetes-on-your-mac-without-docker-desktop-1l34",
       "created_at": "2026-12-17"
     },
@@ -94,9 +94,17 @@
       "source": "devto:devops",
       "title": "Postgres Is Healthy. Can My Agent Use Its Database Yet?",
       "points": 28,
-      "comments": 36,
+      "comments": 41,
       "url": "https://dev.to/gde/postgres-is-healthy-can-my-agent-use-its-database-yet-3133",
       "created_at": "2026-12-18"
+    },
+    {
+      "source": "devto:devops",
+      "title": "CloudWatch now speaks OpenTelemetry. You might not need that Collector",
+      "points": 23,
+      "comments": 3,
+      "url": "https://dev.to/ndcodes/cloudwatch-now-speaks-opentelemetry-you-might-not-need-that-collector-d6i",
+      "created_at": "2026-12-23"
     },
     {
       "source": "devto:devops",
@@ -124,19 +132,19 @@
     },
     {
       "source": "devto:devops",
+      "title": "Timing Git's new way to fold commits against the old one",
+      "points": 13,
+      "comments": 6,
+      "url": "https://dev.to/alexgeorgiev17/timing-gits-new-way-to-fold-commits-against-the-old-one-2848",
+      "created_at": "2026-12-22"
+    },
+    {
+      "source": "devto:devops",
       "title": "Checking DigitalOcean's new pricing API against a real Droplet",
       "points": 13,
       "comments": 1,
       "url": "https://dev.to/alexgeorgiev17/checking-digitaloceans-new-pricing-api-against-a-real-droplet-55fg",
       "created_at": "2026-12-17"
-    },
-    {
-      "source": "devto:devops",
-      "title": "Timing Git's new way to fold commits against the old one",
-      "points": 11,
-      "comments": 4,
-      "url": "https://dev.to/alexgeorgiev17/timing-gits-new-way-to-fold-commits-against-the-old-one-2848",
-      "created_at": "2026-12-22"
     },
     {
       "source": "devto:selfhosted",
@@ -148,14 +156,6 @@
     },
     {
       "source": "devto:selfhosted",
-      "title": "Deploying Docmost — Open-Source Collaborative Wiki and Documentation Software",
-      "points": 5,
-      "comments": 0,
-      "url": "https://dev.to/vultr/deploying-docmost-open-source-collaborative-wiki-and-documentation-software-bjh",
-      "created_at": "2026-12-18"
-    },
-    {
-      "source": "devto:selfhosted",
       "title": "Deploying AnythingLLM — All-in-One AI Application",
       "points": 5,
       "comments": 0,
@@ -164,11 +164,11 @@
     },
     {
       "source": "devto:selfhosted",
-      "title": "Run your own apps on a Synology NAS with Levelrail",
-      "points": 4,
+      "title": "Deploying Docmost — Open-Source Collaborative Wiki and Documentation Software",
+      "points": 5,
       "comments": 0,
-      "url": "https://dev.to/thegdsks/run-your-own-apps-on-a-synology-nas-with-levelrail-44l4",
-      "created_at": "2026-12-22"
+      "url": "https://dev.to/vultr/deploying-docmost-open-source-collaborative-wiki-and-documentation-software-bjh",
+      "created_at": "2026-12-18"
     },
     {
       "source": "devto:selfhosted",
@@ -177,6 +177,14 @@
       "comments": 2,
       "url": "https://dev.to/backmeupplz/why-a-security-key-approval-page-can-still-be-phished-and-why-plaintext-added-direct-only-mode-bep",
       "created_at": "2026-12-20"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "Drillo 2.0 is out: 100k logs/sec, 0.25s search delay, and zero lost logs on crash (vs VictoriaLogs & Loki)",
+      "points": 3,
+      "comments": 0,
+      "url": "https://dev.to/ricowardana/drillo-20-is-out-100k-logssec-025s-search-delay-and-zero-lost-logs-on-crash-vs-victorialogs-352",
+      "created_at": "2026-12-22"
     },
     {
       "source": "devto:selfhosted",

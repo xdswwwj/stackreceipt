@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T03:19:08+00:00",
+  "updated_at": "2026-12-24T03:14:13+00:00",
   "pillar_counts": {
     "ai-coding-economics": 6,
     "solo-infra": 4,
@@ -309,14 +309,16 @@
         "gemini-pricing"
       ],
       "status": "pending",
-      "score": 59,
+      "score": 66,
       "score_breakdown": {
         "commercial_intent": 34,
         "pillar_balance": 10,
-        "trend_match": 0,
+        "trend_match": 7,
         "growth_weight": 15
       },
-      "matched_signals": []
+      "matched_signals": [
+        "Don't Copy My CLAUDE.md — Install the Synthetic Scars Sourdough Starter Kit Instead"
+      ]
     },
     {
       "slug": "supabase-vs-neon-vs-turso-solo-saas-receipt",
@@ -387,40 +389,6 @@
       "matched_signals": []
     },
     {
-      "slug": "ugreen-nas-vs-synology-mac-mini-homelab-receipt",
-      "pillar": "local-automation",
-      "title_en": "UGREEN NASync DXP2800 vs Synology DS224+ vs Mac mini M4: 24-Month Home-Lab Power & TCO Receipt",
-      "title_ko": "UGREEN NASync DXP2800 vs 시놀로지 DS224+ vs 맥미니 M4: 24시간 홈서버 전기세·총비용 영수증",
-      "angle": "Hardware purchase + 2-bay HDD + 24/7 watt-draw electricity comparison for solo developers choosing between Intel N100 NAS, DSM backup NAS, and Apple Silicon local AI nodes.",
-      "keywords": [
-        "ugreen nas",
-        "synology",
-        "mac mini m4",
-        "home server",
-        "tco"
-      ],
-      "commercial_intent": 42,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "ugreen-nas",
-        "synology-nas",
-        "mac-mini-m4",
-        "tailscale"
-      ],
-      "status": "published",
-      "score": 84,
-      "score_breakdown": {
-        "commercial_intent": 42,
-        "pillar_balance": 25,
-        "trend_match": 7,
-        "growth_weight": 10
-      },
-      "matched_signals": [
-        "Run your own apps on a Synology NAS with Levelrail"
-      ]
-    },
-    {
       "slug": "railway-vs-hetzner-vs-fly-solo-backend-receipt",
       "pillar": "solo-infra",
       "title_en": "Railway vs Hetzner Cloud vs DigitalOcean for Solo FastAPI & Background Workers: 12-Month Receipt",
@@ -453,6 +421,38 @@
         "I fired a burst of requests at DigitalOcean's new quota endpoint",
         "Checking DigitalOcean's new pricing API against a real Droplet"
       ]
+    },
+    {
+      "slug": "ugreen-nas-vs-synology-mac-mini-homelab-receipt",
+      "pillar": "local-automation",
+      "title_en": "UGREEN NASync DXP2800 vs Synology DS224+ vs Mac mini M4: 24-Month Home-Lab Power & TCO Receipt",
+      "title_ko": "UGREEN NASync DXP2800 vs 시놀로지 DS224+ vs 맥미니 M4: 24시간 홈서버 전기세·총비용 영수증",
+      "angle": "Hardware purchase + 2-bay HDD + 24/7 watt-draw electricity comparison for solo developers choosing between Intel N100 NAS, DSM backup NAS, and Apple Silicon local AI nodes.",
+      "keywords": [
+        "ugreen nas",
+        "synology",
+        "mac mini m4",
+        "home server",
+        "tco"
+      ],
+      "commercial_intent": 42,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "ugreen-nas",
+        "synology-nas",
+        "mac-mini-m4",
+        "tailscale"
+      ],
+      "status": "published",
+      "score": 77,
+      "score_breakdown": {
+        "commercial_intent": 42,
+        "pillar_balance": 25,
+        "trend_match": 0,
+        "growth_weight": 10
+      },
+      "matched_signals": []
     },
     {
       "slug": "railway-vs-render-vs-hetzner-coolify-receipt",
@@ -518,41 +518,8 @@
       },
       "matched_signals": [
         "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told",
-        "12,000 Reactions to Deleting It: What Went Wrong With Anthropic's New Language",
-        "Postgres Is Healthy. Can My Agent Use Its Database Yet?"
-      ]
-    },
-    {
-      "slug": "mcp-server-agent-guardrails-runaway-cost-receipt",
-      "pillar": "ai-coding-economics",
-      "title_en": "MCP Server & Autonomous Agent Guardrails: Preventing $500 Overnight Token Spikes",
-      "title_ko": "MCP 서버와 자율 에이전트 안전장치: 하룻밤 70만 원 토큰 폭탄을 막는 비용·권한 가드레일",
-      "angle": "Hard spend caps, max-turn budgets, read-only tool scopes, and retry-circuit-breaker code patterns for autonomous agents.",
-      "keywords": [
-        "mcp",
-        "ai agents",
-        "guardrails",
-        "token limit",
-        "claude code"
-      ],
-      "commercial_intent": 35,
-      "tool_slug": "llm-cost-calculator",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "claude-pricing",
-        "openai-pricing"
-      ],
-      "status": "published",
-      "score": 74,
-      "score_breakdown": {
-        "commercial_intent": 35,
-        "pillar_balance": 10,
-        "trend_match": 14,
-        "growth_weight": 15
-      },
-      "matched_signals": [
-        "Will MCP Apps Kill the Web? Let's Find Out (Live Demo🚀)",
-        "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told"
+        "I gave an AI agent delete rights in my AWS account. It went for prod 6 times.",
+        "12,000 Reactions to Deleting It: What Went Wrong With Anthropic's New Language"
       ]
     },
     {
@@ -679,6 +646,38 @@
         "growth_weight": 15
       },
       "matched_signals": []
+    },
+    {
+      "slug": "mcp-server-agent-guardrails-runaway-cost-receipt",
+      "pillar": "ai-coding-economics",
+      "title_en": "MCP Server & Autonomous Agent Guardrails: Preventing $500 Overnight Token Spikes",
+      "title_ko": "MCP 서버와 자율 에이전트 안전장치: 하룻밤 70만 원 토큰 폭탄을 막는 비용·권한 가드레일",
+      "angle": "Hard spend caps, max-turn budgets, read-only tool scopes, and retry-circuit-breaker code patterns for autonomous agents.",
+      "keywords": [
+        "mcp",
+        "ai agents",
+        "guardrails",
+        "token limit",
+        "claude code"
+      ],
+      "commercial_intent": 35,
+      "tool_slug": "llm-cost-calculator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "claude-pricing",
+        "openai-pricing"
+      ],
+      "status": "published",
+      "score": 67,
+      "score_breakdown": {
+        "commercial_intent": 35,
+        "pillar_balance": 10,
+        "trend_match": 7,
+        "growth_weight": 15
+      },
+      "matched_signals": [
+        "AI Agent Guardrails: The Café's New Barista Did Exactly What It Was Told"
+      ]
     },
     {
       "slug": "firecrawl-vs-apify-ai-rag-scraping-receipt",
