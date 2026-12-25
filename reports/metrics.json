@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-24T04:27:38+00:00",
-  "en_posts": 18,
-  "ko_posts": 18,
+  "updated_at": "2026-12-25T00:25:38+00:00",
+  "en_posts": 19,
+  "ko_posts": 19,
   "pillar_counts": {
     "ai-coding-economics": 6,
     "solo-infra": 4,
-    "offline-workflows": 4,
+    "offline-workflows": 5,
     "local-automation": 4
   },
   "last_run": {
-    "slug": "polar-vs-paddle-vs-lemonsqueezy-vs-gumroad-fees-receipt",
-    "status": "held_draft",
-    "writer": "agy",
-    "critic": "codex",
-    "score": 7,
-    "note": "Failed quality gate (9 issues)"
+    "slug": "elevenlabs-vs-heygen-vs-local-tts-creator-ai-receipt",
+    "status": "published",
+    "writer": "codex",
+    "critic": "agy",
+    "score": 9,
+    "note": "Published EN+KO (138 total sitemap URLs)"
   }
 }

@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-24T00:48:54+00:00",
+  "updated_at": "2026-12-25T00:25:35+00:00",
   "content": {
-    "en_posts": 18,
-    "ko_posts": 18,
-    "total_articles": 36,
+    "en_posts": 19,
+    "ko_posts": 19,
+    "total_articles": 38,
     "comparisons": 48,
     "tools": 10,
     "live_paid_products": 2,
@@ -12,7 +12,7 @@
   "github_traffic_14d": {
     "views": 7,
     "unique_visitors": 5,
-    "clones": 420,
+    "clones": 441,
     "stars": 0,
     "top_referrers": [
       {
@@ -25,7 +25,7 @@
   "health": {
     "checked_urls": 0,
     "broken_urls": [],
-    "pricing_age_days": 6,
+    "pricing_age_days": 7,
     "pricing_refresh_due": false
   },
   "pillar_bonus": {

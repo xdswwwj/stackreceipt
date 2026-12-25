@@ -1,46 +1,14 @@
 {
-  "updated_at": "2026-12-24T07:19:35+00:00",
+  "updated_at": "2026-12-25T00:25:32+00:00",
   "pillar_counts": {
     "ai-coding-economics": 6,
     "solo-infra": 4,
-    "offline-workflows": 4,
+    "offline-workflows": 5,
     "local-automation": 4
   },
-  "pending_count": 10,
-  "published_count": 12,
+  "pending_count": 9,
+  "published_count": 13,
   "items": [
-    {
-      "slug": "elevenlabs-vs-heygen-vs-local-tts-creator-ai-receipt",
-      "pillar": "offline-workflows",
-      "title_en": "ElevenLabs vs HeyGen vs Local TTS: Monthly AI Voice & Video Creator Cost Receipt",
-      "title_ko": "ElevenLabs vs HeyGen vs 로컬 음성·자막: AI 크리에이터 월 구독 비용 영수증",
-      "angle": "Compare recurring voice/avatar SaaS subscriptions against hybrid local Shorts editing for YouTube & Reels creators.",
-      "keywords": [
-        "elevenlabs",
-        "heygen",
-        "ai voice",
-        "shorts",
-        "creator pricing"
-      ],
-      "commercial_intent": 42,
-      "tool_slug": "shorts-saas-tco",
-      "product_cta": "long2short-studio",
-      "go_slugs": [
-        "elevenlabs",
-        "opusclip",
-        "buy-long2short"
-      ],
-      "status": "pending",
-      "score": 82,
-      "score_breakdown": {
-        "commercial_intent": 42,
-        "pillar_balance": 25,
-        "trend_match": 0,
-        "growth_weight": 15,
-        "failure_penalty": 0
-      },
-      "matched_signals": []
-    },
     {
       "slug": "clerk-vs-supabase-auth-vs-betterauth-cost-receipt",
       "pillar": "solo-infra",
@@ -72,40 +40,6 @@
         "failure_penalty": 0
       },
       "matched_signals": []
-    },
-    {
-      "slug": "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy",
-      "pillar": "local-automation",
-      "title_en": "Cloudflare Tunnel vs Tailscale vs Nginx VPS Reverse Proxy: Cost, Latency & Exposure Receipt",
-      "title_ko": "Cloudflare Tunnel vs Tailscale vs VPS 리버스 프록시: 비용·지연·보안 노출 영수증",
-      "angle": "Compare zero-port-forwarding home-lab exposure methods with free-tier caps, bandwidth rules, and failure modes.",
-      "keywords": [
-        "cloudflare tunnel",
-        "tailscale",
-        "reverse proxy",
-        "mac mini",
-        "self-hosted"
-      ],
-      "commercial_intent": 35,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
-      "go_slugs": [
-        "tailscale",
-        "cloudflare-pages",
-        "hetzner-cloud"
-      ],
-      "status": "pending",
-      "score": 77,
-      "score_breakdown": {
-        "commercial_intent": 35,
-        "pillar_balance": 25,
-        "trend_match": 7,
-        "growth_weight": 10,
-        "failure_penalty": 0
-      },
-      "matched_signals": [
-        "Levelrail 2.0: a self-hosted Coolify alternative"
-      ]
     },
     {
       "slug": "sqlite-vs-postgres-vs-turso-solo-saas-cost",
@@ -204,6 +138,38 @@
       "matched_signals": []
     },
     {
+      "slug": "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy",
+      "pillar": "local-automation",
+      "title_en": "Cloudflare Tunnel vs Tailscale vs Nginx VPS Reverse Proxy: Cost, Latency & Exposure Receipt",
+      "title_ko": "Cloudflare Tunnel vs Tailscale vs VPS 리버스 프록시: 비용·지연·보안 노출 영수증",
+      "angle": "Compare zero-port-forwarding home-lab exposure methods with free-tier caps, bandwidth rules, and failure modes.",
+      "keywords": [
+        "cloudflare tunnel",
+        "tailscale",
+        "reverse proxy",
+        "mac mini",
+        "self-hosted"
+      ],
+      "commercial_intent": 35,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
+      "go_slugs": [
+        "tailscale",
+        "cloudflare-pages",
+        "hetzner-cloud"
+      ],
+      "status": "pending",
+      "score": 70,
+      "score_breakdown": {
+        "commercial_intent": 35,
+        "pillar_balance": 25,
+        "trend_match": 0,
+        "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
       "slug": "offline-bilingual-subtitle-srt-workflow-guide",
       "pillar": "offline-workflows",
       "title_en": "Bilingual SRT Subtitle Merging & Timing Sync Without Cloud Uploads: Encoding, Offset & QA Receipt",
@@ -223,10 +189,10 @@
         "cloudflare-pages"
       ],
       "status": "pending",
-      "score": 72,
+      "score": 67,
       "score_breakdown": {
         "commercial_intent": 32,
-        "pillar_balance": 25,
+        "pillar_balance": 20,
         "trend_match": 0,
         "growth_weight": 15,
         "failure_penalty": 0
@@ -322,17 +288,15 @@
         "buy-long2short"
       ],
       "status": "pending",
-      "score": 13,
+      "score": 8,
       "score_breakdown": {
         "commercial_intent": 43,
-        "pillar_balance": 25,
+        "pillar_balance": 20,
         "trend_match": 0,
         "growth_weight": 15,
         "failure_penalty": -70
       },
-      "matched_signals": [
-        "Don't Copy My CLAUDE.md — Install the Synthetic Scars Sourdough Starter Kit Instead"
-      ]
+      "matched_signals": []
     },
     {
       "slug": "supabase-vs-neon-vs-turso-solo-saas-receipt",
@@ -370,110 +334,6 @@
       ]
     },
     {
-      "slug": "srt-subtitle-hangul-encoding-bilingual-shorts-workflow",
-      "pillar": "offline-workflows",
-      "title_en": "Bilingual SRT Encoding & Shorts Timing Receipt: Fixing Garbled Hangul (UTF-8 BOM) at $0/mo",
-      "title_ko": "프리미어·캡컷 SRT 한글 깨짐(UTF-8 BOM) 해결과 월 구독 0원 한영 쇼츠 자막 워크플로우",
-      "angle": "Why Premiere/CapCut/DaVinci break non-BOM Korean SRT files, exact overlap/<400ms flash QA math, and 12-month cost receipt comparing OpusClip/CapCut/Vrew vs one-time ₩49,900 local Shorts editing.",
-      "keywords": [
-        "srt",
-        "utf-8 bom",
-        "bilingual subtitles",
-        "shorts",
-        "capcut",
-        "vrew",
-        "opusclip"
-      ],
-      "commercial_intent": 44,
-      "tool_slug": "srt-bilingual-checker",
-      "product_cta": "long2short-studio",
-      "go_slugs": [
-        "buy-long2short",
-        "opusclip",
-        "capcut",
-        "vrew"
-      ],
-      "status": "published",
-      "score": 84,
-      "score_breakdown": {
-        "commercial_intent": 44,
-        "pillar_balance": 25,
-        "trend_match": 0,
-        "growth_weight": 15,
-        "failure_penalty": 0
-      },
-      "matched_signals": []
-    },
-    {
-      "slug": "railway-vs-render-vs-hetzner-coolify-receipt",
-      "pillar": "solo-infra",
-      "title_en": "Railway vs Render vs Hetzner + Coolify: 12-Month Solo SaaS Hosting Receipt",
-      "title_ko": "Railway vs Render vs Hetzner(Coolify) 12개월 백엔드 호스팅 비용 영수증",
-      "angle": "Exact RAM/CPU cost math comparing Railway Hobby ($5)/Pro ($20), Render Starter ($7)/Standard ($25), and Hetzner 4 GB VPS (~$6) for 1 app vs 4 microservices.",
-      "keywords": [
-        "railway",
-        "render",
-        "hetzner",
-        "coolify",
-        "paas pricing"
-      ],
-      "commercial_intent": 42,
-      "tool_slug": "saas-stack-tco",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "railway",
-        "render",
-        "hetzner-cloud",
-        "digitalocean"
-      ],
-      "status": "published",
-      "score": 84,
-      "score_breakdown": {
-        "commercial_intent": 42,
-        "pillar_balance": 25,
-        "trend_match": 7,
-        "growth_weight": 10,
-        "failure_penalty": 0
-      },
-      "matched_signals": [
-        "Levelrail 2.0: a self-hosted Coolify alternative"
-      ]
-    },
-    {
-      "slug": "n8n-self-hosted-vs-make-vs-zapier-cost-receipt",
-      "pillar": "local-automation",
-      "title_en": "Self-Hosted n8n vs n8n Cloud vs Make.com: 50,000 Monthly Operations Cost Receipt",
-      "title_ko": "셀프호스팅 n8n vs n8n Cloud vs Make.com: 월 5만 회 실행 비용 영수증",
-      "angle": "Compare workflow execution billing across self-hosted Docker/Mac mini, Hetzner VPS, n8n Cloud, and Make.com with break-even volume.",
-      "keywords": [
-        "n8n",
-        "make.com",
-        "zapier",
-        "workflow automation",
-        "self-hosted"
-      ],
-      "commercial_intent": 39,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
-      "go_slugs": [
-        "n8n",
-        "hetzner-cloud",
-        "digitalocean"
-      ],
-      "status": "published",
-      "score": 81,
-      "score_breakdown": {
-        "commercial_intent": 39,
-        "pillar_balance": 25,
-        "trend_match": 7,
-        "growth_weight": 10,
-        "failure_penalty": 0
-      },
-      "matched_signals": [
-        "Levelrail 2.0: a self-hosted Coolify alternative"
-      ]
-    },
-    {
       "slug": "railway-vs-hetzner-vs-fly-solo-backend-receipt",
       "pillar": "solo-infra",
       "title_en": "Railway vs Hetzner Cloud vs DigitalOcean for Solo FastAPI & Background Workers: 12-Month Receipt",
@@ -504,9 +364,108 @@
         "failure_penalty": 0
       },
       "matched_signals": [
-        "I fired a burst of requests at DigitalOcean's new quota endpoint",
-        "Checking DigitalOcean's new pricing API against a real Droplet"
+        "I fired a burst of requests at DigitalOcean's new quota endpoint"
       ]
+    },
+    {
+      "slug": "srt-subtitle-hangul-encoding-bilingual-shorts-workflow",
+      "pillar": "offline-workflows",
+      "title_en": "Bilingual SRT Encoding & Shorts Timing Receipt: Fixing Garbled Hangul (UTF-8 BOM) at $0/mo",
+      "title_ko": "프리미어·캡컷 SRT 한글 깨짐(UTF-8 BOM) 해결과 월 구독 0원 한영 쇼츠 자막 워크플로우",
+      "angle": "Why Premiere/CapCut/DaVinci break non-BOM Korean SRT files, exact overlap/<400ms flash QA math, and 12-month cost receipt comparing OpusClip/CapCut/Vrew vs one-time ₩49,900 local Shorts editing.",
+      "keywords": [
+        "srt",
+        "utf-8 bom",
+        "bilingual subtitles",
+        "shorts",
+        "capcut",
+        "vrew",
+        "opusclip"
+      ],
+      "commercial_intent": 44,
+      "tool_slug": "srt-bilingual-checker",
+      "product_cta": "long2short-studio",
+      "go_slugs": [
+        "buy-long2short",
+        "opusclip",
+        "capcut",
+        "vrew"
+      ],
+      "status": "published",
+      "score": 79,
+      "score_breakdown": {
+        "commercial_intent": 44,
+        "pillar_balance": 20,
+        "trend_match": 0,
+        "growth_weight": 15,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "elevenlabs-vs-heygen-vs-local-tts-creator-ai-receipt",
+      "pillar": "offline-workflows",
+      "title_en": "ElevenLabs vs HeyGen vs Local TTS: Monthly AI Voice & Video Creator Cost Receipt",
+      "title_ko": "ElevenLabs vs HeyGen vs 로컬 음성·자막: AI 크리에이터 월 구독 비용 영수증",
+      "angle": "Compare recurring voice/avatar SaaS subscriptions against hybrid local Shorts editing for YouTube & Reels creators.",
+      "keywords": [
+        "elevenlabs",
+        "heygen",
+        "ai voice",
+        "shorts",
+        "creator pricing"
+      ],
+      "commercial_intent": 42,
+      "tool_slug": "shorts-saas-tco",
+      "product_cta": "long2short-studio",
+      "go_slugs": [
+        "elevenlabs",
+        "opusclip",
+        "buy-long2short"
+      ],
+      "status": "published",
+      "score": 77,
+      "score_breakdown": {
+        "commercial_intent": 42,
+        "pillar_balance": 20,
+        "trend_match": 0,
+        "growth_weight": 15,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "railway-vs-render-vs-hetzner-coolify-receipt",
+      "pillar": "solo-infra",
+      "title_en": "Railway vs Render vs Hetzner + Coolify: 12-Month Solo SaaS Hosting Receipt",
+      "title_ko": "Railway vs Render vs Hetzner(Coolify) 12개월 백엔드 호스팅 비용 영수증",
+      "angle": "Exact RAM/CPU cost math comparing Railway Hobby ($5)/Pro ($20), Render Starter ($7)/Standard ($25), and Hetzner 4 GB VPS (~$6) for 1 app vs 4 microservices.",
+      "keywords": [
+        "railway",
+        "render",
+        "hetzner",
+        "coolify",
+        "paas pricing"
+      ],
+      "commercial_intent": 42,
+      "tool_slug": "saas-stack-tco",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "railway",
+        "render",
+        "hetzner-cloud",
+        "digitalocean"
+      ],
+      "status": "published",
+      "score": 77,
+      "score_breakdown": {
+        "commercial_intent": 42,
+        "pillar_balance": 25,
+        "trend_match": 0,
+        "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
     },
     {
       "slug": "ugreen-nas-vs-synology-mac-mini-homelab-receipt",
@@ -538,38 +497,6 @@
         "trend_match": 0,
         "growth_weight": 10,
         "failure_penalty": 0
-      },
-      "matched_signals": []
-    },
-    {
-      "slug": "railway-vs-render-vs-hetzner-coolify-receipt",
-      "pillar": "solo-infra",
-      "title_en": "Railway vs Render vs Hetzner + Coolify: 12-Month Solo SaaS Hosting Receipt",
-      "title_ko": "Railway vs Render vs Hetzner(Coolify) 12개월 백엔드 호스팅 비용 영수증",
-      "angle": "Exact RAM/CPU cost math comparing Railway Hobby ($5)/Pro ($20), Render Starter ($7)/Standard ($25), and Hetzner 4 GB VPS (~$6) for 1 app vs 4 microservices.",
-      "keywords": [
-        "railway",
-        "render",
-        "hetzner",
-        "coolify",
-        "paas pricing"
-      ],
-      "commercial_intent": 42,
-      "tool_slug": "saas-stack-tco",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "railway",
-        "render",
-        "hetzner-cloud",
-        "digitalocean"
-      ],
-      "status": "published",
-      "score": 77,
-      "score_breakdown": {
-        "commercial_intent": 42,
-        "pillar_balance": 25,
-        "trend_match": 0,
-        "growth_weight": 10
       },
       "matched_signals": []
     },
@@ -611,32 +538,33 @@
       ]
     },
     {
-      "slug": "ai-session-handoff-protocol-context-rot",
-      "pillar": "offline-workflows",
-      "title_en": "Solving AI Context Rot Across Multi-Day Coding Projects: The 4-File Handoff Receipt",
-      "title_ko": "며칠짜리 AI 코딩에서 문맥이 무너질 때: 토큰과 시간을 아끼는 4-파일 인수인계 프로토콜",
-      "angle": "Measure token waste from re-explaining repos in fresh sessions vs structured handoff ledgers with verified invariants.",
+      "slug": "n8n-self-hosted-vs-make-vs-zapier-cost-receipt",
+      "pillar": "local-automation",
+      "title_en": "Self-Hosted n8n vs n8n Cloud vs Make.com: 50,000 Monthly Operations Cost Receipt",
+      "title_ko": "셀프호스팅 n8n vs n8n Cloud vs Make.com: 월 5만 회 실행 비용 영수증",
+      "angle": "Compare workflow execution billing across self-hosted Docker/Mac mini, Hetzner VPS, n8n Cloud, and Make.com with break-even volume.",
       "keywords": [
-        "context rot",
-        "handoff",
-        "claude code",
-        "codex",
-        "workflow"
+        "n8n",
+        "make.com",
+        "zapier",
+        "workflow automation",
+        "self-hosted"
       ],
-      "commercial_intent": 33,
-      "tool_slug": "coding-stack-receipt",
-      "product_cta": "next-session",
+      "commercial_intent": 39,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
       "go_slugs": [
-        "claude-pricing",
-        "openai-pricing"
+        "n8n",
+        "hetzner-cloud",
+        "digitalocean"
       ],
       "status": "published",
-      "score": 73,
+      "score": 74,
       "score_breakdown": {
-        "commercial_intent": 33,
+        "commercial_intent": 39,
         "pillar_balance": 25,
         "trend_match": 0,
-        "growth_weight": 15,
+        "growth_weight": 10,
         "failure_penalty": 0
       },
       "matched_signals": []
@@ -670,6 +598,37 @@
         "pillar_balance": 25,
         "trend_match": 0,
         "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "ai-session-handoff-protocol-context-rot",
+      "pillar": "offline-workflows",
+      "title_en": "Solving AI Context Rot Across Multi-Day Coding Projects: The 4-File Handoff Receipt",
+      "title_ko": "며칠짜리 AI 코딩에서 문맥이 무너질 때: 토큰과 시간을 아끼는 4-파일 인수인계 프로토콜",
+      "angle": "Measure token waste from re-explaining repos in fresh sessions vs structured handoff ledgers with verified invariants.",
+      "keywords": [
+        "context rot",
+        "handoff",
+        "claude code",
+        "codex",
+        "workflow"
+      ],
+      "commercial_intent": 33,
+      "tool_slug": "coding-stack-receipt",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "claude-pricing",
+        "openai-pricing"
+      ],
+      "status": "published",
+      "score": 68,
+      "score_breakdown": {
+        "commercial_intent": 33,
+        "pillar_balance": 20,
+        "trend_match": 0,
+        "growth_weight": 15,
         "failure_penalty": 0
       },
       "matched_signals": []

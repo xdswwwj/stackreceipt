@@ -125,6 +125,13 @@
       "date": "2026-12-22",
       "url_en": "https://xdswwwj.github.io/stackreceipt/posts/railway-vs-render-vs-hetzner-coolify-receipt/",
       "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/railway-vs-render-vs-hetzner-coolify-receipt/"
+    },
+    {
+      "slug": "elevenlabs-vs-heygen-vs-local-tts-creator-ai-receipt",
+      "pillar": "offline-workflows",
+      "date": "2026-12-25",
+      "url_en": "https://xdswwwj.github.io/stackreceipt/posts/elevenlabs-vs-heygen-vs-local-tts-creator-ai-receipt/",
+      "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/elevenlabs-vs-heygen-vs-local-tts-creator-ai-receipt/"
     }
   ]
 }
