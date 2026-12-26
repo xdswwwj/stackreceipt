@@ -132,6 +132,13 @@
       "date": "2026-12-25",
       "url_en": "https://xdswwwj.github.io/stackreceipt/posts/elevenlabs-vs-heygen-vs-local-tts-creator-ai-receipt/",
       "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/elevenlabs-vs-heygen-vs-local-tts-creator-ai-receipt/"
+    },
+    {
+      "slug": "clerk-vs-supabase-auth-vs-betterauth-cost-receipt",
+      "pillar": "solo-infra",
+      "date": "2026-12-26",
+      "url_en": "https://xdswwwj.github.io/stackreceipt/posts/clerk-vs-supabase-auth-vs-betterauth-cost-receipt/",
+      "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/clerk-vs-supabase-auth-vs-betterauth-cost-receipt/"
     }
   ]
 }

@@ -150,5 +150,13 @@
       "number": 20,
       "at": "2026-12-25T00:25:39+00:00"
     }
+  },
+  "clerk-vs-supabase-auth-vs-betterauth-cost-receipt": {
+    "github_discussions": {
+      "status": "published",
+      "url": "https://github.com/xdswwwj/stackreceipt/discussions/21",
+      "number": 21,
+      "at": "2026-12-26T00:25:00+00:00"
+    }
   }
 }

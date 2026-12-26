@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-25T00:25:38+00:00",
-  "en_posts": 19,
-  "ko_posts": 19,
+  "updated_at": "2026-12-26T00:24:59+00:00",
+  "en_posts": 20,
+  "ko_posts": 20,
   "pillar_counts": {
     "ai-coding-economics": 6,
-    "solo-infra": 4,
+    "solo-infra": 5,
     "offline-workflows": 5,
     "local-automation": 4
   },
   "last_run": {
-    "slug": "elevenlabs-vs-heygen-vs-local-tts-creator-ai-receipt",
+    "slug": "clerk-vs-supabase-auth-vs-betterauth-cost-receipt",
     "status": "published",
     "writer": "codex",
     "critic": "agy",
     "score": 9,
-    "note": "Published EN+KO (138 total sitemap URLs)"
+    "note": "Published EN+KO (140 total sitemap URLs)"
   }
 }
