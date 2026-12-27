@@ -1,19 +1,35 @@
 {
-  "updated_at": "2026-12-27T00:20:19+00:00",
+  "updated_at": "2026-12-27T02:33:13+00:00",
   "count": 24,
   "signals": [
     {
       "source": "devto:ai",
+      "title": "My account got suspended, because of my own tool 😢",
+      "points": 99,
+      "comments": 149,
+      "url": "https://dev.to/thethirdcup/my-account-got-suspended-because-of-my-own-tool-18j7",
+      "created_at": "2026-12-24"
+    },
+    {
+      "source": "devto:ai",
+      "title": "Why AI Makes Solo Devs Faster but Teams Slower",
+      "points": 95,
+      "comments": 59,
+      "url": "https://dev.to/therealmrmumba/why-ai-makes-solo-devs-faster-but-teams-slower-17e7",
+      "created_at": "2026-12-22"
+    },
+    {
+      "source": "devto:ai",
       "title": "I got tired of my AI chatbot either knowing too much or too little about my project",
       "points": 90,
-      "comments": 42,
+      "comments": 43,
       "url": "https://dev.to/necoz/i-got-tired-of-my-ai-chatbot-either-knowing-too-much-or-too-little-about-my-project-5djf",
       "created_at": "2026-12-20"
     },
     {
       "source": "devto:ai",
       "title": "I gave an AI agent delete rights in my AWS account. It went for prod 6 times.",
-      "points": 85,
+      "points": 86,
       "comments": 147,
       "url": "https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0",
       "created_at": "2026-12-22"
@@ -49,22 +65,6 @@
       "comments": 32,
       "url": "https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m",
       "created_at": "2026-12-24"
-    },
-    {
-      "source": "devto:ai",
-      "title": "Don't Copy My CLAUDE.md — Install the Synthetic Scars Sourdough Starter Kit Instead",
-      "points": 67,
-      "comments": 114,
-      "url": "https://dev.to/gde/dont-copy-my-claudemd-install-the-synthetic-scars-sourdough-starter-kit-instead-4kdb",
-      "created_at": "2026-12-20"
-    },
-    {
-      "source": "devto:ai",
-      "title": "To Ship or Not to Ship... Not Quite",
-      "points": 67,
-      "comments": 48,
-      "url": "https://dev.to/earlgreyhot1701d/to-ship-or-not-to-ship-not-quite-g34",
-      "created_at": "2026-12-20"
     },
     {
       "source": "devto:devops",

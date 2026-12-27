@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T00:25:36+00:00",
+  "updated_at": "2026-12-27T02:33:13+00:00",
   "pillar_counts": {
     "ai-coding-economics": 6,
     "solo-infra": 5,
@@ -135,40 +135,6 @@
       "matched_signals": []
     },
     {
-      "slug": "multi-model-code-review-pipeline-cost-receipt",
-      "pillar": "ai-coding-economics",
-      "title_en": "Cross-Model Adversarial Code Review (Claude + Codex + Gemini): Cost Per PR & Catch-Rate Receipt",
-      "title_ko": "교차 AI 코드·콘텐츠 검수 파이프라인(Claude+Codex+Gemini): 건당 비용과 환각 차단 설계",
-      "angle": "How pairing distinct model families in a fail-closed CLI gate catches factual and race-condition bugs at pennies per run.",
-      "keywords": [
-        "code review",
-        "claude",
-        "codex",
-        "gemini",
-        "multi-model"
-      ],
-      "commercial_intent": 34,
-      "tool_slug": "llm-cost-calculator",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "claude-pricing",
-        "openai-pricing",
-        "gemini-pricing"
-      ],
-      "status": "pending",
-      "score": 66,
-      "score_breakdown": {
-        "commercial_intent": 34,
-        "pillar_balance": 10,
-        "trend_match": 7,
-        "growth_weight": 15,
-        "failure_penalty": 0
-      },
-      "matched_signals": [
-        "Don't Copy My CLAUDE.md — Install the Synthetic Scars Sourdough Starter Kit Instead"
-      ]
-    },
-    {
       "slug": "sqlite-vs-postgres-vs-turso-solo-saas-cost",
       "pillar": "solo-infra",
       "title_en": "SQLite (Litestream) vs Managed Postgres vs Turso for Solo Micro-SaaS: 12-Month Database Receipt",
@@ -196,6 +162,38 @@
         "pillar_balance": 20,
         "trend_match": 0,
         "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "multi-model-code-review-pipeline-cost-receipt",
+      "pillar": "ai-coding-economics",
+      "title_en": "Cross-Model Adversarial Code Review (Claude + Codex + Gemini): Cost Per PR & Catch-Rate Receipt",
+      "title_ko": "교차 AI 코드·콘텐츠 검수 파이프라인(Claude+Codex+Gemini): 건당 비용과 환각 차단 설계",
+      "angle": "How pairing distinct model families in a fail-closed CLI gate catches factual and race-condition bugs at pennies per run.",
+      "keywords": [
+        "code review",
+        "claude",
+        "codex",
+        "gemini",
+        "multi-model"
+      ],
+      "commercial_intent": 34,
+      "tool_slug": "llm-cost-calculator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "claude-pricing",
+        "openai-pricing",
+        "gemini-pricing"
+      ],
+      "status": "pending",
+      "score": 59,
+      "score_breakdown": {
+        "commercial_intent": 34,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 15,
         "failure_penalty": 0
       },
       "matched_signals": []
