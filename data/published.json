@@ -139,6 +139,13 @@
       "date": "2026-12-26",
       "url_en": "https://xdswwwj.github.io/stackreceipt/posts/clerk-vs-supabase-auth-vs-betterauth-cost-receipt/",
       "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/clerk-vs-supabase-auth-vs-betterauth-cost-receipt/"
+    },
+    {
+      "slug": "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy",
+      "pillar": "local-automation",
+      "date": "2026-12-27",
+      "url_en": "https://xdswwwj.github.io/stackreceipt/posts/cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy/",
+      "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy/"
     }
   ]
 }

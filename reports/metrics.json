@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-26T00:24:59+00:00",
-  "en_posts": 20,
-  "ko_posts": 20,
+  "updated_at": "2026-12-27T00:25:43+00:00",
+  "en_posts": 21,
+  "ko_posts": 21,
   "pillar_counts": {
     "ai-coding-economics": 6,
     "solo-infra": 5,
     "offline-workflows": 5,
-    "local-automation": 4
+    "local-automation": 5
   },
   "last_run": {
-    "slug": "clerk-vs-supabase-auth-vs-betterauth-cost-receipt",
+    "slug": "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy",
     "status": "published",
     "writer": "codex",
     "critic": "agy",
     "score": 9,
-    "note": "Published EN+KO (140 total sitemap URLs)"
+    "note": "Published EN+KO (142 total sitemap URLs)"
   }
 }

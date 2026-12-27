@@ -18,3 +18,4 @@
 - **2026-12-24 04:27 UTC** · `held_draft` · `polar-vs-paddle-vs-lemonsqueezy-vs-gumroad-fees-receipt` · writer=`agy` critic=`codex` score=`7/10` — Failed quality gate (9 issues)
 - **2026-12-25 00:25 UTC** · `published` · `elevenlabs-vs-heygen-vs-local-tts-creator-ai-receipt` · writer=`codex` critic=`agy` score=`9/10` — Published EN+KO (138 total sitemap URLs)
 - **2026-12-26 00:24 UTC** · `published` · `clerk-vs-supabase-auth-vs-betterauth-cost-receipt` · writer=`codex` critic=`agy` score=`9/10` — Published EN+KO (140 total sitemap URLs)
+- **2026-12-27 00:25 UTC** · `published` · `cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy` · writer=`codex` critic=`agy` score=`9/10` — Published EN+KO (142 total sitemap URLs)

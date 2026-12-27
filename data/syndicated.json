@@ -158,5 +158,13 @@
       "number": 21,
       "at": "2026-12-26T00:25:00+00:00"
     }
+  },
+  "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy": {
+    "github_discussions": {
+      "status": "published",
+      "url": "https://github.com/xdswwwj/stackreceipt/discussions/22",
+      "number": 22,
+      "at": "2026-12-27T00:25:44+00:00"
+    }
   }
 }
