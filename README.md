@@ -81,5 +81,8 @@ uv run python scripts/growth_monitor.py         # Run telemetry, live URL audit 
 uv run python scripts/discover.py               # Scan HN/Dev.to signals & score backlog
 uv run python scripts/syndicate.py --status     # Check 10-channel auto-publisher readiness
 uv run python scripts/sponsor_pipeline.py       # Refresh 22-brand sponsor & affiliate tracker
-uv run python scripts/autoblog.py               # Autonomous bilingual publish + syndicate cycle
+uv run python scripts/autoblog.py --max-attempts 2         # Daily AI writer + cross-model critic + AI copywriter + publish
+uv run python scripts/ai_operator.py                       # Autonomous AI Chief Operator (diagnostics, topic curation, draft healing, pricing audit, pitches)
+uv run python scripts/ai_copywriter.py --pitches           # Generate bespoke AI distribution copy & sponsor pitches
+uv run python scripts/install_scheduler.py status          # Check all 3 macOS LaunchAgents (autoblog, catchup, operator)
 ```

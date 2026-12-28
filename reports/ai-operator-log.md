@@ -1,0 +1,9 @@
+# StackReceipt Autonomous AI Operator Log
+
+## 2026-12-28 01:51 UTC · `HEALTHY` (AI: `agy`)
+- **Inventory**: 44 articles · 48 VS · 10 tools · live URLs 34 checked (`0` broken) · CI latest=`OK`
+- **AI Diagnosis**: 최근 5건의 CI 배포가 모두 성공했고 34개 URL 중 깨진 링크가 없으며 가격 데이터 경과일도 10일로 신선합니다. 다만 콘텐츠 44편(EN 22, KO 22)을 축적했음에도 활성 제휴 링크가 0건이고 최근 14일 GitHub 순방문자가 7명에 머물러 수익화 전환과 외부 유입 확대가 최우선 과제입니다. 상대적으로 발행 비중이 낮고 보너스가 높은 offline-workflows·ai-coding-economics 중심으로 검증 가능한 공식 요금제 비교 영수증 3편을 큐에 추가합니다.
+- **New Topics Added**: `opusclip-vs-capcut-vs-vrew-shorts-editing-cost-receipt`, `claude-vs-openai-vs-gemini-vs-deepseek-agent-loop-receipt`, `vercel-vs-cloudflare-pages-vs-digitalocean-hosting-receipt`
+- **Healed Failed Topics**: `polar-vs-paddle-vs-lemonsqueezy-vs-gumroad-fees-receipt`
+- **Pricing Alerts**: AWS CloudWatch (VPS / Cloud plans): Signal notes native OpenTelemetry support removing Collector overhead, and VPS / Cloud plans are currently empty in the baseline—verify and populate cloud observability/compute pricing.; DigitalOcean / Self-Hosted VPS (VPS / Cloud plans): Signals cover DigitalOcean inter-region networking and $50/mo self-hosted vs. 4x managed server costs; VPS / Cloud plans are currently untracked and should be added and verified.; Coding Plans (Baseline Coverage): Coding Plans tracked is currently empty as of 2026-12-18; verify whether developer coding subscription tiers should be populated for the 2026 baseline.; DeepSeek V4.1 Flash & V4 Pro (Peak/Off-Peak): Verified 10 days ago (2026-12-18) with no direct LLM API price-change signals in the feed, but Peak/Off-Peak pricing windows are more volatile and merit routine end-of-year re-verification.
+

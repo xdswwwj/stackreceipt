@@ -67,6 +67,18 @@ def _load_state(root: Path) -> dict[str, dict[str, Any]]:
     return {}
 
 
+def _load_ai_copy(slug: str, root: Path) -> dict[str, str]:
+    path = root / f"data/ai-copy/{slug}.json"
+    if path.is_file():
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return {str(k): str(v) for k, v in data.items() if isinstance(v, str)}
+        except ValueError:
+            pass
+    return {}
+
+
 def _save_state(root: Path, state: dict[str, dict[str, Any]]) -> None:
     path = root / "data/syndicated.json"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -158,8 +170,11 @@ def _publish_github_discussion(slug: str, cfg: SiteConfig, root: Path) -> dict[s
         else ""
     )
     receipt_rows = "\n".join(f"| {r['label']} | `{r['value']}` |" for r in en_post.receipt[:6])
+    ai_copy = _load_ai_copy(slug, root)
+    ai_intro = f"{ai_copy['github_intro']}\n\n" if ai_copy.get("github_intro") else ""
     body = (
         f"[![StackReceipt Pricing]({cfg.abs_url('/badges/verified-date.svg')})]({cfg.abs_url('/datasets/')})\n\n"
+        f"{ai_intro}"
         f"> **EN**: {en_post.summary}\n>\n> **KO**: {ko_post.summary}\n\n"
         f"### Itemized Cost Receipt ({en_post.updated})\n\n"
         f"| Line Item | Verified Cost / Limit |\n| --- | --- |\n{receipt_rows}\n\n"
@@ -336,7 +351,9 @@ def _publish_bluesky(slug: str, cfg: SiteConfig, root: Path) -> dict[str, Any]:
         except Exception:
             thumb_blob = None
 
-    text = f"{post.title}\n\nVerdict: {post.verdict} ({post.total_monthly})\n{url}"[:295]
+    ai_copy = _load_ai_copy(slug, root)
+    bsky_lead = ai_copy.get("bluesky_post") or f"{post.title}\n\nVerdict: {post.verdict} ({post.total_monthly})"
+    text = f"{bsky_lead}\n{url}"[:295]
     external: dict[str, Any] = {"uri": url, "title": post.title[:120], "description": post.summary[:200]}
     if thumb_blob:
         external["thumb"] = thumb_blob
@@ -365,7 +382,9 @@ def _publish_mastodon(slug: str, cfg: SiteConfig, root: Path) -> dict[str, Any]:
     post = load_post(root / f"content/en/{slug}.md", "en", base_path=cfg.base_path)
     url = cfg.abs_url(f"/posts/{slug}/?utm_source=mastodon&utm_medium=social")
     tags = " ".join(f"#{''.join(c for c in t if c.isalnum())}" for t in post.tags[:3] if t)
-    status = f"{post.title}\n\nVerdict: {post.verdict} ({post.total_monthly})\n{url}\n{tags}"[:490]
+    ai_copy = _load_ai_copy(slug, root)
+    masto_lead = ai_copy.get("bluesky_post") or f"{post.title}\n\nVerdict: {post.verdict} ({post.total_monthly})"
+    status = f"{masto_lead}\n{url}\n{tags}"[:490]
     code, res = _http_json(
         f"{inst}/api/v1/statuses",
         payload={"status": status, "visibility": "public"},
@@ -384,8 +403,10 @@ def _publish_threads(slug: str, cfg: SiteConfig, root: Path) -> dict[str, Any]:
         return {"status": "skipped", "reason": "THREADS_USER_ID / THREADS_ACCESS_TOKEN not set"}
     post = load_post(root / f"content/ko/{slug}.md", "ko", base_path=cfg.base_path)
     url = cfg.abs_url(f"/ko/posts/{slug}/?utm_source=threads&utm_medium=social")
+    ai_copy = _load_ai_copy(slug, root)
     receipt_lines = "\n".join(f"• {r['label']}: {r['value']}" for r in post.receipt[:3])
-    text = f"{post.title}\n\n{receipt_lines}\n판정: {post.verdict}\n\n계산기·비교표 → {url}"[:490]
+    threads_lead = ai_copy.get("threads_ko") or f"{post.title}\n\n{receipt_lines}\n판정: {post.verdict}"
+    text = f"{threads_lead}\n\n계산기·비교표 → {url}"[:490]
     code, c_res = _http_json(
         f"https://graph.threads.net/v1.0/{uid}/threads",
         form={
@@ -416,7 +437,9 @@ def _publish_x(slug: str, cfg: SiteConfig, root: Path) -> dict[str, Any]:
         return {"status": "skipped", "reason": "X_API_* credentials not set"}
     post = load_post(root / f"content/en/{slug}.md", "en", base_path=cfg.base_path)
     url = cfg.abs_url(f"/posts/{slug}/?utm_source=x&utm_medium=social")
-    text = f"{post.title}\n\nVerdict: {post.verdict} ({post.total_monthly})\n{url}"[:275]
+    ai_copy = _load_ai_copy(slug, root)
+    x_lead = ai_copy.get("x_post") or f"{post.title}\n\nVerdict: {post.verdict} ({post.total_monthly})"
+    text = f"{x_lead}\n{url}"[:275]
     endpoint = "https://api.x.com/2/tweets"
     oauth_params = {
         "oauth_consumer_key": ck,

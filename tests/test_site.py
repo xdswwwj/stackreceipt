@@ -1,6 +1,7 @@
 """Automated verification suite for StackReceipt build, SEO/GEO audit, security, and discovery scoring."""
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import json
 import shutil
 import sys
@@ -13,7 +14,7 @@ sys.path.insert(0, str(ROOT))
 
 from engine.build import build_site
 from engine.config import SiteConfig
-from scripts import autoblog
+from scripts import ai_copywriter, ai_operator, autoblog, install_scheduler
 from scripts.audit import audit_site
 from scripts.discover import score_queue
 
@@ -159,6 +160,107 @@ class StackReceiptTests(unittest.TestCase):
             slugs = {x["slug"] for x in updated["items"]}
             self.assertIn("fresh-vercel-r2-egress-receipt", slugs)
             self.assertNotIn("bad-pillar-item", slugs)
+
+    def test_published_today_guard(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            stage = Path(td)
+            (stage / "reports").mkdir(parents=True)
+            (stage / "reports/growth-log.md").write_text(
+                "# Log\n- **2026-12-27 00:25 UTC** · `published` · `old-post` · writer=`codex` critic=`agy` score=`9/10` — ok\n"
+                "- **2026-12-28 01:31 UTC** · `held_draft` · `failed-post` · writer=`codex` critic=`agy` score=`6/10` — fail\n",
+                encoding="utf-8",
+            )
+            dec28_utc = datetime(2026, 12, 28, 5, 0, tzinfo=timezone.utc)
+            self.assertFalse(autoblog._published_today(stage, now_local=dec28_utc))
+            with (stage / "reports/growth-log.md").open("a", encoding="utf-8") as fh:
+                fh.write("- **2026-12-28 02:10 UTC** · `published` · `today-post` · writer=`codex` critic=`agy` score=`9/10` — ok\n")
+            self.assertTrue(autoblog._published_today(stage, now_local=dec28_utc))
+
+    def test_ai_operator_topic_merge_and_draft_healing(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            stage = Path(td) / "stage"
+            for sub in ("config", "content", "tools"):
+                shutil.copytree(ROOT / sub, stage / sub)
+            (stage / "data").mkdir(parents=True, exist_ok=True)
+            cfg = SiteConfig.load(stage)
+            queue = {
+                "items": [
+                    {
+                        "slug": "stuck-payment-receipt",
+                        "pillar": "solo-infra",
+                        "title_en": "Stuck Payment Receipt",
+                        "title_ko": "결제 수수료 영수증",
+                        "angle": "Old vague angle",
+                        "keywords": ["paddle"],
+                        "commercial_intent": 36,
+                        "status": "pending",
+                    }
+                ]
+            }
+            added = ai_operator._merge_ai_topics(
+                stage,
+                queue,
+                [
+                    {
+                        "slug": "sentry-vs-posthog-vs-axiom-observability-receipt",
+                        "pillar": "solo-infra",
+                        "title_en": "Sentry vs PostHog vs Axiom Cost Receipt",
+                        "title_ko": "Sentry vs PostHog vs Axiom 관측 비용 영수증",
+                        "angle": "Compare free-tier caps and paid event pricing at 100k-5M events/mo.",
+                        "keywords": ["sentry", "posthog", "axiom"],
+                        "commercial_intent": 39,
+                        "tool_slug": "saas-stack-tco",
+                        "product_cta": "next-session",
+                        "go_slugs": ["hetzner-cloud"],
+                    },
+                    {
+                        "slug": "invalid-pillar-topic",
+                        "pillar": "bogus",
+                        "title_en": "Bad",
+                        "title_ko": "나쁨",
+                        "angle": "Invalid",
+                    },
+                ],
+                [],
+                cfg,
+            )
+            self.assertEqual(added, ["sentry-vs-posthog-vs-axiom-observability-receipt"])
+
+            # Verify AI self-healing draft doctor updates failed topic angle & decrements penalty
+            (stage / "data/failed-topics.json").write_text(json.dumps({"stuck-payment-receipt": {"count": 2}}), encoding="utf-8")
+            (stage / "drafts/rejected-stuck-payment-receipt").mkdir(parents=True, exist_ok=True)
+            (stage / "drafts/rejected-stuck-payment-receipt/audit-notes.json").write_text(json.dumps({"issues": ["Missing official fee source"]}), encoding="utf-8")
+            orig_call = autoblog.call_llm
+            try:
+                autoblog.call_llm = lambda *a, **k: (
+                    json.dumps({"repaired_angle": "Compare exact official MoR transaction fees (5%+$0.50 vs 4%+$0.40) at $1k, $10k, $50k GMV.", "reset_penalty": True, "note": "Scoped to official fee math"}),
+                    "mock",
+                )
+                healed = ai_operator._heal_failed_topics(stage, queue, "agy")
+            finally:
+                autoblog.call_llm = orig_call
+            self.assertEqual(healed, ["stuck-payment-receipt"])
+            fails_after = json.loads((stage / "data/failed-topics.json").read_text(encoding="utf-8"))
+            self.assertEqual(fails_after["stuck-payment-receipt"]["count"], 1)
+            self.assertTrue(fails_after["stuck-payment-receipt"].get("healed_at"))
+
+    def test_ai_copywriter_and_scheduler_specs(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            stage = Path(td) / "stage"
+            for sub in ("config", "content", "tools"):
+                shutil.copytree(ROOT / sub, stage / sub)
+            res = ai_copywriter.generate_ai_copy("llm-api-pricing-receipt-2026", stage, offline=True)
+            self.assertEqual(res["ai_backend"], "template_fallback")
+            self.assertTrue((stage / "data/ai-copy/llm-api-pricing-receipt-2026.json").is_file())
+            self.assertTrue((stage / "reports/social/llm-api-pricing-receipt-2026.md").is_file())
+
+            plists = install_scheduler.build_plists(stage, uv_bin="/opt/homebrew/bin/uv")
+            self.assertEqual(
+                set(plists.keys()),
+                {"com.stackreceipt.autoblog", "com.stackreceipt.catchup", "com.stackreceipt.operator"},
+            )
+            self.assertIn("--if-not-published-today", " ".join(plists["com.stackreceipt.catchup"]["ProgramArguments"]))
+            self.assertIn("scripts/ai_operator.py", " ".join(plists["com.stackreceipt.operator"]["ProgramArguments"]))
 
 
 if __name__ == "__main__":
