@@ -7,3 +7,10 @@
 - **Healed Failed Topics**: `polar-vs-paddle-vs-lemonsqueezy-vs-gumroad-fees-receipt`
 - **Pricing Alerts**: AWS CloudWatch (VPS / Cloud plans): Signal notes native OpenTelemetry support removing Collector overhead, and VPS / Cloud plans are currently empty in the baseline—verify and populate cloud observability/compute pricing.; DigitalOcean / Self-Hosted VPS (VPS / Cloud plans): Signals cover DigitalOcean inter-region networking and $50/mo self-hosted vs. 4x managed server costs; VPS / Cloud plans are currently untracked and should be added and verified.; Coding Plans (Baseline Coverage): Coding Plans tracked is currently empty as of 2026-12-18; verify whether developer coding subscription tiers should be populated for the 2026 baseline.; DeepSeek V4.1 Flash & V4 Pro (Peak/Off-Peak): Verified 10 days ago (2026-12-18) with no direct LLM API price-change signals in the feed, but Peak/Off-Peak pricing windows are more volatile and merit routine end-of-year re-verification.
 
+## 2026-12-28 02:02 UTC · `NEEDS_ATTENTION` (AI: `agy`)
+- **Inventory**: 44 articles · 48 VS · 10 tools · live URLs 34 checked (`0` broken) · CI latest=`OK`
+- **AI Diagnosis**: 콘텐츠 파이프라인(44개 아티클, 최근 CI 5회 연속 성공), URL 무결성(34개 중 깨진 링크 0개), 가격 데이터 신선도(10일)는 모두 안정적입니다. 다만 14일 GitHub 유입(방문자 7명, 조회수 10회)이 매우 낮고 활성 제휴 링크(active_affiliates)가 0개이므로, 신규 고단가 B2B 영수증 발행과 병행해 제휴 링크 활성화 및 외부 배포 채널(Dev.to/HN) 전환에 집중해야 합니다.
+- **New Topics Added**: `ai-scraping-automation-apify-make-vs-firecrawl-n8n-receipt`, `mac-mini-m4-local-video-pipeline-vs-creator-saas-receipt`, `ai-agent-sandbox-hosting-flyio-vs-digitalocean-vs-hetzner-receipt`
+- **Healed Failed Topics**: none
+- **Pricing Alerts**: none
+

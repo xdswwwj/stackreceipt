@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-28T01:49:33+00:00",
+  "updated_at": "2026-12-28T02:01:44+00:00",
   "pillar_counts": {
     "ai-coding-economics": 6,
     "solo-infra": 6,
     "offline-workflows": 5,
     "local-automation": 5
   },
-  "pending_count": 9,
+  "pending_count": 12,
   "published_count": 16,
   "items": [
     {
@@ -37,6 +37,72 @@
         "pillar_balance": 20,
         "trend_match": 0,
         "growth_weight": 15,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "mac-mini-m4-local-video-pipeline-vs-creator-saas-receipt",
+      "pillar": "offline-workflows",
+      "title_en": "12-Month Break-Even Receipt: Mac mini M4 Offline Shorts Pipeline vs OpusClip + CapCut + ElevenLabs",
+      "title_ko": "12개월 손익분기 비용 영수증: Mac mini M4 오프라인 쇼츠 파이프라인 vs OpusClip + CapCut + ElevenLabs",
+      "angle": "CapEx vs OpEx 12-month cost receipt comparing stacked monthly creator SaaS subscriptions (OpusClip, CapCut Pro, ElevenLabs) against a one-time Mac mini M4 offline FFmpeg/Whisper/local-TTS workflow using official pricing.",
+      "keywords": [
+        "mac mini m4 creator workflow cost",
+        "opusclip capcut elevenlabs pricing",
+        "offline video editing tco",
+        "shorts saas vs local break even"
+      ],
+      "commercial_intent": 40,
+      "tool_slug": "shorts-saas-tco",
+      "product_cta": "long2short-studio",
+      "go_slugs": [
+        "mac-mini-m4",
+        "opusclip",
+        "capcut",
+        "elevenlabs",
+        "buy-long2short"
+      ],
+      "status": "pending",
+      "score": 75,
+      "score_breakdown": {
+        "commercial_intent": 40,
+        "pillar_balance": 20,
+        "trend_match": 0,
+        "growth_weight": 15,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "ai-scraping-automation-apify-make-vs-firecrawl-n8n-receipt",
+      "pillar": "local-automation",
+      "title_en": "AI Data Pipeline Cost Receipt: Apify + Make vs Firecrawl + Self-Hosted n8n (10K Pages/Mo)",
+      "title_ko": "AI 데이터 수집 자동화 비용 영수증: Apify + Make vs Firecrawl + 셀프호스트 n8n (월 1만 페이지 기준)",
+      "angle": "Verifiable 30-day TCO receipt comparing managed Apify + Make operation tiers against Firecrawl API + self-hosted n8n on Hetzner Cloud, explicitly accounting for retry/idempotency overhead in automated AI enrichment workflows.",
+      "keywords": [
+        "apify vs firecrawl pricing",
+        "make vs self hosted n8n cost",
+        "ai scraping pipeline tco",
+        "workflow automation cost receipt"
+      ],
+      "commercial_intent": 42,
+      "tool_slug": "automation-roi-calculator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "apify",
+        "firecrawl",
+        "make",
+        "n8n",
+        "hetzner-cloud"
+      ],
+      "status": "pending",
+      "score": 72,
+      "score_breakdown": {
+        "commercial_intent": 42,
+        "pillar_balance": 20,
+        "trend_match": 0,
+        "growth_weight": 10,
         "failure_penalty": 0
       },
       "matched_signals": []
@@ -161,6 +227,39 @@
       "score": 66,
       "score_breakdown": {
         "commercial_intent": 41,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 15,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "ai-agent-sandbox-hosting-flyio-vs-digitalocean-vs-hetzner-receipt",
+      "pillar": "ai-coding-economics",
+      "title_en": "Isolated AI Agent Sandbox Cost Receipt: Fly.io Machines vs DigitalOcean vs Hetzner + Tailscale",
+      "title_ko": "격리 AI 에이전트 샌드박스 비용 영수증: Fly.io Machines vs DigitalOcean vs Hetzner + Tailscale",
+      "angle": "Monthly infrastructure receipt for running isolated autonomous coding agent sandboxes safely away from production, comparing Fly.io per-second Machines, DigitalOcean Droplets, and Hetzner Cloud VPS behind Tailscale using official compute and egress rates.",
+      "keywords": [
+        "ai agent sandbox hosting cost",
+        "flyio machines vs digitalocean pricing",
+        "hetzner cloud tailscale agent vm",
+        "autonomous coding agent infra tco"
+      ],
+      "commercial_intent": 39,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "flyio",
+        "digitalocean",
+        "hetzner-cloud",
+        "tailscale",
+        "buy-next-session"
+      ],
+      "status": "pending",
+      "score": 64,
+      "score_breakdown": {
+        "commercial_intent": 39,
         "pillar_balance": 10,
         "trend_match": 0,
         "growth_weight": 15,

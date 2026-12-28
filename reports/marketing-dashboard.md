@@ -1,6 +1,6 @@
 # StackReceipt Marketing & Revenue Scoreboard
 
-Updated: `2026-12-28T01:48:15+00:00`
+Updated: `2026-12-28T02:00:07+00:00`
 
 ## Inventory & Live Monetization
 - **Published Bilingual Receipts**: 22 EN + 22 KO (**44 total articles**)

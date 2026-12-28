@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T01:48:34+00:00",
+  "updated_at": "2026-12-28T02:01:04+00:00",
   "count": 24,
   "signals": [
     {
@@ -86,7 +86,7 @@
       "source": "devto:devops",
       "title": "The 30 seconds Compose made me wait for an already-fine container",
       "points": 19,
-      "comments": 5,
+      "comments": 6,
       "url": "https://dev.to/alexgeorgiev17/the-30-seconds-compose-made-me-wait-for-an-already-fine-container-42e3",
       "created_at": "2026-12-23"
     },

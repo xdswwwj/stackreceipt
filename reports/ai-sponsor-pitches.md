@@ -1,63 +1,73 @@
 # StackReceipt AI-Tailored Sponsor Pitches
 
-- Updated: `2026-12-28 01:50 UTC` · AI Engine: `agy` · Live Receipts: **44** (EN+KO)
+- Updated: `2026-12-28 02:02 UTC` · AI Engine: `agy` · Live Receipts: **44** (EN+KO)
 - Media Kit: [EN](https://xdswwwj.github.io/stackreceipt/sponsor/) · [KO](https://xdswwwj.github.io/stackreceipt/ko/sponsor/)
 
 ## 1. ElevenLabs (`EN`)
-**Subject:** `Pricing check: ElevenLabs in our AI Voice & Video Cost Receipt`
+**Subject:** `Quick pricing check on our ElevenLabs cost receipt (EN+KO)`
 
 ```text
-Hi ElevenLabs DevRel team,
+Hi ElevenLabs team,
 
-We just published a live cost-breakdown receipt comparing ElevenLabs, HeyGen, and local TTS for creators ($3.07–$54.07/mo), paired with our interactive Shorts SaaS TCO calculator:
-- Receipt: https://xdswwwj.github.io/stackreceipt/posts/elevenlabs-vs-heygen-vs-local-tts-creator-ai-receipt/
-- Calculator: https://xdswwwj.github.io/stackreceipt/tools/shorts-saas-tco/
-- Open pricing data: https://xdswwwj.github.io/stackreceipt/pricing.json
+I run StackReceipt, a bilingual (EN+KO) publication breaking down real developer and creator stack costs with interactive calculators.
 
-Could you flag any tier or usage updates so we keep ElevenLabs' numbers accurate for our bilingual EN+KO developer audience?
+We just published a live cost receipt featuring ElevenLabs ("ElevenLabs vs HeyGen vs Local TTS", $3.07-$54.07/mo):
+https://xdswwwj.github.io/stackreceipt/posts/elevenlabs-vs-heygen-vs-local-tts-creator-ai-receipt/
 
-We also have transparent launch sponsorship slots open at $350/mo (media kit: https://xdswwwj.github.io/stackreceipt/sponsor/). Happy to coordinate affiliate + verified placement if helpful.
+It pairs with our live Shorts SaaS TCO calculator (/tools/shorts-saas-tco/) and open pricing feed:
+https://xdswwwj.github.io/stackreceipt/pricing.json
+
+Could someone on DevRel or partnerships verify our ElevenLabs tier numbers so we keep them accurate?
+
+If you're open to reaching EN+KO builders, we also offer transparent launch sponsor slots at $350/mo alongside affiliate tracking:
+https://xdswwwj.github.io/stackreceipt/sponsor/
 
 Best,
-Head of B2B Sponsorships, StackReceipt
+Dohyun (StackReceipt)
 dev-do@naver.com
 ```
 
 ## 2. Firecrawl (`EN`)
-**Subject:** `Quick pricing accuracy check for Firecrawl on StackReceipt (EN+KO)`
+**Subject:** `Accuracy check + EN/KO dev sponsor slot for Firecrawl`
 
 ```text
 Hi Firecrawl DevRel team,
 
-StackReceipt publishes bilingual (EN+KO) developer cost receipts and interactive TCO calculators—such as our Resend vs Postmark vs SES receipt (https://xdswwwj.github.io/stackreceipt/posts/resend-vs-postmark-vs-ses-transactional-email-receipt/).
+I publish StackReceipt, a bilingual (EN+KO) developer cost-receipt publication with interactive calculators and an open pricing JSON:
+https://xdswwwj.github.io/stackreceipt/pricing.json
 
-We feature Firecrawl in our live comparison page (https://xdswwwj.github.io/stackreceipt/compare/firecrawl-vs-apify-vs-brightdata/) backed by our open pricing JSON (https://xdswwwj.github.io/stackreceipt/pricing.json). Could you verify that Firecrawl's current tiers and credit limits look accurate?
+We track Firecrawl in our comparison page (/compare/firecrawl-vs-apify-vs-brightdata/) alongside live infra receipts like our 50k transactional email breakdown:
+https://xdswwwj.github.io/stackreceipt/posts/resend-vs-postmark-vs-ses-transactional-email-receipt/
 
-If you'd like to pair verified pricing with direct DevRel sponsorship, our transparent launch slot is $350/mo—details here: https://xdswwwj.github.io/stackreceipt/sponsor/
+Could you glance at our Firecrawl pricing assumptions in pricing.json to flag any recent tier or credit changes?
 
-Just reply with any corrections or if you'd like to reserve a slot.
+We're also opening direct DevRel launch sponsor slots at a flat $350/mo for EN+KO developer placements—details here:
+https://xdswwwj.github.io/stackreceipt/sponsor/
+
+No pressure either way; happy to fix any pricing nits first.
 
 Best,
-Head of B2B Sponsorships, StackReceipt
+Dohyun (StackReceipt)
 dev-do@naver.com
 ```
 
 ## 3. n8n (`KO`)
-**Subject:** `[StackReceipt] n8n 자동화 ROI 계산기 요금 검증 및 런칭 스폰서($350/월) 안내`
+**Subject:** `[스택영수증] n8n 자동화 ROI 계산기 단가 검수 및 EN+KO 스폰서십 문의`
 
 ```text
-안녕하세요, n8n DevRel/파트너십 담당자님.
+안녕하세요, n8n 파트너십·DevRel 담당자님.
 
-StackReceipt는 영문+국문(EN+KO) 개발자 대상 실비 영수증과 인터랙티브 TCO 계산기를 발행합니다. (예: 로컬 자동화 영수증 https://xdswwwj.github.io/stackreceipt/posts/cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy/)
+영문·국문(EN+KO)으로 개발자 실비용 영수증과 인터랙티브 계산기를 발행하는 스택영수증입니다.
 
-현재 운영 중인 자동화 ROI 계산기(https://xdswwwj.github.io/stackreceipt/tools/automation-roi-calculator/)와 공개 요금 데이터(https://xdswwwj.github.io/stackreceipt/pricing.json)에 반영된 n8n 요금과 조건이 최신인지 검수 부탁드릴 수 있을까요?
+현재 n8n이 반영된 자동화 ROI 계산기(/tools/automation-roi-calculator/)와 로컬·셀프호스팅 영수증을 운영 중입니다.
+- 리버스 프록시 비용 영수증: https://xdswwwj.github.io/stackreceipt/posts/cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy/
+- 공개 가격 JSON: https://xdswwwj.github.io/stackreceipt/pricing.json
 
-아울러 투명한 런칭 스폰서 슬롯($350/월)과 어필리에이트 연동을 함께 운영 중입니다.
+혹시 pricing.json 내 n8n 요금 기준 중 업데이트가 필요한 부분이 있다면 확인 부탁드려도 될까요?
+
+아울러 EN+KO 빌더 대상 런칭 스폰서 슬롯($350/월, 투명 정가)도 운영 중입니다.
 - 국문 미디어킷: https://xdswwwj.github.io/stackreceipt/ko/sponsor/
 
-수정할 요금 항목이나 협업 의사가 있으시면 편하게 회신 주세요.
-
-감사합니다.
-StackReceipt B2B 스폰서십 총괄
+스택영수증 운영자 드림
 dev-do@naver.com
 ```
