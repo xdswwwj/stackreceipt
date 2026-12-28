@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T02:00:07+00:00",
+  "updated_at": "2026-12-28T02:51:27+00:00",
   "content": {
     "en_posts": 22,
     "ko_posts": 22,
@@ -10,17 +10,11 @@
     "active_affiliates": 0
   },
   "github_traffic_14d": {
-    "views": 10,
-    "unique_visitors": 7,
-    "clones": 502,
+    "views": 0,
+    "unique_visitors": 0,
+    "clones": 0,
     "stars": 0,
-    "top_referrers": [
-      {
-        "referrer": "github.com",
-        "count": 2,
-        "uniques": 2
-      }
-    ]
+    "top_referrers": []
   },
   "health": {
     "checked_urls": 34,
