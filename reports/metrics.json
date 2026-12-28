@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-27T00:25:43+00:00",
-  "en_posts": 21,
-  "ko_posts": 21,
+  "updated_at": "2026-12-28T01:31:54+00:00",
+  "en_posts": 22,
+  "ko_posts": 22,
   "pillar_counts": {
     "ai-coding-economics": 6,
-    "solo-infra": 5,
+    "solo-infra": 6,
     "offline-workflows": 5,
     "local-automation": 5
   },
   "last_run": {
-    "slug": "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy",
+    "slug": "resend-vs-postmark-vs-ses-transactional-email-receipt",
     "status": "published",
     "writer": "codex",
     "critic": "agy",
     "score": 9,
-    "note": "Published EN+KO (142 total sitemap URLs)"
+    "note": "Published EN+KO (144 total sitemap URLs)"
   }
 }

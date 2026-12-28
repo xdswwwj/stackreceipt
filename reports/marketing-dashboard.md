@@ -1,9 +1,9 @@
 # StackReceipt Marketing & Revenue Scoreboard
 
-Updated: `2026-12-27T02:33:06+00:00`
+Updated: `2026-12-28T01:31:51+00:00`
 
 ## Inventory & Live Monetization
-- **Published Bilingual Receipts**: 21 EN + 21 KO (**42 total articles**)
+- **Published Bilingual Receipts**: 22 EN + 22 KO (**44 total articles**)
 - **Head-to-Head Buyer Comparison Pages**: 48 pages (12 EN + 12 KO)
 - **Free Interactive Browser Tools**: 10 tools (0-upload PLG magnets + PNG Receipt Cards)
 - **Live Paid First-Party Products**: 2 active Gumroad checkouts
@@ -14,12 +14,12 @@ Updated: `2026-12-27T02:33:06+00:00`
 - **Long2Short Studio · 한영 자막 쇼츠 편집기 (Windows + Mac 오프라인)** (`₩49,900`) — `LIVE` · https://9342836683147.gumroad.com/l/hxrywc?utm_source=stackreceipt&utm_medium=blog&utm_campaign=long2short-studio
 
 ## 14-Day GitHub Discovery & Traffic
-- **Views**: 0 (0 uniques)
-- **Clones**: 0 · **Stars**: 0
+- **Views**: 10 (7 uniques)
+- **Clones**: 502 · **Stars**: 0
 - **Top Referrers**:
-- Collecting initial 14-day traffic window...
+- `github.com`: 2 views (2 uniques)
 
 ## Site & Pricing Health
-- **Live URL Checks**: 34 checked · **0 broken**
-- **Pricing Baseline Age**: 9 days (`verified_date: 2026-12-18`)
+- **Live URL Checks**: 0 checked · **0 broken**
+- **Pricing Baseline Age**: 10 days (`verified_date: 2026-12-18`)
 - **Self-Learning Pillar Weights**: `{"ai-coding-economics": 15, "solo-infra": 10, "offline-workflows": 15, "local-automation": 10}`

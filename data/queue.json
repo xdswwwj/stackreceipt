@@ -1,45 +1,14 @@
 {
-  "updated_at": "2026-12-27T02:33:13+00:00",
+  "updated_at": "2026-12-28T01:31:48+00:00",
   "pillar_counts": {
     "ai-coding-economics": 6,
-    "solo-infra": 5,
+    "solo-infra": 6,
     "offline-workflows": 5,
     "local-automation": 5
   },
-  "pending_count": 7,
-  "published_count": 15,
+  "pending_count": 6,
+  "published_count": 16,
   "items": [
-    {
-      "slug": "resend-vs-postmark-vs-ses-transactional-email-receipt",
-      "pillar": "solo-infra",
-      "title_en": "Resend vs Postmark vs Amazon SES: 50,000 Monthly Transactional Email Cost Receipt",
-      "title_ko": "Resend vs Postmark vs Amazon SES: 월 5만 통 트랜잭션 이메일 비용 영수증",
-      "angle": "Compare Resend Free (3k)/Pro ($20/50k), Postmark ($15–$55), and Amazon SES ($5/50k) with deliverability setup time and solo-SaaS break-even.",
-      "keywords": [
-        "resend",
-        "postmark",
-        "amazon ses",
-        "email api",
-        "saas pricing"
-      ],
-      "commercial_intent": 41,
-      "tool_slug": "saas-stack-tco",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "resend",
-        "supabase"
-      ],
-      "status": "pending",
-      "score": 71,
-      "score_breakdown": {
-        "commercial_intent": 41,
-        "pillar_balance": 20,
-        "trend_match": 0,
-        "growth_weight": 10,
-        "failure_penalty": 0
-      },
-      "matched_signals": []
-    },
     {
       "slug": "setapp-vs-standalone-macos-dev-tools-cost-receipt",
       "pillar": "local-automation",
@@ -156,15 +125,17 @@
         "digitalocean"
       ],
       "status": "pending",
-      "score": 64,
+      "score": 61,
       "score_breakdown": {
         "commercial_intent": 34,
-        "pillar_balance": 20,
-        "trend_match": 0,
+        "pillar_balance": 10,
+        "trend_match": 7,
         "growth_weight": 10,
         "failure_penalty": 0
       },
-      "matched_signals": []
+      "matched_signals": [
+        "Building a Zero-Dependency Node 24 + SQLite SMTP Backup Monitor That Catches Silent 0 KB Failures"
+      ]
     },
     {
       "slug": "multi-model-code-review-pipeline-cost-receipt",
@@ -229,6 +200,40 @@
         "failure_penalty": -70
       },
       "matched_signals": []
+    },
+    {
+      "slug": "n8n-self-hosted-vs-make-vs-zapier-cost-receipt",
+      "pillar": "local-automation",
+      "title_en": "Self-Hosted n8n vs n8n Cloud vs Make.com: 50,000 Monthly Operations Cost Receipt",
+      "title_ko": "셀프호스팅 n8n vs n8n Cloud vs Make.com: 월 5만 회 실행 비용 영수증",
+      "angle": "Compare workflow execution billing across self-hosted Docker/Mac mini, Hetzner VPS, n8n Cloud, and Make.com with break-even volume.",
+      "keywords": [
+        "n8n",
+        "make.com",
+        "zapier",
+        "workflow automation",
+        "self-hosted"
+      ],
+      "commercial_intent": 39,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
+      "go_slugs": [
+        "n8n",
+        "hetzner-cloud",
+        "digitalocean"
+      ],
+      "status": "published",
+      "score": 90,
+      "score_breakdown": {
+        "commercial_intent": 39,
+        "pillar_balance": 20,
+        "trend_match": 21,
+        "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": [
+        "Zapier to n8n Migration Cost: 2026 Self-Hosted Setup Guide"
+      ]
     },
     {
       "slug": "srt-subtitle-hangul-encoding-bilingual-shorts-workflow",
@@ -298,75 +303,6 @@
       "matched_signals": []
     },
     {
-      "slug": "n8n-self-hosted-vs-make-vs-zapier-cost-receipt",
-      "pillar": "local-automation",
-      "title_en": "Self-Hosted n8n vs n8n Cloud vs Make.com: 50,000 Monthly Operations Cost Receipt",
-      "title_ko": "셀프호스팅 n8n vs n8n Cloud vs Make.com: 월 5만 회 실행 비용 영수증",
-      "angle": "Compare workflow execution billing across self-hosted Docker/Mac mini, Hetzner VPS, n8n Cloud, and Make.com with break-even volume.",
-      "keywords": [
-        "n8n",
-        "make.com",
-        "zapier",
-        "workflow automation",
-        "self-hosted"
-      ],
-      "commercial_intent": 39,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
-      "go_slugs": [
-        "n8n",
-        "hetzner-cloud",
-        "digitalocean"
-      ],
-      "status": "published",
-      "score": 76,
-      "score_breakdown": {
-        "commercial_intent": 39,
-        "pillar_balance": 20,
-        "trend_match": 7,
-        "growth_weight": 10,
-        "failure_penalty": 0
-      },
-      "matched_signals": [
-        "When an agent runs code it wrote a second ago: approval modes in a self-hosted Rust bot team"
-      ]
-    },
-    {
-      "slug": "railway-vs-hetzner-vs-fly-solo-backend-receipt",
-      "pillar": "solo-infra",
-      "title_en": "Railway vs Hetzner Cloud vs DigitalOcean for Solo FastAPI & Background Workers: 12-Month Receipt",
-      "title_ko": "1인 FastAPI·백그라운드 워커 배포 영수증: Railway vs Hetzner vs DigitalOcean 12개월 비용",
-      "angle": "Compare PaaS developer speed vs raw VPS predictable billing across 1 GB, 4 GB, and 8 GB memory footprints.",
-      "keywords": [
-        "railway",
-        "hetzner",
-        "digitalocean",
-        "fastapi",
-        "hosting cost"
-      ],
-      "commercial_intent": 38,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
-      "go_slugs": [
-        "railway",
-        "hetzner-cloud",
-        "digitalocean"
-      ],
-      "status": "published",
-      "score": 75,
-      "score_breakdown": {
-        "commercial_intent": 38,
-        "pillar_balance": 20,
-        "trend_match": 7,
-        "growth_weight": 10,
-        "failure_penalty": 0
-      },
-      "matched_signals": [
-        "I fired a burst of requests at DigitalOcean's new quota endpoint",
-        "Measuring the network between DigitalOcean regions"
-      ]
-    },
-    {
       "slug": "prompt-caching-architecture-agent-savings",
       "pillar": "ai-coding-economics",
       "title_en": "Prompt Caching Architecture Receipt: Cutting Autonomous Agent Token Spend by 60–85%",
@@ -404,39 +340,6 @@
       ]
     },
     {
-      "slug": "supabase-vs-neon-vs-turso-solo-saas-receipt",
-      "pillar": "solo-infra",
-      "title_en": "Supabase Pro vs Neon Launch vs Turso Cost Receipt: Real 12-Month Solo SaaS Database Bills",
-      "title_ko": "Supabase Pro vs Neon Launch vs Turso 12개월 비용 영수증: 1인 SaaS DB 선택 기준",
-      "angle": "Compare bundled Supabase Pro ($25/mo incl. Auth+Storage) vs metered Neon Launch ($0 min, $0.106/CU-hr) vs Turso ($0-$9/mo) vs self-hosted SQLite/Litestream across 3 realistic traffic tiers.",
-      "keywords": [
-        "supabase",
-        "neon",
-        "turso",
-        "postgres",
-        "saas database pricing"
-      ],
-      "commercial_intent": 43,
-      "tool_slug": "saas-stack-tco",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "supabase",
-        "neon",
-        "turso",
-        "hetzner-cloud"
-      ],
-      "status": "published",
-      "score": 73,
-      "score_breakdown": {
-        "commercial_intent": 43,
-        "pillar_balance": 20,
-        "trend_match": 0,
-        "growth_weight": 10,
-        "failure_penalty": 0
-      },
-      "matched_signals": []
-    },
-    {
       "slug": "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy",
       "pillar": "local-automation",
       "title_en": "Cloudflare Tunnel vs Tailscale vs Nginx VPS Reverse Proxy: Cost, Latency & Exposure Receipt",
@@ -467,7 +370,7 @@
         "failure_penalty": 0
       },
       "matched_signals": [
-        "When an agent runs code it wrote a second ago: approval modes in a self-hosted Rust bot team"
+        "Zapier to n8n Migration Cost: 2026 Self-Hosted Setup Guide"
       ]
     },
     {
@@ -491,71 +394,6 @@
         "synology-nas",
         "mac-mini-m4",
         "tailscale"
-      ],
-      "status": "published",
-      "score": 72,
-      "score_breakdown": {
-        "commercial_intent": 42,
-        "pillar_balance": 20,
-        "trend_match": 0,
-        "growth_weight": 10,
-        "failure_penalty": 0
-      },
-      "matched_signals": []
-    },
-    {
-      "slug": "clerk-vs-supabase-auth-vs-betterauth-cost-receipt",
-      "pillar": "solo-infra",
-      "title_en": "Clerk vs Supabase Auth vs Better Auth: 10k to 50k MAU SaaS Authentication Receipt",
-      "title_ko": "Clerk vs Supabase Auth vs Better Auth: MAU 1만~5만 명 SaaS 인증 비용 영수증",
-      "angle": "Exact MAU cliff math: Clerk Free (10k MAU) / Pro ($25 + $0.02/MAU) vs Supabase Pro (100k MAU bundled in $25) vs self-hosted Better Auth ($0).",
-      "keywords": [
-        "clerk",
-        "supabase auth",
-        "better auth",
-        "mau pricing",
-        "saas auth"
-      ],
-      "commercial_intent": 42,
-      "tool_slug": "saas-stack-tco",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "clerk",
-        "supabase",
-        "neon"
-      ],
-      "status": "published",
-      "score": 72,
-      "score_breakdown": {
-        "commercial_intent": 42,
-        "pillar_balance": 20,
-        "trend_match": 0,
-        "growth_weight": 10,
-        "failure_penalty": 0
-      },
-      "matched_signals": []
-    },
-    {
-      "slug": "railway-vs-render-vs-hetzner-coolify-receipt",
-      "pillar": "solo-infra",
-      "title_en": "Railway vs Render vs Hetzner + Coolify: 12-Month Solo SaaS Hosting Receipt",
-      "title_ko": "Railway vs Render vs Hetzner(Coolify) 12개월 백엔드 호스팅 비용 영수증",
-      "angle": "Exact RAM/CPU cost math comparing Railway Hobby ($5)/Pro ($20), Render Starter ($7)/Standard ($25), and Hetzner 4 GB VPS (~$6) for 1 app vs 4 microservices.",
-      "keywords": [
-        "railway",
-        "render",
-        "hetzner",
-        "coolify",
-        "paas pricing"
-      ],
-      "commercial_intent": 42,
-      "tool_slug": "saas-stack-tco",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "railway",
-        "render",
-        "hetzner-cloud",
-        "digitalocean"
       ],
       "status": "published",
       "score": 72,
@@ -693,6 +531,169 @@
         "pillar_balance": 10,
         "trend_match": 0,
         "growth_weight": 15,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "railway-vs-hetzner-vs-fly-solo-backend-receipt",
+      "pillar": "solo-infra",
+      "title_en": "Railway vs Hetzner Cloud vs DigitalOcean for Solo FastAPI & Background Workers: 12-Month Receipt",
+      "title_ko": "1인 FastAPI·백그라운드 워커 배포 영수증: Railway vs Hetzner vs DigitalOcean 12개월 비용",
+      "angle": "Compare PaaS developer speed vs raw VPS predictable billing across 1 GB, 4 GB, and 8 GB memory footprints.",
+      "keywords": [
+        "railway",
+        "hetzner",
+        "digitalocean",
+        "fastapi",
+        "hosting cost"
+      ],
+      "commercial_intent": 38,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
+      "go_slugs": [
+        "railway",
+        "hetzner-cloud",
+        "digitalocean"
+      ],
+      "status": "published",
+      "score": 65,
+      "score_breakdown": {
+        "commercial_intent": 38,
+        "pillar_balance": 10,
+        "trend_match": 7,
+        "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": [
+        "Measuring the network between DigitalOcean regions"
+      ]
+    },
+    {
+      "slug": "supabase-vs-neon-vs-turso-solo-saas-receipt",
+      "pillar": "solo-infra",
+      "title_en": "Supabase Pro vs Neon Launch vs Turso Cost Receipt: Real 12-Month Solo SaaS Database Bills",
+      "title_ko": "Supabase Pro vs Neon Launch vs Turso 12개월 비용 영수증: 1인 SaaS DB 선택 기준",
+      "angle": "Compare bundled Supabase Pro ($25/mo incl. Auth+Storage) vs metered Neon Launch ($0 min, $0.106/CU-hr) vs Turso ($0-$9/mo) vs self-hosted SQLite/Litestream across 3 realistic traffic tiers.",
+      "keywords": [
+        "supabase",
+        "neon",
+        "turso",
+        "postgres",
+        "saas database pricing"
+      ],
+      "commercial_intent": 43,
+      "tool_slug": "saas-stack-tco",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "supabase",
+        "neon",
+        "turso",
+        "hetzner-cloud"
+      ],
+      "status": "published",
+      "score": 63,
+      "score_breakdown": {
+        "commercial_intent": 43,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "clerk-vs-supabase-auth-vs-betterauth-cost-receipt",
+      "pillar": "solo-infra",
+      "title_en": "Clerk vs Supabase Auth vs Better Auth: 10k to 50k MAU SaaS Authentication Receipt",
+      "title_ko": "Clerk vs Supabase Auth vs Better Auth: MAU 1만~5만 명 SaaS 인증 비용 영수증",
+      "angle": "Exact MAU cliff math: Clerk Free (10k MAU) / Pro ($25 + $0.02/MAU) vs Supabase Pro (100k MAU bundled in $25) vs self-hosted Better Auth ($0).",
+      "keywords": [
+        "clerk",
+        "supabase auth",
+        "better auth",
+        "mau pricing",
+        "saas auth"
+      ],
+      "commercial_intent": 42,
+      "tool_slug": "saas-stack-tco",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "clerk",
+        "supabase",
+        "neon"
+      ],
+      "status": "published",
+      "score": 62,
+      "score_breakdown": {
+        "commercial_intent": 42,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "railway-vs-render-vs-hetzner-coolify-receipt",
+      "pillar": "solo-infra",
+      "title_en": "Railway vs Render vs Hetzner + Coolify: 12-Month Solo SaaS Hosting Receipt",
+      "title_ko": "Railway vs Render vs Hetzner(Coolify) 12개월 백엔드 호스팅 비용 영수증",
+      "angle": "Exact RAM/CPU cost math comparing Railway Hobby ($5)/Pro ($20), Render Starter ($7)/Standard ($25), and Hetzner 4 GB VPS (~$6) for 1 app vs 4 microservices.",
+      "keywords": [
+        "railway",
+        "render",
+        "hetzner",
+        "coolify",
+        "paas pricing"
+      ],
+      "commercial_intent": 42,
+      "tool_slug": "saas-stack-tco",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "railway",
+        "render",
+        "hetzner-cloud",
+        "digitalocean"
+      ],
+      "status": "published",
+      "score": 62,
+      "score_breakdown": {
+        "commercial_intent": 42,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "resend-vs-postmark-vs-ses-transactional-email-receipt",
+      "pillar": "solo-infra",
+      "title_en": "Resend vs Postmark vs Amazon SES: 50,000 Monthly Transactional Email Cost Receipt",
+      "title_ko": "Resend vs Postmark vs Amazon SES: 월 5만 통 트랜잭션 이메일 비용 영수증",
+      "angle": "Compare Resend Free (3k)/Pro ($20/50k), Postmark ($15–$55), and Amazon SES ($5/50k) with deliverability setup time and solo-SaaS break-even.",
+      "keywords": [
+        "resend",
+        "postmark",
+        "amazon ses",
+        "email api",
+        "saas pricing"
+      ],
+      "commercial_intent": 41,
+      "tool_slug": "saas-stack-tco",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "resend",
+        "supabase"
+      ],
+      "status": "published",
+      "score": 61,
+      "score_breakdown": {
+        "commercial_intent": 41,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 10,
         "failure_penalty": 0
       },
       "matched_signals": []

@@ -1,38 +1,38 @@
 {
-  "updated_at": "2026-12-27T02:33:13+00:00",
+  "updated_at": "2026-12-28T01:26:34+00:00",
   "count": 24,
   "signals": [
     {
       "source": "devto:ai",
       "title": "My account got suspended, because of my own tool 😢",
-      "points": 99,
-      "comments": 149,
+      "points": 100,
+      "comments": 154,
       "url": "https://dev.to/thethirdcup/my-account-got-suspended-because-of-my-own-tool-18j7",
       "created_at": "2026-12-24"
     },
     {
       "source": "devto:ai",
       "title": "Why AI Makes Solo Devs Faster but Teams Slower",
-      "points": 95,
-      "comments": 59,
+      "points": 96,
+      "comments": 61,
       "url": "https://dev.to/therealmrmumba/why-ai-makes-solo-devs-faster-but-teams-slower-17e7",
       "created_at": "2026-12-22"
     },
     {
       "source": "devto:ai",
-      "title": "I got tired of my AI chatbot either knowing too much or too little about my project",
-      "points": 90,
-      "comments": 43,
-      "url": "https://dev.to/necoz/i-got-tired-of-my-ai-chatbot-either-knowing-too-much-or-too-little-about-my-project-5djf",
-      "created_at": "2026-12-20"
+      "title": "I gave an AI agent delete rights in my AWS account. It went for prod 6 times.",
+      "points": 89,
+      "comments": 172,
+      "url": "https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0",
+      "created_at": "2026-12-22"
     },
     {
       "source": "devto:ai",
-      "title": "I gave an AI agent delete rights in my AWS account. It went for prod 6 times.",
-      "points": 86,
-      "comments": 147,
-      "url": "https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0",
-      "created_at": "2026-12-22"
+      "title": "A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts",
+      "points": 78,
+      "comments": 33,
+      "url": "https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2",
+      "created_at": "2026-12-24"
     },
     {
       "source": "devto:ai",
@@ -44,41 +44,41 @@
     },
     {
       "source": "devto:ai",
+      "title": "Three Years of Trust in an Imperfect Human–AI Working Relationship",
+      "points": 76,
+      "comments": 33,
+      "url": "https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m",
+      "created_at": "2026-12-24"
+    },
+    {
+      "source": "devto:ai",
       "title": "The Third Cup: My Build Passed, My First Video Didn't",
       "points": 75,
-      "comments": 50,
+      "comments": 52,
       "url": "https://dev.to/thethirdcup/the-third-cup-my-build-passed-my-first-video-didnt-4fhc",
       "created_at": "2026-12-21"
     },
     {
       "source": "devto:ai",
-      "title": "A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts",
-      "points": 74,
-      "comments": 21,
-      "url": "https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2",
-      "created_at": "2026-12-24"
-    },
-    {
-      "source": "devto:ai",
-      "title": "Three Years of Trust in an Imperfect Human–AI Working Relationship",
-      "points": 71,
-      "comments": 32,
-      "url": "https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m",
-      "created_at": "2026-12-24"
+      "title": "Replying to a comment is much harder now 😖",
+      "points": 70,
+      "comments": 27,
+      "url": "https://dev.to/thethirdcup/replying-to-a-comment-is-much-harder-now-pfe",
+      "created_at": "2026-12-25"
     },
     {
       "source": "devto:devops",
       "title": "CloudWatch now speaks OpenTelemetry. You might not need that Collector",
-      "points": 49,
-      "comments": 40,
+      "points": 51,
+      "comments": 45,
       "url": "https://dev.to/ndcodes/cloudwatch-now-speaks-opentelemetry-you-might-not-need-that-collector-d6i",
       "created_at": "2026-12-23"
     },
     {
       "source": "devto:devops",
       "title": "My Agent Ran for 3 Hours, Opened 12 Loops, and the Summary Forgot the Commit Hash",
-      "points": 22,
-      "comments": 58,
+      "points": 23,
+      "comments": 64,
       "url": "https://dev.to/debashish_ghosal/my-agent-ran-for-3-hours-opened-12-loops-and-the-summary-forgot-the-commit-hash-43km",
       "created_at": "2026-12-21"
     },
@@ -89,14 +89,6 @@
       "comments": 5,
       "url": "https://dev.to/alexgeorgiev17/the-30-seconds-compose-made-me-wait-for-an-already-fine-container-42e3",
       "created_at": "2026-12-23"
-    },
-    {
-      "source": "devto:devops",
-      "title": "I fired a burst of requests at DigitalOcean's new quota endpoint",
-      "points": 15,
-      "comments": 5,
-      "url": "https://dev.to/alexgeorgiev17/i-fired-a-burst-of-requests-at-digitaloceans-new-quota-endpoint-bbf",
-      "created_at": "2026-12-20"
     },
     {
       "source": "devto:devops",
@@ -118,9 +110,17 @@
       "source": "devto:devops",
       "title": "What nginx does when the DNS record behind proxy_pass changes",
       "points": 13,
-      "comments": 11,
+      "comments": 13,
       "url": "https://dev.to/remdore/what-nginx-does-when-the-dns-record-behind-proxypass-changes-480a",
       "created_at": "2026-12-21"
+    },
+    {
+      "source": "devto:devops",
+      "title": "Checking which Debian and Ubuntu releases got the anacron backdoor",
+      "points": 11,
+      "comments": 3,
+      "url": "https://dev.to/alexgeorgiev17/checking-which-debian-and-ubuntu-releases-got-the-anacron-backdoor-3hk",
+      "created_at": "2026-12-25"
     },
     {
       "source": "devto:devops",
@@ -140,27 +140,27 @@
     },
     {
       "source": "devto:selfhosted",
-      "title": "Why a security-key approval page can still be phished, and why Plaintext added direct-only mode",
-      "points": 4,
-      "comments": 2,
-      "url": "https://dev.to/backmeupplz/why-a-security-key-approval-page-can-still-be-phished-and-why-plaintext-added-direct-only-mode-bep",
-      "created_at": "2026-12-20"
+      "title": "Zapier to n8n Migration Cost: 2026 Self-Hosted Setup Guide",
+      "points": 5,
+      "comments": 1,
+      "url": "https://dev.to/deshu/zapier-to-n8n-migration-cost-2026-self-hosted-setup-guide-3c02",
+      "created_at": "2026-12-26"
     },
     {
       "source": "devto:selfhosted",
       "title": "Drillo 2.0 is out: 100k logs/sec, 0.25s search delay, and zero lost logs on crash (vs VictoriaLogs & Loki)",
-      "points": 3,
+      "points": 4,
       "comments": 0,
       "url": "https://dev.to/ricowardana/drillo-20-is-out-100k-logssec-025s-search-delay-and-zero-lost-logs-on-crash-vs-victorialogs-352",
       "created_at": "2026-12-22"
     },
     {
       "source": "devto:selfhosted",
-      "title": "Four months running an autonomous AI agent on a VPS: what worked and what broke",
-      "points": 2,
-      "comments": 10,
-      "url": "https://dev.to/elastic-dev/four-months-running-an-autonomous-ai-agent-on-a-vps-what-worked-and-what-broke-2j9d",
-      "created_at": "2026-12-20"
+      "title": "Building a Zero-Dependency Node 24 + SQLite SMTP Backup Monitor That Catches Silent 0 KB Failures",
+      "points": 1,
+      "comments": 2,
+      "url": "https://dev.to/sure_maffia/building-a-zero-dependency-node-24-sqlite-smtp-backup-monitor-that-catches-silent-0-kb-failures-3jkj",
+      "created_at": "2026-12-26"
     },
     {
       "source": "devto:selfhosted",
@@ -172,27 +172,27 @@
     },
     {
       "source": "devto:selfhosted",
-      "title": "is your server really clean?",
-      "points": 1,
-      "comments": 1,
-      "url": "https://dev.to/moonjikwang/is-your-server-really-clean-3175",
-      "created_at": "2026-12-21"
+      "title": "My SaaS Had One Paying User, So I Open Sourced It",
+      "points": 0,
+      "comments": 0,
+      "url": "https://dev.to/lucasnevespereira/my-saas-had-one-paying-user-so-i-open-sourced-it-39ha",
+      "created_at": "2026-12-27"
     },
     {
       "source": "devto:selfhosted",
-      "title": "Stop Sending Secret Links: How I Built a Way to Share Passwords Using Just 5 Words",
+      "title": "Alexa won't play YouTube Music, so I built a skill that does",
       "points": 0,
       "comments": 0,
-      "url": "https://dev.to/pifagordev/stop-sending-secret-links-how-i-built-a-way-to-share-passwords-using-just-5-words-1lfo",
-      "created_at": "2026-12-21"
+      "url": "https://dev.to/denzilrdz/i-built-a-private-alexa-skill-that-plays-youtube-music-in-one-docker-container-2c4",
+      "created_at": "2026-12-22"
     },
     {
       "source": "devto:selfhosted",
-      "title": "When an agent runs code it wrote a second ago: approval modes in a self-hosted Rust bot team",
+      "title": "our crm runs on one $50 server. managed would cost up to 4x",
       "points": 0,
       "comments": 0,
-      "url": "https://dev.to/ale_ukr/when-an-agent-runs-code-it-wrote-a-second-ago-approval-modes-in-a-self-hosted-rust-bot-team-562g",
-      "created_at": "2026-12-23"
+      "url": "https://dev.to/elregaldo/our-crm-runs-on-one-50-server-managed-would-cost-up-to-4x-49ja",
+      "created_at": "2026-12-26"
     }
   ]
 }

@@ -19,3 +19,4 @@
 - **2026-12-25 00:25 UTC** · `published` · `elevenlabs-vs-heygen-vs-local-tts-creator-ai-receipt` · writer=`codex` critic=`agy` score=`9/10` — Published EN+KO (138 total sitemap URLs)
 - **2026-12-26 00:24 UTC** · `published` · `clerk-vs-supabase-auth-vs-betterauth-cost-receipt` · writer=`codex` critic=`agy` score=`9/10` — Published EN+KO (140 total sitemap URLs)
 - **2026-12-27 00:25 UTC** · `published` · `cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy` · writer=`codex` critic=`agy` score=`9/10` — Published EN+KO (142 total sitemap URLs)
+- **2026-12-28 01:31 UTC** · `published` · `resend-vs-postmark-vs-ses-transactional-email-receipt` · writer=`codex` critic=`agy` score=`9/10` — Published EN+KO (144 total sitemap URLs)

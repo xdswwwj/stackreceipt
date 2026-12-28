@@ -146,6 +146,13 @@
       "date": "2026-12-27",
       "url_en": "https://xdswwwj.github.io/stackreceipt/posts/cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy/",
       "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy/"
+    },
+    {
+      "slug": "resend-vs-postmark-vs-ses-transactional-email-receipt",
+      "pillar": "solo-infra",
+      "date": "2026-12-28",
+      "url_en": "https://xdswwwj.github.io/stackreceipt/posts/resend-vs-postmark-vs-ses-transactional-email-receipt/",
+      "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/resend-vs-postmark-vs-ses-transactional-email-receipt/"
     }
   ]
 }
