@@ -446,6 +446,19 @@ html:lang(ko):has([data-calc="shorts-tco"]) :is(.article-header, .calc-panel, .p
 }
 .product-box h3 { margin: 4px 0 6px; font-size: 1.08rem; }
 .product-box p { margin: 0; font-size: 0.9rem; color: var(--ink-2); max-width: 56ch; }
+.workflow-list { margin: 2rem 0; }
+.workflow-list h2 { margin-bottom: 0.45rem; }
+.workflow-list p { font-size: 0.92rem; }
+.workflow-list ul { list-style: none; padding: 0; border-block: 1px solid var(--border-strong); }
+.workflow-list li { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between;
+  align-items: center; margin: 0; padding: 16px 0; }
+.workflow-list li + li { border-top: 1px solid var(--border); }
+.workflow-list li div { display: grid; flex: 1 1 245px; gap: 4px; }
+.workflow-list a { font-size: 0.94rem; width: fit-content; }
+.workflow-list .workflow-example { color: var(--ink-2); font-size: 0.85rem; }
+.workflow-list .workflow-buy { color: var(--ink); font-weight: 650; text-underline-offset: 4px; }
+.workflow-buy small { display: block; font-size: 0.8rem; margin-top: 4px; color: var(--ink-2); }
+.workflow-list a:hover { color: var(--accent); }
 .ad-slot {
   margin: 24px 0; padding: 14px; border-radius: 10px;
   border: 1px dashed var(--border-strong); background: var(--surface-alt);

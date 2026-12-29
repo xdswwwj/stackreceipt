@@ -688,17 +688,51 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
     return ""
 
 
+def render_workflows(group: dict[str, Any], cfg: SiteConfig, lang: str) -> str:
+    """Free trials and separate, verified offers. A group has no checkout of its own."""
+    rows = []
+    for key in group["members"]:
+        item = cfg.routed_product(key)
+        if not item:
+            continue
+        route = item["go_slug"]
+        trial = demo_anchor(item, lang, "workflow-demo")
+        if not trial:
+            continue
+        example = ""
+        if item.get("example_url"):
+            example = (f'<a class="workflow-example" href="{_e(item["example_url"])}" '
+                       f'target="_blank" rel="noopener">{_e(item[f"example_{lang}"])}</a>')
+        href = cfg.href(f"/go/{route}/")
+        name, price = item[f"name_{lang}"], item[f"price_label_{lang}"]
+        rows.append(
+            f'<li><div><strong>{_e(name)}</strong>{trial}{example}</div>'
+            f'<a class="workflow-buy" href="{_e(href)}" target="_blank" rel="sponsored nofollow noopener">'
+            f'{_e(price)}<small>Gumroad ↗</small></a></li>'
+        )
+    if not rows:
+        return ""
+    note = ("아래 체험과 예제는 무료입니다. 저희가 만든 PC용 앱은 각각 따로 구매할 수 있습니다."
+            if lang == "ko" else "The demos and examples are free. We sell each desktop app separately on Gumroad.")
+    return (f'<section class="workflow-list"><h2>{_e(group[f"name_{lang}"])}</h2>'
+            f'<p>{_e(note)}</p><ul>{"".join(rows)}</ul></section>')
+
+
 def render_product_cta_box(product_key: str, cfg: SiteConfig, lang: str) -> str:
     if not product_key or product_key not in cfg.monetization.get("products", {}):
         return ""
     t = UI[lang]
     prod = cfg.monetization["products"][product_key]
+    if "members" in prod:
+        return render_workflows(prod, cfg, lang)
     p_name = prod["name_ko" if lang == "ko" else "name_en"]
     p_desc = prod["desc_ko" if lang == "ko" else "desc_en"]
     p_price = prod["price_label_ko" if lang == "ko" else "price_label_en"]
     roi_badge = prod.get("roi_badge_ko" if lang == "ko" else "roi_badge_en", "")
     is_live = bool(prod.get("live") and prod.get("live_url"))
     if is_live and prod.get("go_slug"):
+        if not cfg.routed_product(product_key):
+            return ""
         target_href = cfg.href(f"/go/{prod['go_slug']}/")
     elif is_live:
         target_href = prod["live_url"]
@@ -950,7 +984,9 @@ def render_post_page(
     mid_cta_html = ""
     if post.product_cta and post.product_cta in cfg.monetization.get("products", {}):
         mp = cfg.monetization["products"][post.product_cta]
-        if mp.get("live") and mp.get("go_slug"):
+        if "members" in mp:
+            mid_cta_html, product_html = product_html, ""
+        elif cfg.routed_product(post.product_cta):
             mp_name = mp["name_ko" if lang == "ko" else "name_en"].split("(")[0].strip()
             mp_roi = mp.get("roi_badge_ko" if lang == "ko" else "roi_badge_en", "")
             mp_href = cfg.href(f"/go/{mp['go_slug']}/")

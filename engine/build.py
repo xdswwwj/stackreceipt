@@ -236,7 +236,7 @@ def _policy_pages(cfg: SiteConfig, lang: str) -> list[tuple[str, str, str, str]]
     ]
 
 
-TOOLKITS = ("csv-change-desk", "bilingual-srt-desk", "long2short-studio", "next-session")
+TOOLKITS = ("csv-change-desk", "bilingual-srt-desk", "sku-photo-desk", "long2short-studio", "next-session")
 
 
 def _render_toolkits_section(cfg: SiteConfig, lang: str, full_page: bool = False) -> str:
@@ -244,15 +244,14 @@ def _render_toolkits_section(cfg: SiteConfig, lang: str, full_page: bool = False
     featured_keys = TOOLKITS if full_page else TOOLKITS[:2]
     cards = []
     for key in featured_keys:
-        prod = cfg.monetization.get("products", {}).get(key)
-        if not prod or not prod.get("live") or not prod.get("live_url"):
+        prod = cfg.routed_product(key)
+        if not prod:
             continue
         name = prod["name_ko" if is_ko else "name_en"]
         desc = prod["desc_ko" if is_ko else "desc_en"]
         price = prod["price_label_ko" if is_ko else "price_label_en"]
         roi = prod.get("roi_badge_ko" if is_ko else "roi_badge_en", "")
-        go_slug = prod.get("go_slug", "")
-        href = cfg.href(f"/go/{go_slug}/") if (prod.get("live") and go_slug) else cfg.href(cfg.lang_path(lang, "/toolkits/"))
+        href = cfg.href(f"/go/{prod['go_slug']}/")
         cta = "Gumroad에서 구매 →" if is_ko else "Buy on Gumroad →"
         preview = demo_anchor(prod, lang, "pill-btn")
         cards.append(
@@ -289,17 +288,17 @@ def _render_toolkits_page(cfg: SiteConfig, posts: list[Post], lang: str) -> str:
     brand_name = cfg.site["brand"]["name_ko" if is_ko else "name"]
     title = "오프라인 실무 도구 (1회 결제 · 구독 없음)" if is_ko else "One-Time Offline Toolkits (Zero Subscriptions)"
     desc = (
-        "CSV 비교, 두 언어 자막 병합, 쇼츠 편집, AI 대화 인수인계에 쓰는 오프라인 도구입니다. 4,990원부터 한 번만 결제합니다."
+        "CSV 비교, 상품 사진 파일명 정리, 이중 자막 병합, 쇼츠 편집, AI 대화 인수인계에 쓰는 오프라인 도구입니다. 상품별로 한 번 결제하며 가격은 4,990원부터입니다."
         if is_ko
-        else "Compare CSV files, merge bilingual subtitles, cut short videos or hand off an AI session. Offline downloads start at ₩4,990 with a single payment."
+        else "Compare CSV files, rename product photos by SKU, merge subtitles, edit short videos or hand off an AI session. Each download is sold separately, starting at ₩4,990."
     )
     cards_html = _render_toolkits_section(cfg, lang, full_page=True)
     disclosure = cfg.monetization["disclosure_ko" if is_ko else "disclosure_en"]
 
     ld_products = []
     for key in TOOLKITS:
-        prod = cfg.monetization.get("products", {}).get(key)
-        if not prod or not prod.get("live"):
+        prod = cfg.routed_product(key)
+        if not prod:
             continue
         ld_products.append(
             {
@@ -874,7 +873,11 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, Any]
             )
             page_html = render_post_page(p, posts, tools, cfg, lang, has_other_lang=(p.slug in other_slugs))
             _write(tmp, f"{prefix}posts/{p.slug}/index.html", page_html)
-            sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, f"/posts/{p.slug}/")), p.updated))
+            group = cfg.monetization["products"].get(p.product_cta, {})
+            modified = p.updated
+            if group.get("members"):
+                modified = max(modified, _page_date(group.get("verified_at"), p.updated))
+            sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, f"/posts/{p.slug}/")), modified))
 
         # Pillar hub pages
         for pillar in cfg.site["pillars"]:

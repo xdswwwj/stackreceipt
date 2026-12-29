@@ -86,3 +86,14 @@ class SiteConfig:
         entry = self.monetization["links"][slug]
         target = entry["affiliate_url"].strip() if (entry.get("active_affiliate") and entry.get("affiliate_url", "").strip()) else entry["base_url"]
         return target, entry
+
+    def routed_product(self, key: str) -> dict[str, Any] | None:
+        """Only advertise an offer if its public redirect matches its verified listing."""
+        product = self.monetization.get("products", {}).get(key, {})
+        slug = product.get("go_slug")
+        if not product.get("live") or not product.get("live_url") or slug not in self.monetization["links"]:
+            return None
+        target, link = self.resolve_outbound(slug)
+        if link.get("category") != "first-party-product" or target != product["live_url"]:
+            return None
+        return product

@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT))
 
 from engine.build import build_site
 from engine.config import SiteConfig
+from engine.templates import render_product_cta_box
 from scripts import ai_copywriter, ai_operator, autoblog, install_scheduler
 from scripts.audit import audit_site
 from scripts.discover import score_queue
@@ -43,6 +44,8 @@ class StackReceiptTests(unittest.TestCase):
                     self.assertEqual(modified(f"/tools/{slug}/"), updated)
                     self.assertGreaterEqual(modified("/tools/"), updated)
                 self.assertEqual(modified("/toolkits/"), cfg.monetization["toolkits_updated"])
+                self.assertEqual(modified("/posts/offline-browser-workflows-csv-srt-sku-privacy/"),
+                                 cfg.monetization["products"]["offline-ops-kit"]["verified_at"])
                 self.assertEqual(modified("/compare/"), cfg.pricing["verified_date"])
             # GEO, open dataset, live SVG badge, sponsor media kit, /stats/, Tool #10 & embed iframe artifacts must exist
             self.assertIn("StackReceipt", (out / "llms.txt").read_text(encoding="utf-8"))
@@ -63,6 +66,22 @@ class StackReceiptTests(unittest.TestCase):
             self.assertTrue((out / "ko/toolkits/index.html").is_file())
             self.assertTrue((out / "go/buy-long2short/index.html").is_file())
             self.assertTrue((out / "go/buy-next-session/index.html").is_file())
+            redirect = (out / "go/buy-sku-photo-desk/index.html").read_text()
+            self.assertIn("https://9342836683147.gumroad.com/l/zzmcbi?", redirect)
+            self.assertIn("utm_campaign=sku-photo-desk", redirect)
+            for locale, query in (("", ""), ("ko", "?lang=ko")):
+                guide = (out / locale / "posts/offline-browser-workflows-csv-srt-sku-privacy/index.html").read_text()
+                catalog = (out / locale / "toolkits/index.html").read_text()
+                self.assertEqual(guide.count('class="workflow-list"'), 1)
+                self.assertIn("rename-product-images-from-excel/#views", guide)
+                self.assertIn("merge-two-srt-files/#sync-test", guide)
+                self.assertNotIn("StackReceipt Offline Toolkits (Next Session", guide)
+                for entry in (guide, catalog):
+                    self.assertIn(f'href="https://dev-do.dev/tools/sku-photo-desk/{query}#preview"', entry)
+                    self.assertIn("19,900", entry)
+                    for key in ("sku-photo-desk", "csv-change-desk", "bilingual-srt-desk"):
+                        self.assertIn(f"/go/buy-{key}/", entry)
+                self.assertIn('"price": "19900"', catalog)
             for lang, query in (("", ""), ("ko", "?lang=ko")):
                 trial = f"https://dev-do.dev/tools/long2short-studio/{query}#try"
                 for entry in ("tools/shorts-saas-tco", "tools/srt-bilingual-checker",
@@ -99,6 +118,25 @@ class StackReceiptTests(unittest.TestCase):
                         self.assertIn("https://dev-do.dev/tools/guides/rename-product-photos-by-sku/#delivery", page)
             self.assertTrue((out / "og/home-en.png").is_file())
             self.assertTrue((out / "og/home-ko.png").is_file())
+
+    def test_workflow_prices_require_a_matching_live_destination(self) -> None:
+        cfg = SiteConfig.load(ROOT)
+        offers = cfg.monetization["products"]
+        offers["sku-photo-desk"]["live"] = False
+        offers["csv-change-desk"]["live_url"] = ""
+        html = render_product_cta_box("offline-ops-kit", cfg, "en")
+        self.assertNotIn("SKU Photo Desk", html)
+        self.assertNotIn("CSV Change Desk", html)
+        self.assertIn("Bilingual SRT Desk", html)
+        self.assertIsNone(cfg.routed_product("sku-photo-desk"))
+        self.assertIsNone(cfg.routed_product("csv-change-desk"))
+        link = cfg.monetization["links"]["buy-bilingual-srt-desk"]
+        link.update(active_affiliate=True, affiliate_url="https://example.org/wrong-destination")
+        self.assertIsNone(cfg.routed_product("bilingual-srt-desk"))
+        self.assertEqual(render_product_cta_box("bilingual-srt-desk", cfg, "ko"), "")
+        link.update(active_affiliate=False)
+        cfg.monetization["links"]["buy-bilingual-srt-desk"]["base_url"] = "https://example.org/stale"
+        self.assertEqual(render_product_cta_box("offline-ops-kit", cfg, "en"), "")
 
     def test_cli_entry_point_runs_cleanly(self) -> None:
         from stackreceipt_cli.cli import main as cli_main
