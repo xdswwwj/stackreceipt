@@ -1,86 +1,70 @@
 {
-  "updated_at": "2026-12-28T02:51:36+00:00",
+  "updated_at": "2026-12-29T04:38:26+00:00",
   "count": 24,
   "signals": [
     {
       "source": "devto:ai",
-      "title": "My account got suspended, because of my own tool 😢",
-      "points": 100,
-      "comments": 154,
-      "url": "https://dev.to/thethirdcup/my-account-got-suspended-because-of-my-own-tool-18j7",
-      "created_at": "2026-12-24"
+      "title": "Why AI Makes Solo Devs Faster but Teams Slower",
+      "points": 97,
+      "comments": 62,
+      "url": "https://dev.to/therealmrmumba/why-ai-makes-solo-devs-faster-but-teams-slower-17e7",
+      "created_at": "2026-12-22"
     },
     {
       "source": "devto:ai",
-      "title": "Why AI Makes Solo Devs Faster but Teams Slower",
+      "title": "How Much AI Does a Toaster Actually Need?",
       "points": 96,
-      "comments": 61,
-      "url": "https://dev.to/therealmrmumba/why-ai-makes-solo-devs-faster-but-teams-slower-17e7",
+      "comments": 53,
+      "url": "https://dev.to/sylwia-lask/how-much-ai-does-a-toaster-actually-need-4h5m",
       "created_at": "2026-12-22"
     },
     {
       "source": "devto:ai",
       "title": "I gave an AI agent delete rights in my AWS account. It went for prod 6 times.",
       "points": 89,
-      "comments": 173,
+      "comments": 192,
       "url": "https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0",
       "created_at": "2026-12-22"
     },
     {
       "source": "devto:ai",
       "title": "A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts",
-      "points": 79,
-      "comments": 33,
+      "points": 83,
+      "comments": 41,
       "url": "https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2",
       "created_at": "2026-12-24"
     },
     {
       "source": "devto:ai",
-      "title": "12,000 Reactions to Deleting It: What Went Wrong With Anthropic's New Language",
-      "points": 76,
-      "comments": 49,
-      "url": "https://dev.to/varshithvhegde/12000-reactions-to-deleting-it-what-went-wrong-with-anthropics-new-language-54h",
-      "created_at": "2026-12-21"
-    },
-    {
-      "source": "devto:ai",
       "title": "Three Years of Trust in an Imperfect Human–AI Working Relationship",
-      "points": 76,
-      "comments": 33,
+      "points": 77,
+      "comments": 38,
       "url": "https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m",
       "created_at": "2026-12-24"
     },
     {
       "source": "devto:ai",
-      "title": "The Third Cup: My Build Passed, My First Video Didn't",
-      "points": 75,
-      "comments": 53,
-      "url": "https://dev.to/thethirdcup/the-third-cup-my-build-passed-my-first-video-didnt-4fhc",
-      "created_at": "2026-12-21"
-    },
-    {
-      "source": "devto:ai",
-      "title": "My AI Wrote a Tutorial. I Trashed It and Started Over.",
-      "points": 54,
-      "comments": 54,
-      "url": "https://dev.to/embedded/my-ai-wrote-a-tutorial-i-trashed-it-and-started-over-4i48",
+      "title": "Over 400 comments fixed my AI audit record",
+      "points": 67,
+      "comments": 57,
+      "url": "https://dev.to/startupcafe/over-400-comments-fixed-my-ai-audit-record-2en7",
       "created_at": "2026-12-27"
     },
     {
       "source": "devto:devops",
       "title": "CloudWatch now speaks OpenTelemetry. You might not need that Collector",
-      "points": 51,
-      "comments": 45,
+      "points": 56,
+      "comments": 49,
       "url": "https://dev.to/ndcodes/cloudwatch-now-speaks-opentelemetry-you-might-not-need-that-collector-d6i",
       "created_at": "2026-12-23"
     },
     {
-      "source": "devto:devops",
-      "title": "My Agent Ran for 3 Hours, Opened 12 Loops, and the Summary Forgot the Commit Hash",
-      "points": 23,
-      "comments": 64,
-      "url": "https://dev.to/debashish_ghosal/my-agent-ran-for-3-hours-opened-12-loops-and-the-summary-forgot-the-commit-hash-43km",
-      "created_at": "2026-12-21"
+      "source": "devto:ai",
+      "title": "We're Using StoreString on the Wire Here",
+      "points": 20,
+      "comments": 41,
+      "url": "https://dev.to/gde/were-using-storestring-on-the-wire-here-1051",
+      "created_at": "2026-12-25"
     },
     {
       "source": "devto:devops",
@@ -93,10 +77,18 @@
     {
       "source": "devto:devops",
       "title": "When Do Multi-Agent Systems Suffer From Communication Overhead and Coordination Failure?",
-      "points": 14,
-      "comments": 46,
+      "points": 16,
+      "comments": 54,
       "url": "https://dev.to/kami_butt_69b922ade8de012/when-do-multi-agent-systems-suffer-from-communication-overhead-and-coordination-failure-dkd",
       "created_at": "2026-12-25"
+    },
+    {
+      "source": "devto:ai",
+      "title": "Trying to Get Hired While AI Writes the Code?",
+      "points": 14,
+      "comments": 10,
+      "url": "https://dev.to/codenewbie/trying-to-get-hired-while-ai-writes-the-code-2ad7",
+      "created_at": "2026-12-28"
     },
     {
       "source": "devto:devops",
@@ -108,11 +100,11 @@
     },
     {
       "source": "devto:devops",
-      "title": "What nginx does when the DNS record behind proxy_pass changes",
+      "title": "Your agent is at-least-once by default — exactly-once is a receipt you have to write",
       "points": 13,
-      "comments": 13,
-      "url": "https://dev.to/remdore/what-nginx-does-when-the-dns-record-behind-proxypass-changes-480a",
-      "created_at": "2026-12-21"
+      "comments": 26,
+      "url": "https://dev.to/tokenlat/your-agent-is-at-least-once-by-default-exactly-once-is-a-receipt-you-have-to-write-3dn3",
+      "created_at": "2026-12-22"
     },
     {
       "source": "devto:devops",
@@ -131,12 +123,12 @@
       "created_at": "2026-12-23"
     },
     {
-      "source": "devto:selfhosted",
-      "title": "I Built My Own Deployment Rig Out of Arduino UNO Qs",
+      "source": "devto:devops",
+      "title": "What happens when you resize a running DigitalOcean Droplet",
       "points": 7,
-      "comments": 0,
-      "url": "https://dev.to/sanidhya_at_mlh/i-built-my-own-deployment-rig-out-of-arduino-uno-qs-4673",
-      "created_at": "2026-12-21"
+      "comments": 2,
+      "url": "https://dev.to/alexgeorgiev17/what-happens-when-you-resize-a-running-digitalocean-droplet-1jon",
+      "created_at": "2026-12-28"
     },
     {
       "source": "devto:selfhosted",
@@ -164,6 +156,14 @@
     },
     {
       "source": "devto:selfhosted",
+      "title": "My SaaS Had One Paying User, So I Open Sourced It",
+      "points": 1,
+      "comments": 1,
+      "url": "https://dev.to/lucasnevespereira/my-saas-had-one-paying-user-so-i-open-sourced-it-39ha",
+      "created_at": "2026-12-27"
+    },
+    {
+      "source": "devto:selfhosted",
       "title": "Sizing a looped 3B model: why Nanbeige4.3-3B needs more GPU memory than its 8.4 GB file",
       "points": 1,
       "comments": 1,
@@ -172,27 +172,27 @@
     },
     {
       "source": "devto:selfhosted",
-      "title": "My SaaS Had One Paying User, So I Open Sourced It",
+      "title": "Docker kept the volume. The next container started empty.",
       "points": 0,
       "comments": 0,
-      "url": "https://dev.to/lucasnevespereira/my-saas-had-one-paying-user-so-i-open-sourced-it-39ha",
-      "created_at": "2026-12-27"
+      "url": "https://dev.to/samuelmbabhazi/docker-kept-the-volume-the-next-container-started-empty-2dn",
+      "created_at": "2026-12-28"
     },
     {
       "source": "devto:selfhosted",
-      "title": "Alexa won't play YouTube Music, so I built a skill that does",
+      "title": "Scaling game servers to zero without losing the player who wakes them",
       "points": 0,
       "comments": 0,
-      "url": "https://dev.to/denzilrdz/i-built-a-private-alexa-skill-that-plays-youtube-music-in-one-docker-container-2c4",
-      "created_at": "2026-12-22"
+      "url": "https://dev.to/valgulnecron/scaling-game-servers-to-zero-without-losing-the-player-who-wakes-them-3f7o",
+      "created_at": "2026-12-25"
     },
     {
       "source": "devto:selfhosted",
-      "title": "our crm runs on one $50 server. managed would cost up to 4x",
+      "title": "Laid Off Since July: 18 Years Automating Machines, 30 Days Automating My Excel Budget ($6 AI Plan)",
       "points": 0,
       "comments": 0,
-      "url": "https://dev.to/elregaldo/our-crm-runs-on-one-50-server-managed-would-cost-up-to-4x-49ja",
-      "created_at": "2026-12-26"
+      "url": "https://dev.to/dssquarevibe/laid-off-since-july-18-years-automating-machines-30-days-automating-my-excel-budget-6-ai-plan-pai",
+      "created_at": "2026-12-24"
     }
   ]
 }
