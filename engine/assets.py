@@ -298,6 +298,7 @@ code, pre, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-
 }
 .calc-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 24px; align-items: start; }
 .calc-controls { display: grid; gap: 14px; }
+.csv-keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .calc-field label {
   display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 600; margin-bottom: 6px; color: var(--ink-2);
 }
@@ -392,6 +393,11 @@ code, pre, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-
 .diff-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.78rem; }
 .diff-table th, .diff-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: left; }
 .diff-table th { background: var(--surface-alt); position: sticky; top: 0; }
+[data-calc="csv-diff"] .calc-grid > *,
+[data-calc="csv-diff"] .calc-field { min-width: 0; }
+[data-calc="csv-diff"] .item-val { white-space: normal; overflow-wrap: anywhere; }
+[data-calc="csv-diff"] .receipt-actions button:disabled { opacity: .48; cursor: default; }
+[data-calc="csv-diff"] .diff-table td { overflow-wrap: anywhere; min-width: 72px; }
 .tag-add { color: var(--accent); font-weight: 700; }
 .tag-edit { color: var(--amber); font-weight: 700; }
 .tag-remove { color: var(--red); font-weight: 700; }
@@ -460,6 +466,15 @@ code, pre, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-
 }
 @media (max-width: 640px) {
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .site-header { position: static; }
+  .site-header .header-inner { padding: 12px 18px; gap: 12px; }
+  .site-header .nav-links { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding: 5px 0; }
+  .site-header .brand-tag { display: none; }
+  [data-calc="csv-diff"] { padding: 14px; }
+  [data-calc="csv-diff"] .receipt-card { padding: 18px 12px; }
+  [data-calc="csv-diff"] .calc-controls .csv-keys { grid-template-columns: 1fr; }
+  .product-box .hero-cta { width: 100%; }
+  .product-box .btn { width: 100%; justify-content: center; }
   .hero { padding: 34px 0 28px; }
   .nav-links { gap: 12px; font-size: 0.84rem; }
 }
@@ -1058,36 +1073,92 @@ APP_JS = r"""
     let lastSummary = "";
     let lastDiffCsv = "";
 
-    const parseCsv = (raw) => {
-      const lines = (raw || "").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").trim().split("\n").filter(Boolean);
-      if (!lines.length) return { headers: [], rows: [] };
-      const splitRow = (line) => line.split(",").map((c) => c.trim().replace(/^"|"$/g, ""));
-      const headers = splitRow(lines[0]);
-      const rows = lines.slice(1, 1001).map((l) => {
-        const vals = splitRow(l);
-        const obj = {};
-        headers.forEach((h, i) => { obj[h] = vals[i] ?? ""; });
-        return obj;
-      });
-      return { headers, rows };
+    const dlCsv = box.querySelector("[data-download-csv]");
+    const actions = [dlCsv, box.querySelector("[data-download-png]"), box.querySelector("[data-copy-receipt]")];
+    const html = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const limit = isKo ? "파일당 데이터 최대 1,000행" : "Limit of 1,000 data rows per file";
+
+    const parseCsv = (raw, key, label) => {
+      const fail = (message) => { throw new Error(label + " · " + message); };
+      const badQuote = () => fail(isKo ? "CSV 따옴표를 확인하세요." : "Check CSV quoting.");
+      const text = raw.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+      const rows = [], keys = new Set();
+      let headers;
+      let fields = [], field = "", quoted = false, closed = false;
+
+      // Only a newline outside quotes ends a record. Count data records, not physical lines.
+      for (let i = 0; i <= text.length; i++) {
+        const ch = text[i];
+        if (quoted) {
+          if (ch === undefined) badQuote();
+          if (ch !== '"') field += ch;
+          else if (text[i + 1] === '"') { field += '"'; i++; }
+          else { quoted = false; closed = true; }
+          continue;
+        }
+        if (ch === undefined && (!i || text[i - 1] === "\n")) break;
+        if (ch !== "," && ch !== "\n" && ch !== undefined) {
+          if (closed) badQuote();
+          if (ch === '"') {
+            if (field) badQuote();
+            quoted = true;
+          } else field += ch;
+          continue;
+        }
+        fields.push(field);
+        field = "";
+        closed = false;
+        if (ch === ",") continue;
+        if (!headers) {
+          headers = fields.map((h) => h.trim());
+          if (headers.includes("") || new Set(headers).size !== headers.length)
+            fail(isKo ? "빈 열 이름이나 중복된 열 이름이 있습니다." : "Blank or duplicate column name.");
+          if (!headers.includes(key)) fail(isKo ? "기준 키 열이 없습니다." : "Key column missing.");
+        } else {
+          if (rows.length >= 1000) fail(limit);
+          if (fields.length !== headers.length)
+            fail(isKo ? "열 개수가 첫 행과 다릅니다." : "Column count differs from the header.");
+          const row = Object.fromEntries(headers.map((h, j) => [h, fields[j]]));
+          const id = row[key].trim();
+          if (!id) fail(isKo ? "빈 키 값이 있습니다." : "Blank key value.");
+          if (keys.has(id)) fail(isKo ? "중복된 키 값이 있습니다." : "Duplicate key value.");
+          keys.add(id);
+          row[key] = id;
+          rows.push(row);
+        }
+        fields = [];
+      }
+      if (!headers) fail(isKo ? "첫 행에 열 이름을 입력하세요." : "Paste CSV with a header row.");
+      return rows;
     };
 
     const render = () => {
-      const a = parseCsv(oldEl.value);
-      const b = parseCsv(newEl.value);
-      const key = (keyEl.value || a.headers[0] || "sku").trim();
+      const key = keyEl.value.trim();
+      let a, b;
+      try {
+        if (!key) throw new Error(isKo ? "기준 키 열 이름을 입력하세요." : "Enter a key column name.");
+        a = parseCsv(oldEl.value, key, isKo ? "이전 CSV" : "Old CSV");
+        b = parseCsv(newEl.value, key, isKo ? "새 CSV" : "New CSV");
+      } catch (error) {
+        lastSummary = lastDiffCsv = "";
+        actions.forEach((btn) => { if (btn) btn.disabled = true; });
+        outLines.innerHTML = outTbody.innerHTML = "";
+        outTotal.textContent = "—";
+        outVerdict.textContent = error.message;
+        return;
+      }
       const ignore = new Set((ignEl.value || "").split(",").map((x) => x.trim()).filter(Boolean));
 
-      const prev = new Map(a.rows.map((r) => [r[key], r]));
+      const prev = new Map(a.map((r) => [r[key], r]));
       const changes = [];
       let adds = 0, edits = 0, removes = 0;
 
-      b.rows.forEach((row) => {
+      b.forEach((row) => {
         const k = row[key];
         const before = prev.get(k);
         if (!before) {
           adds += 1;
-          changes.push({ type: "ADD", key: k, col: "*", from: "", to: JSON.stringify(row).slice(0, 60) });
+          changes.push({ type: "ADD", key: k, col: "*", from: "", to: JSON.stringify(row) });
           return;
         }
         prev.delete(k);
@@ -1106,8 +1177,9 @@ APP_JS = r"""
       });
 
       outLines.innerHTML = [
-        [isKo ? "기준 키 열" : "Key column", key],
-        [isKo ? "이전 / 새 행 수" : "Old / New rows", `${a.rows.length} / ${b.rows.length}`],
+        [isKo ? "기준 키 열" : "Key column", html(key)],
+        [isKo ? "파일당 최대 행 수" : "Row limit per file", "1,000"],
+        [isKo ? "이전 / 새 행 수" : "Old / New rows", `${a.length} / ${b.length}`],
         [isKo ? "추가 (ADD)" : "Added (ADD)", `${adds}`],
         [isKo ? "변경 셀 (EDIT)" : "Edited cells (EDIT)", `${edits}`],
         [isKo ? "삭제 (REMOVE)" : "Removed (REMOVE)", `${removes}`],
@@ -1120,15 +1192,19 @@ APP_JS = r"""
 
       outTbody.innerHTML = changes.slice(0, 40).map((c) => {
         const cls = c.type === "ADD" ? "tag-add" : (c.type === "REMOVE" ? "tag-remove" : "tag-edit");
-        return `<tr><td class="${cls}">${c.type}</td><td>${c.key}</td><td>${c.col}</td><td>${c.from}</td><td>${c.to}</td></tr>`;
+        return `<tr><td class="${cls}">${c.type}</td><td>${html(c.key)}</td><td>${html(c.col)}</td><td>${html(c.from)}</td><td>${html(c.to)}</td></tr>`;
       }).join("") || `<tr><td colspan="5" style="color:var(--ink-3)">${isKo ? "차이 없음" : "No differences"}</td></tr>`;
 
-      const esc = (s) => '"' + String(s ?? "").replace(/"/g, '""') + '"';
+      const esc = (s) => {
+        const value = String(s ?? "");
+        const prefix = /^(?:[\t\r\n]|\s*[=+@＝＋－＠-])/.test(value) ? "'" : "";
+        return '"' + prefix + value.replace(/"/g, '""') + '"';
+      };
       lastDiffCsv = "\uFEFFtype,key,column,before,after\r\n" + changes.map((c) => [c.type, c.key, c.col, c.from, c.to].map(esc).join(",")).join("\r\n") + "\r\n";
       lastSummary = `StackReceipt CSV Diff (${key}): ${adds} ADD, ${edits} EDIT, ${removes} REMOVE (0 bytes uploaded).`;
+      actions.forEach((btn) => { if (btn) btn.disabled = false; });
     };
 
-    const dlCsv = box.querySelector("[data-download-csv]");
     if (dlCsv) {
       dlCsv.addEventListener("click", () => {
         if (lastDiffCsv) downloadBlob("stackreceipt-csv-diff-bom.csv", lastDiffCsv, "text/csv;charset=utf-8");

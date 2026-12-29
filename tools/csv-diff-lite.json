@@ -2,13 +2,13 @@
   "slug": "csv-diff-lite",
   "order": 7,
   "pillar": "offline-workflows",
-  "product_cta": "offline-ops-kit",
-  "title_en": "Free Offline CSV Key-Diff Tool (Excel UTF-8 BOM Export · 0-Upload)",
-  "title_ko": "무료 오프라인 CSV 변경 대조기 Lite (엑셀 한글 깨짐 방지 · 서버전송 0%)",
-  "summary_en": "Compare two CSV tables by primary key (SKU/ID) 100% locally in your browser—even when row order changes. Ignore volatile timestamp columns and export an Excel-ready UTF-8 BOM diff CSV.",
-  "summary_ko": "행 순서가 뒤바뀐 두 CSV 표를 품번(SKU)·ID 기준으로 브라우저에서 즉시 대조합니다. 외부 서버로 파일이 나가지 않으며, 변경된 셀만 모아 엑셀 한글 깨짐 없는 UTF-8 BOM CSV로 내려받습니다.",
+  "product_cta": "csv-change-desk",
+  "title_en": "Free CSV comparison by SKU or ID",
+  "title_ko": "품번·ID 기준 무료 CSV 비교",
+  "summary_en": "Paste up to 1,000 data rows per table. Choose a unique key to compare rows even after sorting. Export the changes free. Your CSVs stay in this tab.",
+  "summary_ko": "표마다 데이터 1,000행까지 붙여넣고 고유한 품번이나 ID로 비교하세요. 정렬 순서가 달라도 바뀐 값을 찾고 결과를 무료로 저장합니다. 표는 이 탭에서만 처리합니다.",
   "badge_en": "0-Upload · Excel BOM CSV",
   "badge_ko": "서버전송 0% · 엑셀 BOM 내보내기",
-  "guide_md_en": "## Why Naive Line-by-Line Diff Fails on Real Spreadsheets\n\nStandard text diff tools flag every line as changed the moment a supplier sorts rows differently or updates an `updated_at` timestamp column. Key-indexed diffing hashes rows by a unique identifier (`sku`, `id`, `code`), skips volatile columns, and reports only true `ADD`, `REMOVE`, and cell-level `EDIT` changes.\n\n### Reproducible Speed & Privacy\n\n- **0 bytes uploaded**: Sensitive supplier cost sheets and client lists stay inside your browser tab.\n- **Windows + macOS Excel safe**: Exported CSV files prepend UTF-8 BOM (`\\uFEFF`) with `CRLF` line endings so Korean and UTF-8 headers open cleanly in Microsoft Excel.\n- **Measured benchmark**: Our open Python benchmark (`benchmarks/run_benchmarks.py`) diffs **25,000 rows in 9.61 ms** locally.",
-  "guide_md_ko": "## 일반 텍스트 비교(diff)로 재고·단가 CSV를 비교하면 실패하는 이유\n\n거래처 엑셀이나 쇼핑몰 CSV는 행 정렬 순서만 바뀌거나 `updated_at` 시각 열이 갱신되어도 일반 줄 비교 도구에서는 전체가 바뀐 것처럼 표시됩니다. 기준 키(`sku`, `id` 등)로 행을 매핑하고 변동 열을 제외하면 실제 추가(`ADD`)·삭제(`REMOVE`)·수정(`EDIT`) 셀만 정확히 뽑을 수 있습니다.\n\n### 실무 안전 기준\n\n- **외부 서버 전송 0바이트**: 거래처 단가표·고객 목록이 브라우저 밖으로 나가지 않습니다.\n- **한국 Windows 엑셀 한글 깨짐 방지**: 내보내기 CSV 맨 앞에 UTF-8 BOM(`\\uFEFF`)과 `CRLF` 줄바꿈을 자동 적용합니다.\n- **공개 벤치마크 실측**: `benchmarks/run_benchmarks.py` 기준 25,000행 키 기반 대조 소요 시간은 **9.61ms**입니다."
+  "guide_md_en": "## Check a supplier’s price list\n\nPaste the earlier CSV on the left and the new one on the right. Use the same column headings in both. Choose a column that identifies exactly one row, such as a variant SKU. Keep leading zeros. If a product has three sizes, use a separate code for each size.\n\nIn the example, A001 moves down one row and its price changes from 15,000 to 16,500. The mug moves up a row and its stock drops from 112 to 92. Ignoring `updated_at` keeps export dates out of the review.\n\n### When to use the free tool\n\nFor up to 1,000 rows per table, paste the data here and download the report at no charge. For larger UTF-8 files, try the file preview above before buying. Check both exports cover the same set of items before treating a missing SKU as a deletion.\n\nIf the supplier also sent photos, [plan filenames by SKU](https://dev-do.dev/tools/sku-photo-desk/#preview) and save one renamed copy free.",
+  "guide_md_ko": "## 거래처 단가표를 확인하는 법\n\n왼쪽에 기존 CSV를, 오른쪽에 새 CSV를 붙여넣으세요. 두 표의 열 이름을 맞추고 한 행만 가리키는 고유한 열을 기준으로 선택하세요. 같은 옷이라도 사이즈가 다르면 품번을 구분해야 합니다. 품번 앞의 0도 유지해 주세요.\n\n예시에서 A001은 한 줄 아래로 이동했고 가격은 15,000원에서 16,500원으로 바뀌었습니다. 머그컵의 재고는 112개에서 92개로 줄었습니다. `updated_at`을 비교에서 빼면 내보낸 날짜가 달라진 항목을 걸러낼 수 있습니다.\n\n### 무료로 가능한 범위\n\n표마다 1,000행까지는 이 화면에서 비교와 보고서 저장을 무료로 할 수 있습니다. 더 큰 UTF-8 파일은 위의 파일 미리보기에서 먼저 확인하세요. 누락된 품번을 삭제로 판단하기 전에 두 표의 추출 범위가 같은지도 확인하세요.\n\n사진도 함께 받았다면 [품번별 파일명 미리보기](https://dev-do.dev/tools/sku-photo-desk/#preview)에서 이름을 바꾼 사본 한 장을 무료로 저장할 수 있습니다."
 }

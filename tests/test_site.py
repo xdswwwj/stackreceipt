@@ -50,6 +50,23 @@ class StackReceiptTests(unittest.TestCase):
             self.assertTrue((out / "ko/toolkits/index.html").is_file())
             self.assertTrue((out / "go/buy-long2short/index.html").is_file())
             self.assertTrue((out / "go/buy-next-session/index.html").is_file())
+            for tool, slug, code, preview in (
+                ("csv-diff-lite", "csv-change-desk", "gskcsc", "#preview"),
+                ("srt-bilingual-checker", "bilingual-srt-desk", "tqbomf", "#tour-video"),
+            ):
+                redirect = (out / f"go/buy-{slug}/index.html").read_text()
+                self.assertIn(f"https://9342836683147.gumroad.com/l/{code}?", redirect)
+                self.assertIn("utm_source=stackreceipt", redirect)
+                for locale in ("", "ko"):
+                    page = (out / locale / f"tools/{tool}/index.html").read_text()
+                    for html in (page, (out / locale / "toolkits/index.html").read_text()):
+                        self.assertIn(f"/go/buy-{slug}/", html)
+                        self.assertIn(f"https://dev-do.dev/tools/{slug}/{preview}", html)
+                        self.assertIn("4,990", html)
+                    self.assertNotIn("OWN DIGITAL TOOLKIT · ₩12,000", page)
+                    if tool == "csv-diff-lite":
+                        self.assertIn("data-download-csv", page)
+                        self.assertIn("1,000", page)
             self.assertTrue((out / "og/home-en.png").is_file())
             self.assertTrue((out / "og/home-ko.png").is_file())
 

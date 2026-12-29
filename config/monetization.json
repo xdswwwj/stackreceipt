@@ -1,6 +1,6 @@
 {
-  "disclosure_en": "StackReceipt is reader-supported. Outbound tool links routed through /go/ may earn affiliate commissions once activated, and StackReceipt also publishes first-party one-time offline toolkits (Next Session & Long2Short Studio) clearly labeled as First-Party Products. We never accept payment to change a receipt verdict.",
-  "disclosure_ko": "스택영수증은 독자 지원·제휴 링크·자체 제작 1회 결제 오프라인 도구(다음 세션·Long2Short Studio) 판매로 운영됩니다. /go/ 경로 링크에는 제휴 또는 자체 상품 체크아웃 URL이 포함될 수 있으며, 모든 비교 수치는 공식 요금표 출처를 함께 표기합니다.",
+  "disclosure_en": "StackReceipt sells its own one-time software downloads through Gumroad. We label them on each page. Some /go/ links may earn a commission when affiliate programs are active. Payments never determine our comparisons.",
+  "disclosure_ko": "스택영수증에서 직접 만든 상품은 따로 표시하며 Gumroad에서 1회 결제로 판매합니다. 일부 /go/ 링크는 제휴 활성화 후 수수료가 발생할 수 있습니다. 수수료는 비교 결과에 영향을 주지 않습니다.",
   "links": {
     "buy-next-session": {
       "name": "Next Session — AI Conversation Handoff Kit (Gumroad)",
@@ -281,6 +281,22 @@
       "affiliate_url": "",
       "commission_note": "Amazon Associates / Coupang Partners hardware affiliate target",
       "active_affiliate": false
+    },
+    "buy-csv-change-desk": {
+      "name": "CSV Change Desk (Gumroad)",
+      "category": "first-party-product",
+      "base_url": "https://9342836683147.gumroad.com/l/gskcsc?utm_source=stackreceipt&utm_medium=blog&utm_campaign=csv-change-desk",
+      "affiliate_url": "",
+      "commission_note": "First-party product (₩4,990 one-time, verified 2026-12-29)",
+      "active_affiliate": false
+    },
+    "buy-bilingual-srt-desk": {
+      "name": "Bilingual SRT Desk (Gumroad)",
+      "category": "first-party-product",
+      "base_url": "https://9342836683147.gumroad.com/l/tqbomf?utm_source=stackreceipt&utm_medium=blog&utm_campaign=bilingual-srt-desk",
+      "affiliate_url": "",
+      "commission_note": "First-party product (₩4,990 one-time, verified 2026-12-29)",
+      "active_affiliate": false
     }
   },
   "products": {
@@ -334,6 +350,46 @@
       "go_slug": "",
       "fallback_url": "/toolkits/",
       "verified_at": "2026-12-18"
+    },
+    "csv-change-desk": {
+      "gumroad_id": "gskcsc",
+      "name_en": "CSV Change Desk",
+      "name_ko": "CSV Change Desk",
+      "price_krw": 4990,
+      "price_label_en": "₩4,990 one-time",
+      "price_label_ko": "4,990원 1회 결제",
+      "roi_badge_en": "CSV or TSV · Windows and Mac",
+      "roi_badge_ko": "CSV·TSV 지원 · 윈도우와 맥",
+      "desc_en": "Open two files directly in Chrome or Edge and save changes.csv. The download supports 25,000 rows and 128 columns per file within 5 MB. Try the first five changes free with up to 5,000 rows and 1 MB per file.",
+      "desc_ko": "크롬이나 엣지에서 두 파일을 열고 비교 결과를 changes.csv로 저장하세요. 구매판은 파일당 5MB 이내에서 최대 25,000행과 128열을 지원합니다. 무료 미리보기에서는 파일당 5,000행과 1MB까지 첫 5건을 확인할 수 있습니다.",
+      "live": true,
+      "live_url": "https://9342836683147.gumroad.com/l/gskcsc?utm_source=stackreceipt&utm_medium=blog&utm_campaign=csv-change-desk",
+      "go_slug": "buy-csv-change-desk",
+      "fallback_url": "/toolkits/",
+      "verified_at": "2026-12-29",
+      "demo_url": "https://dev-do.dev/tools/csv-change-desk/#preview",
+      "demo_en": "Preview two files free",
+      "demo_ko": "내 파일 두 개로 무료 확인"
+    },
+    "bilingual-srt-desk": {
+      "gumroad_id": "tqbomf",
+      "name_en": "Bilingual SRT Desk",
+      "name_ko": "Bilingual SRT Desk",
+      "price_krw": 4990,
+      "price_label_en": "₩4,990 one-time",
+      "price_label_ko": "4,990원 1회 결제",
+      "roi_badge_en": "Two existing SRT files · Windows and Mac",
+      "roi_badge_ko": "SRT 두 파일 병합 · 윈도우와 맥",
+      "desc_en": "Combine two subtitle tracks for the same video. Shift the lower track in milliseconds and save a bilingual SRT plus a timing report. Bring two translations in UTF-8, up to 5 MB each. Both must already be timed.",
+      "desc_ko": "같은 영상에 맞춘 두 언어의 자막을 준비하세요. 아래 자막의 시간을 밀리초 단위로 조정하고 이중 자막 SRT와 검토표를 저장합니다. 파일당 5MB까지 지원하며 번역은 별도로 준비해야 합니다.",
+      "live": true,
+      "live_url": "https://9342836683147.gumroad.com/l/tqbomf?utm_source=stackreceipt&utm_medium=blog&utm_campaign=bilingual-srt-desk",
+      "go_slug": "buy-bilingual-srt-desk",
+      "fallback_url": "/toolkits/",
+      "verified_at": "2026-12-29",
+      "demo_url": "https://dev-do.dev/tools/bilingual-srt-desk/#tour-video",
+      "demo_en": "Watch the merge demo",
+      "demo_ko": "자막 병합 시연 보기"
     }
   }
 }

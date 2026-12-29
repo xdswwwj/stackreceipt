@@ -230,13 +230,16 @@ def _policy_pages(cfg: SiteConfig, lang: str) -> list[tuple[str, str, str, str]]
     ]
 
 
+TOOLKITS = ("csv-change-desk", "bilingual-srt-desk", "long2short-studio", "next-session")
+
+
 def _render_toolkits_section(cfg: SiteConfig, lang: str, full_page: bool = False) -> str:
     is_ko = lang == "ko"
-    featured_keys = ("long2short-studio", "next-session")
+    featured_keys = TOOLKITS if full_page else TOOLKITS[:2]
     cards = []
     for key in featured_keys:
         prod = cfg.monetization.get("products", {}).get(key)
-        if not prod:
+        if not prod or not prod.get("live") or not prod.get("live_url"):
             continue
         name = prod["name_ko" if is_ko else "name_en"]
         desc = prod["desc_ko" if is_ko else "desc_en"]
@@ -244,7 +247,11 @@ def _render_toolkits_section(cfg: SiteConfig, lang: str, full_page: bool = False
         roi = prod.get("roi_badge_ko" if is_ko else "roi_badge_en", "")
         go_slug = prod.get("go_slug", "")
         href = cfg.href(f"/go/{go_slug}/") if (prod.get("live") and go_slug) else cfg.href(cfg.lang_path(lang, "/toolkits/"))
-        cta = "Gumroad에서 바로 구매 →" if is_ko else "Get Instant Download →"
+        cta = "Gumroad에서 구매 →" if is_ko else "Buy on Gumroad →"
+        preview = ""
+        if prod.get("demo_url"):
+            preview = (f'<a class="pill-btn" href="{html.escape(prod["demo_url"])}" '
+                       f'target="_blank" rel="noopener">{html.escape(prod[f"demo_{lang}"])}</a>')
         cards.append(
             f'<div class="toolkit-card">'
             f'<div><div class="card-meta"><span class="badge badge-save">{"즉시 다운로드 · LIVE" if is_ko else "LIVE · ONE-TIME"}</span>'
@@ -253,6 +260,7 @@ def _render_toolkits_section(cfg: SiteConfig, lang: str, full_page: bool = False
             f'<p style="margin:0;color:var(--ink-2);font-size:0.94rem">{html.escape(desc)}</p></div>'
             f'<div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:14px;border-top:1px dashed var(--border-strong)">'
             f'<span class="toolkit-price">{html.escape(price.split("·")[0].strip())}</span>'
+            f'{preview}'
             f'<a class="btn btn-primary" href="{html.escape(href)}" target="_blank" rel="sponsored nofollow noopener">{html.escape(cta)}</a>'
             f'</div></div>'
         )
@@ -278,15 +286,15 @@ def _render_toolkits_page(cfg: SiteConfig, posts: list[Post], lang: str) -> str:
     brand_name = cfg.site["brand"]["name_ko" if is_ko else "name"]
     title = "오프라인 실무 도구 (1회 결제 · 구독 없음)" if is_ko else "One-Time Offline Toolkits (Zero Subscriptions)"
     desc = (
-        "Long2Short Studio 한영 자막 쇼츠 편집기(49,900원)와 다음 세션 AI 대화 인수인계 키트(12,000원). 월 구독 없이 로컬에서 바로 씁니다."
+        "CSV 비교, 두 언어 자막 병합, 쇼츠 편집, AI 대화 인수인계에 쓰는 오프라인 도구입니다. 4,990원부터 한 번만 결제합니다."
         if is_ko
-        else "Long2Short Studio bilingual EN/KO shorts editor (₩49,900) and Next Session AI conversation handoff kit (₩12,000). One-time purchase, 100% offline."
+        else "Compare CSV files, merge bilingual subtitles, cut short videos or hand off an AI session. Offline downloads start at ₩4,990 with a single payment."
     )
     cards_html = _render_toolkits_section(cfg, lang, full_page=True)
     disclosure = cfg.monetization["disclosure_ko" if is_ko else "disclosure_en"]
 
     ld_products = []
-    for key in ("long2short-studio", "next-session"):
+    for key in TOOLKITS:
         prod = cfg.monetization.get("products", {}).get(key)
         if not prod or not prod.get("live"):
             continue
@@ -500,9 +508,9 @@ def _render_tool_page(cfg: SiteConfig, tool: dict[str, Any], posts: list[Post], 
 </header>
 <div class="wrap" style="padding:26px 22px 52px">
   {calc}
+  {product_box}
   {embed_bar}
   {sponsor_box}
-  {product_box}
   <article class="prose" style="max-width:780px;margin-top:28px">{guide_html}</article>
   {f'<div style="margin-top:40px"><h2 style="font-size:1.35rem;margin-bottom:16px">{"관련 영수증 가이드" if lang == "ko" else "Companion Cost Receipts"}</h2><div class="grid-2">{rel_html}</div></div>' if rel_html else ''}
 </div>"""

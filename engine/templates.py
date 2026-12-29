@@ -457,6 +457,11 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
     if tool_slug == "csv-diff-lite":
         sample_old = "sku,name,price,stock,updated_at\nA001,에코백 블랙,15000,40,2026-12-01\nB002,머그컵 화이트,12000,112,2026-12-01\nC003,노트북 파우치,24000,15,2026-12-01"
         sample_new = "sku,name,price,stock,updated_at\nB002,머그컵 화이트,12000,92,2026-12-18\nA001,에코백 블랙,16500,40,2026-12-18\nD004,키보드 파우치,19900,30,2026-12-18"
+        if not is_ko:
+            for name, translated in (("에코백 블랙", "Black tote"), ("머그컵 화이트", "White mug"),
+                                     ("노트북 파우치", "Laptop case"), ("키보드 파우치", "Keyboard case")):
+                sample_old = sample_old.replace(name, translated)
+                sample_new = sample_new.replace(name, translated)
         return f"""
 <section class="calc-panel" data-calc="csv-diff" data-lang="{lang}">
   <p class="eyebrow">{'오프라인 CSV 변경 대조기 Lite (서버 전송 0%)' if is_ko else 'OFFLINE CSV KEY-DIFF LITE (0-UPLOAD · EXCEL BOM EXPORT)'}</p>
@@ -470,7 +475,7 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
         <label>{'새 CSV 표 붙여넣기 (행 순서가 달라도 자동 매칭)' if is_ko else 'New CSV table (row order independent)'}</label>
         <textarea name="csv_new" style="min-height:110px">{html.escape(sample_new)}</textarea>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="csv-keys">
         <div class="calc-field">
           <label>{'기준 키 열 이름' if is_ko else 'Primary key column'}</label>
           <input type="text" name="key_col" value="sku" style="width:100%;padding:9px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg);color:var(--ink);font-family:var(--font-mono)">
@@ -487,8 +492,8 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
       <div class="receipt-totals">
         <div class="receipt-total-row big"><span>{'검출된 변경 내역' if is_ko else 'Detected Changes'}</span><span data-out-total>0</span></div>
       </div>
-      <div class="receipt-stamp"><span>{_e(t["verdict_lbl"])}</span><span data-out-verdict>-</span></div>
-      <div class="diff-table-wrap">
+      <div class="receipt-stamp" role="status"><span>{_e(t["verdict_lbl"])}</span><span data-out-verdict>-</span></div>
+      <div class="diff-table-wrap" tabindex="0" role="region" aria-label="{'변경 내역' if is_ko else 'CSV changes'}">
         <table class="diff-table"><thead><tr><th>TYPE</th><th>KEY</th><th>COL</th><th>FROM</th><th>TO</th></tr></thead><tbody data-out-tbody></tbody></table>
       </div>
       <div class="receipt-actions">
@@ -682,11 +687,16 @@ def render_product_cta_box(product_key: str, cfg: SiteConfig, lang: str) -> str:
     cta_txt = ("Gumroad에서 바로 받기 →" if lang == "ko" else "Get Instant Download →") if is_live else t["product_preview_cta"]
     ext = ' target="_blank" rel="sponsored nofollow noopener"' if is_live else ""
     roi_html = f'<span class="roi-pill" style="margin-bottom:8px">{_e(roi_badge)}</span>' if roi_badge else ""
+    preview = ""
+    if is_live and prod.get("demo_url"):
+        preview = (f'<a class="btn btn-secondary" href="{_e(prod["demo_url"])}" '
+                   f'target="_blank" rel="noopener">{_e(prod[f"demo_{lang}"])}</a>')
+        cta_txt = "Gumroad에서 구매 →" if lang == "ko" else "Buy on Gumroad →"
     return (
         f'<section class="product-box"><div>'
         f'<p class="eyebrow" style="margin-bottom:4px">{_e(t["product_eyebrow"])} · {_e(p_price)}</p>'
         f'{roi_html}<h3>{_e(p_name)}</h3><p>{_e(p_desc)}</p></div>'
-        f'<a class="btn btn-primary" href="{_e(target_href)}"{ext}>{_e(cta_txt)}</a></section>'
+        f'<div class="hero-cta">{preview}<a class="btn btn-primary" href="{_e(target_href)}"{ext}>{_e(cta_txt)}</a></div></section>'
     )
 
 
