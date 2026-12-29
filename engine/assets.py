@@ -400,6 +400,20 @@ code, pre, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-
 [data-calc="csv-diff"] .diff-table td { overflow-wrap: anywhere; min-width: 72px; }
 [data-calc="shorts-tco"] :is(.calc-field, .calc-grid > *),
 [data-calc="srt-checker"] :is(.calc-field, .calc-grid > *) { min-width: 0; }
+[data-calc="srt-checker"] input[type="file"] { width:100%; max-width:100%; }
+[data-calc="srt-checker"] .srt-trim { display:flex; align-items:center; gap:9px; font-size:.9rem; cursor:pointer; }
+[data-calc="srt-checker"] .srt-trim input { flex:none; width:17px; height:17px; accent-color:var(--accent); }
+[data-calc="srt-checker"] .srt-film { border-top:1px dashed var(--border-strong); padding-top:12px; }
+[data-calc="srt-checker"] :is(small,.issue-list li,.receipt-total-row,.receipt-lines li) { overflow-wrap:anywhere; flex-wrap:wrap; }
+[data-calc="srt-checker"] small { color:var(--ink-2); }
+[data-calc="srt-checker"] button:disabled { opacity:.48; cursor:default; }
+[data-calc="srt-checker"] .receipt-actions .pill-btn { max-width:100%; white-space:normal; }
+[data-calc="srt-checker"] .calc-presets { align-items:center; }
+[data-calc="srt-checker"] .issue-list li { color:var(--ink); font-family:var(--font-sans); font-size:.9rem; }
+[data-calc="srt-checker"] .issue-list li.bad { border-inline-start:3px solid var(--red); }
+[data-calc="srt-checker"] .issue-list li.warn { border-inline-start:3px solid var(--amber); }
+[data-calc="srt-checker"] .receipt-head { flex-wrap:wrap; }
+[data-calc="srt-checker"] :is(.receipt-id,.receipt-date) { color:var(--ink-2); }
 :is([data-calc="shorts-tco"], [data-calc="srt-checker"]) input[type="range"] { margin-inline: 0; }
 :is([data-calc="shorts-tco"], [data-calc="srt-checker"]) .accent-pill {
   color:var(--bg); background:var(--ink); border-color:var(--ink); min-height:40px;
@@ -412,7 +426,7 @@ code, pre, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-
 [data-calc="shorts-tco"] .item-val { white-space:normal; overflow-wrap:anywhere; }
 [data-calc="shorts-tco"] .receipt-stamp { flex-wrap:wrap; overflow-wrap:anywhere; }
 [data-calc="shorts-tco"] button:disabled { opacity:.48; cursor:default; }
-html:lang(ko):has([data-calc="shorts-tco"]) :is(.article-header, .calc-panel, .product-box) {
+html:lang(ko):has([data-calc="shorts-tco"],[data-calc="srt-checker"]) :is(.article-header, .calc-panel, .product-box) {
   word-break:keep-all; overflow-wrap:anywhere;
 }
 .tag-add { color: var(--accent); font-weight: 700; }
@@ -978,114 +992,172 @@ APP_JS = r"""
     const outIssues = box.querySelector("[data-out-issues]");
     let lastSummary = "";
 
-    const tsRe = /(\d{2}):(\d{2}):(\d{2})[,.](\d{3})\s*-->\s*(\d{2}):(\d{2}):(\d{2})[,.](\d{3})/;
-    const toMs = (h, m, s, ms) => (((+h * 3600) + (+m * 60) + (+s)) * 1000) + (+ms);
-    const fmtMs = (ms) => {
-      const clamped = Math.max(0, Math.round(ms));
-      const hh = String(Math.floor(clamped / 3600000)).padStart(2, "0");
-      const mm = String(Math.floor((clamped % 3600000) / 60000)).padStart(2, "0");
-      const ss = String(Math.floor((clamped % 60000) / 1000)).padStart(2, "0");
-      const mmm = String(clamped % 1000).padStart(3, "0");
-      return `${hh}:${mm}:${ss},${mmm}`;
+    const trim = box.querySelector('[name="trim_overlap"]');
+    const restore = box.querySelector("[data-srt-restore]");
+    const dlSrt = box.querySelector("[data-download-srt]");
+    const say = (en, ko) => isKo ? ko : en;
+    const timestamp = /^(\d{1,3}):([0-5]\d):([0-5]\d)[,.](\d{3})[ \t]*-->[ \t]*(\d{1,3}):([0-5]\d):([0-5]\d)[,.](\d{3})[ \t]*$/;
+    const toMs = (m,i) => ((+m[i]*60 + +m[i+1])*60 + +m[i+2])*1000 + +m[i+3];
+    const fmtMs = t => [Math.floor(t/3600000), Math.floor(t/60000)%60, Math.floor(t/1000)%60]
+      .map(v => String(v).padStart(2,"0")).join(":") + "," + String(t%1000).padStart(3,"0");
+    const byteLimit = 5000000;
+    const tooLarge = say("Use a UTF-8 file up to 5 MB.", "5 MB 이하의 UTF-8 파일을 선택하세요.");
+    let checkedFile = "", revision = 0, fileError = "";
+    const stop = message => {
+      checkedFile = "";
+      dlSrt.disabled = true;
+      outLines.replaceChildren();
+      outCues.textContent = "—";
+      outHealth.textContent = say("Export paused", "저장 보류");
+      const item = document.createElement("li");
+      item.className = "bad";
+      item.textContent = message;
+      outIssues.replaceChildren(item);
+      lastSummary = message;
     };
-    let lastFixedSrt = "";
-
     const render = () => {
-      const shift = Number(shiftEl.value);
-      const maxChars = Number(maxLenEl.value);
+      const shift = Number(shiftEl.value), maxChars = Number(maxLenEl.value);
       box.querySelector('[data-val="shift_ms"]').textContent = (shift >= 0 ? "+" : "") + shift + " ms";
-      box.querySelector('[data-val="max_chars"]').textContent = maxChars + (isKo ? " 자" : " chars");
-
-      const blocks = (ta.value || "").replace(/\r\n/g, "\n").trim().split(/\n{2,}/).filter(Boolean);
-      let cues = 0, shortCues = 0, overlaps = 0, longLines = 0, clipped = 0;
-      let prevEnd = -1;
-      const issueRows = [];
-      const parsedBlocks = [];
-
-      blocks.forEach((blk, idx) => {
-        const lines = blk.split("\n");
-        const tsLineIdx = lines.findIndex((l) => tsRe.test(l));
-        if (tsLineIdx < 0) return;
-        const m = lines[tsLineIdx].match(tsRe);
-        if (!m) return;
-        cues += 1;
-        let s = toMs(m[1], m[2], m[3], m[4]) + shift;
-        let e = toMs(m[5], m[6], m[7], m[8]) + shift;
-        if (s < 0) { clipped += 1; s = 0; }
-        if (e < 0) e = 0;
-        const dur = e - s;
-        if (dur < 400) {
-          shortCues += 1;
-          if (issueRows.length < 6) issueRows.push({ cls: "warn", msg: `#${idx + 1}: ${dur}ms (<400ms flash cue)` });
+      box.querySelector('[data-val="max_chars"]').textContent = maxChars + say(" chars"," 자");
+      restore.hidden = !fileError || !ta.value;
+      if (fileError) return stop(fileError);
+      checkedFile = "";
+      dlSrt.disabled = true;
+      if (!ta.value.trim()) return stop(say("Open or paste an SRT track.", "SRT 파일을 열거나 자막을 붙여 넣으세요."));
+      if (ta.value.length > byteLimit || new TextEncoder().encode(ta.value).length > byteLimit)
+        return stop(tooLarge);
+      const blocks = ta.value.replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n")
+        .replace(/^(?:[ \t]*\n)+/,"").replace(/\n[ \t]*$/,"")
+        .split(/\n[ \t]*\n(?:[ \t]*\n)*/, 20001);
+      if (blocks.at(-1) === "") blocks.pop();
+      if (blocks.length > 20000)
+        return stop(say("Use up to 20,000 cues.", "자막 20,000개까지 검사할 수 있습니다."));
+      const cues = [];
+      let overlaps = 0, short = 0, long = 0;
+      for (const [i,block] of blocks.entries()) {
+        const prefix = "#" + (i+1) + " · ";
+        const row = block.replace(/^\d+[ \t]*\n/, "");
+        const split = row.indexOf("\n");
+        const match = split > 0 && timestamp.exec(row.slice(0,split));
+        const text = row.slice(split+1);
+        const missingBreak = /^(?:[ \t]*\d{1,3}:\d{1,2}:\d{1,2}(?:[,.]\d+)?[ \t]*[-–—→]|.*-->[ \t]*\d+:\d+:)/m.test(text);
+        if (!match || !text.trim() || missingBreak || /[\u0000\uFFFD]/.test(text)) {
+          return stop(prefix + say("Check the timecode, cue text and blank line between cues. Use plain UTF-8 SRT.",
+            "시간 표기, 자막 내용과 자막 사이의 빈 줄을 확인하세요. 기본 UTF-8 SRT 형식을 사용하세요."));
         }
-        if (s < prevEnd) {
-          overlaps += 1;
-          if (issueRows.length < 6) issueRows.push({ cls: "bad", msg: `#${idx + 1}: timestamp overlap (${prevEnd - s}ms collision)` });
+        const start = toMs(match,1) + shift, end = toMs(match,5) + shift;
+        if (end <= start) return stop(prefix + say("End must be after start.", "종료 시각을 시작 시각보다 늦게 설정하세요."));
+        if (start < 0 || end >= 3600000000) return stop(prefix + say(
+          "This offset takes a cue outside the supported timeline. Reduce the offset.",
+          "이동한 시간이 0초 미만이거나 1,000시간 이상입니다. 이동값을 줄이세요."));
+        const prev = cues.at(-1);
+        if (prev && start <= prev.start) return stop(prefix + say(
+          "Start times must increase. Review the order or combine simultaneous lines.",
+          "시작 시각이 같거나 앞 자막보다 빠릅니다. 순서를 확인하거나 동시에 나오는 자막을 합치세요."));
+        if (prev && prev.end > start) {
+          overlaps++;
+          prev.overlap = prev.end - start;
+          if (trim.checked) prev.end = start;
         }
-        prevEnd = e;
-        const textLines = lines.slice(tsLineIdx + 1);
-        parsedBlocks.push({ s, e, text: textLines.join("\r\n") });
-        textLines.forEach((tl) => {
-          const clean = tl.replace(/<[^>]+>/g, "").trim();
-          if (clean.length > maxChars) {
-            longLines += 1;
-            if (issueRows.length < 6) issueRows.push({ cls: "warn", msg: `#${idx + 1}: line length ${clean.length} > ${maxChars}` });
+        cues.push({start,end,text,number:i+1});
+      }
+
+      const issues = [];
+      const issue = (n, msg, bad=false) => {
+        if (issues.length >= 6) return;
+        const li = document.createElement("li");
+        li.className = bad ? "bad" : "warn";
+        li.textContent = "#" + n + " · " + msg;
+        issues.push(li);
+      };
+      for (const c of cues) {
+        if (c.overlap) issue(c.number, c.overlap + (trim.checked ?
+          say(" ms trimmed", " ms 줄임") : say(" ms overlap", " ms 겹침")), !trim.checked);
+        if (c.end - c.start < 400) {
+          short++;
+          issue(c.number, (c.end-c.start) + say(" ms on screen"," ms 동안 표시"));
+        }
+        for (const line of c.text.split("\n")) {
+          const plain = line.replace(/<\/?(?:i|b|u|s|font)(?: [^<>\n]*)?>/gi,"").trim();
+          const length = Array.from(plain).length;
+          if (length > maxChars) {
+            long++;
+            issue(c.number,length + say(" characters","자") + " > " + maxChars);
           }
-        });
-      });
-
-      // Build cleaned non-overlapping UTF-8 BOM + CRLF SRT for 1-click download
-      for (let i = 0; i < parsedBlocks.length; i++) {
-        if (i + 1 < parsedBlocks.length && parsedBlocks[i].e > parsedBlocks[i + 1].s) {
-          parsedBlocks[i].e = Math.max(parsedBlocks[i].s + 400, parsedBlocks[i + 1].s - 10);
-        }
-        if (parsedBlocks[i].e - parsedBlocks[i].s < 400) {
-          parsedBlocks[i].e = parsedBlocks[i].s + 400;
         }
       }
-      lastFixedSrt = "\uFEFF" + parsedBlocks.map((b, i) => `${i + 1}\r\n${fmtMs(b.s)} --> ${fmtMs(b.e)}\r\n${b.text}`).join("\r\n\r\n") + "\r\n";
-
-      const totalIssues = shortCues + overlaps + longLines + clipped;
-      outLines.innerHTML = [
-        [isKo ? "인식된 자막 큐" : "Parsed cues", `${cues}`],
-        [isKo ? "400ms 미만 깜빡임" : "<400ms flash cues", `${shortCues}`],
-        [isKo ? "타임코드 겹침" : "Timestamp overlaps", `${overlaps}`],
-        [isKo ? `${maxChars}자 초과 줄` : `Lines > ${maxChars} chars`, `${longLines}`],
-        [isKo ? "0초 미만 절삭" : "Clipped < 0ms", `${clipped}`],
-      ].map(([k, v]) => `<li><span class="item-name">${k}</span><span class="dots"></span><span class="item-val">${v}</span></li>`).join("");
-
-      outCues.textContent = `${cues} ${isKo ? "큐" : "cues"}`;
-      outHealth.textContent = totalIssues === 0
-        ? (isKo ? "통과 (오류 0건)" : "CLEAN (0 issues)")
-        : (isKo ? `수정 필요 ${totalIssues}건 발견` : `${totalIssues} issue(s) flagged`);
-      outIssues.innerHTML = issueRows.length
-        ? issueRows.map((x) => `<li class="${x.cls}">${x.msg}</li>`).join("")
-        : `<li>${isKo ? "검출된 자막 결함이 없습니다 (0바이트 로컬 처리)." : "No defects detected (0 bytes uploaded)."}</li>`;
-      lastSummary = `StackReceipt SRT QA: ${cues} cues, ${overlaps} overlaps, ${shortCues} <400ms cues, ${longLines} long lines.`;
+      const blocked = overlaps > 0 && !trim.checked;
+      if (blocked) {
+        const note = document.createElement("li");
+        note.className = "bad";
+        note.textContent = say("Fix overlaps or tick the box below the sliders to shorten overlapping cues.", "겹친 시간을 직접 수정하거나 조절 막대 아래의 체크 상자를 선택하세요.");
+        issues.unshift(note);
+      } else {
+        checkedFile = "\uFEFF" + cues.map(c => [c.number,fmtMs(c.start)+" --> "+fmtMs(c.end),
+          c.text.replace(/\n/g,"\r\n")].join("\r\n")).join("\r\n\r\n") + "\r\n";
+        dlSrt.disabled = false;
+      }
+      const counts = [
+        [say("Under 400 ms","400 ms 미만"), short],
+        [trim.checked ? say("Ends shortened","종료 시간 조정") : say("Overlaps","시간 겹침"), overlaps],
+        [say("Lines over " + maxChars, maxChars + "자 초과 줄"),long],
+      ];
+      outLines.innerHTML = counts.map(([name,num]) => '<li><span class="item-name">'+name+
+        '</span><span class="dots"></span><span class="item-val">'+num+'</span></li>').join("");
+      outCues.textContent = cues.length + say(" cues","개");
+      outHealth.textContent = blocked ? say("Export paused","저장 보류") :
+        (short+overlaps+long ? say("Review flags","확인 필요") : say("Checks passed","검사 통과"));
+      outIssues.replaceChildren(...issues);
+      lastSummary = [outCues.textContent, outHealth.textContent, ...counts.map(row=>row.join(" ")),
+        shift + " ms"].join(" · ");
     };
 
-    if (fileIn) {
-      fileIn.addEventListener("change", () => {
-        const f = fileIn.files && fileIn.files[0];
-        if (!f) return;
-        const reader = new FileReader();
-        reader.onload = () => { ta.value = String(reader.result || ""); render(); };
-        reader.readAsText(f);
-      });
-    }
-    box.querySelectorAll("[data-sample-srt]").forEach((btn) => {
+    const resetTiming = () => { trim.checked = false; shiftEl.value = "0"; };
+    fileIn.addEventListener("change", async () => {
+      const file = fileIn.files?.[0];
+      if (!file) return;
+      const id = ++revision;
+      fileError = file.size > byteLimit ? tooLarge : say("Reading your file…","파일을 읽는 중입니다.");
+      render();
+      if (file.size > byteLimit) { fileIn.value = ""; return; }
+      try {
+        const bytes = await file.arrayBuffer();
+        if (revision !== id) return;
+        const value = new TextDecoder("utf-8",{fatal:true}).decode(bytes);
+        if (!value.trim()) {
+          fileIn.value = "";
+          fileError = say("The file is empty.", "파일이 비어 있습니다.");
+          return render();
+        }
+        ta.value = value;
+        resetTiming();
+        fileError = "";
+      } catch {
+        if (revision !== id) return;
+        fileIn.value = "";
+        fileError = say("Save the subtitle file in UTF-8 and reopen it.", "파일을 UTF-8로 저장하고 다시 열어 주세요.");
+      }
+      render();
+    });
+    const edit = () => { revision++; fileError = ""; fileIn.value = ""; render(); };
+    restore.addEventListener("click", edit);
+    ta.addEventListener("beforeinput", e => {
+      if (e.inputType === "insertFromPaste" && ta.selectionStart === 0 && ta.selectionEnd === ta.value.length)
+        resetTiming();
+    });
+    box.querySelectorAll("[data-sample-srt]").forEach(btn => {
       btn.addEventListener("click", () => {
-        ta.value = "1\n00:00:00,200 --> 00:00:01,900\n긴 영상에서 한영 자막 쇼츠를 로컬로 뽑는 법\nHow to export bilingual shorts locally\n\n2\n00:00:01,700 --> 00:00:02,000\n짧고 겹치는 테스트 자막 (200ms 겹침 + 300ms)\nShort overlapping cue test\n\n3\n00:00:02,400 --> 00:00:05,200\n모바일 9:16 세로 화면에서 너무 긴 한 줄 자막은 3줄로 접혀서 UI와 겹치게 됩니다\nThis deliberately over-length English subtitle line exceeds 42 characters for mobile Shorts";
-        render();
+        resetTiming();
+        ta.value = "1\n00:00:00,200 --> 00:00:01,900\n일출을 보러 왔다\nI came for sunrise.\n\n2\n00:00:01,700 --> 00:00:02,000\n구름이 먼저 왔다\nThe clouds got there first.\n\n3\n00:00:02,400 --> 00:00:05,200\n그래서 해가 지고 밤이 올 때까지 산 위에서 기다렸다\nSo I stayed on the mountain until the last light faded.";
+        edit();
       });
     });
-    const dlSrt = box.querySelector("[data-download-srt]");
-    if (dlSrt) {
-      dlSrt.addEventListener("click", () => {
-        if (lastFixedSrt.trim()) downloadBlob("cleaned-bilingual-bom.srt", lastFixedSrt, "text/plain;charset=utf-8");
-      });
-    }
-    [ta, shiftEl, maxLenEl].forEach((el) => el.addEventListener("input", render));
+    dlSrt.addEventListener("click", () => {
+      if (checkedFile) downloadBlob("checked-utf8.srt",checkedFile,"text/plain;charset=utf-8");
+    });
+    ta.addEventListener("input", edit);
+    trim.addEventListener("change", render);
+    [shiftEl,maxLenEl].forEach(el => el.addEventListener("input",render));
     render();
     bindCopy(box, () => lastSummary);
   });

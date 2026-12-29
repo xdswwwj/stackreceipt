@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 
 from engine.build import build_site
 from engine.config import SiteConfig
-from engine.templates import render_product_cta_box
+from engine.templates import render_calculator_widget, render_product_cta_box
 from scripts import ai_copywriter, ai_operator, autoblog, install_scheduler
 from scripts.audit import audit_site
 from scripts.discover import score_queue
@@ -100,6 +100,11 @@ class StackReceiptTests(unittest.TestCase):
                               "embed/shorts-saas-tco", "embed/srt-bilingual-checker", "toolkits"):
                     html = (out / lang / entry / "index.html").read_text()
                     self.assertIn(f'href="{trial}"', html)
+                    if entry != "embed/shorts-saas-tco":
+                        self.assertIn(f'href="https://dev-do.dev/tools/bilingual-srt-desk/{query}#timing"', html)
+                    if entry == "tools/shorts-saas-tco":
+                        self.assertIn("500 MiB", html)
+                        self.assertNotIn("sample still", html)
                     if entry in ("tools/shorts-saas-tco", "toolkits"):
                         self.assertIn("/go/buy-long2short/", html)
                         self.assertIn("49,900", html)
@@ -107,11 +112,15 @@ class StackReceiptTests(unittest.TestCase):
                         self.assertNotIn("2개월이면 본전", html)
                         self.assertNotIn("Replaces $20", html)
                     if entry == "tools/srt-bilingual-checker":
+                        suffix = "&amp;lang=ko" if lang else ""
+                        self.assertIn(f'href="https://dev-do.dev/tools/bilingual-srt-desk/?sample=studio{suffix}#timing"', html)
+                        self.assertIn('name="trim_overlap"', html)
+                        self.assertIn('data-download-srt disabled', html)
                         self.assertNotIn("/go/buy-long2short/", html)
                         self.assertIn("/go/buy-bilingual-srt-desk/", html)
             for tool, slug, code, preview in (
                 ("csv-diff-lite", "csv-change-desk", "gskcsc", "#preview"),
-                ("srt-bilingual-checker", "bilingual-srt-desk", "tqbomf", "#tour-video"),
+                ("srt-bilingual-checker", "bilingual-srt-desk", "tqbomf", "#timing"),
             ):
                 redirect = (out / f"go/buy-{slug}/index.html").read_text()
                 self.assertIn(f"https://9342836683147.gumroad.com/l/{code}?", redirect)
@@ -120,7 +129,7 @@ class StackReceiptTests(unittest.TestCase):
                     page = (out / locale / f"tools/{tool}/index.html").read_text()
                     for html in (page, (out / locale / "toolkits/index.html").read_text()):
                         self.assertIn(f"/go/buy-{slug}/", html)
-                        query = "?lang=ko" if locale == "ko" and slug == "csv-change-desk" else ""
+                        query = "?lang=ko" if locale == "ko" else ""
                         self.assertIn(f"https://dev-do.dev/tools/{slug}/{query}{preview}", html)
                         if slug == "csv-change-desk":
                             self.assertIn("20,000", html)
@@ -154,6 +163,7 @@ class StackReceiptTests(unittest.TestCase):
         link.update(active_affiliate=True, affiliate_url="https://example.org/wrong-destination")
         self.assertIsNone(cfg.routed_product("bilingual-srt-desk"))
         self.assertEqual(render_product_cta_box("bilingual-srt-desk", cfg, "ko"), "")
+        self.assertNotIn("bilingual-srt-desk/", render_calculator_widget("srt-bilingual-checker", cfg, "ko"))
         link.update(active_affiliate=False)
         cfg.monetization["links"]["buy-bilingual-srt-desk"]["base_url"] = "https://example.org/stale"
         self.assertEqual(render_product_cta_box("offline-ops-kit", cfg, "en"), "")

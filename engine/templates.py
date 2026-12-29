@@ -169,9 +169,9 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
     t = UI[lang]
     is_ko = lang == "ko"
     if tool_slug in {"srt-bilingual-checker", "shorts-saas-tco"}:
-        studio = cfg.monetization.get("products", {}).get("long2short-studio", {})
+        studio = cfg.routed_product("long2short-studio") or {}
         trial = demo_anchor(studio, lang, "pill-btn accent-pill",
-                            label="한영 자막으로 무료 영상 만들기" if is_ko else "Try a free captioned export")
+                            label="내 MP4로 무음 2초 영상 만들기" if is_ko else "Try a silent 2-second cut from my MP4")
     if tool_slug == "llm-cost-calculator":
         opts = "".join(
             f'<option value="{_e(m["id"])}">{_e(m["provider"])} · {_e(m["name"])} (${m["input_per_m"]}/${m["output_per_m"]})</option>'
@@ -379,46 +379,52 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
 </section>"""
 
     if tool_slug == "srt-bilingual-checker":
+        pair = demo_anchor(cfg.routed_product("bilingual-srt-desk") or {}, lang, "pill-btn accent-pill")
         default_srt = "1\n00:00:00,200 --> 00:00:02,100\n서버 전송 없이 한영 자막 오류를 바로 검수하세요\nInspect bilingual SRT cues 100% offline\n\n2\n00:00:02,200 --> 00:00:04,500\n타임코드 겹침과 0.4초 미만 깜빡임 자막을 자동으로 찾습니다\nDetects overlaps, <400ms flashes, and long lines"
         return f"""
 <section class="calc-panel" data-calc="srt-checker" data-lang="{lang}">
-  <p class="eyebrow">{'오프라인 한영 SRT 자막 검수기 (서버 전송 0%)' if is_ko else 'OFFLINE BILINGUAL SRT TIMING & READABILITY QA (0-UPLOAD)'}</p>
+  <p class="eyebrow">{'내 기기에서 SRT 한 파일 검사' if is_ko else 'Check a single SRT file on this device'}</p>
   <div class="calc-presets">
-    <button type="button" class="preset-btn on" data-sample-srt>{'오류 포함 샘플 SRT 불러오기' if is_ko else 'Load Sample SRT With Defects'}</button>
+    <button type="button" class="preset-btn" data-sample-srt>{'겹치는 자막 예제 열기' if is_ko else 'Try an overlap example'}</button>
+    {pair}
   </div>
   <div class="calc-grid">
     <div class="calc-controls">
       <div class="calc-field">
-        <label>{'.srt 파일 열기 (선택 · 로컬 브라우저에서만 읽음)' if is_ko else 'Open local .srt file (optional · stays on device)'}</label>
-        <input type="file" name="srt_file" accept=".srt,.txt">
+        <label for="sr-file">{'파일 열기 · UTF-8, 최대 5 MB' if is_ko else 'Open a file · UTF-8, up to 5 MB'}</label>
+        <input type="file" name="srt_file" id="sr-file" accept=".srt,.txt">
+        <button type="button" class="preset-btn" data-srt-restore hidden>{'편집하던 자막으로 돌아가기' if is_ko else 'Resume previous edit'}</button>
       </div>
       <div class="calc-field">
-        <label>{'SRT 내용 직접 붙여넣기' if is_ko else 'Or paste SRT cues directly'}</label>
-        <textarea name="srt_text">{html.escape(default_srt)}</textarea>
+        <label for="sr-text">{'자막 붙여넣기 또는 수정' if is_ko else 'Paste or edit SRT cues'}</label>
+        <textarea name="srt_text" id="sr-text" autocomplete="off" spellcheck="false">{html.escape(default_srt)}</textarea>
       </div>
       <div class="calc-field">
-        <label>{'싱크 오프셋 미리보기 (ms)' if is_ko else 'Offset preview shift (ms)'} <span data-val="shift_ms">0 ms</span></label>
-        <input type="range" name="shift_ms" min="-2000" max="2000" step="50" value="0">
+        <label for="sr-offset">{'전체 자막 시간 이동' if is_ko else 'Shift all cue times'} <span data-val="shift_ms">0 ms</span></label>
+        <input type="range" name="shift_ms" id="sr-offset" min="-2000" max="2000" step="50" value="0">
       </div>
       <div class="calc-field">
-        <label>{'쇼츠 1줄 권장 최대 글자수' if is_ko else 'Max chars per mobile line'} <span data-val="max_chars">42 {'자' if is_ko else 'chars'}</span></label>
-        <input type="range" name="max_chars" min="20" max="60" step="2" value="42">
+        <label for="sr-limit">{'한 줄 글자 수 기준' if is_ko else 'Line length limit'} <span data-val="max_chars">42 {'자' if is_ko else 'chars'}</span></label>
+        <input type="range" name="max_chars" id="sr-limit" min="20" max="60" step="2" value="42">
       </div>
+      <label class="srt-trim"><input type="checkbox" name="trim_overlap">
+        {'겹친 자막은 다음 자막이 시작될 때 끝내기' if is_ko else 'End overlapping cues at the start of the next cue'}</label>
+      <small>{'원본 파일은 유지됩니다. 짧은 자막의 길이는 자동으로 늘리지 않아요.' if is_ko else 'The original stays intact. Short cues are never extended.'}</small>
     </div>
     <div class="receipt-card tone-save">
-      <div class="receipt-head"><span class="receipt-id">SRT QA RECEIPT // LOCAL</span><span class="receipt-date">0 BYTES SENT</span></div>
+      <div class="receipt-head"><span class="receipt-id">{'자막 검사 결과' if is_ko else 'SRT report'}</span><span class="receipt-date">{'내 기기에서 처리' if is_ko else 'On this device'}</span></div>
       <ul class="receipt-lines" data-out-lines></ul>
       <div class="receipt-totals">
-        <div class="receipt-total-row big"><span>{'검사 큐 수' if is_ko else 'Total Cues'}</span><span data-out-cues>0</span></div>
-        <div class="receipt-total-row"><span>{'진단 결과' if is_ko else 'QA Status'}</span><span data-out-health>-</span></div>
+        <div class="receipt-total-row big"><span>{'검사한 자막' if is_ko else 'Total cues'}</span><span data-out-cues>0</span></div>
+        <div class="receipt-total-row"><span>{'진단 결과' if is_ko else 'QA Status'}</span><span data-out-health role="status">-</span></div>
       </div>
-      <ul class="issue-list" data-out-issues></ul>
+      <ul class="issue-list" data-out-issues aria-live="polite"></ul>
       <div class="receipt-actions">
-        <button type="button" class="pill-btn" data-download-srt>{'자동 보정 .srt 받기 (BOM)' if is_ko else 'Auto-Fix & Download .srt'}</button>
-        {trial}
+        <button type="button" class="pill-btn" data-download-srt disabled>{'검사한 SRT 저장 (UTF-8 BOM)' if is_ko else 'Save checked SRT (UTF-8 BOM)'}</button>
         <button type="button" class="pill-btn" data-download-png="srt-qa-receipt.png">{'PNG 저장' if is_ko else 'Save PNG'}</button>
         <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
       </div>
+      {f'<div class="receipt-actions srt-film">{trial}</div>' if trial else ''}
     </div>
   </div>
 </section>"""

@@ -343,8 +343,8 @@
       "price_label_ko": "49,900원 1회 결제 · Windows와 Mac",
       "roi_badge_en": "Korean editor and guide",
       "roi_badge_ko": "한국어 편집기와 안내서",
-      "desc_en": "Choose a scene, crop it for a vertical screen and position Korean and English captions separately. The editor and guide are in Korean. Test a two-second sample in desktop Chrome or Edge before you buy. Transcription requires extra setup.",
-      "desc_ko": "장면을 골라 세로로 자르고 한글과 영어 자막의 위치를 따로 조절하세요. 구매 전 컴퓨터의 Chrome이나 Edge에서 2초 영상으로 저장을 시험할 수 있어요. 받아쓰기는 별도 설정이 필요해요.",
+      "desc_en": "Try a silent two-second crop from your own MP4 in desktop Chrome or Edge. The paid editor keeps audio, joins scenes and positions English and Korean captions separately. The editor and guide are in Korean. Transcription requires extra setup.",
+      "desc_ko": "컴퓨터의 Chrome이나 Edge에서 내 MP4를 세로로 잘라 무음 2초 영상을 무료로 저장해 보세요. 유료 편집기에서는 소리를 살리고 여러 장면을 이어 한글과 영어 자막의 위치를 따로 조절할 수 있어요. 받아쓰기는 별도 설정이 필요합니다.",
       "live": true,
       "live_url": "https://9342836683147.gumroad.com/l/hxrywc?utm_source=stackreceipt&utm_medium=blog&utm_campaign=long2short-studio",
       "go_slug": "buy-long2short",
@@ -352,8 +352,8 @@
       "verified_at": "2026-12-29",
       "demo_url": "https://dev-do.dev/tools/long2short-studio/#try",
       "demo_url_ko": "https://dev-do.dev/tools/long2short-studio/?lang=ko#try",
-      "demo_en": "Make a free 2-second clip",
-      "demo_ko": "2초 영상 무료로 만들기"
+      "demo_en": "Try 2 seconds of my MP4 free",
+      "demo_ko": "내 MP4로 2초 무료 체험"
     },
     "offline-ops-kit": {
       "name_en": "Try the file tools",
@@ -438,19 +438,20 @@
       "price_label_ko": "4,990원 1회 결제",
       "roi_badge_en": "Two existing SRT files · Windows and Mac",
       "roi_badge_ko": "SRT 두 파일 병합 · 윈도우와 맥",
-      "desc_en": "Combine two subtitle tracks for the same video. Shift the lower track in milliseconds and save a bilingual SRT plus a timing report. Bring two translations in UTF-8, up to 5 MB each. Both must already be timed.",
-      "desc_ko": "같은 영상에 맞춘 두 언어의 자막을 준비하세요. 아래 자막의 시간을 밀리초 단위로 조정하고 이중 자막 SRT와 검토표를 저장합니다. 파일당 5MB까지 지원하며 번역은 별도로 준비해야 합니다.",
+      "desc_en": "Compare two existing SRT tracks for free and save a CSV of unmatched times. The offline app exports the full bilingual SRT and a review CSV with both texts. Use UTF-8 files up to 5 MB each. Bring your own translation.",
+      "desc_ko": "이미 번역된 SRT 두 개를 무료로 대조하고 시간이 다른 구간을 CSV로 저장하세요. 유료 앱에서는 두 언어를 합친 전체 SRT와 두 문장을 나란히 담은 검토표를 저장합니다. 파일당 최대 5 MB의 UTF-8 자막을 지원합니다.",
       "live": true,
       "live_url": "https://9342836683147.gumroad.com/l/tqbomf?utm_source=stackreceipt&utm_medium=blog&utm_campaign=bilingual-srt-desk",
       "go_slug": "buy-bilingual-srt-desk",
       "fallback_url": "/toolkits/",
       "verified_at": "2026-12-29",
-      "demo_url": "https://dev-do.dev/tools/bilingual-srt-desk/#tour-video",
+      "demo_url": "https://dev-do.dev/tools/bilingual-srt-desk/#timing",
+      "demo_url_ko": "https://dev-do.dev/tools/bilingual-srt-desk/?lang=ko#timing",
       "example_url": "https://dev-do.dev/tools/guides/merge-two-srt-files/#sync-test",
       "example_en": "Check an eight-second subtitle sync test",
       "example_ko": "8초 자막 싱크 예제 확인하기 (영문)",
-      "demo_en": "Watch the merge demo",
-      "demo_ko": "자막 병합 시연 보기"
+      "demo_en": "Compare my two SRT files free",
+      "demo_ko": "내 SRT 두 개 무료 대조"
     }
   }
 }
