@@ -1,7 +1,9 @@
 """Self-learning growth telemetry, live link health monitor, and revenue-weighted pillar optimizer."""
 from __future__ import annotations
 
+import html
 import json
+import re
 import subprocess
 import sys
 import urllib.error
@@ -9,6 +11,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -34,15 +37,69 @@ def _gh_api(endpoint: str) -> Any:
     return None
 
 
-def _http_status(url: str, timeout: int = 8) -> int:
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        # A changed route must never send this probe to a tracked checkout.
+        return None
+
+
+def _fetch(url: str, timeout: int = 8) -> tuple[int, str]:
+    target = urlsplit(url)
+    if target.scheme != "https" or target.netloc not in {"xdswwwj.github.io", "dev-do.dev"} or target.query:
+        return 0, ""
     req = urllib.request.Request(url, headers={"User-Agent": "StackReceipt-HealthCheck/1.0"})
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return int(resp.status)
+        with urllib.request.build_opener(_NoRedirect()).open(req, timeout=timeout) as resp:
+            return int(resp.status), resp.read(512_000).decode("utf-8", errors="replace")
     except urllib.error.HTTPError as exc:
-        return int(exc.code)
-    except (urllib.error.URLError, TimeoutError):
-        return 0
+        exc.close()
+        return int(exc.code), ""
+    except OSError:
+        return 0, ""
+
+
+def _offer_checks(cfg: SiteConfig, checks: dict[str, int], errors: list[str]) -> int:
+    """Compare the published redirect with the seller-verified public offer, off checkout."""
+    verified = 0
+    for key, info in cfg.monetization.get("products", {}).items():
+        if not info.get("live"):
+            continue
+        product = cfg.routed_product(key)
+        if not product or not all(re.fullmatch(r"[a-z0-9-]+", x or "") for x in (key, product.get("go_slug"))):
+            errors.append(f"Offer route missing or misconfigured: {key}")
+            continue
+        seller = "https://9342836683147.gumroad.com/l/" + product["gumroad_id"]
+        target = product["live_url"]
+        if target.partition("?")[0] != seller:
+            errors.append(f"Unexpected listing: {key}")
+            continue
+        route = cfg.abs_url(f"/go/{product['go_slug']}/")
+        store = f"https://dev-do.dev/tools/{key}/"
+        checks[route], redirect = _fetch(route)
+        checks[store], page = _fetch(store)
+        if checks[route] != 200 or checks[store] != 200:
+            errors.append(f"Offer unavailable: {key} (route {checks[route]}, store {checks[store]})")
+            continue
+        escaped = html.escape(target)
+        if not all(token in redirect for token in (
+            f'content="0;url={escaped}"', f'href="{escaped}"', f"location.replace({json.dumps(target)})"
+        )):
+            errors.append(f"Published redirect differs from the configured listing: {key}")
+            continue
+        match = re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
+        try:
+            record = json.loads(match[1]) if match else {}
+        except ValueError:
+            record = {}
+        offer = record.get("offers") if isinstance(record, dict) else None
+        if (not isinstance(offer, dict) or record.get("@type") != "Product"
+                or offer.get("@type") != "Offer" or offer.get("url") != seller
+                or offer.get("availability") != "https://schema.org/InStock"
+                or offer.get("priceCurrency") != "KRW" or offer.get("price") != product.get("price_krw")):
+            errors.append(f"Missing or mismatched store offer: {key}")
+            continue
+        verified += 1
+    return verified
 
 
 def run_growth_monitor(root: Path = ROOT, check_live: bool = True) -> dict[str, Any]:
@@ -58,9 +115,10 @@ def run_growth_monitor(root: Path = ROOT, check_live: bool = True) -> dict[str, 
     paths = _gh_api(f"repos/{repo}/traffic/popular/paths") or []
     repo_info = _gh_api(f"repos/{repo}") or {}
 
-    # 2. Live URL & checkout health audit
+    # 2. Never request a Gumroad URL or run the site's client-side redirects.
     live_checks: dict[str, int] = {}
     broken_urls: list[str] = []
+    offers_verified = 0
     if check_live:
         check_targets = [
             cfg.abs_url("/"),
@@ -91,21 +149,17 @@ def run_growth_monitor(root: Path = ROOT, check_live: bool = True) -> dict[str, 
             cfg.abs_url("/pricing.json"),
             cfg.abs_url("/llms.txt"),
             cfg.abs_url("/sitemap.xml"),
-            cfg.abs_url("/go/buy-next-session/"),
-            cfg.abs_url("/go/buy-long2short/"),
         ]
         if posts_by_lang["en"]:
             check_targets.append(cfg.abs_url(f"/posts/{posts_by_lang['en'][0].slug}/"))
         if posts_by_lang["ko"]:
             check_targets.append(cfg.abs_url(f"/ko/posts/{posts_by_lang['ko'][0].slug}/"))
-        for prod in cfg.monetization.get("products", {}).values():
-            if prod.get("live") and prod.get("live_url"):
-                check_targets.append(prod["live_url"])
         for url in dict.fromkeys(check_targets):
-            code = _http_status(url)
+            code, _ = _fetch(url)
             live_checks[url] = code
             if code != 200:
                 broken_urls.append(f"{code} {url}")
+        offers_verified = _offer_checks(cfg, live_checks, broken_urls)
 
     # 3. Compute self-learning pillar weights:
     #    - Revenue proximity bonus (+12) for pillars with LIVE paid first-party products
@@ -158,6 +212,7 @@ def run_growth_monitor(root: Path = ROOT, check_live: bool = True) -> dict[str, 
         },
         "health": {
             "checked_urls": len(live_checks),
+            "offers_verified": offers_verified if check_live else None,
             "broken_urls": broken_urls,
             "pricing_age_days": pricing_age_days,
             "pricing_refresh_due": pricing_age_days >= 21,
@@ -172,7 +227,7 @@ def run_growth_monitor(root: Path = ROOT, check_live: bool = True) -> dict[str, 
     # Render concise Markdown scoreboard
     ref_lines = "\n".join(f"- `{r.get('referrer')}`: {r.get('count')} views ({r.get('uniques')} uniques)" for r in telemetry["github_traffic_14d"]["top_referrers"]) or "- Collecting initial 14-day traffic window..."
     prod_lines = "\n".join(
-        f"- **{v['name_ko']}** (`₩{v.get('price_krw', 0):,}`) — `{'LIVE' if v.get('live') else 'OFF'}` · {v.get('live_url', '')}"
+        f"- **{v['name_ko']}** (`₩{v.get('price_krw', 0):,}`) · `{'LIVE' if v.get('live') else 'OFF'}`"
         for k, v in cfg.monetization.get("products", {}).items()
         if v.get("gumroad_id")
     )
@@ -182,9 +237,10 @@ Updated: `{telemetry['updated_at']}`
 
 ## Inventory & Live Monetization
 - **Published Bilingual Receipts**: {telemetry['content']['en_posts']} EN + {telemetry['content']['ko_posts']} KO (**{telemetry['content']['total_articles']} total articles**)
-- **Head-to-Head Buyer Comparison Pages**: {telemetry['content']['comparisons']} pages (12 EN + 12 KO)
-- **Free Interactive Browser Tools**: {telemetry['content']['tools']} tools (0-upload PLG magnets + PNG Receipt Cards)
-- **Live Paid First-Party Products**: {telemetry['content']['live_paid_products']} active Gumroad checkouts
+- **Comparison pages** {telemetry['content']['comparisons']} across both languages
+- **Browser tools** {telemetry['content']['tools']}
+- **Listed products** {telemetry['content']['live_paid_products']} on Gumroad
+- **Matching product links and prices** {offers_verified if check_live else 'Check skipped'}. The monitor checks the public store and the links in the page source. It never opens the checkout.
 - **Active Third-Party Affiliate Links**: {telemetry['content']['active_affiliates']} configured
 
 ### Live Checkout Inventory

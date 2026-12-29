@@ -63,9 +63,19 @@ Run `uv run python benchmarks/run_benchmarks.py` to reproduce our measured local
 - **2,000-cue bilingual SRT parse + ms shift + QA**: `2.70 ms` (0 bytes network egress)
 - **Structured 600-token AI handoff vs 14,000-token raw transcript repaste**: `87.2%` input cost reduction on Claude Sonnet 5.5 (`Decimal` exact math)
 
-## Live One-Time Offline Toolkits (No Subscriptions)
-- **[Long2Short Studio (Windows + Mac)](https://9342836683147.gumroad.com/l/hxrywc?utm_source=github&utm_medium=readme&utm_campaign=long2short-studio)** — Offline bilingual Korean-English subtitle Shorts editor (`₩49,900` once · breaks even in <2 months vs OpusClip/CapCut Pro)
-- **[Next Session — AI Conversation Handoff Kit](https://9342836683147.gumroad.com/l/ikglow?utm_source=github&utm_medium=readme&utm_campaign=next-session)** — Offline Korean editor + 3 handoff templates + 3 examples + printable 1-minute Quick Card PDF (`₩12,000` once)
+## Try a workflow before buying
+
+We make the five offline tools below. The examples are free. Each paid app is a separate one-time download for Windows or Mac.
+
+| Try it in your browser | What the paid download adds | Price |
+| --- | --- | --- |
+| [Compare two stock counts for 4,225 parts](https://dev-do.dev/tools/csv-change-desk/#parts) and see which item went to zero and which one disappeared. | CSV Change Desk exports the complete list of changed cells from your files. | [₩4,990](https://9342836683147.gumroad.com/l/gskcsc?utm_source=github&utm_medium=readme&utm_campaign=csv-change-desk) |
+| [Rename the first product photo and download the SKU map](https://dev-do.dev/tools/sku-photo-desk/#preview). | SKU Photo Desk saves the renamed copies and a record of the original filenames in one ZIP. | [₩19,900](https://9342836683147.gumroad.com/l/zzmcbi?utm_source=github&utm_medium=readme&utm_campaign=sku-photo-desk) |
+| [Check the timing of two subtitle tracks](https://dev-do.dev/tools/guides/merge-two-srt-files/#sync-test). | Bilingual SRT Desk merges your own SRT files and reports timing issues. | [₩4,990](https://9342836683147.gumroad.com/l/tqbomf?utm_source=github&utm_medium=readme&utm_campaign=bilingual-srt-desk) |
+| [Export a two-second caption sample](https://dev-do.dev/tools/long2short-studio/#try). | Long2Short Studio edits your local clips with English and Korean captions. The editor and guide are in Korean. | [₩49,900](https://9342836683147.gumroad.com/l/hxrywc?utm_source=github&utm_medium=readme&utm_campaign=long2short-studio) |
+| [Watch a project handoff](https://dev-do.dev/tools/next-session/#tour-video). | Next Session includes a Korean editor, three templates, three examples and a printable card. | [₩12,000](https://9342836683147.gumroad.com/l/ikglow?utm_source=github&utm_medium=readme&utm_campaign=next-session) |
+
+The site monitor checks the destination embedded in each local redirect against the listing and price on dev-do.dev. It does not follow the link to Gumroad. Historical campaign clicks can include automated checks.
 
 ## Standalone Zero-Dependency Developer Gists (6 Public CLIs & Templates)
 - **[`stackreceipt-llm-cost-2026.py`](https://gist.github.com/xdswwwj/7b1e5b144576502017faea2abba903a3)** — CLI calculator for 12 verified Dec 2026 LLM models + prompt caching + 50% Batch discount (`--live` pulls `/pricing.json`)
