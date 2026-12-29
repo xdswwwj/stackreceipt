@@ -82,6 +82,8 @@ class StackReceiptTests(unittest.TestCase):
             for locale, query in (("", ""), ("ko", "?lang=ko")):
                 guide = (out / locale / "posts/offline-browser-workflows-csv-srt-sku-privacy/index.html").read_text()
                 catalog = (out / locale / "toolkits/index.html").read_text()
+                self.assertIn(f'href="https://dev-do.dev/tools/row-keeper-cojxk/{query}#check"', catalog)
+                self.assertIn('/go/buy-row-keeper/', catalog)
                 self.assertEqual(guide.count('class="workflow-list"'), 1)
                 self.assertIn("rename-product-images-from-excel/#views", guide)
                 self.assertIn("merge-two-srt-files/#sync-test", guide)

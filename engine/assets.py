@@ -513,7 +513,8 @@ html:lang(ko):has([data-calc="shorts-tco"]) :is(.article-header, .calc-panel, .p
 APP_JS = r"""
 (() => {
   const root = document.documentElement;
-  const saved = localStorage.getItem("sr-theme");
+  let saved;
+  try { saved = localStorage.getItem("sr-theme"); } catch { /* Storage may be disabled. */ }
   if (saved === "dark" || saved === "light") {
     root.setAttribute("data-theme", saved);
   } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
@@ -524,7 +525,7 @@ APP_JS = r"""
     btn.addEventListener("click", () => {
       const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
-      localStorage.setItem("sr-theme", next);
+      try { localStorage.setItem("sr-theme", next); } catch { /* Keep the choice in this tab. */ }
     });
   });
 
@@ -1117,17 +1118,21 @@ APP_JS = r"""
 
     const dlCsv = box.querySelector("[data-download-csv]");
     const handoff = box.querySelector("[data-csv-handoff]");
+    const duplicates = box.querySelector("[data-duplicate-handoff]");
     const actions = [dlCsv, box.querySelector("[data-download-png]"), box.querySelector("[data-copy-receipt]")];
     const html = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const limit = isKo ? "파일당 데이터 최대 1,000행" : "Limit of 1,000 data rows per file";
 
     class LiteRowLimit extends Error {}
-    const parseCsv = (raw, key, label, checkOnly = false) => {
+    class DuplicateKey extends Error {}
+    const parseCsv = (raw, key, label, mode = "compare") => {
+      const checkOnly = mode !== "compare";
+      const checkDuplicates = mode === "duplicates";
       const fail = (message) => { throw new Error(label + " · " + message); };
       const badQuote = () => fail(isKo ? "CSV 따옴표를 확인하세요." : "Check CSV quoting.");
       const text = raw.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
       const rows = [], keys = new Set();
-      let headers, keyIndex;
+      let headers, keyIndex, rowCount = 0;
       let fields = [], field = "", quoted = false, closed = false;
 
       // Only a newline outside quotes ends a record. Count data records, not physical lines.
@@ -1159,15 +1164,19 @@ APP_JS = r"""
             fail(isKo ? "빈 열 이름이나 중복된 열 이름이 있습니다." : "Blank or duplicate column name.");
           keyIndex = headers.indexOf(key);
           if (keyIndex < 0) fail(isKo ? "기준 키 열이 없습니다." : "Key column missing.");
-          if (checkOnly && headers.length > 128) return null;
+          if (checkOnly && headers.length > (checkDuplicates ? 100 : 128)) return null;
         } else {
-          if (!checkOnly && keys.size >= 1000) throw new LiteRowLimit(label + " · " + limit);
-          if (checkOnly && keys.size >= 20_000) return null;
+          rowCount++;
+          if (!checkOnly && rowCount > 1000) throw new LiteRowLimit(label + " · " + limit);
+          if (checkOnly && rowCount > 20_000) return null;
+          if (checkDuplicates && (rowCount + 1) * headers.length > 500_000) return null;
           if (fields.length !== headers.length)
             fail(isKo ? "열 개수가 첫 행과 다릅니다." : "Column count differs from the header.");
           const id = fields[keyIndex].trim();
           if (!id) fail(isKo ? "빈 키 값이 있습니다." : "Blank key value.");
-          if (keys.has(id)) fail(isKo ? "중복된 키 값이 있습니다." : "Duplicate key value.");
+          if (!checkDuplicates && keys.has(id)) {
+            throw new DuplicateKey(label + " · " + (isKo ? "중복된 키 값이 있습니다." : "Duplicate key value."));
+          }
           keys.add(id);
           if (!checkOnly) {
             fields[keyIndex] = id;
@@ -1180,17 +1189,18 @@ APP_JS = r"""
       return checkOnly ? headers : rows;
     };
 
-    // Check both pasted tables locally only on overflow. Never send their
-    // contents (including key names) to the preview or build a large diff.
-    const fitsPreview = (key) => {
+    // Recheck only the affected file for a duplicate key and both on overflow.
+    // Only the pre-rendered link is shown. No table values or key names leave this tab.
+    const fitsPreview = (key, affected = null) => {
       const norm = value => value.trim().normalize("NFC").toLowerCase();
       const ignored = new Set([norm(key), ...ignEl.value.split(",").map(norm)]);
       let hasField = false;
       try {
-        for (const raw of [oldEl.value, newEl.value]) {
+        for (const raw of affected ? [affected.value] : [oldEl.value, newEl.value]) {
           if (raw.length > 5_000_000 || raw.includes("\0") || new Blob([raw]).size > 5_000_000) return false;
-          const headers = parseCsv(raw, key, "", true);
+          const headers = parseCsv(raw, key, "", affected ? "duplicates" : "overflow");
           if (!headers || new Set(headers.map(norm)).size !== headers.length) return false;
+          if (affected) return true;
           if (headers.some(h => !ignored.has(norm(h)))) hasField = true;
         }
         return hasField;
@@ -1201,6 +1211,7 @@ APP_JS = r"""
 
     const render = () => {
       if (handoff) handoff.hidden = true;
+      if (duplicates) duplicates.hidden = true;
       const key = keyEl.value.trim();
       let a, b;
       try {
@@ -1213,6 +1224,12 @@ APP_JS = r"""
         outLines.innerHTML = outTbody.innerHTML = "";
         outTotal.textContent = "—";
         outVerdict.textContent = error.message;
+        if (error instanceof DuplicateKey) {
+          outVerdict.textContent += isKo
+            ? " 창고나 옵션별로 나눈 행은 지우지 말고 각 행을 구별할 키 열을 선택하세요."
+            : " Keep separate locations or variants and choose a key that uniquely identifies each row.";
+          if (duplicates && fitsPreview(key, a ? newEl : oldEl)) duplicates.hidden = false;
+        }
         if (handoff && error instanceof LiteRowLimit && fitsPreview(key)) handoff.hidden = false;
         return;
       }

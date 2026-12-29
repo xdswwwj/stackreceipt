@@ -1,4 +1,4 @@
-"""CSV Lite offers the local file preview only after an eligible row overflow."""
+"""CSV Lite offers a local preview appropriate for the detected problem."""
 import shutil
 import subprocess
 import unittest
@@ -24,6 +24,54 @@ class CSVHandoff(unittest.TestCase):
         desk["live"] = False
         self.assertNotIn("data-csv-handoff", render_calculator_widget("csv-diff-lite", cfg, "ko"))
 
+    def test_duplicate_review_requires_published_product(self):
+        cfg = SiteConfig.load()
+        products = cfg.monetization["products"]
+        products.pop("row-keeper", None)
+        self.assertNotIn("data-duplicate-handoff", render_calculator_widget("csv-diff-lite", cfg, "en"))
+        base = "https://dev-do.dev/tools/row-keeper-cojxk/"
+        products["row-keeper"] = {
+            "live": True, "live_url": "https://9342836683147.gumroad.com/l/cojxk",
+            "demo_url": base + "#check", "demo_url_ko": base + "?lang=ko#check",
+            "demo_en": "Review one file", "demo_ko": "파일 한 개 확인",
+        }
+        for lang, label in (("en", "Review one file"), ("ko", "파일 한 개 확인")):
+            html = render_calculator_widget("csv-diff-lite", cfg, lang)
+            self.assertIn("data-duplicate-handoff hidden", html)
+            dest = base + ("?lang=ko" if lang == "ko" else "") + "#check"
+            self.assertIn(f'href="{dest}" target="_blank" rel="noopener">{label}</a>', html)
+            self.assertIn("500,000", html)
+            self.assertNotIn("gumroad.com", html)
+        for field in ("live", "live_url", "demo_url"):
+            previous = products["row-keeper"].pop(field)
+            self.assertNotIn("data-duplicate-handoff", render_calculator_widget("csv-diff-lite", cfg, "en"))
+            products["row-keeper"][field] = previous
+
+    @unittest.skipUnless(shutil.which("node"), "requires Node.js")
+    def test_denied_storage_does_not_prevent_widget_or_theme(self):
+        js = r"""
+const assert = require("node:assert/strict");
+let theme, toggle, widgetInitialized = false;
+const document = {
+  documentElement:{setAttribute(_,v){theme=v;}, getAttribute(){return theme;}},
+  getElementById:()=>({textContent:"{}"}),
+  querySelectorAll(s){
+    if (s === "[data-theme-toggle]") return [{addEventListener(_,fn){toggle=fn;}}];
+    if (s === '[data-calc="csv-diff"]') widgetInitialized = true;
+    return [];
+  }
+};
+require("node:vm").runInNewContext(require("node:fs").readFileSync(0, "utf8"), {
+  document, navigator:{}, window:{matchMedia:()=>({matches:true})},
+  get localStorage(){throw new Error("Storage disabled");}
+});
+assert(widgetInitialized);
+assert.equal(theme,"dark");
+toggle();
+assert.equal(theme,"light");
+"""
+        subprocess.run(["node", "-e", js], input=APP_JS, text=True, check=True, timeout=10)
+
     @unittest.skipUnless(shutil.which("node"), "requires Node.js")
     def test_boundaries_and_recovery(self):
         # The widget cannot open a tab, upload, or save in this isolated context.
@@ -42,21 +90,45 @@ const document = {
 };
 const old = node('[name="csv_old"]'), fresh = node('[name="csv_new"]');
 const handoff = node("[data-csv-handoff]"), save = node("[data-download-csv]");
+const duplicate = node("[data-duplicate-handoff]"), verdict = node("[data-out-verdict]");
 node('[name="key_col"]').value = "sku";
 require("node:vm").runInNewContext(source, {
   document, window:{location:{search:""}}, localStorage:{getItem(){}}, navigator:{}, Blob, URLSearchParams
 });
-function check(a, b, show, valid=false) {
+function check(a, b, show, valid=false, showDuplicate=false) {
   old.value = a;
   fresh.value = b;
   fresh.input();
   assert.equal(handoff.hidden, !show);
+  assert.equal(duplicate.hidden, !showDuplicate);
   assert.equal(save.disabled, !valid);
   assert.equal(old.value, a);
   assert.equal(fresh.value, b);
 }
 const csv = n => "sku,name\n" + Array.from({length:n}, (_, i) => i + ',"A\nB"').join("\n");
 const small = csv(1000), over = csv(1001);
+const dups = "sku,qty\n 0001,2\n0001 ,3";
+check(dups, small, false, false, true);
+assert.match(verdict.textContent, /이전 CSV.*중복.*창고.*옵션/);
+assert(!verdict.textContent.includes("0001"));
+check(small, dups, false, false, true);
+assert.match(verdict.textContent, /새 CSV.*중복/);
+check(small, small, false, true);
+check("sku,sku\n1,1", small, false);
+check("sku,qty\n,1", dups, false);
+check("sku,qty\n1", small, false);
+check(dups + "\n2", small, false);
+check(dups + "\n2,미" + "미".repeat(1666666), small, false);
+assert.match(verdict.textContent, /중복.*창고/);
+const repeat = (rows, cols) => {
+  const header = ["sku", ...Array.from({length:cols-1},(_,i)=>"f"+i)].join(",");
+  return header + ("\nA" + ",x".repeat(cols-1)).repeat(rows);
+};
+check(small, repeat(4999, 100), false, false, true);
+check(small, repeat(5000, 100), false);
+check(small, repeat(2, 101), false);
+check(small, repeat(20000, 2), false, false, true);
+check(small, repeat(20001, 2), false);
 check(small, small, false, true);
 check(over, small, true);
 check(small, csv(20000), true);

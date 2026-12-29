@@ -74,7 +74,11 @@ def _offer_checks(cfg: SiteConfig, checks: dict[str, int], errors: list[str]) ->
             errors.append(f"Unexpected listing: {key}")
             continue
         route = cfg.abs_url(f"/go/{product['go_slug']}/")
-        store = f"https://dev-do.dev/tools/{key}/"
+        slug = product.get("store_slug", key)
+        if not isinstance(slug, str) or not re.fullmatch(r"[a-z0-9-]+", slug):
+            errors.append(f"Bad store path: {key}")
+            continue
+        store = f"https://dev-do.dev/tools/{slug}/"
         checks[route], redirect = _fetch(route)
         checks[store], page = _fetch(store)
         if checks[route] != 200 or checks[store] != 200:

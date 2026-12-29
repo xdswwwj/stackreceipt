@@ -475,9 +475,11 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
 </section>"""
 
     if tool_slug == "csv-diff-lite":
-        desk = cfg.monetization.get("products", {}).get("csv-change-desk", {})
+        products = cfg.monetization.get("products", {})
+        desk = products.get("csv-change-desk", {})
         preview = demo_anchor(desk, lang, "pill-btn accent-pill",
                               label="큰 파일 무료 비교" if is_ko else "Preview larger files free")
+        duplicate_check = demo_anchor(products.get("row-keeper", {}), lang, "pill-btn accent-pill")
         handoff = ""
         if preview:
             note = (
@@ -487,6 +489,14 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
             )
             handoff = (f'<div data-csv-handoff hidden><p class="receipt-note">{note}</p>'
                        f'<div class="receipt-actions">{preview}</div></div>')
+        if duplicate_check:
+            note = (
+                "새 탭에서 해당 파일 하나를 선택해 동일한 행과 값이 다른 행을 구분하세요. 원본은 기기에서만 읽고 그대로 둡니다. UTF-8 CSV·TSV 한 개당 5 MB, 데이터 20,000행, 100열, 머리글 포함 500,000셀까지 지원합니다."
+                if is_ko else
+                "Select the affected file in a new tab to tell matching rows from rows with different values. The original stays on your device, unchanged. One UTF-8 CSV or TSV up to 5 MB, 20,000 data rows, 100 columns and 500,000 cells including headers."
+            )
+            handoff += (f'<div data-duplicate-handoff hidden><p class="receipt-note">{note}</p>'
+                        f'<div class="receipt-actions">{duplicate_check}</div></div>')
         sample_old = "sku,name,price,stock,updated_at\nA001,에코백 블랙,15000,40,2026-12-01\nB002,머그컵 화이트,12000,112,2026-12-01\nC003,노트북 파우치,24000,15,2026-12-01"
         sample_new = "sku,name,price,stock,updated_at\nB002,머그컵 화이트,12000,92,2026-12-18\nA001,에코백 블랙,16500,40,2026-12-18\nD004,키보드 파우치,19900,30,2026-12-18"
         if not is_ko:

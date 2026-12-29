@@ -42,6 +42,14 @@ class OfferChecks(unittest.TestCase):
     def test_reads_only_owned_pages(self):
         self.assertEqual(self.inspect(), (1,{self.route:200,self.store:200},[]))
 
+    def test_published_slug_may_include_catalog_id(self):
+        product = self.cfg.monetization["products"]["csv-change-desk"]
+        product["store_slug"] = "csv-change-desk-gskcsc"
+        self.store = "https://dev-do.dev/tools/csv-change-desk-gskcsc/"
+        self.assertEqual(self.inspect(), (1,{self.route:200,self.store:200},[]))
+        product["store_slug"] = "../other"
+        self.assertEqual(self.inspect()[1], {})
+
     def test_stale_link_and_bad_response_are_not_sales_or_successes(self):
         for kwargs in [{"stale":True}, {"status":404}, {"malformed":True}]:
             count,_,errors = self.inspect(**kwargs)

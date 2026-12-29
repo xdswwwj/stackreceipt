@@ -237,7 +237,7 @@ def _policy_pages(cfg: SiteConfig, lang: str) -> list[tuple[str, str, str, str]]
     ]
 
 
-TOOLKITS = ("csv-change-desk", "bilingual-srt-desk", "sku-photo-desk", "long2short-studio", "next-session")
+TOOLKITS = ("csv-change-desk", "bilingual-srt-desk", "sku-photo-desk", "row-keeper", "long2short-studio", "next-session")
 
 
 def _render_toolkits_section(cfg: SiteConfig, lang: str, full_page: bool = False) -> str:

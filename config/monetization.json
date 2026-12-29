@@ -298,6 +298,14 @@
       "commission_note": "First-party product (₩4,990 one-time, verified 2026-12-29)",
       "active_affiliate": false
     },
+    "buy-row-keeper": {
+      "name": "Row Keeper (Gumroad)",
+      "category": "first-party-product",
+      "base_url": "https://9342836683147.gumroad.com/l/cojxk?utm_source=stackreceipt&utm_medium=blog&utm_campaign=row-keeper",
+      "affiliate_url": "",
+      "commission_note": "First-party product (₩4,990 one-time, verified 2026-12-29)",
+      "active_affiliate": false
+    },
     "buy-bilingual-srt-desk": {
       "name": "Bilingual SRT Desk (Gumroad)",
       "category": "first-party-product",
@@ -398,6 +406,28 @@
       "demo_url_ko": "https://dev-do.dev/tools/csv-change-desk/?lang=ko#preview",
       "demo_en": "Preview two files free",
       "demo_ko": "내 파일 두 개로 무료 확인"
+    },
+    "row-keeper": {
+      "gumroad_id": "cojxk",
+      "store_slug": "row-keeper-cojxk",
+      "name_en": "Row Keeper",
+      "name_ko": "Row Keeper",
+      "price_krw": 4990,
+      "price_label_en": "₩4,990 one-time",
+      "price_label_ko": "4,990원 1회 결제",
+      "roi_badge_en": "CSV or TSV · Windows and Mac",
+      "roi_badge_ko": "CSV·TSV 지원 · 윈도우와 맥",
+      "desc_en": "Check repeated SKUs for free. See which rows have different prices or options before removing anything. The offline app can match several columns, keep one row per key and export both the cleaned table and the review log.",
+      "desc_ko": "중복 품번을 무료로 찾아 가격이나 옵션이 다른 행을 확인하세요. 오프라인 앱에서는 여러 열을 기준으로 남길 행을 정하고 정리된 표와 검토 내역을 각각 저장할 수 있어요.",
+      "live": true,
+      "live_url": "https://9342836683147.gumroad.com/l/cojxk?utm_source=stackreceipt&utm_medium=blog&utm_campaign=row-keeper",
+      "go_slug": "buy-row-keeper",
+      "fallback_url": "/toolkits/",
+      "verified_at": "2026-12-29",
+      "demo_url": "https://dev-do.dev/tools/row-keeper-cojxk/#check",
+      "demo_url_ko": "https://dev-do.dev/tools/row-keeper-cojxk/?lang=ko#check",
+      "demo_en": "Check duplicate keys free",
+      "demo_ko": "중복 키 무료 확인"
     },
     "bilingual-srt-desk": {
       "gumroad_id": "tqbomf",
