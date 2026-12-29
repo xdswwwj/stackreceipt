@@ -80,6 +80,8 @@ class StackReceiptTests(unittest.TestCase):
                     if tool == "csv-diff-lite":
                         self.assertIn("data-download-csv", page)
                         self.assertIn("1,000", page)
+                        self.assertIn("https://dev-do.dev/tools/guides/check-shopify-variant-images-by-sku/", page)
+                        self.assertIn("https://dev-do.dev/tools/guides/rename-product-photos-by-sku/#delivery", page)
             self.assertTrue((out / "og/home-en.png").is_file())
             self.assertTrue((out / "og/home-ko.png").is_file())
 

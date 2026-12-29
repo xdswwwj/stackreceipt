@@ -26,6 +26,18 @@ uvx --from git+https://github.com/xdswwwj/stackreceipt stackreceipt-mcp
 ```
 Or download the zero-internet single-file offline HTML bundle from **[GitHub Releases](https://github.com/xdswwwj/stackreceipt/releases/latest)**.
 
+### Catch a product photo swap before importing a catalog
+
+Save the [reference CSV](https://dev-do.dev/tools/csv-change-desk/images-before.csv) and [draft CSV](https://dev-do.dev/tools/csv-change-desk/images-after.csv) in the same directory. Each file contains three fictional mug variants. Run this command there.
+
+```bash
+uvx --from git+https://github.com/xdswwwj/stackreceipt stackreceipt csv images-before.csv images-after.csv --key "Variant SKU" -o photo-changes.csv
+```
+
+Expect two edits. The red and blue image URLs switched places for `00041` and `00042`. The sage mug moved to a different row, but its URL stayed the same. Keep SKUs as text and use one nonblank, unique SKU per row. This compares URL strings without fetching images.
+
+You can also [run the sample in your browser](https://dev-do.dev/tools/guides/check-shopify-variant-images-by-sku/) or [download a client photo list and four worked examples](https://dev-do.dev/tools/guides/rename-product-photos-by-sku/#delivery). We maintain these free examples at dev-do tools.
+
 ## Free Client-Side Calculators & Offline Utilities (0 Bytes Uploaded)
 | Calculator / Utility | What It Computes / Exports | Live Link |
 | --- | --- | --- |
