@@ -19,6 +19,7 @@ from .sponsors import render_media_kit_page, render_sponsor_slot
 from .stats_page import render_stats_page
 from .templates import (
     UI,
+    demo_anchor,
     render_calculator_widget,
     render_page_shell,
     render_post_card,
@@ -253,10 +254,7 @@ def _render_toolkits_section(cfg: SiteConfig, lang: str, full_page: bool = False
         go_slug = prod.get("go_slug", "")
         href = cfg.href(f"/go/{go_slug}/") if (prod.get("live") and go_slug) else cfg.href(cfg.lang_path(lang, "/toolkits/"))
         cta = "Gumroad에서 구매 →" if is_ko else "Buy on Gumroad →"
-        preview = ""
-        if prod.get("demo_url"):
-            preview = (f'<a class="pill-btn" href="{html.escape(prod["demo_url"])}" '
-                       f'target="_blank" rel="noopener">{html.escape(prod[f"demo_{lang}"])}</a>')
+        preview = demo_anchor(prod, lang, "pill-btn")
         cards.append(
             f'<div class="toolkit-card">'
             f'<div><div class="card-meta"><span class="badge badge-save">{"즉시 다운로드 · LIVE" if is_ko else "LIVE · ONE-TIME"}</span>'

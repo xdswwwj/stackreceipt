@@ -156,9 +156,22 @@ def render_receipt_card(post: Post, lang: str, compact: bool = False) -> str:
     )
 
 
+def demo_anchor(product: dict[str, Any], lang: str, css: str, *, label: str = "") -> str:
+    url = product.get(f"demo_url_{lang}") or product.get("demo_url")
+    if not (product.get("live") and product.get("live_url") and url):
+        return ""
+    text = label or product[f"demo_{lang}"]
+    return (f'<a class="{_e(css)}" href="{_e(url)}" '
+            f'target="_blank" rel="noopener">{_e(text)}</a>')
+
+
 def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
     t = UI[lang]
     is_ko = lang == "ko"
+    if tool_slug in {"srt-bilingual-checker", "shorts-saas-tco"}:
+        studio = cfg.monetization.get("products", {}).get("long2short-studio", {})
+        trial = demo_anchor(studio, lang, "pill-btn accent-pill",
+                            label="한영 자막으로 무료 영상 만들기" if is_ko else "Try a free captioned export")
     if tool_slug == "llm-cost-calculator":
         opts = "".join(
             f'<option value="{_e(m["id"])}">{_e(m["provider"])} · {_e(m["name"])} (${m["input_per_m"]}/${m["output_per_m"]})</option>'
@@ -401,8 +414,8 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
       </div>
       <ul class="issue-list" data-out-issues></ul>
       <div class="receipt-actions">
-        <a class="pill-btn accent-pill" href="{_e(cfg.href('/go/buy-long2short/'))}" target="_blank" rel="sponsored nofollow noopener">{'한영 쇼츠 편집기 (₩49,900) →' if is_ko else 'Long2Short Studio (₩49.9k) →'}</a>
         <button type="button" class="pill-btn" data-download-srt>{'자동 보정 .srt 받기 (BOM)' if is_ko else 'Auto-Fix & Download .srt'}</button>
+        {trial}
         <button type="button" class="pill-btn" data-download-png="srt-qa-receipt.png">{'PNG 저장' if is_ko else 'Save PNG'}</button>
         <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
       </div>
@@ -412,41 +425,48 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
 
     if tool_slug == "shorts-saas-tco":
         saas_opts = "".join(
-            f'<option value="{_e(e["id"])}">{_e(e["name"])} (${e["monthly_usd"]:.2f}/mo)</option>'
+            f'<option value="{_e(e["id"])}">{_e(e["name"])}</option>'
             for e in cfg.pricing.get("shorts_editors", [])
             if e.get("billing") != "one_time"
         )
         return f"""
 <section class="calc-panel" data-calc="shorts-tco" data-lang="{lang}">
-  <p class="eyebrow">{'쇼츠 자막 편집기 구독 vs 1회 결제 비용 계산기' if is_ko else 'SHORTS EDITOR SAAS VS ONE-TIME LOCAL TCO CALCULATOR'}</p>
+  <p class="eyebrow">{'다음 결제일부터 얼마나 낼까요?' if is_ko else 'What would you pay from your next renewal?'}</p>
   <div class="calc-grid">
     <div class="calc-controls">
       <div class="calc-field">
-        <label>{'비교할 클라우드 쇼츠 구독 플랜 (2026-12 공식가)' if is_ko else 'Cloud Shorts SaaS Plan (Verified Dec 2026)'}</label>
-        <select name="saas_plan">{saas_opts}</select>
+        <label for="video-plan">{'구독 요금 예시' if is_ko else 'Example subscription'}</label>
+        <select id="video-plan" name="saas_plan">{saas_opts}</select>
       </div>
       <div class="calc-field">
-        <label>{'사용 기간' if is_ko else 'Operating Horizon'} <span data-val="months">12 {'개월' if is_ko else 'mo'}</span></label>
-        <input type="range" name="months" min="1" max="36" step="1" value="12">
+        <label for="video-bill" data-bill-label>{'청구액' if is_ko else 'Bill amount'}</label>
+        <input id="video-bill" type="number" name="bill" min="0" step="0.01" required inputmode="decimal" autocomplete="off">
+        <small>{'다음 청구서의 실제 금액을 입력하세요. 무료로 쓰신다면 0을 입력하세요.' if is_ko else 'Enter your actual renewal amount. Use 0 for a free plan.'}</small>
       </div>
       <div class="calc-field">
-        <label>{'표시 통화' if is_ko else 'Currency'}</label>
-        <select name="currency">
+        <label for="video-months">{'사용 기간' if is_ko else 'Months of use'} <span data-val="months">12 {'개월' if is_ko else 'mo'}</span></label>
+        <input id="video-months" type="range" name="months" min="1" max="36" step="1" value="12">
+      </div>
+      <div class="calc-field">
+        <label for="video-currency">{'통화' if is_ko else 'Currency'}</label>
+        <select id="video-currency" name="currency">
           <option value="USD">USD ($)</option>
           <option value="KRW" {'selected' if is_ko else ''}>KRW (₩)</option>
         </select>
+        <small>{'예시 환율' if is_ko else 'Reference rate'} · $1 ≈ ₩{cfg.pricing['usd_to_krw_ref']:,}</small>
       </div>
     </div>
     <div class="receipt-card tone-save">
-      <div class="receipt-head"><span class="receipt-id">SHORTS TCO RECEIPT</span><span class="receipt-date">{_e(cfg.pricing["verified_date"])}</span></div>
+      <div class="receipt-head"><span class="receipt-id">{'편집 비용 비교' if is_ko else 'Editing costs'}</span><span class="receipt-date">{_e(cfg.pricing["verified_date"])}</span></div>
       <ul class="receipt-lines" data-out-lines></ul>
       <div class="receipt-totals">
-        <div class="receipt-total-row big"><span>{'클라우드 SaaS 누적' if is_ko else 'Cloud SaaS Cumulative'}</span><span data-out-saas>$0</span></div>
+        <div class="receipt-total-row big"><span>{'구독료 합계' if is_ko else 'Subscription total'}</span><span data-out-saas>—</span></div>
         <div class="receipt-total-row big"><span>{'Long2Short Studio (1회)' if is_ko else 'Long2Short Studio (1x)'}</span><span data-out-local>₩49,900</span></div>
       </div>
-      <div class="receipt-stamp"><span>{_e(t["verdict_lbl"])}</span><span data-out-verdict>-</span></div>
+      <div class="receipt-stamp" role="status"><span>{'가격 차이' if is_ko else 'Difference'}</span><span data-out-verdict>—</span></div>
+      <p class="receipt-note">{'구독을 해지하고 편집기를 바꿀 때 기준입니다. 한국어 편집기로 필요한 작업을 할 수 있는지 먼저 확인하세요.' if is_ko else 'This assumes you can cancel at renewal. The Studio editor is in Korean. Check the workflow before switching.'}</p>
       <div class="receipt-actions">
-        <a class="pill-btn accent-pill" href="{_e(cfg.href('/go/buy-long2short/'))}" target="_blank" rel="sponsored nofollow noopener">{'Long2Short 1회 구매 (₩49,900) →' if is_ko else 'Get Long2Short Studio (₩49.9k) →'}</a>
+        {trial}
         <button type="button" class="pill-btn" data-download-png="shorts-tco-receipt.png">{'영수증 PNG 저장' if is_ko else 'Save Receipt PNG'}</button>
         <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
       </div>
@@ -687,10 +707,8 @@ def render_product_cta_box(product_key: str, cfg: SiteConfig, lang: str) -> str:
     cta_txt = ("Gumroad에서 바로 받기 →" if lang == "ko" else "Get Instant Download →") if is_live else t["product_preview_cta"]
     ext = ' target="_blank" rel="sponsored nofollow noopener"' if is_live else ""
     roi_html = f'<span class="roi-pill" style="margin-bottom:8px">{_e(roi_badge)}</span>' if roi_badge else ""
-    preview = ""
-    if is_live and prod.get("demo_url"):
-        preview = (f'<a class="btn btn-secondary" href="{_e(prod["demo_url"])}" '
-                   f'target="_blank" rel="noopener">{_e(prod[f"demo_{lang}"])}</a>')
+    preview = demo_anchor(prod, lang, "btn btn-secondary")
+    if preview:
         cta_txt = "Gumroad에서 구매 →" if lang == "ko" else "Buy on Gumroad →"
     return (
         f'<section class="product-box"><div>'

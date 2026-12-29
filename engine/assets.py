@@ -398,6 +398,23 @@ code, pre, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-
 [data-calc="csv-diff"] .item-val { white-space: normal; overflow-wrap: anywhere; }
 [data-calc="csv-diff"] .receipt-actions button:disabled { opacity: .48; cursor: default; }
 [data-calc="csv-diff"] .diff-table td { overflow-wrap: anywhere; min-width: 72px; }
+[data-calc="shorts-tco"] :is(.calc-field, .calc-grid > *),
+[data-calc="srt-checker"] :is(.calc-field, .calc-grid > *) { min-width: 0; }
+:is([data-calc="shorts-tco"], [data-calc="srt-checker"]) input[type="range"] { margin-inline: 0; }
+:is([data-calc="shorts-tco"], [data-calc="srt-checker"]) .accent-pill {
+  color:var(--bg); background:var(--ink); border-color:var(--ink); min-height:40px;
+  text-align:center; white-space:normal; justify-content:center; line-height:1.4;
+}
+:is([data-calc="shorts-tco"], [data-calc="srt-checker"]) .accent-pill:hover { color:var(--bg); opacity:.88; }
+[data-calc="shorts-tco"] .calc-field small { color:var(--ink-2); font-size:.8rem; }
+[data-calc="shorts-tco"] .receipt-actions .accent-pill { width:100%; }
+[data-calc="shorts-tco"] .receipt-lines li { flex-wrap:wrap; }
+[data-calc="shorts-tco"] .item-val { white-space:normal; overflow-wrap:anywhere; }
+[data-calc="shorts-tco"] .receipt-stamp { flex-wrap:wrap; overflow-wrap:anywhere; }
+[data-calc="shorts-tco"] button:disabled { opacity:.48; cursor:default; }
+html:lang(ko):has([data-calc="shorts-tco"]) :is(.article-header, .calc-panel, .product-box) {
+  word-break:keep-all; overflow-wrap:anywhere;
+}
 .tag-add { color: var(--accent); font-weight: 700; }
 .tag-edit { color: var(--amber); font-weight: 700; }
 .tag-remove { color: var(--red); font-weight: 700; }
@@ -1225,39 +1242,87 @@ APP_JS = r"""
     const outSaas = box.querySelector("[data-out-saas]");
     const outLocal = box.querySelector("[data-out-local]");
     const outVerdict = box.querySelector("[data-out-verdict]");
-    let lastSummary = "";
+    const bill = box.querySelector('[name="bill"]');
+    const save = box.querySelector("[data-download-png]");
+    const label = box.querySelector("[data-bill-label]");
+    const copy = box.querySelector("[data-copy-receipt]");
+    const editors = PRICING.shorts_editors;
+    const local = editors.find(e => e.id === "long2short-studio");
+    let lastSummary = "", amountKrw = null, edited = false;
 
-    const render = () => {
-      const editors = PRICING.shorts_editors || [];
-      const saas = editors.find((x) => x.id === planSel.value) || editors[0];
-      const local = editors.find((x) => x.id === "long2short-studio") || { one_time_usd: 35.64, one_time_krw: 49900 };
-      const m = Number(monthsEl.value);
-      const cur = currSel.value;
-      box.querySelector('[data-val="months"]').textContent = m + (isKo ? "개월" : " mo");
-
-      const saasTotal = saas.monthly_usd * m;
-      const localUsd = local.one_time_usd;
-      const savings = saasTotal - localUsd;
-      const breakEven = saas.monthly_usd > 0 ? localUsd / saas.monthly_usd : 0;
-
-      outLines.innerHTML = [
-        [isKo ? "비교 클라우드 SaaS" : "Cloud SaaS plan", saas.name],
-        [isKo ? "SaaS 월 환산 단가" : "SaaS monthly rate", fmt(saas.monthly_usd, cur) + (isKo ? "/월" : "/mo")],
-        [isKo ? "Long2Short Studio (1회)" : "Long2Short Studio (1x)", cur === "KRW" ? "₩49,900" : fmt(localUsd, cur)],
-        [isKo ? "본전 회수 시점" : "Break-even point", `${breakEven.toFixed(1)} ${isKo ? "개월" : "months"}`],
-        [isKo ? `${m}개월 순절감액` : `${m}-mo net savings`, savings >= 0 ? fmt(savings, cur) : "-" + fmt(-savings, cur)],
-      ].map(([k, v]) => `<li><span class="item-name">${k}</span><span class="dots"></span><span class="item-val">${v}</span></li>`).join("");
-
-      outSaas.textContent = fmt(saasTotal, cur);
-      outLocal.textContent = cur === "KRW" ? "₩49,900" : fmt(localUsd, cur);
-      outVerdict.textContent = savings > 0
-        ? (isKo ? `1회 결제 승 — ${m}개월 기준 ${fmt(savings, cur)} 절감` : `One-time wins — saves ${fmt(savings, cur)} over ${m} mo`)
-        : (isKo ? "초단기 1개월 테스트는 월 구독 검토" : "1-month test favors monthly billing");
-      lastSummary = `StackReceipt Shorts TCO (${m}mo): ${saas.name} ${fmt(saasTotal, cur)} vs Long2Short Studio ₩49,900 (Break-even: ${breakEven.toFixed(1)} mo).`;
-    };
-
-    [planSel, monthsEl, currSel].forEach((el) => el.addEventListener("input", render));
-    render();
+    function loadExample() {
+      const plan = editors.find(e => e.id === planSel.value);
+      const yearly = plan.billing === "annual";
+      amountKrw = (yearly ? plan.annual_usd : plan.monthly_usd) * KRW;
+      edited = false;
+      displayAmount();
+    }
+    function displayAmount() {
+      const won = currSel.value === "KRW";
+      bill.step = won ? "1" : "0.01";
+      bill.value = amountKrw == null ? "" : (won ? Math.round(amountKrw) : (amountKrw / KRW).toFixed(2));
+      render();
+    }
+    function render() {
+      const plan = editors.find(e => e.id === planSel.value);
+      const yearly = plan.billing === "annual";
+      const months = Number(monthsEl.value);
+      const charges = yearly ? Math.ceil(months / 12) : months;
+      const won = currSel.value === "KRW";
+      const money = units => won ? "₩" + units.toLocaleString("en-US") : "$" + (units / 100).toFixed(2);
+      const studio = won ? local.one_time_krw : Math.round(local.one_time_krw * 100 / KRW);
+      const cost = Math.round(bill.valueAsNumber * (won ? 1 : 100));
+      const total = charges * cost;
+      const period = yearly ? (isKo ? "연간 선결제" : "Annual upfront") : (isKo ? "월 결제" : "Monthly");
+      label.textContent = period + " · " + currSel.value;
+      box.querySelector('[data-val="months"]').textContent = months + (isKo ? "개월" : " mo");
+      outLocal.textContent = money(studio);
+      if (!bill.validity.valid || !Number.isSafeInteger(total) || total < 0) {
+        outSaas.textContent = "—";
+        outVerdict.textContent = isKo ? "유효한 청구액을 입력하세요" : "Enter a valid bill amount";
+        outLines.replaceChildren();
+        lastSummary = "";
+        copy.disabled = save.disabled = true;
+        return;
+      }
+      copy.disabled = save.disabled = false;
+      const difference = total - studio;
+      const next = cost ? Math.floor(studio / cost) * (yearly ? 12 : 1) + 1 : 0;
+      const later = isKo ? "36개월 이후" : "After month 36";
+      const threshold = !next ? (isKo ? "해당 없음" : "Never")
+        : next > 36 ? later : (isKo ? next + "개월째" : "Month " + next);
+      const rows = [
+        [edited ? (isKo ? "입력한 청구액" : "Your bill") : (isKo ? "예시 청구액" : "Example bill"), money(cost)],
+        [isKo ? "청구 횟수" : "Payments", String(charges)],
+        [isKo ? "구독료가 편집기 가격을 넘는 시점" : "Subscription costs more from", threshold],
+      ];
+      outLines.replaceChildren(...rows.map(([title, value]) => {
+        const li = document.createElement("li");
+        for (const [className, text] of [["item-name",title],["dots",""],["item-val",value]]) {
+          const span = document.createElement("span");
+          span.className = className;
+          span.textContent = text;
+          li.append(span);
+        }
+        return li;
+      }));
+      outSaas.textContent = money(total);
+      const cheaper = difference > 0 ? "Long2Short" : (isKo ? "기존 요금제" : "Your plan");
+      outVerdict.textContent = difference === 0 ? (isKo ? "같은 금액" : "Same cost")
+        : cheaper + (isKo ? " 쪽이 " : " costs ") + money(Math.abs(difference)) + (isKo ? " 저렴해요" : " less");
+      const name = edited ? period : plan.name;
+      lastSummary = [months + (isKo ? "개월" : " mo"), name + " " + charges + " × " + money(cost)
+        + " = " + money(total), "Long2Short " + money(studio), outVerdict.textContent].join(" · ");
+    }
+    planSel.addEventListener("input", loadExample);
+    bill.addEventListener("input", () => {
+      edited = true;
+      amountKrw = bill.validity.valid ? bill.valueAsNumber * (currSel.value === "KRW" ? 1 : KRW) : null;
+      render();
+    });
+    currSel.addEventListener("input", displayAmount);
+    monthsEl.addEventListener("input", render);
+    loadExample();
     bindCopy(box, () => lastSummary);
   });
 

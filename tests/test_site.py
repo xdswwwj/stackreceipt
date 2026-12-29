@@ -63,6 +63,21 @@ class StackReceiptTests(unittest.TestCase):
             self.assertTrue((out / "ko/toolkits/index.html").is_file())
             self.assertTrue((out / "go/buy-long2short/index.html").is_file())
             self.assertTrue((out / "go/buy-next-session/index.html").is_file())
+            for lang, query in (("", ""), ("ko", "?lang=ko")):
+                trial = f"https://dev-do.dev/tools/long2short-studio/{query}#try"
+                for entry in ("tools/shorts-saas-tco", "tools/srt-bilingual-checker",
+                              "embed/shorts-saas-tco", "embed/srt-bilingual-checker", "toolkits"):
+                    html = (out / lang / entry / "index.html").read_text()
+                    self.assertIn(f'href="{trial}"', html)
+                    if entry in ("tools/shorts-saas-tco", "toolkits"):
+                        self.assertIn("/go/buy-long2short/", html)
+                        self.assertIn("49,900", html)
+                        self.assertIn("한국어 편집기" if lang else "Korean editor", html)
+                        self.assertNotIn("2개월이면 본전", html)
+                        self.assertNotIn("Replaces $20", html)
+                    if entry == "tools/srt-bilingual-checker":
+                        self.assertNotIn("/go/buy-long2short/", html)
+                        self.assertIn("/go/buy-bilingual-srt-desk/", html)
             for tool, slug, code, preview in (
                 ("csv-diff-lite", "csv-change-desk", "gskcsc", "#preview"),
                 ("srt-bilingual-checker", "bilingual-srt-desk", "tqbomf", "#tour-video"),
