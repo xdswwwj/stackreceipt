@@ -7,6 +7,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -31,6 +32,18 @@ class StackReceiptTests(unittest.TestCase):
             errors, audit_stats = audit_site(ROOT, dist_dir=out)
             self.assertEqual(errors, [], f"Audit errors: {errors}")
             self.assertGreaterEqual(audit_stats["sitemap_urls"], 124)
+            dates = {row.findtext("{*}loc"): row.findtext("{*}lastmod")
+                     for row in ET.parse(out / "sitemap.xml").getroot()}
+            cfg = SiteConfig.load(ROOT)
+            for locale in ("en", "ko"):
+                def modified(path):
+                    return dates[cfg.abs_url(cfg.lang_path(locale, path))]
+                for slug in ("csv-diff-lite", "srt-bilingual-checker"):
+                    updated = json.loads((ROOT / f"tools/{slug}.json").read_text())["updated"]
+                    self.assertEqual(modified(f"/tools/{slug}/"), updated)
+                    self.assertGreaterEqual(modified("/tools/"), updated)
+                self.assertEqual(modified("/toolkits/"), cfg.monetization["toolkits_updated"])
+                self.assertEqual(modified("/compare/"), cfg.pricing["verified_date"])
             # GEO, open dataset, live SVG badge, sponsor media kit, /stats/, Tool #10 & embed iframe artifacts must exist
             self.assertIn("StackReceipt", (out / "llms.txt").read_text(encoding="utf-8"))
             self.assertIn("Itemized Receipt", (out / "llms-full.txt").read_text(encoding="utf-8"))

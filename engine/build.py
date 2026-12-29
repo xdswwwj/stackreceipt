@@ -4,7 +4,7 @@ from __future__ import annotations
 import html
 import json
 import shutil
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
 from typing import Any
@@ -41,6 +41,11 @@ def _load_tools(tools_dir: Path) -> list[dict[str, Any]]:
     items = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(tools_dir.glob("*.json"))]
     items.sort(key=lambda x: x.get("order", 99))
     return items
+
+
+def _page_date(updated: str | None, fallback: str) -> str:
+    """Editorial change dates are independent of build time and pricing checks."""
+    return date.fromisoformat(updated or fallback).isoformat()
 
 
 def _policy_pages(cfg: SiteConfig, lang: str) -> list[tuple[str, str, str, str]]:
@@ -317,7 +322,7 @@ def _render_toolkits_page(cfg: SiteConfig, posts: list[Post], lang: str) -> str:
     body = f"""
 <header class="article-header">
   <div class="wrap">
-    <p class="eyebrow">FIRST-PARTY OFFLINE SOFTWARE · VERIFIED {html.escape(cfg.pricing["verified_date"])}</p>
+    <p class="eyebrow">FIRST-PARTY OFFLINE SOFTWARE · UPDATED {_page_date(cfg.monetization.get("toolkits_updated"), cfg.pricing["verified_date"])}</p>
     <h1>{html.escape(title)}</h1>
     <p class="article-lead">{html.escape(desc)}</p>
   </div>
@@ -484,6 +489,10 @@ def _render_tool_page(cfg: SiteConfig, tool: dict[str, Any], posts: list[Post], 
     guide_html, _ = render_markdown(guide_md, base_path=cfg.base_path)
     calc = render_calculator_widget(tool["slug"], cfg, lang)
     product_box = render_product_cta_box(str(tool.get("product_cta") or ""), cfg, lang)
+    label = f'INTERACTIVE CALCULATOR · VERIFIED {cfg.pricing["verified_date"]}'
+    if tool.get("updated"):
+        changed = _page_date(tool["updated"], cfg.pricing["verified_date"])
+        label = f"도구 업데이트 · {changed}" if lang == "ko" else f"INTERACTIVE TOOL · UPDATED {changed}"
     related = [p for p in posts if p.tool_slug == tool["slug"] or p.pillar == tool.get("pillar")][:2]
     rel_html = "".join(render_post_card(p, cfg, lang) for p in related)
 
@@ -501,7 +510,7 @@ def _render_tool_page(cfg: SiteConfig, tool: dict[str, Any], posts: list[Post], 
     body = f"""
 <header class="article-header">
   <div class="wrap">
-    <p class="eyebrow">INTERACTIVE CALCULATOR · VERIFIED {html.escape(cfg.pricing["verified_date"])}</p>
+    <p class="eyebrow">{html.escape(label)}</p>
     <h1>{html.escape(title)}</h1>
     <p class="article-lead">{html.escape(summary)}</p>
   </div>
@@ -701,6 +710,9 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, Any]
     slugs_ko = {p.slug for p in posts_by_lang["ko"]}
     sitemap_entries: list[tuple[str, str]] = []
     verified_date = cfg.pricing["verified_date"]
+    catalog_date = _page_date(cfg.monetization.get("toolkits_updated"), verified_date)
+    tool_dates = {tool["slug"]: _page_date(tool.get("updated"), verified_date) for tool in tools}
+    directory_date = max(tool_dates.values(), default=verified_date)
 
     # Generate Home OG cards
     for lang in ("en", "ko"):
@@ -724,7 +736,7 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, Any]
         # Home page
         _write(tmp, f"{prefix}index.html", _render_home(cfg, posts, tools, lang))
         latest_date = posts[0].updated if posts else verified_date
-        sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, "/")), latest_date))
+        sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, "/")), max(latest_date, catalog_date, directory_date)))
 
         # All posts index (with instant search + pillar filter)
         all_cards = "".join(render_post_card(p, cfg, lang) for p in posts)
@@ -765,7 +777,7 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, Any]
 
         # Dedicated Toolkits storefront page
         _write(tmp, f"{prefix}toolkits/index.html", _render_toolkits_page(cfg, posts, lang))
-        sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, "/toolkits/")), verified_date))
+        sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, "/toolkits/")), catalog_date))
 
         # Open Dataset & Live SVG Badges Hub (Schema.org Dataset JSON-LD)
         _write(tmp, f"{prefix}datasets/index.html", render_datasets_page(cfg, badges, lang))
@@ -941,7 +953,7 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, Any]
                 json_ld_blocks=[tools_item_list],
             ),
         )
-        sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, "/tools/")), verified_date))
+        sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, "/tools/")), directory_date))
 
         for tool in tools:
             generate_og_image(
@@ -955,7 +967,7 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, Any]
                 lang=lang,
             )
             _write(tmp, f"{prefix}tools/{tool['slug']}/index.html", _render_tool_page(cfg, tool, posts, lang))
-            sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, f"/tools/{tool['slug']}/")), verified_date))
+            sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, f"/tools/{tool['slug']}/")), tool_dates[tool["slug"]]))
             # Chromeless embeddable iframe version (noindex so main /tools/ keeps canonical SEO)
             tool_abs_url = cfg.abs_url(cfg.lang_path(lang, f"/tools/{tool['slug']}/"))
             sponsor_abs_url = cfg.abs_url(cfg.lang_path(lang, "/sponsor/"))
