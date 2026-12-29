@@ -6,6 +6,7 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+from .rate_history import ARCHIVE, current_rates
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = ROOT / "config"
@@ -28,6 +29,8 @@ class SiteConfig:
     sponsors: dict[str, Any]
     site_url: str
     base_path: str
+    archived_rates: str
+    model_rates: str
 
     @classmethod
     def load(cls, root: Path = ROOT) -> "SiteConfig":
@@ -35,6 +38,7 @@ class SiteConfig:
         site = _load_json(cfg_dir / "site.json")
         monetization = _load_json(cfg_dir / "monetization.json")
         pricing = _load_json(cfg_dir / "pricing-2026.json")
+        archived_rates = (cfg_dir / ARCHIVE).read_text(encoding="utf-8")
         sponsors_path = cfg_dir / "sponsors.json"
         sponsors = _load_json(sponsors_path) if sponsors_path.is_file() else {}
         site_url = os.environ.get("SITE_URL", site["site_url"]).rstrip("/")
@@ -48,6 +52,8 @@ class SiteConfig:
             sponsors=sponsors,
             site_url=site_url,
             base_path=base_path,
+            archived_rates=archived_rates,
+            model_rates=current_rates(pricing, archived_rates),
         )
 
     def href(self, path: str) -> str:

@@ -89,6 +89,7 @@ The site monitor checks the destination embedded in each local redirect against 
 Interested in sponsoring a calculator slot, reproducible benchmark receipt, or hardware review? View our transparent [EN Media Kit](https://xdswwwj.github.io/stackreceipt/sponsor/) or [한국어 협찬 미디어킷](https://xdswwwj.github.io/stackreceipt/ko/sponsor/).
 
 ## Open Machine-Readable Feeds & Live SVG Badges (GEO / AI Search)
+- [Compare archived and current model rates by ID](https://xdswwwj.github.io/stackreceipt/tools/csv-diff-lite/?example=api-rates#compare-rates) · [What the two dates mean](RATE_HISTORY.md) · [Download the model CSV](https://xdswwwj.github.io/stackreceipt/model-rates.csv)
 - [Open Dataset & Live Embeddable SVG Badges Hub](https://xdswwwj.github.io/stackreceipt/datasets/) · [한국어 데이터셋 & 배지](https://xdswwwj.github.io/stackreceipt/ko/datasets/)
 - [Open Pricing JSON](https://xdswwwj.github.io/stackreceipt/pricing.json) · [Measured Benchmarks JSON](https://xdswwwj.github.io/stackreceipt/benchmarks.json)
 - [`/llms.txt`](https://xdswwwj.github.io/stackreceipt/llms.txt) · [`/llms-full.txt`](https://xdswwwj.github.io/stackreceipt/llms-full.txt) · [RSS (EN)](https://xdswwwj.github.io/stackreceipt/rss.xml) · [RSS (KO)](https://xdswwwj.github.io/stackreceipt/ko/rss.xml) · [JSON Feed](https://xdswwwj.github.io/stackreceipt/feed.json)

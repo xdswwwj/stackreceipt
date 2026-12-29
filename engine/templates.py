@@ -475,6 +475,18 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
 </section>"""
 
     if tool_slug == "csv-diff-lite":
+        desk = cfg.monetization.get("products", {}).get("csv-change-desk", {})
+        preview = demo_anchor(desk, lang, "pill-btn accent-pill",
+                              label="큰 파일 무료 비교" if is_ko else "Preview larger files free")
+        handoff = ""
+        if preview:
+            note = (
+                "CSV Change Desk에서 변경된 셀을 처음 5개까지 무료로 확인하세요. 파일당 데이터 20,000행, 128열, 5 MB까지 지원합니다. 붙여넣은 내용은 전송되지 않으니 새 탭에서 원본 파일 두 개를 선택해 주세요."
+                if is_ko else
+                "CSV Change Desk shows the first five changed cells free. Each file can have up to 20,000 data rows, 128 columns and 5 MB. Select both original files in the new tab. Your pasted data stays here."
+            )
+            handoff = (f'<div data-csv-handoff hidden><p class="receipt-note">{note}</p>'
+                       f'<div class="receipt-actions">{preview}</div></div>')
         sample_old = "sku,name,price,stock,updated_at\nA001,에코백 블랙,15000,40,2026-12-01\nB002,머그컵 화이트,12000,112,2026-12-01\nC003,노트북 파우치,24000,15,2026-12-01"
         sample_new = "sku,name,price,stock,updated_at\nB002,머그컵 화이트,12000,92,2026-12-18\nA001,에코백 블랙,16500,40,2026-12-18\nD004,키보드 파우치,19900,30,2026-12-18"
         if not is_ko:
@@ -483,17 +495,18 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
                 sample_old = sample_old.replace(name, translated)
                 sample_new = sample_new.replace(name, translated)
         return f"""
-<section class="calc-panel" data-calc="csv-diff" data-lang="{lang}">
+<section class="calc-panel" data-calc="csv-diff" data-lang="{lang}" id="compare-rates">
   <p class="eyebrow">{'오프라인 CSV 변경 대조기 Lite (서버 전송 0%)' if is_ko else 'OFFLINE CSV KEY-DIFF LITE (0-UPLOAD · EXCEL BOM EXPORT)'}</p>
+  <p data-rate-note hidden>{'왼쪽은 2026년 12월 18일에 보관한 표, 오른쪽은 현재 표입니다. 모델 ID로 연결하고 개별 확인일은 제외했습니다. 아래 표의 단가를 바꾸면 차이를 확인할 수 있습니다.' if is_ko else 'The first table is the December 18, 2026 archive. The second is the current ledger. They are matched by model ID, excluding check dates. Edit a rate below to test the comparison.'}</p>
   <div class="calc-grid">
     <div class="calc-controls">
       <div class="calc-field">
         <label>{'이전 CSV 표 붙여넣기 (첫 줄 = 열 이름)' if is_ko else 'Old CSV table (header in row 1)'}</label>
-        <textarea name="csv_old" style="min-height:110px">{html.escape(sample_old)}</textarea>
+        <textarea name="csv_old" data-rates="{_e(cfg.archived_rates)}" style="min-height:110px">{html.escape(sample_old)}</textarea>
       </div>
       <div class="calc-field">
         <label>{'새 CSV 표 붙여넣기 (행 순서가 달라도 자동 매칭)' if is_ko else 'New CSV table (row order independent)'}</label>
-        <textarea name="csv_new" style="min-height:110px">{html.escape(sample_new)}</textarea>
+        <textarea name="csv_new" data-rates="{_e(cfg.model_rates)}" style="min-height:110px">{html.escape(sample_new)}</textarea>
       </div>
       <div class="csv-keys">
         <div class="calc-field">
@@ -513,6 +526,7 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
         <div class="receipt-total-row big"><span>{'검출된 변경 내역' if is_ko else 'Detected Changes'}</span><span data-out-total>0</span></div>
       </div>
       <div class="receipt-stamp" role="status"><span>{_e(t["verdict_lbl"])}</span><span data-out-verdict>-</span></div>
+      {handoff}
       <div class="diff-table-wrap" tabindex="0" role="region" aria-label="{'변경 내역' if is_ko else 'CSV changes'}">
         <table class="diff-table"><thead><tr><th>TYPE</th><th>KEY</th><th>COL</th><th>FROM</th><th>TO</th></tr></thead><tbody data-out-tbody></tbody></table>
       </div>

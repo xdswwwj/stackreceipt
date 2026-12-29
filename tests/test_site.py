@@ -55,6 +55,16 @@ class StackReceiptTests(unittest.TestCase):
             self.assertTrue((out / "badges/claude-sonnet-5-5.svg").is_file())
             self.assertTrue((out / "datasets/index.html").is_file())
             self.assertTrue((out / "ko/datasets/index.html").is_file())
+            self.assertEqual((out / "model-rates.csv").read_text(), cfg.model_rates)
+            self.assertEqual((out / "model-rates-2026-12-18.csv").read_text(), cfg.archived_rates)
+            for lang in ("", "ko/"):
+                datasets = (out / lang / "datasets/index.html").read_text()
+                self.assertIn(f'/{lang}tools/csv-diff-lite/?example=api-rates#compare-rates', datasets)
+                self.assertIn("model_checked_on", datasets)
+                self.assertIn("model-rates-2026-12-18.csv", datasets)
+                self.assertIn('text/csv', datasets)
+                for row in cfg.pricing["llm_apis"]:
+                    self.assertIn(row["source_url"], datasets)
             self.assertTrue((out / "stats/index.html").is_file())
             self.assertTrue((out / "ko/stats/index.html").is_file())
             self.assertTrue((out / "tools/my-stack-receipt/index.html").is_file())

@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from .config import SiteConfig
+from .rate_history import ARCHIVE, BASELINE, PAGE_UPDATED, REVISION
 from .templates import render_page_shell, render_product_cta_box
 
 
@@ -172,11 +173,12 @@ def render_datasets_page(cfg: SiteConfig, badges: list[dict[str, Any]], lang: st
         save_pct = round((1.0 - (m["cached_input_per_m"] / m["input_per_m"])) * 100) if m["input_per_m"] else 0
         api_rows.append(
             f"<tr><td><strong>{html.escape(m['name'])}</strong></td>"
-            f"<td>{html.escape(m['provider'])}</td>"
+            f'<td><a href="{html.escape(m["source_url"], quote=True)}">{html.escape(m["provider"])}</a></td>'
             f"<td class='mono'>${m['input_per_m']:.2f}</td>"
             f"<td class='mono'>${m['cached_input_per_m']:.3f} (-{save_pct}%)</td>"
             f"<td class='mono'>${m['output_per_m']:.2f}</td>"
-            f"<td class='mono'>{html.escape(str(m.get('tier', '-')))}</td></tr>"
+            f"<td class='mono'>{html.escape(str(m.get('tier', '-')))}</td>"
+            f"<td>{html.escape(m.get('model_checked_on') or '—')}</td></tr>"
         )
 
     shorts_rows = []
@@ -217,7 +219,7 @@ def render_datasets_page(cfg: SiteConfig, badges: list[dict[str, Any]], lang: st
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "isAccessibleForFree": True,
         "temporalCoverage": "2026-12",
-        "dateModified": verified,
+        "dateModified": max(verified, PAGE_UPDATED),
         "creator": {
             "@type": "Organization",
             "name": cfg.site["brand"]["name"],
@@ -242,6 +244,12 @@ def render_datasets_page(cfg: SiteConfig, badges: list[dict[str, Any]], lang: st
         "distribution": [
             {
                 "@type": "DataDownload",
+                "encodingFormat": "text/csv",
+                "contentUrl": cfg.abs_url("/model-rates.csv"),
+                "name": "Model rates by stable ID",
+            },
+            {
+                "@type": "DataDownload",
                 "encodingFormat": "application/json",
                 "contentUrl": cfg.abs_url("/pricing.json"),
                 "name": "Verified Dec 2026 Pricing JSON",
@@ -257,7 +265,7 @@ def render_datasets_page(cfg: SiteConfig, badges: list[dict[str, Any]], lang: st
 
     body_html = f"""
 <header class="article-header"><div class="wrap">
-  <p class="eyebrow">OPEN DATA · SCHEMA.ORG DATASET · CC-BY-4.0 · VERIFIED {html.escape(verified)}</p>
+  <p class="eyebrow">OPEN DATA · CC-BY-4.0 · {'전체 표 기준일' if is_ko else 'LEDGER BASELINE'} {html.escape(verified)}</p>
   <h1>{'오픈 가격 데이터셋 & 라이브 SVG 배지' if is_ko else 'Open AI Stack Pricing Dataset & Live SVG Badges'}</h1>
   <p class="article-lead">{html.escape(desc)}</p>
   <div class="hero-cta" style="margin-top:18px">
@@ -268,8 +276,19 @@ def render_datasets_page(cfg: SiteConfig, badges: list[dict[str, Any]], lang: st
 </div></header>
 
 <section class="section"><div class="wrap prose" style="max-width:100%">
+  <section id="rate-history">
+    <h2>{'이전 영수증과 비교하려면' if is_ko else 'Comparing an older receipt?'}</h2>
+    <p>{'전체 표의 기준일은 <code>verified_date</code>입니다. 모델 하나를 확인하면 해당 행의 <code>model_checked_on</code>만 기록합니다. 빈칸이나 — 표시는 모델별 확인일 기록이 없다는 뜻입니다. 제공사의 요금 변경일은 별도입니다.' if is_ko else 'The ledger baseline is <code>verified_date</code>. Checking one model updates only its <code>model_checked_on</code>. A blank or a dash means no individual check was recorded. A vendor’s effective date can differ.'}</p>
+    <p>{'두 표를 <code>id</code>로 맞추고 날짜 열을 제외하면 요금과 출처의 차이를 확인할 수 있습니다.' if is_ko else 'Match the two tables by <code>id</code> and skip the check date to see changed rates and sources.'}
+      <a href="https://github.com/xdswwwj/stackreceipt/blob/{REVISION}/config/pricing-2026.json">{BASELINE} {'원본 JSON' if is_ko else 'original JSON'}</a></p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="{html.escape(cfg.href(cfg.lang_path(lang, '/tools/csv-diff-lite/')))}?example=api-rates#compare-rates">{'두 표 무료 비교' if is_ko else 'Compare the two tables'}</a>
+      <a class="btn btn-ghost" download href="{html.escape(cfg.href('/' + ARCHIVE))}">{BASELINE} CSV</a>
+      <a class="btn btn-ghost" download href="{html.escape(cfg.href('/model-rates.csv'))}">{'현재 표 CSV' if is_ko else 'Current CSV'}</a>
+    </div>
+  </section>
   <h2>{'1. GitHub README · 블로그용 라이브 SVG 가격 배지' if is_ko else '1. Live Embeddable SVG Pricing Badges for READMEs & Docs'}</h2>
-  <p>{'아래 마크다운 코드를 GitHub README나 기술 문서에 붙여넣으면 공식 요금표가 갱신될 때마다 배지 숫자가 자동으로 최신화됩니다.' if is_ko else 'Paste any Markdown snippet below into your GitHub README, wiki, or docs. Every badge regenerates automatically from pricing.json whenever official rates move.'}</p>
+  <p>{'배지는 이 사이트를 배포할 때 저장된 가격표로 다시 만듭니다. 과거 영수증을 보관하려면 발행 당시의 JSON도 저장하세요.' if is_ko else 'Badges are rebuilt from the saved ledger when this site is published. To preserve an old receipt, keep the JSON used to generate it.'}</p>
   <div class="badge-grid">{"".join(badge_cards)}</div>
 
   <h2>{'2. 2026년 12월 LLM API 공식 단가표 (100만 토큰당 USD)' if is_ko else '2. Verified Dec 2026 LLM API Rates (USD per 1M Tokens)'}</h2>
@@ -281,6 +300,7 @@ def render_datasets_page(cfg: SiteConfig, badges: list[dict[str, Any]], lang: st
       <th>{'캐시 입력 / 1M' if is_ko else 'Cached Input'}</th>
       <th>{'출력 / 1M' if is_ko else 'Output / 1M'}</th>
       <th>{'티어' if is_ko else 'Tier'}</th>
+      <th>{'모델별 확인일' if is_ko else 'Model checked'}</th>
     </tr></thead>
     <tbody>{"".join(api_rows)}</tbody>
   </table></div>

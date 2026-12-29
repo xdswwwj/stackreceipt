@@ -1,0 +1,13 @@
+id,provider,name,input_per_m,cached_input_per_m,output_per_m,batch_discount,source_url,model_checked_on
+claude-haiku-5-5,Anthropic,Claude Haiku 5.5,0.1,0.01,0.5,0.5,https://platform.claude.com/docs/en/about-claude/pricing,
+claude-opus-5-5,Anthropic,Claude Opus 5.5,4.0,0.2,20.0,0.5,https://platform.claude.com/docs/en/about-claude/pricing,
+claude-sonnet-5-5,Anthropic,Claude Sonnet 5.5,2.0,0.1,10.0,0.5,https://platform.claude.com/docs/en/about-claude/pricing,
+deepseek-v4-1-flash-offpeak,DeepSeek,DeepSeek V4.1 Flash (Off-Peak),0.15,0.003,0.6,0.0,https://api-docs.deepseek.com/quick_start/pricing/,
+deepseek-v4-1-flash-peak,DeepSeek,DeepSeek V4.1 Flash (Peak),0.3,0.006,1.2,0.5,https://api-docs.deepseek.com/quick_start/pricing/,
+deepseek-v4-pro-peak,DeepSeek,DeepSeek V4 Pro (Peak),1.32,0.044,3.96,0.5,https://api-docs.deepseek.com/quick_start/pricing/,
+gemini-3-1-flash-lite,Google,Gemini 3.1 Flash-Lite,0.25,0.025,1.5,0.5,https://aistudio.google.com/docs/pricing,
+gemini-3-8-flash,Google,Gemini 3.8 Flash,0.75,0.075,3.75,0.5,https://aistudio.google.com/docs/pricing,
+gemini-4-carbon,Google,Gemini 4 Carbon,4.0,0.2,20.0,0.5,https://aistudio.google.com/docs/pricing,
+gemini-4-hydrogen,Google,Gemini 4 Hydrogen,1.5,0.15,7.5,0.5,https://aistudio.google.com/docs/pricing,
+gpt-5-base,OpenAI,GPT-5 (Baseline),1.25,0.125,10.0,0.5,https://openai.com/api/pricing/,
+gpt-5-pro,OpenAI,GPT-5 Pro,2.5,0.25,15.0,0.5,https://openai.com/api/pricing/,

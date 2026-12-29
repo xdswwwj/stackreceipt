@@ -14,6 +14,7 @@ from .badges import generate_badges, render_datasets_page
 from .charts import generate_og_image
 from .comparisons import build_comparison_specs, render_comparison_page
 from .config import CONTENT_DIR, DIST_DIR, ROOT, TOOLS_DIR, SiteConfig
+from .rate_history import ARCHIVE, PAGE_UPDATED
 from .content import Post, load_all_posts, render_markdown
 from .sponsors import render_media_kit_page, render_sponsor_slot
 from .stats_page import render_stats_page
@@ -778,7 +779,7 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, Any]
 
         # Open Dataset & Live SVG Badges Hub (Schema.org Dataset JSON-LD)
         _write(tmp, f"{prefix}datasets/index.html", render_datasets_page(cfg, badges, lang))
-        sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, "/datasets/")), verified_date))
+        sitemap_entries.append((cfg.abs_url(cfg.lang_path(lang, "/datasets/")), max(verified_date, PAGE_UPDATED)))
 
         # Open Live Metrics & Conversion Transparency Page
         _write(
@@ -1022,6 +1023,8 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None) -> dict[str, Any]
 
     # Open machine-readable datasets (pricing + reproducible local benchmarks) for GEO & dev backlinks
     _write(tmp, "pricing.json", json.dumps(cfg.pricing, ensure_ascii=False, indent=2) + "\n")
+    _write(tmp, ARCHIVE, cfg.archived_rates)
+    _write(tmp, "model-rates.csv", cfg.model_rates)
     bench_src = root / "data/benchmarks.json"
     if bench_src.is_file():
         _write(tmp, "benchmarks.json", bench_src.read_text(encoding="utf-8"))

@@ -1096,6 +1096,18 @@ APP_JS = r"""
     const newEl = box.querySelector('[name="csv_new"]');
     const keyEl = box.querySelector('[name="key_col"]');
     const ignEl = box.querySelector('[name="ignore_cols"]');
+    // The URL selects a fixed local example. Never read user table values from the URL.
+    const rateNote = box.querySelector("[data-rate-note]");
+    if (window.location?.search && rateNote && oldEl.dataset.rates && newEl.dataset.rates &&
+        new URLSearchParams(window.location.search).get("example") === "api-rates" &&
+        oldEl.value === oldEl.defaultValue && newEl.value === newEl.defaultValue) {
+      oldEl.value = oldEl.dataset.rates;
+      newEl.value = newEl.dataset.rates;
+      keyEl.value = "id";
+      ignEl.value = "model_checked_on";
+      rateNote.hidden = false;
+      [oldEl, newEl, keyEl, ignEl].forEach((el) => el.addEventListener("input", () => { rateNote.hidden = true; }, {once:true}));
+    }
     const outLines = box.querySelector("[data-out-lines]");
     const outTotal = box.querySelector("[data-out-total]");
     const outVerdict = box.querySelector("[data-out-verdict]");
@@ -1104,16 +1116,18 @@ APP_JS = r"""
     let lastDiffCsv = "";
 
     const dlCsv = box.querySelector("[data-download-csv]");
+    const handoff = box.querySelector("[data-csv-handoff]");
     const actions = [dlCsv, box.querySelector("[data-download-png]"), box.querySelector("[data-copy-receipt]")];
     const html = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const limit = isKo ? "파일당 데이터 최대 1,000행" : "Limit of 1,000 data rows per file";
 
-    const parseCsv = (raw, key, label) => {
+    class LiteRowLimit extends Error {}
+    const parseCsv = (raw, key, label, checkOnly = false) => {
       const fail = (message) => { throw new Error(label + " · " + message); };
       const badQuote = () => fail(isKo ? "CSV 따옴표를 확인하세요." : "Check CSV quoting.");
       const text = raw.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
       const rows = [], keys = new Set();
-      let headers;
+      let headers, keyIndex;
       let fields = [], field = "", quoted = false, closed = false;
 
       // Only a newline outside quotes ends a record. Count data records, not physical lines.
@@ -1143,26 +1157,50 @@ APP_JS = r"""
           headers = fields.map((h) => h.trim());
           if (headers.includes("") || new Set(headers).size !== headers.length)
             fail(isKo ? "빈 열 이름이나 중복된 열 이름이 있습니다." : "Blank or duplicate column name.");
-          if (!headers.includes(key)) fail(isKo ? "기준 키 열이 없습니다." : "Key column missing.");
+          keyIndex = headers.indexOf(key);
+          if (keyIndex < 0) fail(isKo ? "기준 키 열이 없습니다." : "Key column missing.");
+          if (checkOnly && headers.length > 128) return null;
         } else {
-          if (rows.length >= 1000) fail(limit);
+          if (!checkOnly && keys.size >= 1000) throw new LiteRowLimit(label + " · " + limit);
+          if (checkOnly && keys.size >= 20_000) return null;
           if (fields.length !== headers.length)
             fail(isKo ? "열 개수가 첫 행과 다릅니다." : "Column count differs from the header.");
-          const row = Object.fromEntries(headers.map((h, j) => [h, fields[j]]));
-          const id = row[key].trim();
+          const id = fields[keyIndex].trim();
           if (!id) fail(isKo ? "빈 키 값이 있습니다." : "Blank key value.");
           if (keys.has(id)) fail(isKo ? "중복된 키 값이 있습니다." : "Duplicate key value.");
           keys.add(id);
-          row[key] = id;
-          rows.push(row);
+          if (!checkOnly) {
+            fields[keyIndex] = id;
+            rows.push(Object.fromEntries(headers.map((h, j) => [h, fields[j]])));
+          }
         }
         fields = [];
       }
       if (!headers) fail(isKo ? "첫 행에 열 이름을 입력하세요." : "Paste CSV with a header row.");
-      return rows;
+      return checkOnly ? headers : rows;
+    };
+
+    // Check both pasted tables locally only on overflow. Never send their
+    // contents (including key names) to the preview or build a large diff.
+    const fitsPreview = (key) => {
+      const norm = value => value.trim().normalize("NFC").toLowerCase();
+      const ignored = new Set([norm(key), ...ignEl.value.split(",").map(norm)]);
+      let hasField = false;
+      try {
+        for (const raw of [oldEl.value, newEl.value]) {
+          if (raw.length > 5_000_000 || raw.includes("\0") || new Blob([raw]).size > 5_000_000) return false;
+          const headers = parseCsv(raw, key, "", true);
+          if (!headers || new Set(headers.map(norm)).size !== headers.length) return false;
+          if (headers.some(h => !ignored.has(norm(h)))) hasField = true;
+        }
+        return hasField;
+      } catch {
+        return false;
+      }
     };
 
     const render = () => {
+      if (handoff) handoff.hidden = true;
       const key = keyEl.value.trim();
       let a, b;
       try {
@@ -1175,6 +1213,7 @@ APP_JS = r"""
         outLines.innerHTML = outTbody.innerHTML = "";
         outTotal.textContent = "—";
         outVerdict.textContent = error.message;
+        if (handoff && error instanceof LiteRowLimit && fitsPreview(key)) handoff.hidden = false;
         return;
       }
       const ignore = new Set((ignEl.value || "").split(",").map((x) => x.trim()).filter(Boolean));

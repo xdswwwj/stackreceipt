@@ -1,0 +1,74 @@
+"""CSV Lite offers the local file preview only after an eligible row overflow."""
+import shutil
+import subprocess
+import unittest
+from pathlib import Path
+
+from engine.assets import APP_JS
+from engine.config import SiteConfig
+from engine.templates import render_calculator_widget
+
+
+class CSVHandoff(unittest.TestCase):
+    def test_localized_live_preview_only(self):
+        cfg = SiteConfig.load(Path(__file__).resolve().parents[1])
+        desk = cfg.monetization["products"]["csv-change-desk"]
+        for lang, query in (("en", ""), ("ko", "?lang=ko")):
+            html = render_calculator_widget("csv-diff-lite", cfg, lang)
+            self.assertIn("data-csv-handoff hidden", html)
+            self.assertIn(f'href="https://dev-do.dev/tools/csv-change-desk/{query}#preview"', html)
+            self.assertIn('target="_blank" rel="noopener"', html)
+            for text in ("20,000", "128", "5 MB", "5개" if lang == "ko" else "first five"):
+                self.assertIn(text, html)
+            self.assertNotIn("gumroad.com", html)
+        desk["live"] = False
+        self.assertNotIn("data-csv-handoff", render_calculator_widget("csv-diff-lite", cfg, "ko"))
+
+    @unittest.skipUnless(shutil.which("node"), "requires Node.js")
+    def test_boundaries_and_recovery(self):
+        # The widget cannot open a tab, upload, or save in this isolated context.
+        js = r"""
+const assert = require("node:assert/strict");
+const source = require("node:fs").readFileSync(0, "utf8");
+const nodes = new Map();
+function node(s) {
+  if (!nodes.has(s)) nodes.set(s, {value:"", dataset:{}, addEventListener(k,fn){this[k]=fn;}});
+  return nodes.get(s);
+}
+const box = {dataset:{lang:"ko"}, querySelector:node};
+const document = {
+  getElementById: () => ({textContent:"{}"}),
+  querySelectorAll: s => s === '[data-calc="csv-diff"]' ? [box] : [],
+};
+const old = node('[name="csv_old"]'), fresh = node('[name="csv_new"]');
+const handoff = node("[data-csv-handoff]"), save = node("[data-download-csv]");
+node('[name="key_col"]').value = "sku";
+require("node:vm").runInNewContext(source, {
+  document, window:{location:{search:""}}, localStorage:{getItem(){}}, navigator:{}, Blob, URLSearchParams
+});
+function check(a, b, show, valid=false) {
+  old.value = a;
+  fresh.value = b;
+  fresh.input();
+  assert.equal(handoff.hidden, !show);
+  assert.equal(save.disabled, !valid);
+  assert.equal(old.value, a);
+  assert.equal(fresh.value, b);
+}
+const csv = n => "sku,name\n" + Array.from({length:n}, (_, i) => i + ',"A\nB"').join("\n");
+const small = csv(1000), over = csv(1001);
+check(small, small, false, true);
+check(over, small, true);
+check(small, csv(20000), true);
+check(csv(20001), small, false);
+check(over, 'sku,name\n0,first\n0,second', false);
+check(over + "\n0,duplicate", small, false);
+check(over, 'sku,name\n1,한' + '한'.repeat(1_666_666), false);
+const wide = n => "sku," + Array.from({length:n-1},(_,i)=>"c"+i).join(",") + "\n1" + ",ok".repeat(n-1);
+check(over, wide(128), true);
+check(over, wide(129), false);
+node('[name="ignore_cols"]').value = "name";
+check(over, small, false);
+check(small, small, false, true);
+"""
+        subprocess.run(["node", "-e", js], input=APP_JS, text=True, check=True, timeout=20)
