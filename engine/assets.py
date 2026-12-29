@@ -309,6 +309,18 @@ code, pre, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-
   background: var(--bg); color: var(--ink); font-family: var(--font-mono); font-size: 0.88rem;
 }
 .calc-field textarea { min-height: 150px; resize: vertical; line-height: 1.5; }
+[data-calc="prompt-tokens"] :is(.calc-controls, .receipt-card, .calc-field, .receipt-lines) { min-width:0; }
+[data-calc="prompt-tokens"] input[type="range"] { margin:0; }
+[data-calc="prompt-tokens"] :is(.calc-field label,.receipt-lines li,.receipt-head) { flex-wrap:wrap; gap:4px 8px; }
+[data-calc="prompt-tokens"] .receipt-lines { margin-top:14px; }
+[data-calc="prompt-tokens"] .receipt-lines li { border-bottom:1px solid var(--border); padding-bottom:6px; }
+[data-calc="prompt-tokens"] .item-val { margin-left:auto; font-variant-numeric:tabular-nums; white-space:normal; overflow-wrap:anywhere; }
+[data-calc="prompt-tokens"] :is(.pill-btn, .preset-btn) { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+[data-calc="prompt-tokens"] button:disabled { opacity:.55; cursor:default; }
+@media(max-width:520px) {
+  [data-calc="prompt-tokens"] { padding:14px; }
+  [data-calc="prompt-tokens"] .receipt-card { padding:12px; }
+}
 .search-bar {
   display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; align-items: center;
 }
@@ -645,13 +657,14 @@ APP_JS = r"""
     ctx.setLineDash([]);
 
     let y = 216;
+    const paired = cardEl.closest('[data-calc="prompt-tokens"]');
     lines.forEach(([k, v]) => {
       ctx.font = sans;
       ctx.fillStyle = "#CBD2DF";
-      ctx.fillText(k.slice(0, 34), 96, y);
+      ctx.fillText(k.slice(0, 34), 96, y, paired ? 434 : w);
       ctx.textAlign = "right";
       ctx.fillStyle = "#F8FAFC";
-      ctx.fillText(v.slice(0, 28), w - 96, y);
+      ctx.fillText(paired ? v : v.slice(0, 28), w - 96, y, paired ? 434 : w);
       ctx.textAlign = "left";
       y += 56;
     });
@@ -909,78 +922,101 @@ APP_JS = r"""
     bindCopy(box, () => lastSummary);
   });
 
-  // Calculator 4: Prompt Token & Context-Rot Estimator
+  // Estimate only the two texts provided. No chat plan or session history is inferred.
   document.querySelectorAll('[data-calc="prompt-tokens"]').forEach((box) => {
     const isKo = box.dataset.lang === "ko";
-    const ta = box.querySelector('[name="prompt_text"]');
-    const turnsEl = box.querySelector('[name="turns"]');
-    const currSel = box.querySelector('[name="currency"]');
-    const outLines = box.querySelector("[data-out-lines]");
-    const outTokens = box.querySelector("[data-out-tokens]");
-    const outSonnet = box.querySelector("[data-out-sonnet]");
-    const outVerdict = box.querySelector("[data-out-verdict]");
-    let lastSummary = "";
+    const get = selector => box.querySelector(selector);
+    const chat = get('[name="prompt_text"]'), note = get('[name="handoff_text"]');
+    const turns = get('[name="turns"]'), currency = get('[name="currency"]');
+    const example = get("[data-sample-prompt]"), save = get("[data-save-note]");
+    const lines = get("[data-out-lines]"), verdict = get("[data-out-verdict]");
+    const tokens = get("[data-out-tokens]");
+    const actions = [get("[data-download-png]"), get("[data-copy-receipt]")];
+    let summary = "";
 
-    const estimateTokens = (text) => {
-      const hangul = (text.match(/[가-힣ㄱ-ㅎㅏ-ㅣ]/g) || []).length;
-      const other = Math.max(0, text.length - hangul);
-      return Math.max(1, Math.round(hangul / 1.7 + other / 3.8));
-    };
-
-    const render = () => {
-      const text = ta.value || "";
-      const turns = Number(turnsEl.value);
-      const cur = currSel.value;
-      box.querySelector('[data-val="turns"]').textContent = turns + (isKo ? " 턴" : " turns");
-
-      const chars = text.length;
-      const tok = text.trim() ? estimateTokens(text) : 0;
-      const topIds = ["claude-haiku-5-5", "deepseek-v4-1-flash-offpeak", "gemini-3-8-flash", "gpt-5-base", "claude-sonnet-5-5", "claude-opus-5-5"];
-      const rows = [
-        [isKo ? "글자 수 / 추정 토큰" : "Chars / Est. tokens", `${chars.toLocaleString()} / ~${tok.toLocaleString()} tok`],
-      ];
-      let sonnetTurns = 0;
-      topIds.forEach((id) => {
-        const m = PRICING.llm_apis.find((x) => x.id === id);
-        if (!m) return;
-        const cost = (tok * turns / 1e6) * m.input_per_m;
-        if (id === "claude-sonnet-5-5") sonnetTurns = cost;
-        rows.push([`${m.name} (${turns}x)`, fmt(cost, cur)]);
-      });
-      outLines.innerHTML = rows.map(([k, v]) => `<li><span class="item-name">${k}</span><span class="dots"></span><span class="item-val">${v}</span></li>`).join("");
-      outTokens.textContent = `~${tok.toLocaleString()} tokens`;
-      outSonnet.textContent = fmt(sonnetTurns, cur);
-
-      if (tok > 4000) {
-        outVerdict.textContent = isKo
-          ? "4,000+ 토큰 — 매 세션 복붙 대신 600토큰 인수인계서로 압축 시 입력비 85%+ 절감"
-          : "4,000+ tokens — replace raw repasting with a 600-token structured handoff to cut input spend 85%+";
-      } else {
-        outVerdict.textContent = isKo
-          ? "적정 프롬프트 크기 — 고정 지침은 앞쪽에 배치해 캐시 적중률 확보"
-          : "Lean prompt size — pin static instructions at the top to maximize prefix cache hits";
+    function estimate(text) {
+      if (!text.trim()) return 0;
+      let hangul = 0, other = 0;
+      for (const c of text) {
+        if (/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(c)) hangul++;
+        else other++;
       }
-      lastSummary = `StackReceipt Token Estimate: ~${tok} tokens (${chars} chars), ${turns} uncached turns on Sonnet 5.5 = ${fmt(sonnetTurns, cur)}.`;
-    };
+      return Math.max(1, Math.round(hangul / 1.7 + other / 3.8));
+    }
 
-    box.querySelectorAll("[data-sample-prompt]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        ta.value = btn.dataset.samplePrompt;
-        render();
-      });
-    });
-    const dlHandoff = box.querySelector("[data-download-handoff]");
-    if (dlHandoff) {
-      dlHandoff.addEventListener("click", () => {
-        const tpl = isKo
-          ? "# HANDOFF: <작업명> (2026-12-18)\n\n## 1. 목표 및 완료 기준\n- 목표:\n- 통과 명령:\n\n## 2. 절대 깨면 안 되는 제약(Invariants)\n- <파일경로:줄번호 — 규칙>\n\n## 3. 실패해서 버린 접근(반복 금지)\n- <시도> -> <실패 이유>\n\n## 4. 다음 세션 첫 실행\n- 실행 명령 / 수정 파일:\n\n<!-- Generated by StackReceipt: https://xdswwwj.github.io/stackreceipt/ko/toolkits/ -->\n"
-          : "# HANDOFF: <feature-or-bug> (2026-12-18)\n\n## 1. Goal & Done Criteria\n- Target:\n- Verification command:\n\n## 2. Locked Invariants (Do Not Break)\n- <path:line — contract>\n\n## 3. Rejected Approaches (Do Not Repeat)\n- Tried <X> -> failed because <reason>\n\n## 4. Next Immediate Step\n- Run `<cmd>` and edit `<file>`\n\n<!-- Generated by StackReceipt: https://xdswwwj.github.io/stackreceipt/toolkits/ -->\n";
-        downloadBlob("stackreceipt-handoff-template.md", tpl, "text/markdown;charset=utf-8");
+    function money(usd) {
+      const krw = currency.value === "KRW";
+      const amount = krw ? usd * KRW : usd;
+      const mark = krw ? "₩" : "$";
+      const digits = krw ? 4 : 6;
+      if (amount > 0 && amount < 10 ** -digits) return "<" + mark + (10 ** -digits).toFixed(digits);
+      return mark + amount.toLocaleString("en-US", {
+        minimumFractionDigits: krw ? 0 : 2, maximumFractionDigits: digits,
       });
     }
-    [ta, turnsEl, currSel].forEach((el) => el.addEventListener("input", render));
+
+    function render() {
+      const full = estimate(chat.value), brief = estimate(note.value);
+      const n = Number(turns.value);
+      const size = v => v ? "~" + v.toLocaleString() : "—";
+      example.disabled = !!(chat.value || note.value);
+      save.disabled = !brief;
+      actions.forEach(button => { button.disabled = !full && !brief; });
+      get('[data-val="turns"]').textContent = get("[data-out-sends]").textContent = String(n);
+      get("[data-full-count]").textContent = size(full);
+      get("[data-note-count]").textContent = size(brief);
+      tokens.textContent = size(full) + " → " + size(brief);
+      let message = isKo ? "두 글을 입력하면 비교할 수 있어요." : "Add both texts to compare.";
+      if (full && brief) {
+        const delta = Math.abs(full - brief).toLocaleString();
+        message = isKo ? "추정 토큰 수가 같아요." : "Same estimated token count.";
+        if (brief < full) message = delta + (isKo ? "토큰 감소" : " fewer tokens");
+        if (brief > full) message = delta + (isKo ? "토큰 증가" : " more tokens");
+      }
+      verdict.textContent = message;
+      box.querySelector(".receipt-card").classList.toggle("tone-save", !!brief && brief < full);
+      box.querySelector(".receipt-card").classList.toggle("tone-hybrid", !brief || brief >= full);
+      lines.replaceChildren();
+      summary = "";
+      if (!full && !brief) return;
+      const report = [
+        (isKo ? "입력 비용 예시 · 원문 → 메모" : "Sample API input costs · chat → note") + " · " + PRICING.verified_date,
+        tokens.textContent + (isKo ? " 토큰 · 전송 " + n + "회" : " tokens · " + n + " sends"),
+      ];
+      for (const model of PRICING.llm_apis) {
+        const price = count => count ? money(count * n * model.input_per_m / 1e6) : "—";
+        const row = document.createElement("li");
+        const name = document.createElement("span"), cost = document.createElement("span");
+        name.className = "item-name";
+        cost.className = "item-val";
+        name.textContent = model.name;
+        cost.textContent = price(full) + " → " + price(brief);
+        row.append(name, cost);
+        lines.append(row);
+        report.push(model.name + "  " + cost.textContent);
+      }
+      summary = report.join("\n");
+    }
+
+    example.addEventListener("click", () => {
+      if (chat.value || note.value) return;
+      chat.value = example.dataset.samplePrompt;
+      note.value = example.dataset.sampleNote;
+      render();
+    });
+    get("[data-download-handoff]").addEventListener("click", () => {
+      const headings = isKo
+        ? ["목표 및 완료 기준", "확인한 결과와 근거", "아직 모르는 점과 제약", "다음에 할 일"]
+        : ["Goal and done criteria", "Verified results and evidence", "Open questions and constraints", "Next action"];
+      const template = headings.map(h => "## " + h + "\n- \n").join("\n");
+      downloadBlob("stackreceipt-handoff-template.md", template, "text/markdown;charset=utf-8");
+    });
+    save.addEventListener("click", () => {
+      if (note.value.trim()) downloadBlob("handoff.md", note.value, "text/markdown;charset=utf-8");
+    });
+    [chat, note, turns, currency].forEach(el => el.addEventListener("input", render));
     render();
-    bindCopy(box, () => lastSummary);
+    bindCopy(box, () => summary);
   });
 
   // Calculator 5: Offline Bilingual SRT Timing & Shorts Readability Checker

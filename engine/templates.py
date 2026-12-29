@@ -284,6 +284,9 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
   </div>
 </section>"""
 
+    if tool_slug in ("coding-stack-receipt", "prompt-token-estimator"):
+        editor_demo = demo_anchor(cfg.routed_product("next-session") or {}, lang, "pill-btn accent-pill")
+
     if tool_slug == "coding-stack-receipt":
         items_html = []
         default_on = {"claude-pro", "chatgpt-plus"}
@@ -323,7 +326,7 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
       </div>
       <div class="receipt-stamp"><span>{_e(t["verdict_lbl"])}</span><span data-out-verdict>-</span></div>
       <div class="receipt-actions">
-        <a class="pill-btn accent-pill" href="{_e(cfg.href('/go/buy-next-session/'))}" target="_blank" rel="sponsored nofollow noopener">{'다음 세션 키트 (₩12,000) →' if is_ko else 'Next Session Kit (₩12k) →'}</a>
+        {editor_demo}
         <button type="button" class="pill-btn" data-download-png="coding-stack-receipt.png">{'영수증 PNG 저장' if is_ko else 'Save Receipt PNG'}</button>
         <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
       </div>
@@ -332,47 +335,70 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
 </section>"""
 
     if tool_slug == "prompt-token-estimator":
-        sample_txt = html.escape(
-            "You are a senior engineer. Review the architecture constraints, database schema, migration history, and failed experiments from the past 5 sessions before editing code.\n"
-            "이전 5개 세션의 아키텍처 제약과 실패 기록을 모두 확인하고 코드를 수정하세요."
+        sample_txt = (
+            "어제 공급사에서 받은 재고표가 있어요. 첫 번째 파일에는 품번마다 한 행이 있어요. "
+            "오늘 받은 파일은 순서가 달라서 행 번호로 비교하면 틀려요. 품번을 기준으로 두 파일을 맞췄고 "
+            "A17 재고가 12개에서 0개로 바뀐 건 확인했어요. B20은 오늘 표에 보이지 않아요. "
+            "아직 단종인지 파일에서 빠진 건지 몰라요. 관리자 화면에 등록하기 전에 공급사에 물어봐 주세요."
+            if is_ko else
+            "I have yesterday’s stock export from our supplier. Each row has a product code. "
+            "Today the order changed, so a row-by-row comparison gives the wrong result. "
+            "We matched the two lists by SKU. I checked that A17 went from 12 units to zero. "
+            "B20 is missing from the new list. It might be discontinued or left out by mistake. "
+            "Please ask the supplier before updating the store."
         )
+        sample_note = (
+            "목표 · 재고 갱신\n확인 · 품번 기준 A17 12개 → 0개\n미확인 · B20 누락 이유\n다음 · 반영 전 공급사에 B20 문의"
+            if is_ko else
+            "Goal · Update stock\nChecked · By SKU, A17 fell from 12 to 0\nUnknown · Why B20 is absent\nNext · Ask the supplier about B20 before updating"
+        )
+        rate_count = len(cfg.pricing["llm_apis"])
+        fx = cfg.pricing["usd_to_krw_ref"]
         return f"""
 <section class="calc-panel" data-calc="prompt-tokens" data-lang="{lang}">
-  <p class="eyebrow">{'실시간 프롬프트 토큰 · 12개 모델 비용 추정기' if is_ko else 'LIVE PROMPT TOKEN & 12-MODEL COST ESTIMATOR'}</p>
-  <div class="calc-presets">
-    <button type="button" class="preset-btn" data-sample-prompt="{sample_txt}">{'예시 프롬프트 불러오기' if is_ko else 'Load Sample Bilingual Prompt'}</button>
-  </div>
   <div class="calc-grid">
     <div class="calc-controls">
-      <div class="calc-field">
-        <label>{'프롬프트 / 대화 로그 붙여넣기 (100% 브라우저 로컬 계산)' if is_ko else 'Paste prompt or chat history (100% local in browser)'}</label>
-        <textarea name="prompt_text" placeholder="{'여기에 프롬프트나 대화 내용을 붙여 넣으세요...' if is_ko else 'Paste system prompt, code context, or chat log here...'}">{sample_txt}</textarea>
+      <div class="calc-presets">
+        <button type="button" class="preset-btn" data-sample-prompt="{_e(sample_txt)}" data-sample-note="{_e(sample_note)}">{'재고 확인 예시 넣기' if is_ko else 'Try a stock check example'}</button>
       </div>
       <div class="calc-field">
-        <label>{'세션당 누적 재전송 턴 수' if is_ko else 'Turns re-sending this prefix'} <span data-val="turns">50 {'턴' if is_ko else 'turns'}</span></label>
-        <input type="range" name="turns" min="1" max="200" step="1" value="50">
+        <label for="prompt-text">{'대화 원문' if is_ko else 'Original chat'} <span data-full-count></span></label>
+        <textarea id="prompt-text" name="prompt_text" autocomplete="off" spellcheck="false" placeholder="{'민감한 정보를 뺀 대화를 붙여 넣으세요.' if is_ko else 'Paste a chat without secrets or personal details.'}"></textarea>
       </div>
       <div class="calc-field">
-        <label>{'표시 통화' if is_ko else 'Currency'}</label>
-        <select name="currency">
+        <label for="prompt-note">{'다음 대화에 보낼 메모' if is_ko else 'Note for the next chat'} <span data-note-count></span></label>
+        <textarea id="prompt-note" name="handoff_text" autocomplete="off" spellcheck="false" placeholder="{'목표, 확인한 결과, 미확인 사항, 다음 행동을 직접 적어 보세요.' if is_ko else 'Write the goal, what you verified, an open question and the next action.'}"></textarea>
+        <div class="receipt-actions">
+          <button type="button" class="pill-btn" data-download-handoff>{'무료 빈 양식 받기' if is_ko else 'Free blank template'}</button>
+          <button type="button" class="pill-btn accent-pill" data-save-note disabled>{'메모만 .md로 저장' if is_ko else 'Save note only (.md)'}</button>
+        </div>
+      </div>
+      <div class="calc-field">
+        <label for="prompt-turns">{'같은 내용을 보내는 횟수' if is_ko else 'Identical sends'} <span data-val="turns">1</span></label>
+        <input id="prompt-turns" type="range" name="turns" min="1" max="200" step="1" value="1">
+      </div>
+      <div class="calc-field">
+        <label for="prompt-currency">{'표시 통화' if is_ko else 'Display currency'}</label>
+        <select id="prompt-currency" name="currency">
           <option value="USD">USD ($)</option>
-          <option value="KRW" {'selected' if is_ko else ''}>KRW (₩)</option>
+          <option value="KRW" {'selected' if is_ko else ''}>KRW (₩{fx:,} / USD)</option>
         </select>
+        <p class="receipt-note">{'입력한 글은 이 기기에서만 계산해요. 자동 저장이나 자동 요약은 하지 않아요.' if is_ko else 'Your text stays on this device. Save your own note before leaving. There is no automatic summary or autosave.'}</p>
       </div>
+      <div>{editor_demo}</div>
     </div>
-    <div class="receipt-card tone-save">
-      <div class="receipt-head"><span class="receipt-id">TOKEN RECEIPT // 12 MODELS</span><span class="receipt-date">{_e(cfg.pricing["verified_date"])}</span></div>
-      <ul class="receipt-lines" data-out-lines></ul>
-      <div class="receipt-totals">
-        <div class="receipt-total-row big"><span>{'추정 토큰 수' if is_ko else 'Estimated Tokens'}</span><span data-out-tokens>0</span></div>
-        <div class="receipt-total-row"><span>{'Sonnet 5.5 미캐시 합계' if is_ko else 'Sonnet 5.5 Uncached'}</span><span data-out-sonnet>$0.00</span></div>
+    <div class="receipt-card tone-hybrid">
+      <div class="receipt-head"><span class="receipt-id">{'입력 단가 예시' if is_ko else 'Sample input rates'} · {rate_count}</span><span class="receipt-date">{_e(cfg.pricing["verified_date"])}</span></div>
+      <div class="receipt-totals compact">
+        <div class="receipt-total-row"><span>{'원문 → 메모 (추정 토큰)' if is_ko else 'Chat → note (est. tokens)'}</span><span data-out-tokens>—</span></div>
+        <div class="receipt-total-row"><span>{'캐시 없는 전송 횟수' if is_ko else 'Uncached sends'}</span><span data-out-sends>1</span></div>
       </div>
-      <div class="receipt-stamp"><span>{_e(t["verdict_lbl"])}</span><span data-out-verdict>-</span></div>
+      <div class="receipt-stamp" role="status"><span>{'메모 길이' if is_ko else 'Note size'}</span><span data-out-verdict>—</span></div>
+      <p class="receipt-note">{'원문 → 메모 입력 비용 예시예요. 구독 한도와 실제 청구액은 다를 수 있어요.' if is_ko else 'Chat → note. Example API input costs only. Subscription limits and actual bills vary.'}</p>
+      <ul class="receipt-lines" data-out-lines></ul>
       <div class="receipt-actions">
-        <a class="pill-btn accent-pill" href="{_e(cfg.href('/go/buy-next-session/'))}" target="_blank" rel="sponsored nofollow noopener">{'오프라인 인수인계 풀 키트 (₩12,000) →' if is_ko else 'Full Offline Handoff Kit (₩12k) →'}</a>
-        <button type="button" class="pill-btn" data-download-handoff>{'무료 인수인계 .md 받기' if is_ko else 'Free Handoff .md'}</button>
-        <button type="button" class="pill-btn" data-download-png="prompt-token-receipt.png">{'영수증 PNG 저장' if is_ko else 'Save PNG'}</button>
-        <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
+        <button type="button" class="pill-btn" data-download-png="prompt-token-receipt.png" disabled>{'계산 결과 PNG 저장' if is_ko else 'Save estimates as PNG'}</button>
+        <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}" disabled>{_e(t['copy_receipt'])}</button>
       </div>
     </div>
   </div>

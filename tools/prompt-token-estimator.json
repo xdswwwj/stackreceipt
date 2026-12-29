@@ -3,12 +3,12 @@
   "order": 4,
   "pillar": "ai-coding-economics",
   "product_cta": "next-session",
-  "title_en": "Prompt Token & Context-Rot Cost Estimator (12 Models)",
-  "title_ko": "프롬프트 토큰 · 문맥 낭비 비용 계산기 (12개 모델 비교)",
-  "summary_en": "Paste any prompt, system instruction, or chat log to estimate EN/KO tokens and compare exact per-call and 100-turn agent costs across 12 verified Dec 2026 LLMs.",
-  "summary_ko": "프롬프트나 대화 기록을 붙여 넣으면 영·한 토큰 수와 12개 주요 LLM의 1회·100턴 에이전트 호출 비용, 세션 초기화로 새는 재전송 비용까지 브라우저에서 바로 계산합니다.",
-  "badge_en": "EN+KO Tokens · 12 LLMs",
-  "badge_ko": "한영 토큰 · 12개 모델",
-  "guide_md_en": "## Why Korean & Multi-Turn Contexts Burn More Tokens Than Expected\n\nEnglish text typically averages ~4 characters per token, whereas Korean Hangul averages ~1.5–2.0 characters per token across BPE tokenizers. When a multi-day coding session hits context limits and you re-paste 8,000 tokens of history across 50 turns, uncached prefix overhead compounds rapidly.\n\n### Practical Reduction Checklist\n\n- **Pin static instructions at the top** so prompt caching hits 70%–90% of input tokens.\n- **Start fresh sessions with a 500-token structured handoff** instead of pasting raw 15,000-token chat logs.\n- **Compare raw text locally**—nothing you paste into this estimator leaves your browser.",
-  "guide_md_ko": "## 한국어 프롬프트와 긴 세션이 생각보다 토큰을 빨리 태우는 이유\n\n영어는 평균 4글자당 1토큰이지만, 한국어 한글은 BPE 토크나이저 기준 보통 **1.5~2.0글자당 1토큰**을 차지합니다. 세션이 끊겨 긴 대화 기록을 다시 붙여 넣고 50턴을 이어 가면, 캐시가 깨질 때마다 입력 비용이 기하급수적으로 불어납니다.\n\n### 실전 절감 체크리스트\n\n- **변하지 않는 규칙은 맨 앞에 고정**해 캐시 적중률을 70~90%로 유지하세요.\n- **1만 토큰짜리 대화 로그 대신 500토큰짜리 구조화 인수인계서**로 새 세션을 여세요.\n- 이 도구에 붙여 넣은 텍스트는 100% 브라우저 안에서만 계산되며 외부 서버로 전송되지 않습니다."
+  "title_en": "Compare a full chat with a short AI handoff",
+  "title_ko": "AI 대화 원문과 인수인계 메모 비교하기",
+  "summary_en": "Starting a new chat or moving from ChatGPT to Gemini? Compare the estimated size of two texts on your device, then save a note for the next session. The 12 sample API rates below cannot predict subscription limits.",
+  "summary_ko": "새 대화를 열거나 ChatGPT에서 Gemini로 옮길 때 필요한 내용만 정리해 보세요. 이 기기에서 원문과 메모의 예상 토큰 수를 비교하고 메모를 저장할 수 있어요. API 단가 예시 12개로 구독 한도를 예측할 수는 없어요.",
+  "badge_en": "Prompt tokens · 12 sample rates",
+  "badge_ko": "입력 토큰 · 단가 예시 12개",
+  "guide_md_en": "## What to carry into the next chat\n\nKeep the goal, one verified result, any open question and the next action. A shorter message is only useful if someone can still act on it. Compare both texts before you switch. A pasted note doesn't transfer your files, permissions or tools.\n\n### How this estimate works\n\nFor English and Korean text we count roughly one token per 1.7 Hangul characters and one per 3.8 other characters. Code, numbers, emoji and individual tokenizers vary. The same estimate is used for both texts and all models.\n\nThe receipt multiplies estimated tokens by the number of identical sends and the stored example input rate per million tokens. It assumes no cache, no volume tiers, and no output fees. It does not model a growing transcript, an actual invoice or the message limits of a chat plan.\n\n### Save what matters\n\nA blank Markdown template works for a one-off task. To save your own handoff, put only the text you want to keep in the second box. Remove secrets and customer details before sharing it. The saved note contains only that box. The receipt contains only estimates.",
+  "guide_md_ko": "## 다음 대화에 무엇을 가져갈까요?\n\n목표와 확인한 결과, 아직 모르는 점, 다음에 할 일을 남겨 보세요. 메모만 보고도 바로 일을 이어갈 수 있는지 확인하는 게 중요해요. 메모를 붙여 넣어도 파일이나 권한, 연결된 도구는 옮겨지지 않아요.\n\n### 숫자 읽는 법\n\n한글은 약 1.7자, 그 외 문자는 약 3.8자를 1토큰으로 잡아요. 코드나 숫자, 이모지, 모델의 토큰 분리 방식에 따라 실제 값이 달라집니다. 두 글과 모든 모델에 같은 추정식을 적용해요.\n\n추정 토큰 수에 같은 내용을 보내는 횟수와 저장된 100만 토큰당 입력 단가 예시를 곱해 계산해요. 캐시, 구간별 요금, 출력 비용, 대화가 길어지며 추가되는 내용은 제외합니다. 실제 청구액이나 채팅 구독 한도는 이 값으로 판단할 수 없어요.\n\n### 필요한 것만 저장하기\n\n한 번만 쓸 때는 빈 마크다운 양식을 받아 쓰세요. 직접 작성한 메모를 저장할 때는 두 번째 칸의 내용만 파일에 들어갑니다. 공유하기 전에 비밀 키와 고객 정보를 지우세요. 계산 결과에는 입력한 글이 포함되지 않아요."
 }
