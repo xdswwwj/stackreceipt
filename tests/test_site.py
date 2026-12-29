@@ -128,6 +128,10 @@ class StackReceiptTests(unittest.TestCase):
                         self.assertIn("4,990", html)
                     self.assertNotIn("OWN DIGITAL TOOLKIT · ₩12,000", page)
                     if tool == "csv-diff-lite":
+                        photo_query = "?lang=ko" if locale == "ko" else ""
+                        self.assertIn(f'href="https://dev-do.dev/tools/sku-photo-desk/{photo_query}#sheet"', page)
+                        self.assertIn("00041.png", page)
+                        self.assertNotIn("sku-photo-desk/#preview", page)
                         self.assertIn("data-download-csv", page)
                         self.assertIn("1,000", page)
                         self.assertIn("https://dev-do.dev/tools/guides/check-shopify-variant-images-by-sku/", page)
