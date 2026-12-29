@@ -108,7 +108,11 @@ class StackReceiptTests(unittest.TestCase):
                     page = (out / locale / f"tools/{tool}/index.html").read_text()
                     for html in (page, (out / locale / "toolkits/index.html").read_text()):
                         self.assertIn(f"/go/buy-{slug}/", html)
-                        self.assertIn(f"https://dev-do.dev/tools/{slug}/{preview}", html)
+                        query = "?lang=ko" if locale == "ko" and slug == "csv-change-desk" else ""
+                        self.assertIn(f"https://dev-do.dev/tools/{slug}/{query}{preview}", html)
+                        if slug == "csv-change-desk":
+                            self.assertIn("20,000", html)
+                            self.assertIn("125,000", html)
                         self.assertIn("4,990", html)
                     self.assertNotIn("OWN DIGITAL TOOLKIT · ₩12,000", page)
                     if tool == "csv-diff-lite":
