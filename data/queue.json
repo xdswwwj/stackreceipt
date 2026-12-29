@@ -1,79 +1,14 @@
 {
-  "updated_at": "2026-12-29T04:38:27+00:00",
+  "updated_at": "2026-12-29T05:36:48+00:00",
   "pillar_counts": {
     "ai-coding-economics": 6,
     "solo-infra": 6,
-    "offline-workflows": 5,
+    "offline-workflows": 6,
     "local-automation": 5
   },
-  "pending_count": 12,
-  "published_count": 16,
+  "pending_count": 11,
+  "published_count": 17,
   "items": [
-    {
-      "slug": "opusclip-vs-capcut-vs-vrew-shorts-editing-cost-receipt",
-      "pillar": "offline-workflows",
-      "title_en": "OpusClip vs CapCut Pro vs Vrew vs Local Pipeline: 12-Month Shorts Editing Cost Receipt",
-      "title_ko": "OpusClip vs CapCut Pro vs Vrew vs 로컬 파이프라인: 12개월 쇼츠 편집 비용 영수증",
-      "angle": "Compare verifiable monthly/annual subscription and credit-minute tiers across OpusClip, CapCut Pro, and Vrew at 20, 60, and 150 short-form clips per month against a one-time local offline subtitle and clipping workflow.",
-      "keywords": [
-        "opusclip pricing vs capcut pro",
-        "vrew subscription cost receipt",
-        "shorts video editing tco",
-        "offline subtitle clipping workflow"
-      ],
-      "commercial_intent": 40,
-      "tool_slug": "shorts-saas-tco",
-      "product_cta": "long2short-studio",
-      "go_slugs": [
-        "opusclip",
-        "capcut",
-        "vrew",
-        "buy-long2short"
-      ],
-      "status": "pending",
-      "score": 75,
-      "score_breakdown": {
-        "commercial_intent": 40,
-        "pillar_balance": 20,
-        "trend_match": 0,
-        "growth_weight": 15,
-        "failure_penalty": 0
-      },
-      "matched_signals": []
-    },
-    {
-      "slug": "mac-mini-m4-local-video-pipeline-vs-creator-saas-receipt",
-      "pillar": "offline-workflows",
-      "title_en": "12-Month Break-Even Receipt: Mac mini M4 Offline Shorts Pipeline vs OpusClip + CapCut + ElevenLabs",
-      "title_ko": "12개월 손익분기 비용 영수증: Mac mini M4 오프라인 쇼츠 파이프라인 vs OpusClip + CapCut + ElevenLabs",
-      "angle": "CapEx vs OpEx 12-month cost receipt comparing stacked monthly creator SaaS subscriptions (OpusClip, CapCut Pro, ElevenLabs) against a one-time Mac mini M4 offline FFmpeg/Whisper/local-TTS workflow using official pricing.",
-      "keywords": [
-        "mac mini m4 creator workflow cost",
-        "opusclip capcut elevenlabs pricing",
-        "offline video editing tco",
-        "shorts saas vs local break even"
-      ],
-      "commercial_intent": 40,
-      "tool_slug": "shorts-saas-tco",
-      "product_cta": "long2short-studio",
-      "go_slugs": [
-        "mac-mini-m4",
-        "opusclip",
-        "capcut",
-        "elevenlabs",
-        "buy-long2short"
-      ],
-      "status": "pending",
-      "score": 75,
-      "score_breakdown": {
-        "commercial_intent": 40,
-        "pillar_balance": 20,
-        "trend_match": 0,
-        "growth_weight": 15,
-        "failure_penalty": 0
-      },
-      "matched_signals": []
-    },
     {
       "slug": "ai-scraping-automation-apify-make-vs-firecrawl-n8n-receipt",
       "pillar": "local-automation",
@@ -139,36 +74,6 @@
       "matched_signals": []
     },
     {
-      "slug": "offline-bilingual-subtitle-srt-workflow-guide",
-      "pillar": "offline-workflows",
-      "title_en": "Bilingual SRT Subtitle Merging & Timing Sync Without Cloud Uploads: Encoding, Offset & QA Receipt",
-      "title_ko": "클라우드 업로드 없는 한영 이중 자막(SRT) 병합·싱크 검수: 인코딩·오프셋·짧은 구간 QA 영수증",
-      "angle": "Compare recurring video SaaS subscriptions against offline SRT tooling, covering millisecond shifts, UTF-8 BOM, and <400ms cue detection.",
-      "keywords": [
-        "srt",
-        "subtitles",
-        "bilingual",
-        "offline",
-        "video workflow"
-      ],
-      "commercial_intent": 32,
-      "tool_slug": "",
-      "product_cta": "offline-ops-kit",
-      "go_slugs": [
-        "cloudflare-pages"
-      ],
-      "status": "pending",
-      "score": 67,
-      "score_breakdown": {
-        "commercial_intent": 32,
-        "pillar_balance": 20,
-        "trend_match": 0,
-        "growth_weight": 15,
-        "failure_penalty": 0
-      },
-      "matched_signals": []
-    },
-    {
       "slug": "claude-vs-openai-vs-gemini-vs-deepseek-agent-loop-receipt",
       "pillar": "ai-coding-economics",
       "title_en": "Claude vs OpenAI vs Gemini vs DeepSeek API: 3-Hour Autonomous Coding Agent Loop Cost Receipt",
@@ -227,6 +132,39 @@
       "score": 66,
       "score_breakdown": {
         "commercial_intent": 41,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 15,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "mac-mini-m4-local-video-pipeline-vs-creator-saas-receipt",
+      "pillar": "offline-workflows",
+      "title_en": "12-Month Break-Even Receipt: Mac mini M4 Offline Shorts Pipeline vs OpusClip + CapCut + ElevenLabs",
+      "title_ko": "12개월 손익분기 비용 영수증: Mac mini M4 오프라인 쇼츠 파이프라인 vs OpusClip + CapCut + ElevenLabs",
+      "angle": "CapEx vs OpEx 12-month cost receipt comparing stacked monthly creator SaaS subscriptions (OpusClip, CapCut Pro, ElevenLabs) against a one-time Mac mini M4 offline FFmpeg/Whisper/local-TTS workflow using official pricing.",
+      "keywords": [
+        "mac mini m4 creator workflow cost",
+        "opusclip capcut elevenlabs pricing",
+        "offline video editing tco",
+        "shorts saas vs local break even"
+      ],
+      "commercial_intent": 40,
+      "tool_slug": "shorts-saas-tco",
+      "product_cta": "long2short-studio",
+      "go_slugs": [
+        "mac-mini-m4",
+        "opusclip",
+        "capcut",
+        "elevenlabs",
+        "buy-long2short"
+      ],
+      "status": "pending",
+      "score": 65,
+      "score_breakdown": {
+        "commercial_intent": 40,
         "pillar_balance": 10,
         "trend_match": 0,
         "growth_weight": 15,
@@ -366,6 +304,36 @@
       "matched_signals": []
     },
     {
+      "slug": "offline-bilingual-subtitle-srt-workflow-guide",
+      "pillar": "offline-workflows",
+      "title_en": "Bilingual SRT Subtitle Merging & Timing Sync Without Cloud Uploads: Encoding, Offset & QA Receipt",
+      "title_ko": "클라우드 업로드 없는 한영 이중 자막(SRT) 병합·싱크 검수: 인코딩·오프셋·짧은 구간 QA 영수증",
+      "angle": "Compare recurring video SaaS subscriptions against offline SRT tooling, covering millisecond shifts, UTF-8 BOM, and <400ms cue detection.",
+      "keywords": [
+        "srt",
+        "subtitles",
+        "bilingual",
+        "offline",
+        "video workflow"
+      ],
+      "commercial_intent": 32,
+      "tool_slug": "",
+      "product_cta": "offline-ops-kit",
+      "go_slugs": [
+        "cloudflare-pages"
+      ],
+      "status": "pending",
+      "score": 57,
+      "score_breakdown": {
+        "commercial_intent": 32,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 15,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
       "slug": "polar-vs-paddle-vs-lemonsqueezy-vs-gumroad-fees-receipt",
       "pillar": "offline-workflows",
       "title_en": "Polar.sh vs Paddle vs Lemon Squeezy vs Gumroad: Merchant-of-Record Fee Receipt on $1,000–$10,000 Sales",
@@ -387,10 +355,10 @@
         "buy-long2short"
       ],
       "status": "pending",
-      "score": 43,
+      "score": 33,
       "score_breakdown": {
         "commercial_intent": 43,
-        "pillar_balance": 20,
+        "pillar_balance": 10,
         "trend_match": 0,
         "growth_weight": 15,
         "failure_penalty": -35
@@ -430,73 +398,6 @@
       "matched_signals": [
         "Zapier to n8n Migration Cost: 2026 Self-Hosted Setup Guide"
       ]
-    },
-    {
-      "slug": "srt-subtitle-hangul-encoding-bilingual-shorts-workflow",
-      "pillar": "offline-workflows",
-      "title_en": "Bilingual SRT Encoding & Shorts Timing Receipt: Fixing Garbled Hangul (UTF-8 BOM) at $0/mo",
-      "title_ko": "프리미어·캡컷 SRT 한글 깨짐(UTF-8 BOM) 해결과 월 구독 0원 한영 쇼츠 자막 워크플로우",
-      "angle": "Why Premiere/CapCut/DaVinci break non-BOM Korean SRT files, exact overlap/<400ms flash QA math, and 12-month cost receipt comparing OpusClip/CapCut/Vrew vs one-time ₩49,900 local Shorts editing.",
-      "keywords": [
-        "srt",
-        "utf-8 bom",
-        "bilingual subtitles",
-        "shorts",
-        "capcut",
-        "vrew",
-        "opusclip"
-      ],
-      "commercial_intent": 44,
-      "tool_slug": "srt-bilingual-checker",
-      "product_cta": "long2short-studio",
-      "go_slugs": [
-        "buy-long2short",
-        "opusclip",
-        "capcut",
-        "vrew"
-      ],
-      "status": "published",
-      "score": 79,
-      "score_breakdown": {
-        "commercial_intent": 44,
-        "pillar_balance": 20,
-        "trend_match": 0,
-        "growth_weight": 15,
-        "failure_penalty": 0
-      },
-      "matched_signals": []
-    },
-    {
-      "slug": "elevenlabs-vs-heygen-vs-local-tts-creator-ai-receipt",
-      "pillar": "offline-workflows",
-      "title_en": "ElevenLabs vs HeyGen vs Local TTS: Monthly AI Voice & Video Creator Cost Receipt",
-      "title_ko": "ElevenLabs vs HeyGen vs 로컬 음성·자막: AI 크리에이터 월 구독 비용 영수증",
-      "angle": "Compare recurring voice/avatar SaaS subscriptions against hybrid local Shorts editing for YouTube & Reels creators.",
-      "keywords": [
-        "elevenlabs",
-        "heygen",
-        "ai voice",
-        "shorts",
-        "creator pricing"
-      ],
-      "commercial_intent": 42,
-      "tool_slug": "shorts-saas-tco",
-      "product_cta": "long2short-studio",
-      "go_slugs": [
-        "elevenlabs",
-        "opusclip",
-        "buy-long2short"
-      ],
-      "status": "published",
-      "score": 77,
-      "score_breakdown": {
-        "commercial_intent": 42,
-        "pillar_balance": 20,
-        "trend_match": 0,
-        "growth_weight": 15,
-        "failure_penalty": 0
-      },
-      "matched_signals": []
     },
     {
       "slug": "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy",
@@ -566,6 +467,41 @@
       "matched_signals": []
     },
     {
+      "slug": "srt-subtitle-hangul-encoding-bilingual-shorts-workflow",
+      "pillar": "offline-workflows",
+      "title_en": "Bilingual SRT Encoding & Shorts Timing Receipt: Fixing Garbled Hangul (UTF-8 BOM) at $0/mo",
+      "title_ko": "프리미어·캡컷 SRT 한글 깨짐(UTF-8 BOM) 해결과 월 구독 0원 한영 쇼츠 자막 워크플로우",
+      "angle": "Why Premiere/CapCut/DaVinci break non-BOM Korean SRT files, exact overlap/<400ms flash QA math, and 12-month cost receipt comparing OpusClip/CapCut/Vrew vs one-time ₩49,900 local Shorts editing.",
+      "keywords": [
+        "srt",
+        "utf-8 bom",
+        "bilingual subtitles",
+        "shorts",
+        "capcut",
+        "vrew",
+        "opusclip"
+      ],
+      "commercial_intent": 44,
+      "tool_slug": "srt-bilingual-checker",
+      "product_cta": "long2short-studio",
+      "go_slugs": [
+        "buy-long2short",
+        "opusclip",
+        "capcut",
+        "vrew"
+      ],
+      "status": "published",
+      "score": 69,
+      "score_breakdown": {
+        "commercial_intent": 44,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 15,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
       "slug": "prompt-caching-architecture-agent-savings",
       "pillar": "ai-coding-economics",
       "title_en": "Prompt Caching Architecture Receipt: Cutting Autonomous Agent Token Spend by 60–85%",
@@ -603,37 +539,6 @@
       ]
     },
     {
-      "slug": "ai-session-handoff-protocol-context-rot",
-      "pillar": "offline-workflows",
-      "title_en": "Solving AI Context Rot Across Multi-Day Coding Projects: The 4-File Handoff Receipt",
-      "title_ko": "며칠짜리 AI 코딩에서 문맥이 무너질 때: 토큰과 시간을 아끼는 4-파일 인수인계 프로토콜",
-      "angle": "Measure token waste from re-explaining repos in fresh sessions vs structured handoff ledgers with verified invariants.",
-      "keywords": [
-        "context rot",
-        "handoff",
-        "claude code",
-        "codex",
-        "workflow"
-      ],
-      "commercial_intent": 33,
-      "tool_slug": "coding-stack-receipt",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "claude-pricing",
-        "openai-pricing"
-      ],
-      "status": "published",
-      "score": 68,
-      "score_breakdown": {
-        "commercial_intent": 33,
-        "pillar_balance": 20,
-        "trend_match": 0,
-        "growth_weight": 15,
-        "failure_penalty": 0
-      },
-      "matched_signals": []
-    },
-    {
       "slug": "claude-pro-chatgpt-usage-limit-handoff-cost-receipt",
       "pillar": "ai-coding-economics",
       "title_en": "Beating Claude Pro & ChatGPT Plus Rate Limits: How 600-Token Handoffs Double Usable Sessions",
@@ -659,6 +564,38 @@
       "score": 68,
       "score_breakdown": {
         "commercial_intent": 43,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 15,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "elevenlabs-vs-heygen-vs-local-tts-creator-ai-receipt",
+      "pillar": "offline-workflows",
+      "title_en": "ElevenLabs vs HeyGen vs Local TTS: Monthly AI Voice & Video Creator Cost Receipt",
+      "title_ko": "ElevenLabs vs HeyGen vs 로컬 음성·자막: AI 크리에이터 월 구독 비용 영수증",
+      "angle": "Compare recurring voice/avatar SaaS subscriptions against hybrid local Shorts editing for YouTube & Reels creators.",
+      "keywords": [
+        "elevenlabs",
+        "heygen",
+        "ai voice",
+        "shorts",
+        "creator pricing"
+      ],
+      "commercial_intent": 42,
+      "tool_slug": "shorts-saas-tco",
+      "product_cta": "long2short-studio",
+      "go_slugs": [
+        "elevenlabs",
+        "opusclip",
+        "buy-long2short"
+      ],
+      "status": "published",
+      "score": 67,
+      "score_breakdown": {
+        "commercial_intent": 42,
         "pillar_balance": 10,
         "trend_match": 0,
         "growth_weight": 15,
@@ -732,6 +669,38 @@
       "matched_signals": []
     },
     {
+      "slug": "opusclip-vs-capcut-vs-vrew-shorts-editing-cost-receipt",
+      "pillar": "offline-workflows",
+      "title_en": "OpusClip vs CapCut Pro vs Vrew vs Local Pipeline: 12-Month Shorts Editing Cost Receipt",
+      "title_ko": "OpusClip vs CapCut Pro vs Vrew vs 로컬 파이프라인: 12개월 쇼츠 편집 비용 영수증",
+      "angle": "Compare verifiable monthly/annual subscription and credit-minute tiers across OpusClip, CapCut Pro, and Vrew at 20, 60, and 150 short-form clips per month against a one-time local offline subtitle and clipping workflow.",
+      "keywords": [
+        "opusclip pricing vs capcut pro",
+        "vrew subscription cost receipt",
+        "shorts video editing tco",
+        "offline subtitle clipping workflow"
+      ],
+      "commercial_intent": 40,
+      "tool_slug": "shorts-saas-tco",
+      "product_cta": "long2short-studio",
+      "go_slugs": [
+        "opusclip",
+        "capcut",
+        "vrew",
+        "buy-long2short"
+      ],
+      "status": "published",
+      "score": 65,
+      "score_breakdown": {
+        "commercial_intent": 40,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 15,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
       "slug": "railway-vs-hetzner-vs-fly-solo-backend-receipt",
       "pillar": "solo-infra",
       "title_en": "Railway vs Hetzner Cloud vs DigitalOcean for Solo FastAPI & Background Workers: 12-Month Receipt",
@@ -762,8 +731,8 @@
         "failure_penalty": 0
       },
       "matched_signals": [
-        "Measuring the network between DigitalOcean regions",
-        "What happens when you resize a running DigitalOcean Droplet"
+        "What happens when you resize a running DigitalOcean Droplet",
+        "Measuring the network between DigitalOcean regions"
       ]
     },
     {
@@ -919,6 +888,37 @@
       "score": 60,
       "score_breakdown": {
         "commercial_intent": 35,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 15,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "ai-session-handoff-protocol-context-rot",
+      "pillar": "offline-workflows",
+      "title_en": "Solving AI Context Rot Across Multi-Day Coding Projects: The 4-File Handoff Receipt",
+      "title_ko": "며칠짜리 AI 코딩에서 문맥이 무너질 때: 토큰과 시간을 아끼는 4-파일 인수인계 프로토콜",
+      "angle": "Measure token waste from re-explaining repos in fresh sessions vs structured handoff ledgers with verified invariants.",
+      "keywords": [
+        "context rot",
+        "handoff",
+        "claude code",
+        "codex",
+        "workflow"
+      ],
+      "commercial_intent": 33,
+      "tool_slug": "coding-stack-receipt",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "claude-pricing",
+        "openai-pricing"
+      ],
+      "status": "published",
+      "score": 58,
+      "score_breakdown": {
+        "commercial_intent": 33,
         "pillar_balance": 10,
         "trend_match": 0,
         "growth_weight": 15,

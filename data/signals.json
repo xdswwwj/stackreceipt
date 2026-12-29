@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T04:38:26+00:00",
+  "updated_at": "2026-12-29T05:30:36+00:00",
   "count": 24,
   "signals": [
     {
@@ -38,7 +38,7 @@
       "source": "devto:ai",
       "title": "Three Years of Trust in an Imperfect Human–AI Working Relationship",
       "points": 77,
-      "comments": 38,
+      "comments": 39,
       "url": "https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m",
       "created_at": "2026-12-24"
     },
@@ -78,15 +78,15 @@
       "source": "devto:devops",
       "title": "When Do Multi-Agent Systems Suffer From Communication Overhead and Coordination Failure?",
       "points": 16,
-      "comments": 54,
+      "comments": 55,
       "url": "https://dev.to/kami_butt_69b922ade8de012/when-do-multi-agent-systems-suffer-from-communication-overhead-and-coordination-failure-dkd",
       "created_at": "2026-12-25"
     },
     {
       "source": "devto:ai",
       "title": "Trying to Get Hired While AI Writes the Code?",
-      "points": 14,
-      "comments": 10,
+      "points": 15,
+      "comments": 11,
       "url": "https://dev.to/codenewbie/trying-to-get-hired-while-ai-writes-the-code-2ad7",
       "created_at": "2026-12-28"
     },
@@ -116,19 +116,19 @@
     },
     {
       "source": "devto:devops",
+      "title": "What happens when you resize a running DigitalOcean Droplet",
+      "points": 8,
+      "comments": 2,
+      "url": "https://dev.to/alexgeorgiev17/what-happens-when-you-resize-a-running-digitalocean-droplet-1jon",
+      "created_at": "2026-12-28"
+    },
+    {
+      "source": "devto:devops",
       "title": "Measuring the network between DigitalOcean regions",
       "points": 8,
       "comments": 1,
       "url": "https://dev.to/remdore/measuring-the-network-between-digitalocean-regions-2l5",
       "created_at": "2026-12-23"
-    },
-    {
-      "source": "devto:devops",
-      "title": "What happens when you resize a running DigitalOcean Droplet",
-      "points": 7,
-      "comments": 2,
-      "url": "https://dev.to/alexgeorgiev17/what-happens-when-you-resize-a-running-digitalocean-droplet-1jon",
-      "created_at": "2026-12-28"
     },
     {
       "source": "devto:selfhosted",
