@@ -398,6 +398,10 @@ code, pre, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-
 [data-calc="csv-diff"] .item-val { white-space: normal; overflow-wrap: anywhere; }
 [data-calc="csv-diff"] .receipt-actions button:disabled { opacity: .48; cursor: default; }
 [data-calc="csv-diff"] .diff-table td { overflow-wrap: anywhere; min-width: 72px; }
+[data-removed-example] { margin-top: 16px; padding-top: 4px; border-top: 1px dashed var(--border-strong); word-break: keep-all; overflow-wrap: anywhere; }
+[data-removed-example] a { display: inline-block; padding: 6px 0; color: var(--ink); font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+[data-removed-example] a:hover { text-decoration-thickness: 2px; }
+[data-removed-example] p:last-child { margin-top: 0; }
 [data-calc="shorts-tco"] :is(.calc-field, .calc-grid > *),
 [data-calc="srt-checker"] :is(.calc-field, .calc-grid > *) { min-width: 0; }
 [data-calc="srt-checker"] input[type="file"] { width:100%; max-width:100%; }
@@ -1191,6 +1195,7 @@ APP_JS = r"""
     const dlCsv = box.querySelector("[data-download-csv]");
     const handoff = box.querySelector("[data-csv-handoff]");
     const duplicates = box.querySelector("[data-duplicate-handoff]");
+    const removalExample = box.querySelector("[data-removed-example]");
     const actions = [dlCsv, box.querySelector("[data-download-png]"), box.querySelector("[data-copy-receipt]")];
     const html = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const limit = isKo ? "파일당 데이터 최대 1,000행" : "Limit of 1,000 data rows per file";
@@ -1284,6 +1289,7 @@ APP_JS = r"""
     const render = () => {
       if (handoff) handoff.hidden = true;
       if (duplicates) duplicates.hidden = true;
+      if (removalExample) removalExample.hidden = true;
       const key = keyEl.value.trim();
       let a, b;
       try {
@@ -1316,7 +1322,8 @@ APP_JS = r"""
         const before = prev.get(k);
         if (!before) {
           adds += 1;
-          changes.push({ type: "ADD", key: k, col: "*", from: "", to: JSON.stringify(row) });
+          const tracked = Object.entries(row).filter(([col]) => col === key || !ignore.has(col));
+          changes.push({ type: "ADD", key: k, col: "*", from: "", to: JSON.stringify(Object.fromEntries(tracked)) });
           return;
         }
         prev.delete(k);
@@ -1333,6 +1340,7 @@ APP_JS = r"""
         removes += 1;
         changes.push({ type: "REMOVE", key: k, col: "*", from: "exists", to: "deleted" });
       });
+      if (removalExample) removalExample.hidden = !removes;
 
       outLines.innerHTML = [
         [isKo ? "기준 키 열" : "Key column", html(key)],

@@ -405,7 +405,11 @@
       "demo_url": "https://dev-do.dev/tools/csv-change-desk/#preview",
       "demo_url_ko": "https://dev-do.dev/tools/csv-change-desk/?lang=ko#preview",
       "demo_en": "Preview two files free",
-      "demo_ko": "내 파일 두 개로 무료 확인"
+      "demo_ko": "내 파일 두 개로 무료 확인",
+      "example_url": "https://dev-do.dev/tools/guides/compare-csv-stock-by-sku-video/",
+      "example_url_ko": "https://dev-do.dev/tools/guides/compare-csv-stock-by-sku-video-ko/",
+      "example_en": "Watch a stock comparison and download the reports",
+      "example_ko": "재고 비교 영상과 예제 보고서 보기"
     },
     "row-keeper": {
       "gumroad_id": "cojxk",

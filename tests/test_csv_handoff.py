@@ -1,5 +1,9 @@
 """CSV Lite offers a local preview appropriate for the detected problem."""
+import argparse
+import contextlib
+import io
 import shutil
+import tempfile
 import subprocess
 import unittest
 from pathlib import Path
@@ -10,6 +14,33 @@ from engine.templates import render_calculator_widget
 
 
 class CSVHandoff(unittest.TestCase):
+    def test_stock_example_is_localized_and_only_links_to_our_live_listing(self):
+        cfg = SiteConfig.load(Path(__file__).resolve().parents[1])
+        desk = cfg.monetization["products"]["csv-change-desk"]
+        for lang, suffix in (("en", ""), ("ko", "-ko")):
+            page = render_calculator_widget("csv-diff-lite", cfg, lang)
+            self.assertIn("data-removed-example hidden", page)
+            self.assertIn(f'href="https://dev-do.dev/tools/guides/compare-csv-stock-by-sku-video{suffix}/"', page)
+            self.assertIn("TENT-04", page)
+            self.assertIn(desk["price_label_" + lang], page)
+        desk["live"] = False
+        self.assertNotIn("data-removed-example",render_calculator_widget("csv-diff-lite", cfg, "en"))
+
+    def test_cli_excluded_fields_do_not_leak_in_additions(self):
+        from stackreceipt_cli.cli import _cmd_csv
+        with tempfile.TemporaryDirectory() as directory:
+            a, b, out = (Path(directory) / name for name in ("a.csv","b.csv","out.csv"))
+            a.write_text("sku,value,updated\nA,15,old\n",encoding="utf-8")
+            b.write_text("sku,value,updated\nA,15,new\nB,27,private_date\n",encoding="utf-8")
+            args = argparse.Namespace(old_csv=a,new_csv=b,key="sku",ignore="updated",output=out)
+            with contextlib.redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(_cmd_csv(args),0)
+            for text in (out.read_text(encoding="utf-8-sig"),output.getvalue()):
+                self.assertIn("27",text)
+                self.assertNotIn("private_date",text)
+                self.assertNotIn("updated",text)
+                self.assertNotIn("EDIT",text)
+
     def test_localized_live_preview_only(self):
         cfg = SiteConfig.load(Path(__file__).resolve().parents[1])
         desk = cfg.monetization["products"]["csv-change-desk"]

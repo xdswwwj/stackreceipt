@@ -487,6 +487,7 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
                               label="큰 파일 무료 비교" if is_ko else "Preview larger files free")
         duplicate_check = demo_anchor(products.get("row-keeper", {}), lang, "pill-btn accent-pill")
         handoff = ""
+        removed_example = ""
         if preview:
             note = (
                 "CSV Change Desk에서 변경된 셀을 처음 5개까지 무료로 확인하세요. 파일당 데이터 20,000행, 128열, 5 MB까지 지원합니다. 붙여넣은 내용은 전송되지 않으니 새 탭에서 원본 파일 두 개를 선택해 주세요."
@@ -495,6 +496,18 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
             )
             handoff = (f'<div data-csv-handoff hidden><p class="receipt-note">{note}</p>'
                        f'<div class="receipt-actions">{preview}</div></div>')
+            example = desk.get(f"example_url_{lang}") or desk.get("example_url")
+            if example and cfg.routed_product("csv-change-desk"):
+                detail = (
+                    "REMOVE는 새 표에 없는 키를 표시해요. 무료 예제의 TENT-04를 보면 이전 가격과 수량을 열별로 확인할 수 있어요."
+                    if is_ko else
+                    "REMOVE marks missing keys. Need the old price and stock on separate lines? Find TENT-04 in the free example."
+                )
+                removed_example = (
+                    f'<aside data-removed-example hidden><p class="receipt-note">{_e(detail)}</p>'
+                    f'<p class="receipt-note"><a href="{_e(example)}" target="_blank" rel="noopener">{_e(desk[f"example_{lang}"])}</a></p>'
+                    f'<p class="receipt-note">{_e(desk[f"name_{lang}"])} · {_e(desk[f"price_label_{lang}"])}</p></aside>'
+                )
         if duplicate_check:
             note = (
                 "새 탭에서 해당 파일 하나를 선택해 동일한 행과 값이 다른 행을 구분하세요. 원본은 기기에서만 읽고 그대로 둡니다. UTF-8 CSV·TSV 한 개당 5 MB, 데이터 20,000행, 100열, 머리글 포함 500,000셀까지 지원합니다."
@@ -551,6 +564,7 @@ def render_calculator_widget(tool_slug: str, cfg: SiteConfig, lang: str) -> str:
         <button type="button" class="pill-btn" data-download-png="csv-diff-receipt.png">{'PNG 저장' if is_ko else 'Save PNG'}</button>
         <button type="button" class="pill-btn" data-copy-receipt data-copied="{_e(t['copied'])}">{_e(t['copy_receipt'])}</button>
       </div>
+      {removed_example}
     </div>
   </div>
 </section>"""
@@ -731,7 +745,8 @@ def render_workflows(group: dict[str, Any], cfg: SiteConfig, lang: str) -> str:
             continue
         example = ""
         if item.get("example_url"):
-            example = (f'<a class="workflow-example" href="{_e(item["example_url"])}" '
+            sample_url = item.get(f"example_url_{lang}") or item["example_url"]
+            example = (f'<a class="workflow-example" href="{_e(sample_url)}" '
                        f'target="_blank" rel="noopener">{_e(item[f"example_{lang}"])}</a>')
         href = cfg.href(f"/go/{route}/")
         name, price = item[f"name_{lang}"], item[f"price_label_{lang}"]

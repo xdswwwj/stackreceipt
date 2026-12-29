@@ -126,7 +126,8 @@ def _cmd_csv(args: argparse.Namespace) -> int:
     changes = []
     for k, row in new.items():
         if k not in old:
-            changes.append(("ADD", k, "*", "", str(row)))
+            tracked = {col: value for col, value in row.items() if col == args.key or col not in ignore}
+            changes.append(("ADD", k, "*", "", str(tracked)))
             continue
         for c in cols:
             a, b = str(old[k].get(c, "")).strip(), str(row.get(c, "")).strip()

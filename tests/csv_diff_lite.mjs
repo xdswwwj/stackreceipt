@@ -52,7 +52,7 @@ function widget(lang = "en") {
     assert.equal(download.disabled, true);
     assert.equal(await csv(), undefined);
   }
-  return { compare, rejected, ignore, csv, download, lines, table, total };
+  return { compare, rejected, ignore, csv, download, lines, table, total, removal: node("[data-removed-example]") };
 }
 
 const w = widget();
@@ -63,8 +63,19 @@ w.compare('\uFEFFsku,name,updated\r\n001,"A, ""B""",old\r\n1,X,old\r\n5,Y,old\r\
 assert.equal(w.total.textContent, "3 changes");
 assert.equal(await w.csv(), '\uFEFFtype,key,column,before,after\r\n' +
   '"EDIT","001","name","A, ""B""","C,\nD"\r\n' +
-  '"ADD","6","*","","{""name"":""Z"",""sku"":""6"",""updated"":""new""}"\r\n' +
+  '"ADD","6","*","","{""name"":""Z"",""sku"":""6""}"\r\n' +
   '"REMOVE","5","*","exists","deleted"\r\n');
+assert.equal(w.removal.hidden, false);
+assert.doesNotMatch(w.table.innerHTML, /updated/);
+w.compare('sku,name,updated\n01,x,y', 'sku,name,updated\n01,x,z\n02,ok,private_date');
+assert.equal(w.removal.hidden, true);
+assert.doesNotMatch(await w.csv(), /private_date|updated/);
+assert.doesNotMatch(w.table.innerHTML, /private_date|updated/);
+w.compare('sku,name\n01,x', 'sku,name\n02,y');
+assert.equal(w.removal.hidden, false);
+w.compare('sku,name\n01,x', 'sku,name\n02,y\n02,z');
+assert.equal(w.removal.hidden, true);
+assert.equal(await w.csv(), undefined);
 
 const valid = "sku,name\n001,A";
 for (const [bad, reason] of [
