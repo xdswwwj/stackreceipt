@@ -1,110 +1,118 @@
 {
-  "updated_at": "2026-12-29T05:30:36+00:00",
-  "count": 24,
+  "updated_at": "2026-12-30T03:31:18+00:00",
+  "count": 25,
   "signals": [
     {
-      "source": "devto:ai",
-      "title": "Why AI Makes Solo Devs Faster but Teams Slower",
-      "points": 97,
-      "comments": 62,
-      "url": "https://dev.to/therealmrmumba/why-ai-makes-solo-devs-faster-but-teams-slower-17e7",
-      "created_at": "2026-12-22"
-    },
-    {
-      "source": "devto:ai",
-      "title": "How Much AI Does a Toaster Actually Need?",
-      "points": 96,
-      "comments": 53,
-      "url": "https://dev.to/sylwia-lask/how-much-ai-does-a-toaster-actually-need-4h5m",
-      "created_at": "2026-12-22"
-    },
-    {
-      "source": "devto:ai",
-      "title": "I gave an AI agent delete rights in my AWS account. It went for prod 6 times.",
-      "points": 89,
-      "comments": 192,
-      "url": "https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0",
-      "created_at": "2026-12-22"
+      "source": "hackernews",
+      "title": "Launch HN: Codebuff (YC F24) – CLI tool that writes code for you",
+      "points": 285,
+      "comments": 239,
+      "url": "https://news.ycombinator.com/item?id=42078536",
+      "created_at": "2024-11-07"
     },
     {
       "source": "devto:ai",
       "title": "A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts",
-      "points": 83,
+      "points": 85,
       "comments": 41,
       "url": "https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2",
       "created_at": "2026-12-24"
     },
     {
       "source": "devto:ai",
+      "title": "Over 400 comments fixed my AI audit record",
+      "points": 83,
+      "comments": 84,
+      "url": "https://dev.to/startupcafe/over-400-comments-fixed-my-ai-audit-record-2en7",
+      "created_at": "2026-12-27"
+    },
+    {
+      "source": "devto:ai",
       "title": "Three Years of Trust in an Imperfect Human–AI Working Relationship",
-      "points": 77,
-      "comments": 39,
+      "points": 78,
+      "comments": 45,
       "url": "https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m",
       "created_at": "2026-12-24"
     },
     {
       "source": "devto:ai",
-      "title": "Over 400 comments fixed my AI audit record",
-      "points": 67,
-      "comments": 57,
-      "url": "https://dev.to/startupcafe/over-400-comments-fixed-my-ai-audit-record-2en7",
-      "created_at": "2026-12-27"
+      "title": "DEV Gave Me a One Year Badge. I Made Some for You.",
+      "points": 69,
+      "comments": 19,
+      "url": "https://dev.to/earlgreyhot1701d/dev-gave-me-a-one-year-badge-i-made-some-for-you-ce7",
+      "created_at": "2026-12-29"
     },
     {
       "source": "devto:devops",
       "title": "CloudWatch now speaks OpenTelemetry. You might not need that Collector",
       "points": 56,
-      "comments": 49,
+      "comments": 53,
       "url": "https://dev.to/ndcodes/cloudwatch-now-speaks-opentelemetry-you-might-not-need-that-collector-d6i",
       "created_at": "2026-12-23"
     },
     {
       "source": "devto:ai",
-      "title": "We're Using StoreString on the Wire Here",
-      "points": 20,
-      "comments": 41,
-      "url": "https://dev.to/gde/were-using-storestring-on-the-wire-here-1051",
-      "created_at": "2026-12-25"
-    },
-    {
-      "source": "devto:devops",
-      "title": "The 30 seconds Compose made me wait for an already-fine container",
-      "points": 19,
-      "comments": 6,
-      "url": "https://dev.to/alexgeorgiev17/the-30-seconds-compose-made-me-wait-for-an-already-fine-container-42e3",
-      "created_at": "2026-12-23"
-    },
-    {
-      "source": "devto:devops",
-      "title": "When Do Multi-Agent Systems Suffer From Communication Overhead and Coordination Failure?",
-      "points": 16,
-      "comments": 55,
-      "url": "https://dev.to/kami_butt_69b922ade8de012/when-do-multi-agent-systems-suffer-from-communication-overhead-and-coordination-failure-dkd",
+      "title": "It Looks Like a Game, But It's an Experiment: Interviewing My Playing Cards",
+      "points": 52,
+      "comments": 19,
+      "url": "https://dev.to/thethirdcup/it-looks-like-a-game-but-its-an-experiment-interviewing-my-playing-cards-26ff",
       "created_at": "2026-12-25"
     },
     {
       "source": "devto:ai",
       "title": "Trying to Get Hired While AI Writes the Code?",
-      "points": 15,
-      "comments": 11,
+      "points": 33,
+      "comments": 28,
       "url": "https://dev.to/codenewbie/trying-to-get-hired-while-ai-writes-the-code-2ad7",
       "created_at": "2026-12-28"
     },
     {
-      "source": "devto:devops",
-      "title": "Timing Git's new way to fold commits against the old one",
-      "points": 14,
-      "comments": 7,
-      "url": "https://dev.to/alexgeorgiev17/timing-gits-new-way-to-fold-commits-against-the-old-one-2848",
-      "created_at": "2026-12-22"
+      "source": "devto:ai",
+      "title": "We're Using StoreString on the Wire Here",
+      "points": 32,
+      "comments": 47,
+      "url": "https://dev.to/gde/were-using-storestring-on-the-wire-here-1051",
+      "created_at": "2026-12-25"
     },
     {
       "source": "devto:devops",
-      "title": "Your agent is at-least-once by default — exactly-once is a receipt you have to write",
-      "points": 13,
-      "comments": 26,
-      "url": "https://dev.to/tokenlat/your-agent-is-at-least-once-by-default-exactly-once-is-a-receipt-you-have-to-write-3dn3",
-      "created_at": "2026-12-22"
+      "title": "OpenAI's researchers couldn't say what their own AI agents decided",
+      "points": 30,
+      "comments": 7,
+      "url": "https://dev.to/ndcodes/openais-researchers-couldnt-say-what-their-own-ai-agents-decided-116g",
+      "created_at": "2026-12-29"
+    },
+    {
+      "source": "devto:devops",
+      "title": "CI/CD is underrated",
+      "points": 27,
+      "comments": 14,
+      "url": "https://dev.to/thomasbnt/cicd-is-underrated-40j9",
+      "created_at": "2026-12-29"
+    },
+    {
+      "source": "devto:ai",
+      "title": "I Evolved Prompts on Google Cloud, and a Single Reflection Did Just as Well",
+      "points": 26,
+      "comments": 18,
+      "url": "https://dev.to/gde/i-evolved-prompts-on-google-cloud-and-a-single-reflection-did-just-as-well-3mb5",
+      "created_at": "2026-12-29"
+    },
+    {
+      "source": "devto:devops",
+      "title": "The 30 seconds Compose made me wait for an already-fine container",
+      "points": 19,
+      "comments": 7,
+      "url": "https://dev.to/alexgeorgiev17/the-30-seconds-compose-made-me-wait-for-an-already-fine-container-42e3",
+      "created_at": "2026-12-23"
+    },
+    {
+      "source": "devto:devops",
+      "title": "My AI agent said it cleared two queues. It never made the call.",
+      "points": 16,
+      "comments": 13,
+      "url": "https://dev.to/aws-builders/my-ai-agent-said-it-cleared-two-queues-it-never-made-the-call-5bg",
+      "created_at": "2026-12-29"
     },
     {
       "source": "devto:devops",
@@ -117,18 +125,18 @@
     {
       "source": "devto:devops",
       "title": "What happens when you resize a running DigitalOcean Droplet",
-      "points": 8,
-      "comments": 2,
+      "points": 9,
+      "comments": 3,
       "url": "https://dev.to/alexgeorgiev17/what-happens-when-you-resize-a-running-digitalocean-droplet-1jon",
       "created_at": "2026-12-28"
     },
     {
       "source": "devto:devops",
-      "title": "Measuring the network between DigitalOcean regions",
+      "title": "Four lines in OpenSSH's changelog I decided to test",
       "points": 8,
-      "comments": 1,
-      "url": "https://dev.to/remdore/measuring-the-network-between-digitalocean-regions-2l5",
-      "created_at": "2026-12-23"
+      "comments": 2,
+      "url": "https://dev.to/alexgeorgiev17/four-lines-in-opensshs-changelog-i-decided-to-test-27i8",
+      "created_at": "2026-12-29"
     },
     {
       "source": "devto:selfhosted",

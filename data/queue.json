@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T05:36:48+00:00",
+  "updated_at": "2026-12-30T03:31:19+00:00",
   "pillar_counts": {
     "ai-coding-economics": 6,
     "solo-infra": 6,
@@ -400,6 +400,40 @@
       ]
     },
     {
+      "slug": "firecrawl-vs-apify-ai-rag-scraping-receipt",
+      "pillar": "ai-coding-economics",
+      "title_en": "Firecrawl vs Apify vs Self-Hosted Playwright: AI Agent & RAG Web Scraping Cost Receipt",
+      "title_ko": "Firecrawl vs Apify vs 로컬 Playwright: AI 에이전트·RAG 웹 수집 비용 영수증",
+      "angle": "Compare per-1,000-page extraction costs across Firecrawl ($19/$99), Apify ($29/$199), and VPS Playwright with proxy/anti-bot break-even analysis.",
+      "keywords": [
+        "firecrawl",
+        "apify",
+        "web scraping",
+        "rag",
+        "ai agents"
+      ],
+      "commercial_intent": 42,
+      "tool_slug": "llm-cost-calculator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "firecrawl",
+        "apify",
+        "hetzner-cloud"
+      ],
+      "status": "published",
+      "score": 74,
+      "score_breakdown": {
+        "commercial_intent": 42,
+        "pillar_balance": 10,
+        "trend_match": 7,
+        "growth_weight": 15,
+        "failure_penalty": 0
+      },
+      "matched_signals": [
+        "OpenAI's researchers couldn't say what their own AI agents decided"
+      ]
+    },
+    {
       "slug": "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy",
       "pillar": "local-automation",
       "title_en": "Cloudflare Tunnel vs Tailscale vs Nginx VPS Reverse Proxy: Cost, Latency & Exposure Receipt",
@@ -533,9 +567,8 @@
         "failure_penalty": 0
       },
       "matched_signals": [
-        "I gave an AI agent delete rights in my AWS account. It went for prod 6 times.",
-        "When Do Multi-Agent Systems Suffer From Communication Overhead and Coordination Failure?",
-        "Your agent is at-least-once by default — exactly-once is a receipt you have to write"
+        "OpenAI's researchers couldn't say what their own AI agents decided",
+        "My AI agent said it cleared two queues. It never made the call."
       ]
     },
     {
@@ -637,36 +670,37 @@
       "matched_signals": []
     },
     {
-      "slug": "firecrawl-vs-apify-ai-rag-scraping-receipt",
+      "slug": "mcp-server-agent-guardrails-runaway-cost-receipt",
       "pillar": "ai-coding-economics",
-      "title_en": "Firecrawl vs Apify vs Self-Hosted Playwright: AI Agent & RAG Web Scraping Cost Receipt",
-      "title_ko": "Firecrawl vs Apify vs 로컬 Playwright: AI 에이전트·RAG 웹 수집 비용 영수증",
-      "angle": "Compare per-1,000-page extraction costs across Firecrawl ($19/$99), Apify ($29/$199), and VPS Playwright with proxy/anti-bot break-even analysis.",
+      "title_en": "MCP Server & Autonomous Agent Guardrails: Preventing $500 Overnight Token Spikes",
+      "title_ko": "MCP 서버와 자율 에이전트 안전장치: 하룻밤 70만 원 토큰 폭탄을 막는 비용·권한 가드레일",
+      "angle": "Hard spend caps, max-turn budgets, read-only tool scopes, and retry-circuit-breaker code patterns for autonomous agents.",
       "keywords": [
-        "firecrawl",
-        "apify",
-        "web scraping",
-        "rag",
-        "ai agents"
+        "mcp",
+        "ai agents",
+        "guardrails",
+        "token limit",
+        "claude code"
       ],
-      "commercial_intent": 42,
+      "commercial_intent": 35,
       "tool_slug": "llm-cost-calculator",
       "product_cta": "next-session",
       "go_slugs": [
-        "firecrawl",
-        "apify",
-        "hetzner-cloud"
+        "claude-pricing",
+        "openai-pricing"
       ],
       "status": "published",
       "score": 67,
       "score_breakdown": {
-        "commercial_intent": 42,
+        "commercial_intent": 35,
         "pillar_balance": 10,
-        "trend_match": 0,
+        "trend_match": 7,
         "growth_weight": 15,
         "failure_penalty": 0
       },
-      "matched_signals": []
+      "matched_signals": [
+        "OpenAI's researchers couldn't say what their own AI agents decided"
+      ]
     },
     {
       "slug": "opusclip-vs-capcut-vs-vrew-shorts-editing-cost-receipt",
@@ -731,8 +765,7 @@
         "failure_penalty": 0
       },
       "matched_signals": [
-        "What happens when you resize a running DigitalOcean Droplet",
-        "Measuring the network between DigitalOcean regions"
+        "What happens when you resize a running DigitalOcean Droplet"
       ]
     },
     {
@@ -860,37 +893,6 @@
         "pillar_balance": 10,
         "trend_match": 0,
         "growth_weight": 10,
-        "failure_penalty": 0
-      },
-      "matched_signals": []
-    },
-    {
-      "slug": "mcp-server-agent-guardrails-runaway-cost-receipt",
-      "pillar": "ai-coding-economics",
-      "title_en": "MCP Server & Autonomous Agent Guardrails: Preventing $500 Overnight Token Spikes",
-      "title_ko": "MCP 서버와 자율 에이전트 안전장치: 하룻밤 70만 원 토큰 폭탄을 막는 비용·권한 가드레일",
-      "angle": "Hard spend caps, max-turn budgets, read-only tool scopes, and retry-circuit-breaker code patterns for autonomous agents.",
-      "keywords": [
-        "mcp",
-        "ai agents",
-        "guardrails",
-        "token limit",
-        "claude code"
-      ],
-      "commercial_intent": 35,
-      "tool_slug": "llm-cost-calculator",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "claude-pricing",
-        "openai-pricing"
-      ],
-      "status": "published",
-      "score": 60,
-      "score_breakdown": {
-        "commercial_intent": 35,
-        "pillar_balance": 10,
-        "trend_match": 0,
-        "growth_weight": 15,
         "failure_penalty": 0
       },
       "matched_signals": []
