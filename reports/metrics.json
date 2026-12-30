@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-29T05:37:30+00:00",
-  "en_posts": 23,
-  "ko_posts": 23,
+  "updated_at": "2026-12-30T04:20:11+00:00",
+  "en_posts": 24,
+  "ko_posts": 24,
   "pillar_counts": {
     "ai-coding-economics": 6,
     "solo-infra": 6,
     "offline-workflows": 6,
-    "local-automation": 5
+    "local-automation": 6
   },
   "last_run": {
-    "slug": "opusclip-vs-capcut-vs-vrew-shorts-editing-cost-receipt",
+    "slug": "setapp-vs-standalone-macos-dev-tools-cost-receipt",
     "status": "published",
     "writer": "codex",
     "critic": "agy",
     "score": 9,
-    "note": "Published EN+KO (146 total sitemap URLs)"
+    "note": "Published EN+KO (148 total sitemap URLs)"
   }
 }

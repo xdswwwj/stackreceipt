@@ -182,5 +182,13 @@
       "number": 24,
       "at": "2026-12-29T05:37:31+00:00"
     }
+  },
+  "setapp-vs-standalone-macos-dev-tools-cost-receipt": {
+    "github_discussions": {
+      "status": "published",
+      "url": "https://github.com/xdswwwj/stackreceipt/discussions/25",
+      "number": 25,
+      "at": "2026-12-30T04:20:12+00:00"
+    }
   }
 }

@@ -1,78 +1,14 @@
 {
-  "updated_at": "2026-12-30T03:31:19+00:00",
+  "updated_at": "2026-12-30T04:19:32+00:00",
   "pillar_counts": {
     "ai-coding-economics": 6,
     "solo-infra": 6,
     "offline-workflows": 6,
-    "local-automation": 5
+    "local-automation": 6
   },
-  "pending_count": 11,
-  "published_count": 17,
+  "pending_count": 10,
+  "published_count": 18,
   "items": [
-    {
-      "slug": "ai-scraping-automation-apify-make-vs-firecrawl-n8n-receipt",
-      "pillar": "local-automation",
-      "title_en": "AI Data Pipeline Cost Receipt: Apify + Make vs Firecrawl + Self-Hosted n8n (10K Pages/Mo)",
-      "title_ko": "AI 데이터 수집 자동화 비용 영수증: Apify + Make vs Firecrawl + 셀프호스트 n8n (월 1만 페이지 기준)",
-      "angle": "Verifiable 30-day TCO receipt comparing managed Apify + Make operation tiers against Firecrawl API + self-hosted n8n on Hetzner Cloud, explicitly accounting for retry/idempotency overhead in automated AI enrichment workflows.",
-      "keywords": [
-        "apify vs firecrawl pricing",
-        "make vs self hosted n8n cost",
-        "ai scraping pipeline tco",
-        "workflow automation cost receipt"
-      ],
-      "commercial_intent": 42,
-      "tool_slug": "automation-roi-calculator",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "apify",
-        "firecrawl",
-        "make",
-        "n8n",
-        "hetzner-cloud"
-      ],
-      "status": "pending",
-      "score": 72,
-      "score_breakdown": {
-        "commercial_intent": 42,
-        "pillar_balance": 20,
-        "trend_match": 0,
-        "growth_weight": 10,
-        "failure_penalty": 0
-      },
-      "matched_signals": []
-    },
-    {
-      "slug": "setapp-vs-standalone-macos-dev-tools-cost-receipt",
-      "pillar": "local-automation",
-      "title_en": "Setapp ($9.99/mo) vs Buying macOS Developer Utilities One-Time: 24-Month Break-Even Receipt",
-      "title_ko": "Setapp(월 $9.99) vs macOS 개발 유틸리티 개별 영구 구매: 24개월 본전 계산 영수증",
-      "angle": "Compare Setapp's $120/yr subscription against one-time utilities and free open-source equivalents for MacBook & Mac mini developers.",
-      "keywords": [
-        "setapp",
-        "macos",
-        "developer tools",
-        "raycast",
-        "subscription"
-      ],
-      "commercial_intent": 40,
-      "tool_slug": "my-stack-receipt",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "setapp",
-        "mac-mini-m4"
-      ],
-      "status": "pending",
-      "score": 70,
-      "score_breakdown": {
-        "commercial_intent": 40,
-        "pillar_balance": 20,
-        "trend_match": 0,
-        "growth_weight": 10,
-        "failure_penalty": 0
-      },
-      "matched_signals": []
-    },
     {
       "slug": "claude-vs-openai-vs-gemini-vs-deepseek-agent-loop-receipt",
       "pillar": "ai-coding-economics",
@@ -366,6 +302,39 @@
       "matched_signals": []
     },
     {
+      "slug": "ai-scraping-automation-apify-make-vs-firecrawl-n8n-receipt",
+      "pillar": "local-automation",
+      "title_en": "AI Data Pipeline Cost Receipt: Apify + Make vs Firecrawl + Self-Hosted n8n (10K Pages/Mo)",
+      "title_ko": "AI 데이터 수집 자동화 비용 영수증: Apify + Make vs Firecrawl + 셀프호스트 n8n (월 1만 페이지 기준)",
+      "angle": "Verifiable 30-day TCO receipt comparing managed Apify + Make operation tiers against Firecrawl API + self-hosted n8n on Hetzner Cloud, explicitly accounting for retry/idempotency overhead in automated AI enrichment workflows.",
+      "keywords": [
+        "apify vs firecrawl pricing",
+        "make vs self hosted n8n cost",
+        "ai scraping pipeline tco",
+        "workflow automation cost receipt"
+      ],
+      "commercial_intent": 42,
+      "tool_slug": "automation-roi-calculator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "apify",
+        "firecrawl",
+        "make",
+        "n8n",
+        "hetzner-cloud"
+      ],
+      "status": "pending",
+      "score": 27,
+      "score_breakdown": {
+        "commercial_intent": 42,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 10,
+        "failure_penalty": -35
+      },
+      "matched_signals": []
+    },
+    {
       "slug": "n8n-self-hosted-vs-make-vs-zapier-cost-receipt",
       "pillar": "local-automation",
       "title_en": "Self-Hosted n8n vs n8n Cloud vs Make.com: 50,000 Monthly Operations Cost Receipt",
@@ -387,10 +356,10 @@
         "digitalocean"
       ],
       "status": "published",
-      "score": 90,
+      "score": 80,
       "score_breakdown": {
         "commercial_intent": 39,
-        "pillar_balance": 20,
+        "pillar_balance": 10,
         "trend_match": 21,
         "growth_weight": 10,
         "failure_penalty": 0
@@ -432,73 +401,6 @@
       "matched_signals": [
         "OpenAI's researchers couldn't say what their own AI agents decided"
       ]
-    },
-    {
-      "slug": "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy",
-      "pillar": "local-automation",
-      "title_en": "Cloudflare Tunnel vs Tailscale vs Nginx VPS Reverse Proxy: Cost, Latency & Exposure Receipt",
-      "title_ko": "Cloudflare Tunnel vs Tailscale vs VPS 리버스 프록시: 비용·지연·보안 노출 영수증",
-      "angle": "Compare zero-port-forwarding home-lab exposure methods with free-tier caps, bandwidth rules, and failure modes.",
-      "keywords": [
-        "cloudflare tunnel",
-        "tailscale",
-        "reverse proxy",
-        "mac mini",
-        "self-hosted"
-      ],
-      "commercial_intent": 35,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
-      "go_slugs": [
-        "tailscale",
-        "cloudflare-pages",
-        "hetzner-cloud"
-      ],
-      "status": "published",
-      "score": 72,
-      "score_breakdown": {
-        "commercial_intent": 35,
-        "pillar_balance": 20,
-        "trend_match": 7,
-        "growth_weight": 10,
-        "failure_penalty": 0
-      },
-      "matched_signals": [
-        "Zapier to n8n Migration Cost: 2026 Self-Hosted Setup Guide"
-      ]
-    },
-    {
-      "slug": "ugreen-nas-vs-synology-mac-mini-homelab-receipt",
-      "pillar": "local-automation",
-      "title_en": "UGREEN NASync DXP2800 vs Synology DS224+ vs Mac mini M4: 24-Month Home-Lab Power & TCO Receipt",
-      "title_ko": "UGREEN NASync DXP2800 vs 시놀로지 DS224+ vs 맥미니 M4: 24시간 홈서버 전기세·총비용 영수증",
-      "angle": "Hardware purchase + 2-bay HDD + 24/7 watt-draw electricity comparison for solo developers choosing between Intel N100 NAS, DSM backup NAS, and Apple Silicon local AI nodes.",
-      "keywords": [
-        "ugreen nas",
-        "synology",
-        "mac mini m4",
-        "home server",
-        "tco"
-      ],
-      "commercial_intent": 42,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "ugreen-nas",
-        "synology-nas",
-        "mac-mini-m4",
-        "tailscale"
-      ],
-      "status": "published",
-      "score": 72,
-      "score_breakdown": {
-        "commercial_intent": 42,
-        "pillar_balance": 20,
-        "trend_match": 0,
-        "growth_weight": 10,
-        "failure_penalty": 0
-      },
-      "matched_signals": []
     },
     {
       "slug": "srt-subtitle-hangul-encoding-bilingual-shorts-workflow",
@@ -637,39 +539,6 @@
       "matched_signals": []
     },
     {
-      "slug": "mac-mini-m4-local-llm-mlx-ollama-vs-api-receipt",
-      "pillar": "local-automation",
-      "title_en": "Running Local LLMs (MLX / Ollama) on a 16 GB Mac mini M4 vs Economy Cloud APIs: Real Cost & Speed Receipt",
-      "title_ko": "16GB 맥미니 M4 로컬 LLM(MLX·Ollama) vs 저가 클라우드 API: 실속도·전력·비용 영수증",
-      "angle": "Honest math showing where 16 GB local models shine (privacy, zero-egress OCR/extraction) vs where $0.10/M Haiku/DeepSeek APIs still crush local hardware.",
-      "keywords": [
-        "ollama",
-        "mlx",
-        "local llm",
-        "mac mini m4",
-        "deepseek",
-        "haiku"
-      ],
-      "commercial_intent": 37,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
-      "go_slugs": [
-        "mac-mini-m4",
-        "claude-pricing",
-        "deepseek-pricing"
-      ],
-      "status": "published",
-      "score": 67,
-      "score_breakdown": {
-        "commercial_intent": 37,
-        "pillar_balance": 20,
-        "trend_match": 0,
-        "growth_weight": 10,
-        "failure_penalty": 0
-      },
-      "matched_signals": []
-    },
-    {
       "slug": "mcp-server-agent-guardrails-runaway-cost-receipt",
       "pillar": "ai-coding-economics",
       "title_en": "MCP Server & Autonomous Agent Guardrails: Preventing $500 Overnight Token Spikes",
@@ -802,6 +671,73 @@
       "matched_signals": []
     },
     {
+      "slug": "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy",
+      "pillar": "local-automation",
+      "title_en": "Cloudflare Tunnel vs Tailscale vs Nginx VPS Reverse Proxy: Cost, Latency & Exposure Receipt",
+      "title_ko": "Cloudflare Tunnel vs Tailscale vs VPS 리버스 프록시: 비용·지연·보안 노출 영수증",
+      "angle": "Compare zero-port-forwarding home-lab exposure methods with free-tier caps, bandwidth rules, and failure modes.",
+      "keywords": [
+        "cloudflare tunnel",
+        "tailscale",
+        "reverse proxy",
+        "mac mini",
+        "self-hosted"
+      ],
+      "commercial_intent": 35,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
+      "go_slugs": [
+        "tailscale",
+        "cloudflare-pages",
+        "hetzner-cloud"
+      ],
+      "status": "published",
+      "score": 62,
+      "score_breakdown": {
+        "commercial_intent": 35,
+        "pillar_balance": 10,
+        "trend_match": 7,
+        "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": [
+        "Zapier to n8n Migration Cost: 2026 Self-Hosted Setup Guide"
+      ]
+    },
+    {
+      "slug": "ugreen-nas-vs-synology-mac-mini-homelab-receipt",
+      "pillar": "local-automation",
+      "title_en": "UGREEN NASync DXP2800 vs Synology DS224+ vs Mac mini M4: 24-Month Home-Lab Power & TCO Receipt",
+      "title_ko": "UGREEN NASync DXP2800 vs 시놀로지 DS224+ vs 맥미니 M4: 24시간 홈서버 전기세·총비용 영수증",
+      "angle": "Hardware purchase + 2-bay HDD + 24/7 watt-draw electricity comparison for solo developers choosing between Intel N100 NAS, DSM backup NAS, and Apple Silicon local AI nodes.",
+      "keywords": [
+        "ugreen nas",
+        "synology",
+        "mac mini m4",
+        "home server",
+        "tco"
+      ],
+      "commercial_intent": 42,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "ugreen-nas",
+        "synology-nas",
+        "mac-mini-m4",
+        "tailscale"
+      ],
+      "status": "published",
+      "score": 62,
+      "score_breakdown": {
+        "commercial_intent": 42,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
       "slug": "clerk-vs-supabase-auth-vs-betterauth-cost-receipt",
       "pillar": "solo-infra",
       "title_en": "Clerk vs Supabase Auth vs Better Auth: 10k to 50k MAU SaaS Authentication Receipt",
@@ -898,6 +834,37 @@
       "matched_signals": []
     },
     {
+      "slug": "setapp-vs-standalone-macos-dev-tools-cost-receipt",
+      "pillar": "local-automation",
+      "title_en": "Setapp ($9.99/mo) vs Buying macOS Developer Utilities One-Time: 24-Month Break-Even Receipt",
+      "title_ko": "Setapp(월 $9.99) vs macOS 개발 유틸리티 개별 영구 구매: 24개월 본전 계산 영수증",
+      "angle": "Compare Setapp's $120/yr subscription against one-time utilities and free open-source equivalents for MacBook & Mac mini developers.",
+      "keywords": [
+        "setapp",
+        "macos",
+        "developer tools",
+        "raycast",
+        "subscription"
+      ],
+      "commercial_intent": 40,
+      "tool_slug": "my-stack-receipt",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "setapp",
+        "mac-mini-m4"
+      ],
+      "status": "published",
+      "score": 60,
+      "score_breakdown": {
+        "commercial_intent": 40,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
       "slug": "ai-session-handoff-protocol-context-rot",
       "pillar": "offline-workflows",
       "title_en": "Solving AI Context Rot Across Multi-Day Coding Projects: The 4-File Handoff Receipt",
@@ -924,6 +891,39 @@
         "pillar_balance": 10,
         "trend_match": 0,
         "growth_weight": 15,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "mac-mini-m4-local-llm-mlx-ollama-vs-api-receipt",
+      "pillar": "local-automation",
+      "title_en": "Running Local LLMs (MLX / Ollama) on a 16 GB Mac mini M4 vs Economy Cloud APIs: Real Cost & Speed Receipt",
+      "title_ko": "16GB 맥미니 M4 로컬 LLM(MLX·Ollama) vs 저가 클라우드 API: 실속도·전력·비용 영수증",
+      "angle": "Honest math showing where 16 GB local models shine (privacy, zero-egress OCR/extraction) vs where $0.10/M Haiku/DeepSeek APIs still crush local hardware.",
+      "keywords": [
+        "ollama",
+        "mlx",
+        "local llm",
+        "mac mini m4",
+        "deepseek",
+        "haiku"
+      ],
+      "commercial_intent": 37,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
+      "go_slugs": [
+        "mac-mini-m4",
+        "claude-pricing",
+        "deepseek-pricing"
+      ],
+      "status": "published",
+      "score": 57,
+      "score_breakdown": {
+        "commercial_intent": 37,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 10,
         "failure_penalty": 0
       },
       "matched_signals": []

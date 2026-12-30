@@ -1,15 +1,7 @@
 {
-  "updated_at": "2026-12-30T03:31:18+00:00",
-  "count": 25,
+  "updated_at": "2026-12-30T01:22:52+00:00",
+  "count": 24,
   "signals": [
-    {
-      "source": "hackernews",
-      "title": "Launch HN: Codebuff (YC F24) – CLI tool that writes code for you",
-      "points": 285,
-      "comments": 239,
-      "url": "https://news.ycombinator.com/item?id=42078536",
-      "created_at": "2024-11-07"
-    },
     {
       "source": "devto:ai",
       "title": "A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts",
@@ -21,8 +13,8 @@
     {
       "source": "devto:ai",
       "title": "Over 400 comments fixed my AI audit record",
-      "points": 83,
-      "comments": 84,
+      "points": 81,
+      "comments": 82,
       "url": "https://dev.to/startupcafe/over-400-comments-fixed-my-ai-audit-record-2en7",
       "created_at": "2026-12-27"
     },
@@ -30,7 +22,7 @@
       "source": "devto:ai",
       "title": "Three Years of Trust in an Imperfect Human–AI Working Relationship",
       "points": 78,
-      "comments": 45,
+      "comments": 44,
       "url": "https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m",
       "created_at": "2026-12-24"
     },
@@ -60,14 +52,6 @@
     },
     {
       "source": "devto:ai",
-      "title": "Trying to Get Hired While AI Writes the Code?",
-      "points": 33,
-      "comments": 28,
-      "url": "https://dev.to/codenewbie/trying-to-get-hired-while-ai-writes-the-code-2ad7",
-      "created_at": "2026-12-28"
-    },
-    {
-      "source": "devto:ai",
       "title": "We're Using StoreString on the Wire Here",
       "points": 32,
       "comments": 47,
@@ -75,27 +59,35 @@
       "created_at": "2026-12-25"
     },
     {
-      "source": "devto:devops",
-      "title": "OpenAI's researchers couldn't say what their own AI agents decided",
-      "points": 30,
-      "comments": 7,
-      "url": "https://dev.to/ndcodes/openais-researchers-couldnt-say-what-their-own-ai-agents-decided-116g",
-      "created_at": "2026-12-29"
-    },
-    {
-      "source": "devto:devops",
-      "title": "CI/CD is underrated",
-      "points": 27,
-      "comments": 14,
-      "url": "https://dev.to/thomasbnt/cicd-is-underrated-40j9",
-      "created_at": "2026-12-29"
+      "source": "devto:ai",
+      "title": "Trying to Get Hired While AI Writes the Code?",
+      "points": 32,
+      "comments": 27,
+      "url": "https://dev.to/codenewbie/trying-to-get-hired-while-ai-writes-the-code-2ad7",
+      "created_at": "2026-12-28"
     },
     {
       "source": "devto:ai",
       "title": "I Evolved Prompts on Google Cloud, and a Single Reflection Did Just as Well",
       "points": 26,
-      "comments": 18,
+      "comments": 17,
       "url": "https://dev.to/gde/i-evolved-prompts-on-google-cloud-and-a-single-reflection-did-just-as-well-3mb5",
+      "created_at": "2026-12-29"
+    },
+    {
+      "source": "devto:devops",
+      "title": "CI/CD is underrated",
+      "points": 26,
+      "comments": 10,
+      "url": "https://dev.to/thomasbnt/cicd-is-underrated-40j9",
+      "created_at": "2026-12-29"
+    },
+    {
+      "source": "devto:devops",
+      "title": "OpenAI's researchers couldn't say what their own AI agents decided",
+      "points": 22,
+      "comments": 5,
+      "url": "https://dev.to/ndcodes/openais-researchers-couldnt-say-what-their-own-ai-agents-decided-116g",
       "created_at": "2026-12-29"
     },
     {
@@ -109,7 +101,7 @@
     {
       "source": "devto:devops",
       "title": "My AI agent said it cleared two queues. It never made the call.",
-      "points": 16,
+      "points": 15,
       "comments": 13,
       "url": "https://dev.to/aws-builders/my-ai-agent-said-it-cleared-two-queues-it-never-made-the-call-5bg",
       "created_at": "2026-12-29"
