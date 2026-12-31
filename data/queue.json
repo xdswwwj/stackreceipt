@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-31T03:42:03+00:00",
+  "updated_at": "2026-12-31T04:23:52+00:00",
   "pillar_counts": {
     "ai-coding-economics": 6,
     "solo-infra": 6,
     "offline-workflows": 6,
     "local-automation": 6
   },
-  "pending_count": 10,
+  "pending_count": 12,
   "published_count": 18,
   "items": [
     {
@@ -178,6 +178,100 @@
       "matched_signals": []
     },
     {
+      "slug": "neon-vs-supabase-pull-request-preview-database-cost-receipt",
+      "pillar": "solo-infra",
+      "title_en": "Neon vs Supabase: The Database Cost Receipt for 20 Monthly PR Previews",
+      "title_ko": "Neon vs Supabase: 월 20개 PR 프리뷰 데이터베이스 비용 영수증",
+      "angle": "Target platform teams buying managed Postgres preview environments, with Neon and Supabase as sponsor prospects. Model 20 pull requests per month, each preview retained for 24 hours, and separately vary active compute time, concurrent branches, changed-data storage and egress. Compare incremental preview costs and the full production-plus-preview bill, including plan fees and compute credits; do not assume equivalent compute performance or data-seeding behavior. Neon Launch lists $0.106/CU-hour, $0.35/GB-month and 10 included branches per project, with excess branch lifetime billed separately; Supabase lists $0.01344 per branch-hour and a Pro baseline starting at $25/month. Sources: [Neon official pricing](https://neon.com/pricing), [Supabase official pricing](https://supabase.com/pricing).",
+      "keywords": [
+        "Neon preview branch pricing",
+        "Supabase branching cost",
+        "PR preview database TCO",
+        "프리뷰 데이터베이스 비용"
+      ],
+      "commercial_intent": 43,
+      "tool_slug": "saas-stack-tco",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "neon",
+        "supabase"
+      ],
+      "status": "pending",
+      "score": 63,
+      "score_breakdown": {
+        "commercial_intent": 43,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "csv-changed-rows-only-n8n-make-zapier-cost-receipt",
+      "pillar": "local-automation",
+      "title_en": "CSV Sync Cost Receipt: Full-File vs Changed-Row Processing in n8n, Make and Zapier",
+      "title_ko": "CSV 동기화 비용 영수증: n8n·Make·Zapier 전체 행 처리 vs 변경 행 처리",
+      "angle": "Target operations teams purchasing recurring workflow automation, with n8n, Make and Zapier as sponsor prospects. Use an explicitly hypothetical workload of 30 monthly CSV files, 1,000 rows per file, 5% changed rows and two downstream app writes per changed record. Compare full-file synchronization with local csv-diff-lite preprocessing while preserving deletion handling, validation and audit outputs. Map each implementation to n8n workflow executions, Make module credits and Zapier billable successful actions rather than treating their units as equivalent; include polling, batching, retries, plan allowances, overages, billing cadence, original currencies and user-entered maintenance time. Sources: [n8n official pricing](https://n8n.io/pricing/), [Make official pricing](https://www.make.com/pricing), [Zapier official pricing and billing rules](https://zapier.com/pricing).",
+      "keywords": [
+        "CSV sync automation pricing",
+        "n8n Make Zapier billing",
+        "changed rows automation ROI",
+        "CSV 변경 행 동기화 비용"
+      ],
+      "commercial_intent": 43,
+      "tool_slug": "automation-roi-calculator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "n8n",
+        "make",
+        "zapier"
+      ],
+      "status": "pending",
+      "score": 63,
+      "score_breakdown": {
+        "commercial_intent": 43,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "ai-scraping-automation-apify-make-vs-firecrawl-n8n-receipt",
+      "pillar": "local-automation",
+      "title_en": "AI Data Pipeline Cost Receipt: Apify + Make vs Firecrawl + Self-Hosted n8n (10K Pages/Mo)",
+      "title_ko": "AI 데이터 수집 자동화 비용 영수증: Apify + Make vs Firecrawl + 셀프호스트 n8n (월 1만 페이지 기준)",
+      "angle": "Verifiable 30-day TCO receipt comparing Apify Starter ($29/mo prepaid credit allowance modeled as an assumed total actor, proxy, and storage bill) + Make Core operation tiers against Firecrawl API (treating 1 credit/attempt as a capacity allocation since its official failure policy excludes no-result and 401/403/429 requests) + self-hosted n8n on Hetzner Cloud at 10K pages/month. Explicitly label retry multipliers and historical-vs-current pricing as conditional budgeting assumptions without unsupported industry generalizations, and ship one identical EN/KO calculator contract (matching input validation, allowance gates, and partial-result None handling) with clean Korean prose.",
+      "keywords": [
+        "apify vs firecrawl pricing",
+        "make vs self hosted n8n cost",
+        "ai scraping pipeline tco",
+        "workflow automation cost receipt"
+      ],
+      "commercial_intent": 42,
+      "tool_slug": "automation-roi-calculator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "apify",
+        "firecrawl",
+        "make",
+        "n8n",
+        "hetzner-cloud"
+      ],
+      "status": "pending",
+      "score": 62,
+      "score_breakdown": {
+        "commercial_intent": 42,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
       "slug": "multi-model-code-review-pipeline-cost-receipt",
       "pillar": "ai-coding-economics",
       "title_en": "Cross-Model Adversarial Code Review (Claude + Codex + Gemini): Cost Per PR & Catch-Rate Receipt",
@@ -272,6 +366,38 @@
       "matched_signals": []
     },
     {
+      "slug": "sqlite-vs-postgres-vs-turso-solo-saas-cost",
+      "pillar": "solo-infra",
+      "title_en": "SQLite (Litestream) vs Managed Postgres vs Turso for Solo Micro-SaaS: 12-Month Database Receipt",
+      "title_ko": "1인 마이크로 SaaS DB 영수증: SQLite(Litestream) vs 매니지드 Postgres vs Turso 12개월 비용",
+      "angle": "Compare storage, connection limits, backup egress, and monthly billing for side projects under 50k monthly active users.",
+      "keywords": [
+        "sqlite",
+        "postgres",
+        "turso",
+        "supabase",
+        "database pricing"
+      ],
+      "commercial_intent": 34,
+      "tool_slug": "",
+      "product_cta": "",
+      "go_slugs": [
+        "hetzner-cloud",
+        "railway",
+        "digitalocean"
+      ],
+      "status": "pending",
+      "score": 54,
+      "score_breakdown": {
+        "commercial_intent": 34,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
       "slug": "polar-vs-paddle-vs-lemonsqueezy-vs-gumroad-fees-receipt",
       "pillar": "offline-workflows",
       "title_en": "Polar.sh vs Paddle vs Lemon Squeezy vs Gumroad: Merchant-of-Record Fee Receipt on $1,000–$10,000 Sales",
@@ -302,144 +428,6 @@
         "failure_penalty": -35
       },
       "matched_signals": []
-    },
-    {
-      "slug": "ai-scraping-automation-apify-make-vs-firecrawl-n8n-receipt",
-      "pillar": "local-automation",
-      "title_en": "AI Data Pipeline Cost Receipt: Apify + Make vs Firecrawl + Self-Hosted n8n (10K Pages/Mo)",
-      "title_ko": "AI 데이터 수집 자동화 비용 영수증: Apify + Make vs Firecrawl + 셀프호스트 n8n (월 1만 페이지 기준)",
-      "angle": "Verifiable 30-day TCO receipt comparing managed Apify + Make operation tiers against Firecrawl API + self-hosted n8n on Hetzner Cloud, explicitly accounting for retry/idempotency overhead in automated AI enrichment workflows.",
-      "keywords": [
-        "apify vs firecrawl pricing",
-        "make vs self hosted n8n cost",
-        "ai scraping pipeline tco",
-        "workflow automation cost receipt"
-      ],
-      "commercial_intent": 42,
-      "tool_slug": "automation-roi-calculator",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "apify",
-        "firecrawl",
-        "make",
-        "n8n",
-        "hetzner-cloud"
-      ],
-      "status": "pending",
-      "score": 27,
-      "score_breakdown": {
-        "commercial_intent": 42,
-        "pillar_balance": 10,
-        "trend_match": 0,
-        "growth_weight": 10,
-        "failure_penalty": -35
-      },
-      "matched_signals": []
-    },
-    {
-      "slug": "n8n-self-hosted-vs-make-vs-zapier-cost-receipt",
-      "pillar": "local-automation",
-      "title_en": "Self-Hosted n8n vs n8n Cloud vs Make.com: 50,000 Monthly Operations Cost Receipt",
-      "title_ko": "셀프호스팅 n8n vs n8n Cloud vs Make.com: 월 5만 회 실행 비용 영수증",
-      "angle": "Compare workflow execution billing across self-hosted Docker/Mac mini, Hetzner VPS, n8n Cloud, and Make.com with break-even volume.",
-      "keywords": [
-        "n8n",
-        "make.com",
-        "zapier",
-        "workflow automation",
-        "self-hosted"
-      ],
-      "commercial_intent": 39,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
-      "go_slugs": [
-        "n8n",
-        "hetzner-cloud",
-        "digitalocean"
-      ],
-      "status": "published",
-      "score": 80,
-      "score_breakdown": {
-        "commercial_intent": 39,
-        "pillar_balance": 10,
-        "trend_match": 21,
-        "growth_weight": 10,
-        "failure_penalty": 0
-      },
-      "matched_signals": [
-        "Zapier to n8n Migration Cost: 2026 Self-Hosted Setup Guide",
-        "Best Self-Hosted Deployment Platform for 2027: the One That Tells You Why It Broke",
-        "Introducing eggs v0.1.0 (Alpha): Self-Hosted Stateful Actors in Zig with Per-Entity SQLite"
-      ]
-    },
-    {
-      "slug": "firecrawl-vs-apify-ai-rag-scraping-receipt",
-      "pillar": "ai-coding-economics",
-      "title_en": "Firecrawl vs Apify vs Self-Hosted Playwright: AI Agent & RAG Web Scraping Cost Receipt",
-      "title_ko": "Firecrawl vs Apify vs 로컬 Playwright: AI 에이전트·RAG 웹 수집 비용 영수증",
-      "angle": "Compare per-1,000-page extraction costs across Firecrawl ($19/$99), Apify ($29/$199), and VPS Playwright with proxy/anti-bot break-even analysis.",
-      "keywords": [
-        "firecrawl",
-        "apify",
-        "web scraping",
-        "rag",
-        "ai agents"
-      ],
-      "commercial_intent": 42,
-      "tool_slug": "llm-cost-calculator",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "firecrawl",
-        "apify",
-        "hetzner-cloud"
-      ],
-      "status": "published",
-      "score": 74,
-      "score_breakdown": {
-        "commercial_intent": 42,
-        "pillar_balance": 10,
-        "trend_match": 7,
-        "growth_weight": 15,
-        "failure_penalty": 0
-      },
-      "matched_signals": [
-        "OpenAI's researchers couldn't say what their own AI agents decided"
-      ]
-    },
-    {
-      "slug": "supabase-vs-neon-vs-turso-solo-saas-receipt",
-      "pillar": "solo-infra",
-      "title_en": "Supabase Pro vs Neon Launch vs Turso Cost Receipt: Real 12-Month Solo SaaS Database Bills",
-      "title_ko": "Supabase Pro vs Neon Launch vs Turso 12개월 비용 영수증: 1인 SaaS DB 선택 기준",
-      "angle": "Compare bundled Supabase Pro ($25/mo incl. Auth+Storage) vs metered Neon Launch ($0 min, $0.106/CU-hr) vs Turso ($0-$9/mo) vs self-hosted SQLite/Litestream across 3 realistic traffic tiers.",
-      "keywords": [
-        "supabase",
-        "neon",
-        "turso",
-        "postgres",
-        "saas database pricing"
-      ],
-      "commercial_intent": 43,
-      "tool_slug": "saas-stack-tco",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "supabase",
-        "neon",
-        "turso",
-        "hetzner-cloud"
-      ],
-      "status": "published",
-      "score": 70,
-      "score_breakdown": {
-        "commercial_intent": 43,
-        "pillar_balance": 10,
-        "trend_match": 7,
-        "growth_weight": 10,
-        "failure_penalty": 0
-      },
-      "matched_signals": [
-        "What a Postgres-only backup misses in self-hosted Directus and Baserow"
-      ]
     },
     {
       "slug": "srt-subtitle-hangul-encoding-bilingual-shorts-workflow",
@@ -477,43 +465,6 @@
       "matched_signals": []
     },
     {
-      "slug": "prompt-caching-architecture-agent-savings",
-      "pillar": "ai-coding-economics",
-      "title_en": "Prompt Caching Architecture Receipt: Cutting Autonomous Agent Token Spend by 60–85%",
-      "title_ko": "프롬프트 캐싱 아키텍처 영수증: 자율 에이전트 토큰 비용을 60~85% 줄이는 구조",
-      "angle": "Exact prefix-ordering rules, TTL windows across Anthropic/OpenAI/Google/DeepSeek, and break-even math for multi-turn agent loops.",
-      "keywords": [
-        "prompt caching",
-        "anthropic",
-        "deepseek",
-        "token cost",
-        "agent"
-      ],
-      "commercial_intent": 36,
-      "tool_slug": "llm-cost-calculator",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "claude-pricing",
-        "gemini-pricing",
-        "openai-pricing",
-        "deepseek-pricing"
-      ],
-      "status": "published",
-      "score": 68,
-      "score_breakdown": {
-        "commercial_intent": 36,
-        "pillar_balance": 10,
-        "trend_match": 7,
-        "growth_weight": 15,
-        "failure_penalty": 0
-      },
-      "matched_signals": [
-        "OpenAI's researchers couldn't say what their own AI agents decided",
-        "My AI agent said it cleared two queues. It never made the call.",
-        "When Do Multi-Agent Systems Suffer From Communication Overhead and Coordination Failure?"
-      ]
-    },
-    {
       "slug": "claude-pro-chatgpt-usage-limit-handoff-cost-receipt",
       "pillar": "ai-coding-economics",
       "title_en": "Beating Claude Pro & ChatGPT Plus Rate Limits: How 600-Token Handoffs Double Usable Sessions",
@@ -539,6 +490,38 @@
       "score": 68,
       "score_breakdown": {
         "commercial_intent": 43,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 15,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "firecrawl-vs-apify-ai-rag-scraping-receipt",
+      "pillar": "ai-coding-economics",
+      "title_en": "Firecrawl vs Apify vs Self-Hosted Playwright: AI Agent & RAG Web Scraping Cost Receipt",
+      "title_ko": "Firecrawl vs Apify vs 로컬 Playwright: AI 에이전트·RAG 웹 수집 비용 영수증",
+      "angle": "Compare per-1,000-page extraction costs across Firecrawl ($19/$99), Apify ($29/$199), and VPS Playwright with proxy/anti-bot break-even analysis.",
+      "keywords": [
+        "firecrawl",
+        "apify",
+        "web scraping",
+        "rag",
+        "ai agents"
+      ],
+      "commercial_intent": 42,
+      "tool_slug": "llm-cost-calculator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "firecrawl",
+        "apify",
+        "hetzner-cloud"
+      ],
+      "status": "published",
+      "score": 67,
+      "score_breakdown": {
+        "commercial_intent": 42,
         "pillar_balance": 10,
         "trend_match": 0,
         "growth_weight": 15,
@@ -579,39 +562,6 @@
       "matched_signals": []
     },
     {
-      "slug": "mcp-server-agent-guardrails-runaway-cost-receipt",
-      "pillar": "ai-coding-economics",
-      "title_en": "MCP Server & Autonomous Agent Guardrails: Preventing $500 Overnight Token Spikes",
-      "title_ko": "MCP 서버와 자율 에이전트 안전장치: 하룻밤 70만 원 토큰 폭탄을 막는 비용·권한 가드레일",
-      "angle": "Hard spend caps, max-turn budgets, read-only tool scopes, and retry-circuit-breaker code patterns for autonomous agents.",
-      "keywords": [
-        "mcp",
-        "ai agents",
-        "guardrails",
-        "token limit",
-        "claude code"
-      ],
-      "commercial_intent": 35,
-      "tool_slug": "llm-cost-calculator",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "claude-pricing",
-        "openai-pricing"
-      ],
-      "status": "published",
-      "score": 67,
-      "score_breakdown": {
-        "commercial_intent": 35,
-        "pillar_balance": 10,
-        "trend_match": 7,
-        "growth_weight": 15,
-        "failure_penalty": 0
-      },
-      "matched_signals": [
-        "OpenAI's researchers couldn't say what their own AI agents decided"
-      ]
-    },
-    {
       "slug": "opusclip-vs-capcut-vs-vrew-shorts-editing-cost-receipt",
       "pillar": "offline-workflows",
       "title_en": "OpusClip vs CapCut Pro vs Vrew vs Local Pipeline: 12-Month Shorts Editing Cost Receipt",
@@ -644,74 +594,37 @@
       "matched_signals": []
     },
     {
-      "slug": "railway-vs-hetzner-vs-fly-solo-backend-receipt",
+      "slug": "supabase-vs-neon-vs-turso-solo-saas-receipt",
       "pillar": "solo-infra",
-      "title_en": "Railway vs Hetzner Cloud vs DigitalOcean for Solo FastAPI & Background Workers: 12-Month Receipt",
-      "title_ko": "1인 FastAPI·백그라운드 워커 배포 영수증: Railway vs Hetzner vs DigitalOcean 12개월 비용",
-      "angle": "Compare PaaS developer speed vs raw VPS predictable billing across 1 GB, 4 GB, and 8 GB memory footprints.",
+      "title_en": "Supabase Pro vs Neon Launch vs Turso Cost Receipt: Real 12-Month Solo SaaS Database Bills",
+      "title_ko": "Supabase Pro vs Neon Launch vs Turso 12개월 비용 영수증: 1인 SaaS DB 선택 기준",
+      "angle": "Compare bundled Supabase Pro ($25/mo incl. Auth+Storage) vs metered Neon Launch ($0 min, $0.106/CU-hr) vs Turso ($0-$9/mo) vs self-hosted SQLite/Litestream across 3 realistic traffic tiers.",
       "keywords": [
-        "railway",
-        "hetzner",
-        "digitalocean",
-        "fastapi",
-        "hosting cost"
+        "supabase",
+        "neon",
+        "turso",
+        "postgres",
+        "saas database pricing"
       ],
-      "commercial_intent": 38,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
+      "commercial_intent": 43,
+      "tool_slug": "saas-stack-tco",
+      "product_cta": "next-session",
       "go_slugs": [
-        "railway",
-        "hetzner-cloud",
-        "digitalocean"
-      ],
-      "status": "published",
-      "score": 65,
-      "score_breakdown": {
-        "commercial_intent": 38,
-        "pillar_balance": 10,
-        "trend_match": 7,
-        "growth_weight": 10,
-        "failure_penalty": 0
-      },
-      "matched_signals": [
-        "What happens when you resize a running DigitalOcean Droplet"
-      ]
-    },
-    {
-      "slug": "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy",
-      "pillar": "local-automation",
-      "title_en": "Cloudflare Tunnel vs Tailscale vs Nginx VPS Reverse Proxy: Cost, Latency & Exposure Receipt",
-      "title_ko": "Cloudflare Tunnel vs Tailscale vs VPS 리버스 프록시: 비용·지연·보안 노출 영수증",
-      "angle": "Compare zero-port-forwarding home-lab exposure methods with free-tier caps, bandwidth rules, and failure modes.",
-      "keywords": [
-        "cloudflare tunnel",
-        "tailscale",
-        "reverse proxy",
-        "mac mini",
-        "self-hosted"
-      ],
-      "commercial_intent": 35,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
-      "go_slugs": [
-        "tailscale",
-        "cloudflare-pages",
+        "supabase",
+        "neon",
+        "turso",
         "hetzner-cloud"
       ],
       "status": "published",
-      "score": 62,
+      "score": 63,
       "score_breakdown": {
-        "commercial_intent": 35,
+        "commercial_intent": 43,
         "pillar_balance": 10,
-        "trend_match": 7,
+        "trend_match": 0,
         "growth_weight": 10,
         "failure_penalty": 0
       },
-      "matched_signals": [
-        "Zapier to n8n Migration Cost: 2026 Self-Hosted Setup Guide",
-        "Best Self-Hosted Deployment Platform for 2027: the One That Tells You Why It Broke",
-        "Introducing eggs v0.1.0 (Alpha): Self-Hosted Stateful Actors in Zig with Per-Entity SQLite"
-      ]
+      "matched_signals": []
     },
     {
       "slug": "ugreen-nas-vs-synology-mac-mini-homelab-receipt",
@@ -812,6 +725,39 @@
       "matched_signals": []
     },
     {
+      "slug": "prompt-caching-architecture-agent-savings",
+      "pillar": "ai-coding-economics",
+      "title_en": "Prompt Caching Architecture Receipt: Cutting Autonomous Agent Token Spend by 60–85%",
+      "title_ko": "프롬프트 캐싱 아키텍처 영수증: 자율 에이전트 토큰 비용을 60~85% 줄이는 구조",
+      "angle": "Exact prefix-ordering rules, TTL windows across Anthropic/OpenAI/Google/DeepSeek, and break-even math for multi-turn agent loops.",
+      "keywords": [
+        "prompt caching",
+        "anthropic",
+        "deepseek",
+        "token cost",
+        "agent"
+      ],
+      "commercial_intent": 36,
+      "tool_slug": "llm-cost-calculator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "claude-pricing",
+        "gemini-pricing",
+        "openai-pricing",
+        "deepseek-pricing"
+      ],
+      "status": "published",
+      "score": 61,
+      "score_breakdown": {
+        "commercial_intent": 36,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 15,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
       "slug": "resend-vs-postmark-vs-ses-transactional-email-receipt",
       "pillar": "solo-infra",
       "title_en": "Resend vs Postmark vs Amazon SES: 50,000 Monthly Transactional Email Cost Receipt",
@@ -843,6 +789,37 @@
       "matched_signals": []
     },
     {
+      "slug": "mcp-server-agent-guardrails-runaway-cost-receipt",
+      "pillar": "ai-coding-economics",
+      "title_en": "MCP Server & Autonomous Agent Guardrails: Preventing $500 Overnight Token Spikes",
+      "title_ko": "MCP 서버와 자율 에이전트 안전장치: 하룻밤 70만 원 토큰 폭탄을 막는 비용·권한 가드레일",
+      "angle": "Hard spend caps, max-turn budgets, read-only tool scopes, and retry-circuit-breaker code patterns for autonomous agents.",
+      "keywords": [
+        "mcp",
+        "ai agents",
+        "guardrails",
+        "token limit",
+        "claude code"
+      ],
+      "commercial_intent": 35,
+      "tool_slug": "llm-cost-calculator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "claude-pricing",
+        "openai-pricing"
+      ],
+      "status": "published",
+      "score": 60,
+      "score_breakdown": {
+        "commercial_intent": 35,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 15,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
       "slug": "setapp-vs-standalone-macos-dev-tools-cost-receipt",
       "pillar": "local-automation",
       "title_en": "Setapp ($9.99/mo) vs Buying macOS Developer Utilities One-Time: 24-Month Break-Even Receipt",
@@ -866,6 +843,70 @@
       "score": 60,
       "score_breakdown": {
         "commercial_intent": 40,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "n8n-self-hosted-vs-make-vs-zapier-cost-receipt",
+      "pillar": "local-automation",
+      "title_en": "Self-Hosted n8n vs n8n Cloud vs Make.com: 50,000 Monthly Operations Cost Receipt",
+      "title_ko": "셀프호스팅 n8n vs n8n Cloud vs Make.com: 월 5만 회 실행 비용 영수증",
+      "angle": "Compare workflow execution billing across self-hosted Docker/Mac mini, Hetzner VPS, n8n Cloud, and Make.com with break-even volume.",
+      "keywords": [
+        "n8n",
+        "make.com",
+        "zapier",
+        "workflow automation",
+        "self-hosted"
+      ],
+      "commercial_intent": 39,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
+      "go_slugs": [
+        "n8n",
+        "hetzner-cloud",
+        "digitalocean"
+      ],
+      "status": "published",
+      "score": 59,
+      "score_breakdown": {
+        "commercial_intent": 39,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "railway-vs-hetzner-vs-fly-solo-backend-receipt",
+      "pillar": "solo-infra",
+      "title_en": "Railway vs Hetzner Cloud vs DigitalOcean for Solo FastAPI & Background Workers: 12-Month Receipt",
+      "title_ko": "1인 FastAPI·백그라운드 워커 배포 영수증: Railway vs Hetzner vs DigitalOcean 12개월 비용",
+      "angle": "Compare PaaS developer speed vs raw VPS predictable billing across 1 GB, 4 GB, and 8 GB memory footprints.",
+      "keywords": [
+        "railway",
+        "hetzner",
+        "digitalocean",
+        "fastapi",
+        "hosting cost"
+      ],
+      "commercial_intent": 38,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
+      "go_slugs": [
+        "railway",
+        "hetzner-cloud",
+        "digitalocean"
+      ],
+      "status": "published",
+      "score": 58,
+      "score_breakdown": {
+        "commercial_intent": 38,
         "pillar_balance": 10,
         "trend_match": 0,
         "growth_weight": 10,
@@ -930,6 +971,38 @@
       "score": 57,
       "score_breakdown": {
         "commercial_intent": 37,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy",
+      "pillar": "local-automation",
+      "title_en": "Cloudflare Tunnel vs Tailscale vs Nginx VPS Reverse Proxy: Cost, Latency & Exposure Receipt",
+      "title_ko": "Cloudflare Tunnel vs Tailscale vs VPS 리버스 프록시: 비용·지연·보안 노출 영수증",
+      "angle": "Compare zero-port-forwarding home-lab exposure methods with free-tier caps, bandwidth rules, and failure modes.",
+      "keywords": [
+        "cloudflare tunnel",
+        "tailscale",
+        "reverse proxy",
+        "mac mini",
+        "self-hosted"
+      ],
+      "commercial_intent": 35,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
+      "go_slugs": [
+        "tailscale",
+        "cloudflare-pages",
+        "hetzner-cloud"
+      ],
+      "status": "published",
+      "score": 55,
+      "score_breakdown": {
+        "commercial_intent": 35,
         "pillar_balance": 10,
         "trend_match": 0,
         "growth_weight": 10,

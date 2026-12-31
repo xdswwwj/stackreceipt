@@ -7,8 +7,10 @@
     "heal_note": "Original angle omitted Gumroad's separate processing fee and lacked scoping guardrails, causing unanchored tier/per-$1,000 math, chart/assumption ambiguity, sca"
   },
   "ai-scraping-automation-apify-make-vs-firecrawl-n8n-receipt": {
-    "count": 1,
+    "count": 0,
     "last_at": "2026-12-30T04:13:52+00:00",
-    "last_score": 7
+    "last_score": 7,
+    "healed_at": "2026-12-31T04:23:51+00:00",
+    "heal_note": "Failed due to EN/KO calculator parity drift (validation, Apify gate, abort vs. partial None results), leaked Japanese in KO, unsupported generalizations, and bl"
   }
 }

@@ -14,3 +14,10 @@
 - **Healed Failed Topics**: none
 - **Pricing Alerts**: none
 
+## 2026-12-31 04:24 UTC · `NEEDS_ATTENTION` (AI: `codex`)
+- **Inventory**: 48 articles · 48 VS · 10 tools · live URLs 42 checked (`3` broken) · CI latest=`OK`
+- **AI Diagnosis**: 배포는 정상이나 csv-change-desk·row-keeper·bilingual-srt-desk의 판매 경로가 실패하므로 오늘 라우트와 스토어 연결을 복구하고 EN·KO 구매 동선을 재검증하며, 복구 전에는 해당 구매 CTA를 숨깁니다. GitHub 14일 고유 방문자 8명과 클론 1,221건만으로 독자 수요를 판단하지 말고 웹 방문→계산기 완료→구매 클릭을 계측한 뒤 아래 두 주제를 순차 발행·배포합니다. 활성 제휴가 0개이므로 승인된 프로그램만 수익화하고 검증된 독자 지표를 확보한 뒤 스폰서 제안을 진행하며, 기존 가격표는 내일 14일차에 재검증합니다.
+- **New Topics Added**: `neon-vs-supabase-pull-request-preview-database-cost-receipt`, `csv-changed-rows-only-n8n-make-zapier-cost-receipt`
+- **Healed Failed Topics**: `ai-scraping-automation-apify-make-vs-firecrawl-n8n-receipt`
+- **Pricing Alerts**: none
+
