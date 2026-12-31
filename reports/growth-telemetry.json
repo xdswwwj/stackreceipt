@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-31T02:05:47+00:00",
+  "updated_at": "2026-12-31T04:39:25+00:00",
   "content": {
-    "en_posts": 24,
-    "ko_posts": 24,
-    "total_articles": 48,
+    "en_posts": 25,
+    "ko_posts": 25,
+    "total_articles": 50,
     "comparisons": 48,
     "tools": 10,
     "live_paid_products": 6,
@@ -23,13 +23,9 @@
     ]
   },
   "health": {
-    "checked_urls": 42,
-    "offers_verified": 3,
-    "broken_urls": [
-      "Offer unavailable: csv-change-desk (route 0, store 0)",
-      "Offer unavailable: row-keeper (route 0, store 0)",
-      "Offer unavailable: bilingual-srt-desk (route 0, store 0)"
-    ],
+    "checked_urls": 0,
+    "offers_verified": null,
+    "broken_urls": [],
     "pricing_age_days": 13,
     "pricing_refresh_due": false
   },

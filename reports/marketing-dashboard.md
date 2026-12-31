@@ -1,13 +1,13 @@
 # StackReceipt Marketing & Revenue Scoreboard
 
-Updated: `2026-12-31T02:05:47+00:00`
+Updated: `2026-12-31T04:39:25+00:00`
 
 ## Inventory & Live Monetization
-- **Published Bilingual Receipts**: 24 EN + 24 KO (**48 total articles**)
+- **Published Bilingual Receipts**: 25 EN + 25 KO (**50 total articles**)
 - **Comparison pages** 48 across both languages
 - **Browser tools** 10
 - **Listed products** 6 on Gumroad
-- **Matching product links and prices** 3. The monitor checks the public store and the links in the page source. It never opens the checkout.
+- **Matching product links and prices** Check skipped. The monitor checks the public store and the links in the page source. It never opens the checkout.
 - **Active Third-Party Affiliate Links**: 0 configured
 
 ### Live Checkout Inventory
@@ -25,6 +25,6 @@ Updated: `2026-12-31T02:05:47+00:00`
 - `github.com`: 2 views (2 uniques)
 
 ## Site & Pricing Health
-- **Live URL Checks**: 42 checked · **3 broken**
+- **Live URL Checks**: 0 checked · **0 broken**
 - **Pricing Baseline Age**: 13 days (`verified_date: 2026-12-18`)
 - **Self-Learning Pillar Weights**: `{"ai-coding-economics": 15, "solo-infra": 10, "offline-workflows": 15, "local-automation": 10}`

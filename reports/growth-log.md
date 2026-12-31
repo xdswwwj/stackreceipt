@@ -23,3 +23,4 @@
 - **2026-12-29 05:37 UTC** · `published` · `opusclip-vs-capcut-vs-vrew-shorts-editing-cost-receipt` · writer=`codex` critic=`agy` score=`9/10` — Published EN+KO (146 total sitemap URLs)
 - **2026-12-30 04:13 UTC** · `held_draft` · `ai-scraping-automation-apify-make-vs-firecrawl-n8n-receipt` · writer=`agy` critic=`codex` score=`7/10` — Failed quality gate (9 issues; rotated back; attempt 1/2)
 - **2026-12-30 04:20 UTC** · `published` · `setapp-vs-standalone-macos-dev-tools-cost-receipt` · writer=`codex` critic=`agy` score=`9/10` — Published EN+KO (148 total sitemap URLs)
+- **2026-12-31 04:39 UTC** · `published` · `sqlite-vs-postgres-vs-turso-solo-saas-cost` · writer=`codex` critic=`agy` score=`8/10` — Published EN+KO (150 total sitemap URLs)

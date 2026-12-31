@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-30T04:20:11+00:00",
-  "en_posts": 24,
-  "ko_posts": 24,
+  "updated_at": "2026-12-31T04:39:28+00:00",
+  "en_posts": 25,
+  "ko_posts": 25,
   "pillar_counts": {
     "ai-coding-economics": 6,
-    "solo-infra": 6,
+    "solo-infra": 7,
     "offline-workflows": 6,
     "local-automation": 6
   },
   "last_run": {
-    "slug": "setapp-vs-standalone-macos-dev-tools-cost-receipt",
+    "slug": "sqlite-vs-postgres-vs-turso-solo-saas-cost",
     "status": "published",
     "writer": "codex",
     "critic": "agy",
-    "score": 9,
-    "note": "Published EN+KO (148 total sitemap URLs)"
+    "score": 8,
+    "note": "Published EN+KO (150 total sitemap URLs)"
   }
 }

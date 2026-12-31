@@ -167,6 +167,13 @@
       "date": "2026-12-30",
       "url_en": "https://xdswwwj.github.io/stackreceipt/posts/setapp-vs-standalone-macos-dev-tools-cost-receipt/",
       "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/setapp-vs-standalone-macos-dev-tools-cost-receipt/"
+    },
+    {
+      "slug": "sqlite-vs-postgres-vs-turso-solo-saas-cost",
+      "pillar": "solo-infra",
+      "date": "2026-12-31",
+      "url_en": "https://xdswwwj.github.io/stackreceipt/posts/sqlite-vs-postgres-vs-turso-solo-saas-cost/",
+      "url_ko": "https://xdswwwj.github.io/stackreceipt/ko/posts/sqlite-vs-postgres-vs-turso-solo-saas-cost/"
     }
   ]
 }
