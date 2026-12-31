@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T04:19:32+00:00",
+  "updated_at": "2026-12-31T03:42:03+00:00",
   "pillar_counts": {
     "ai-coding-economics": 6,
     "solo-infra": 6,
@@ -9,6 +9,42 @@
   "pending_count": 10,
   "published_count": 18,
   "items": [
+    {
+      "slug": "sqlite-vs-postgres-vs-turso-solo-saas-cost",
+      "pillar": "solo-infra",
+      "title_en": "SQLite (Litestream) vs Managed Postgres vs Turso for Solo Micro-SaaS: 12-Month Database Receipt",
+      "title_ko": "1인 마이크로 SaaS DB 영수증: SQLite(Litestream) vs 매니지드 Postgres vs Turso 12개월 비용",
+      "angle": "Compare storage, connection limits, backup egress, and monthly billing for side projects under 50k monthly active users.",
+      "keywords": [
+        "sqlite",
+        "postgres",
+        "turso",
+        "supabase",
+        "database pricing"
+      ],
+      "commercial_intent": 34,
+      "tool_slug": "",
+      "product_cta": "",
+      "go_slugs": [
+        "hetzner-cloud",
+        "railway",
+        "digitalocean"
+      ],
+      "status": "pending",
+      "score": 68,
+      "score_breakdown": {
+        "commercial_intent": 34,
+        "pillar_balance": 10,
+        "trend_match": 14,
+        "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": [
+        "Introducing eggs v0.1.0 (Alpha): Self-Hosted Stateful Actors in Zig with Per-Entity SQLite",
+        "Building a Zero-Dependency Node 24 + SQLite SMTP Backup Monitor That Catches Silent 0 KB Failures",
+        "What a Postgres-only backup misses in self-hosted Directus and Baserow"
+      ]
+    },
     {
       "slug": "claude-vs-openai-vs-gemini-vs-deepseek-agent-loop-receipt",
       "pillar": "ai-coding-economics",
@@ -140,40 +176,6 @@
         "failure_penalty": 0
       },
       "matched_signals": []
-    },
-    {
-      "slug": "sqlite-vs-postgres-vs-turso-solo-saas-cost",
-      "pillar": "solo-infra",
-      "title_en": "SQLite (Litestream) vs Managed Postgres vs Turso for Solo Micro-SaaS: 12-Month Database Receipt",
-      "title_ko": "1인 마이크로 SaaS DB 영수증: SQLite(Litestream) vs 매니지드 Postgres vs Turso 12개월 비용",
-      "angle": "Compare storage, connection limits, backup egress, and monthly billing for side projects under 50k monthly active users.",
-      "keywords": [
-        "sqlite",
-        "postgres",
-        "turso",
-        "supabase",
-        "database pricing"
-      ],
-      "commercial_intent": 34,
-      "tool_slug": "",
-      "product_cta": "",
-      "go_slugs": [
-        "hetzner-cloud",
-        "railway",
-        "digitalocean"
-      ],
-      "status": "pending",
-      "score": 61,
-      "score_breakdown": {
-        "commercial_intent": 34,
-        "pillar_balance": 10,
-        "trend_match": 7,
-        "growth_weight": 10,
-        "failure_penalty": 0
-      },
-      "matched_signals": [
-        "Building a Zero-Dependency Node 24 + SQLite SMTP Backup Monitor That Catches Silent 0 KB Failures"
-      ]
     },
     {
       "slug": "multi-model-code-review-pipeline-cost-receipt",
@@ -365,7 +367,9 @@
         "failure_penalty": 0
       },
       "matched_signals": [
-        "Zapier to n8n Migration Cost: 2026 Self-Hosted Setup Guide"
+        "Zapier to n8n Migration Cost: 2026 Self-Hosted Setup Guide",
+        "Best Self-Hosted Deployment Platform for 2027: the One That Tells You Why It Broke",
+        "Introducing eggs v0.1.0 (Alpha): Self-Hosted Stateful Actors in Zig with Per-Entity SQLite"
       ]
     },
     {
@@ -400,6 +404,41 @@
       },
       "matched_signals": [
         "OpenAI's researchers couldn't say what their own AI agents decided"
+      ]
+    },
+    {
+      "slug": "supabase-vs-neon-vs-turso-solo-saas-receipt",
+      "pillar": "solo-infra",
+      "title_en": "Supabase Pro vs Neon Launch vs Turso Cost Receipt: Real 12-Month Solo SaaS Database Bills",
+      "title_ko": "Supabase Pro vs Neon Launch vs Turso 12개월 비용 영수증: 1인 SaaS DB 선택 기준",
+      "angle": "Compare bundled Supabase Pro ($25/mo incl. Auth+Storage) vs metered Neon Launch ($0 min, $0.106/CU-hr) vs Turso ($0-$9/mo) vs self-hosted SQLite/Litestream across 3 realistic traffic tiers.",
+      "keywords": [
+        "supabase",
+        "neon",
+        "turso",
+        "postgres",
+        "saas database pricing"
+      ],
+      "commercial_intent": 43,
+      "tool_slug": "saas-stack-tco",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "supabase",
+        "neon",
+        "turso",
+        "hetzner-cloud"
+      ],
+      "status": "published",
+      "score": 70,
+      "score_breakdown": {
+        "commercial_intent": 43,
+        "pillar_balance": 10,
+        "trend_match": 7,
+        "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": [
+        "What a Postgres-only backup misses in self-hosted Directus and Baserow"
       ]
     },
     {
@@ -470,7 +509,8 @@
       },
       "matched_signals": [
         "OpenAI's researchers couldn't say what their own AI agents decided",
-        "My AI agent said it cleared two queues. It never made the call."
+        "My AI agent said it cleared two queues. It never made the call.",
+        "When Do Multi-Agent Systems Suffer From Communication Overhead and Coordination Failure?"
       ]
     },
     {
@@ -638,39 +678,6 @@
       ]
     },
     {
-      "slug": "supabase-vs-neon-vs-turso-solo-saas-receipt",
-      "pillar": "solo-infra",
-      "title_en": "Supabase Pro vs Neon Launch vs Turso Cost Receipt: Real 12-Month Solo SaaS Database Bills",
-      "title_ko": "Supabase Pro vs Neon Launch vs Turso 12개월 비용 영수증: 1인 SaaS DB 선택 기준",
-      "angle": "Compare bundled Supabase Pro ($25/mo incl. Auth+Storage) vs metered Neon Launch ($0 min, $0.106/CU-hr) vs Turso ($0-$9/mo) vs self-hosted SQLite/Litestream across 3 realistic traffic tiers.",
-      "keywords": [
-        "supabase",
-        "neon",
-        "turso",
-        "postgres",
-        "saas database pricing"
-      ],
-      "commercial_intent": 43,
-      "tool_slug": "saas-stack-tco",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "supabase",
-        "neon",
-        "turso",
-        "hetzner-cloud"
-      ],
-      "status": "published",
-      "score": 63,
-      "score_breakdown": {
-        "commercial_intent": 43,
-        "pillar_balance": 10,
-        "trend_match": 0,
-        "growth_weight": 10,
-        "failure_penalty": 0
-      },
-      "matched_signals": []
-    },
-    {
       "slug": "cloudflare-tunnel-vs-tailscale-vs-vps-reverse-proxy",
       "pillar": "local-automation",
       "title_en": "Cloudflare Tunnel vs Tailscale vs Nginx VPS Reverse Proxy: Cost, Latency & Exposure Receipt",
@@ -701,7 +708,9 @@
         "failure_penalty": 0
       },
       "matched_signals": [
-        "Zapier to n8n Migration Cost: 2026 Self-Hosted Setup Guide"
+        "Zapier to n8n Migration Cost: 2026 Self-Hosted Setup Guide",
+        "Best Self-Hosted Deployment Platform for 2027: the One That Tells You Why It Broke",
+        "Introducing eggs v0.1.0 (Alpha): Self-Hosted Stateful Actors in Zig with Per-Entity SQLite"
       ]
     },
     {
