@@ -1,5 +1,198 @@
 {
-  "updated_at": "2026-12-31T03:23:27+00:00",
-  "count": 0,
-  "signals": []
+  "updated_at": "2027-01-01T03:47:42+00:00",
+  "count": 24,
+  "signals": [
+    {
+      "source": "hackernews",
+      "title": "Launch HN: Codebuff (YC F24) – CLI tool that writes code for you",
+      "points": 285,
+      "comments": 239,
+      "url": "https://news.ycombinator.com/item?id=42078536",
+      "created_at": "2024-11-07"
+    },
+    {
+      "source": "devto:ai",
+      "title": "DEV Gave Me a One Year Badge. I Made Some for You.",
+      "points": 125,
+      "comments": 69,
+      "url": "https://dev.to/earlgreyhot1701d/dev-gave-me-a-one-year-badge-i-made-some-for-you-ce7",
+      "created_at": "2026-12-29"
+    },
+    {
+      "source": "devto:ai",
+      "title": "changelog-bot v1.0.0 Is Here!! 🎉🤖",
+      "points": 112,
+      "comments": 74,
+      "url": "https://dev.to/necoz/changelog-bot-v100-is-here-1gcl",
+      "created_at": "2026-12-30"
+    },
+    {
+      "source": "devto:devops",
+      "title": "CI/CD is underrated",
+      "points": 98,
+      "comments": 71,
+      "url": "https://dev.to/thomasbnt/cicd-is-underrated-40j9",
+      "created_at": "2026-12-29"
+    },
+    {
+      "source": "devto:ai",
+      "title": "Over 400 comments fixed my AI audit record",
+      "points": 93,
+      "comments": 117,
+      "url": "https://dev.to/startupcafe/over-400-comments-fixed-my-ai-audit-record-2en7",
+      "created_at": "2026-12-27"
+    },
+    {
+      "source": "devto:devops",
+      "title": "OpenAI's researchers couldn't say what their own AI agents decided",
+      "points": 66,
+      "comments": 66,
+      "url": "https://dev.to/ndcodes/openais-researchers-couldnt-say-what-their-own-ai-agents-decided-116g",
+      "created_at": "2026-12-29"
+    },
+    {
+      "source": "devto:ai",
+      "title": "Trying to Get Hired While AI Writes the Code?",
+      "points": 53,
+      "comments": 74,
+      "url": "https://dev.to/codenewbie/trying-to-get-hired-while-ai-writes-the-code-2ad7",
+      "created_at": "2026-12-28"
+    },
+    {
+      "source": "devto:ai",
+      "title": "My AI agent said it cleared two queues. It never made the call.",
+      "points": 53,
+      "comments": 71,
+      "url": "https://dev.to/aws-builders/my-ai-agent-said-it-cleared-two-queues-it-never-made-the-call-5bg",
+      "created_at": "2026-12-29"
+    },
+    {
+      "source": "devto:ai",
+      "title": "It Looks Like a Game, But It's an Experiment: Interviewing My Playing Cards",
+      "points": 52,
+      "comments": 19,
+      "url": "https://dev.to/thethirdcup/it-looks-like-a-game-but-its-an-experiment-interviewing-my-playing-cards-26ff",
+      "created_at": "2026-12-25"
+    },
+    {
+      "source": "devto:ai",
+      "title": "I Evolved Prompts on Google Cloud, and a Single Reflection Did Just as Well",
+      "points": 32,
+      "comments": 36,
+      "url": "https://dev.to/gde/i-evolved-prompts-on-google-cloud-and-a-single-reflection-did-just-as-well-3mb5",
+      "created_at": "2026-12-29"
+    },
+    {
+      "source": "devto:ai",
+      "title": "How Many Times Should an AI Agent Loop? Run Two Rounds and Stop",
+      "points": 26,
+      "comments": 41,
+      "url": "https://dev.to/gde/how-many-times-should-an-ai-agent-loop-run-two-rounds-and-stop-5bb4",
+      "created_at": "2026-12-25"
+    },
+    {
+      "source": "devto:devops",
+      "title": "When Do Multi-Agent Systems Suffer From Communication Overhead and Coordination Failure?",
+      "points": 16,
+      "comments": 80,
+      "url": "https://dev.to/kami_butt_69b922ade8de012/when-do-multi-agent-systems-suffer-from-communication-overhead-and-coordination-failure-dkd",
+      "created_at": "2026-12-25"
+    },
+    {
+      "source": "devto:devops",
+      "title": "Checking which Debian and Ubuntu releases got the anacron backdoor",
+      "points": 11,
+      "comments": 3,
+      "url": "https://dev.to/alexgeorgiev17/checking-which-debian-and-ubuntu-releases-got-the-anacron-backdoor-3hk",
+      "created_at": "2026-12-25"
+    },
+    {
+      "source": "devto:devops",
+      "title": "Four lines in OpenSSH's changelog I decided to test",
+      "points": 10,
+      "comments": 2,
+      "url": "https://dev.to/alexgeorgiev17/four-lines-in-opensshs-changelog-i-decided-to-test-27i8",
+      "created_at": "2026-12-29"
+    },
+    {
+      "source": "devto:devops",
+      "title": "What happens when you resize a running DigitalOcean Droplet",
+      "points": 9,
+      "comments": 4,
+      "url": "https://dev.to/alexgeorgiev17/what-happens-when-you-resize-a-running-digitalocean-droplet-1jon",
+      "created_at": "2026-12-28"
+    },
+    {
+      "source": "devto:devops",
+      "title": "What my systemd timer does that my cron job didn't",
+      "points": 6,
+      "comments": 2,
+      "url": "https://dev.to/alexgeorgiev17/what-my-systemd-timer-does-that-my-cron-job-didnt-52k6",
+      "created_at": "2026-12-31"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "Zapier to n8n Migration Cost: 2026 Self-Hosted Setup Guide",
+      "points": 5,
+      "comments": 1,
+      "url": "https://dev.to/deshu/zapier-to-n8n-migration-cost-2026-self-hosted-setup-guide-3c02",
+      "created_at": "2026-12-26"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "How My AI Remembers: Memory, RAG and a Second Brain",
+      "points": 2,
+      "comments": 2,
+      "url": "https://dev.to/burton_cummings/how-my-ai-remembers-memory-rag-and-a-second-brain-4mgf",
+      "created_at": "2026-12-31"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "Introducing eggs v0.1.0 (Alpha): Self-Hosted Stateful Actors in Zig with Per-Entity SQLite",
+      "points": 1,
+      "comments": 3,
+      "url": "https://dev.to/majid_01/introducing-eggs-v010-alpha-self-hosted-stateful-actors-in-zig-with-per-entity-sqlite-53fg",
+      "created_at": "2026-12-30"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "Building a Zero-Dependency Node 24 + SQLite SMTP Backup Monitor That Catches Silent 0 KB Failures",
+      "points": 1,
+      "comments": 2,
+      "url": "https://dev.to/sure_maffia/building-a-zero-dependency-node-24-sqlite-smtp-backup-monitor-that-catches-silent-0-kb-failures-3jkj",
+      "created_at": "2026-12-26"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "My SaaS Had One Paying User, So I Open Sourced It",
+      "points": 1,
+      "comments": 1,
+      "url": "https://dev.to/lucasnevespereira/my-saas-had-one-paying-user-so-i-open-sourced-it-39ha",
+      "created_at": "2026-12-27"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "Docker kept the volume. The next container started empty.",
+      "points": 0,
+      "comments": 0,
+      "url": "https://dev.to/samuelmbabhazi/docker-kept-the-volume-the-next-container-started-empty-2dn",
+      "created_at": "2026-12-28"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "our crm runs on one $50 server. managed would cost up to 4x",
+      "points": 0,
+      "comments": 0,
+      "url": "https://dev.to/elregaldo/our-crm-runs-on-one-50-server-managed-would-cost-up-to-4x-49ja",
+      "created_at": "2026-12-26"
+    },
+    {
+      "source": "devto:selfhosted",
+      "title": "I built NetTopo RTG (v0.10-beta) — a lightweight SNMP traffic grapher in Docker + SQLite (1000+ hosts without Prometheus/Grafana)",
+      "points": 0,
+      "comments": 0,
+      "url": "https://dev.to/syr4ok/i-built-nettopo-rtg-v010-beta-a-lightweight-snmp-traffic-grapher-in-docker-sqlite-1000-52gk",
+      "created_at": "2026-12-29"
+    }
+  ]
 }

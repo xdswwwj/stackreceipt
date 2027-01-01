@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T04:39:25+00:00",
+  "updated_at": "2027-01-01T03:47:29+00:00",
   "content": {
     "en_posts": 25,
     "ko_posts": 25,
@@ -10,23 +10,17 @@
     "active_affiliates": 0
   },
   "github_traffic_14d": {
-    "views": 12,
-    "unique_visitors": 8,
-    "clones": 1221,
+    "views": 0,
+    "unique_visitors": 0,
+    "clones": 0,
     "stars": 0,
-    "top_referrers": [
-      {
-        "referrer": "github.com",
-        "count": 2,
-        "uniques": 2
-      }
-    ]
+    "top_referrers": []
   },
   "health": {
-    "checked_urls": 0,
-    "offers_verified": null,
+    "checked_urls": 42,
+    "offers_verified": 6,
     "broken_urls": [],
-    "pricing_age_days": 13,
+    "pricing_age_days": 14,
     "pricing_refresh_due": false
   },
   "pillar_bonus": {

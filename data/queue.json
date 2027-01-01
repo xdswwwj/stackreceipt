@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T04:38:44+00:00",
+  "updated_at": "2027-01-01T03:47:42+00:00",
   "pillar_counts": {
     "ai-coding-economics": 6,
     "solo-infra": 7,
@@ -362,6 +362,41 @@
       "matched_signals": []
     },
     {
+      "slug": "firecrawl-vs-apify-ai-rag-scraping-receipt",
+      "pillar": "ai-coding-economics",
+      "title_en": "Firecrawl vs Apify vs Self-Hosted Playwright: AI Agent & RAG Web Scraping Cost Receipt",
+      "title_ko": "Firecrawl vs Apify vs 로컬 Playwright: AI 에이전트·RAG 웹 수집 비용 영수증",
+      "angle": "Compare per-1,000-page extraction costs across Firecrawl ($19/$99), Apify ($29/$199), and VPS Playwright with proxy/anti-bot break-even analysis.",
+      "keywords": [
+        "firecrawl",
+        "apify",
+        "web scraping",
+        "rag",
+        "ai agents"
+      ],
+      "commercial_intent": 42,
+      "tool_slug": "llm-cost-calculator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "firecrawl",
+        "apify",
+        "hetzner-cloud"
+      ],
+      "status": "published",
+      "score": 91,
+      "score_breakdown": {
+        "commercial_intent": 42,
+        "pillar_balance": 20,
+        "trend_match": 14,
+        "growth_weight": 15,
+        "failure_penalty": 0
+      },
+      "matched_signals": [
+        "OpenAI's researchers couldn't say what their own AI agents decided",
+        "How My AI Remembers: Memory, RAG and a Second Brain"
+      ]
+    },
+    {
       "slug": "n8n-self-hosted-vs-make-vs-zapier-cost-receipt",
       "pillar": "local-automation",
       "title_en": "Self-Hosted n8n vs n8n Cloud vs Make.com: 50,000 Monthly Operations Cost Receipt",
@@ -393,42 +428,7 @@
       },
       "matched_signals": [
         "Zapier to n8n Migration Cost: 2026 Self-Hosted Setup Guide",
-        "Best Self-Hosted Deployment Platform for 2027: the One That Tells You Why It Broke",
         "Introducing eggs v0.1.0 (Alpha): Self-Hosted Stateful Actors in Zig with Per-Entity SQLite"
-      ]
-    },
-    {
-      "slug": "firecrawl-vs-apify-ai-rag-scraping-receipt",
-      "pillar": "ai-coding-economics",
-      "title_en": "Firecrawl vs Apify vs Self-Hosted Playwright: AI Agent & RAG Web Scraping Cost Receipt",
-      "title_ko": "Firecrawl vs Apify vs 로컬 Playwright: AI 에이전트·RAG 웹 수집 비용 영수증",
-      "angle": "Compare per-1,000-page extraction costs across Firecrawl ($19/$99), Apify ($29/$199), and VPS Playwright with proxy/anti-bot break-even analysis.",
-      "keywords": [
-        "firecrawl",
-        "apify",
-        "web scraping",
-        "rag",
-        "ai agents"
-      ],
-      "commercial_intent": 42,
-      "tool_slug": "llm-cost-calculator",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "firecrawl",
-        "apify",
-        "hetzner-cloud"
-      ],
-      "status": "published",
-      "score": 84,
-      "score_breakdown": {
-        "commercial_intent": 42,
-        "pillar_balance": 20,
-        "trend_match": 7,
-        "growth_weight": 15,
-        "failure_penalty": 0
-      },
-      "matched_signals": [
-        "OpenAI's researchers couldn't say what their own AI agents decided"
       ]
     },
     {
@@ -533,7 +533,7 @@
       "matched_signals": [
         "OpenAI's researchers couldn't say what their own AI agents decided",
         "My AI agent said it cleared two queues. It never made the call.",
-        "When Do Multi-Agent Systems Suffer From Communication Overhead and Coordination Failure?"
+        "How Many Times Should an AI Agent Loop? Run Two Rounds and Stop"
       ]
     },
     {
@@ -698,43 +698,7 @@
       },
       "matched_signals": [
         "Zapier to n8n Migration Cost: 2026 Self-Hosted Setup Guide",
-        "Best Self-Hosted Deployment Platform for 2027: the One That Tells You Why It Broke",
         "Introducing eggs v0.1.0 (Alpha): Self-Hosted Stateful Actors in Zig with Per-Entity SQLite"
-      ]
-    },
-    {
-      "slug": "supabase-vs-neon-vs-turso-solo-saas-receipt",
-      "pillar": "solo-infra",
-      "title_en": "Supabase Pro vs Neon Launch vs Turso Cost Receipt: Real 12-Month Solo SaaS Database Bills",
-      "title_ko": "Supabase Pro vs Neon Launch vs Turso 12개월 비용 영수증: 1인 SaaS DB 선택 기준",
-      "angle": "Compare bundled Supabase Pro ($25/mo incl. Auth+Storage) vs metered Neon Launch ($0 min, $0.106/CU-hr) vs Turso ($0-$9/mo) vs self-hosted SQLite/Litestream across 3 realistic traffic tiers.",
-      "keywords": [
-        "supabase",
-        "neon",
-        "turso",
-        "postgres",
-        "saas database pricing"
-      ],
-      "commercial_intent": 43,
-      "tool_slug": "saas-stack-tco",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "supabase",
-        "neon",
-        "turso",
-        "hetzner-cloud"
-      ],
-      "status": "published",
-      "score": 70,
-      "score_breakdown": {
-        "commercial_intent": 43,
-        "pillar_balance": 10,
-        "trend_match": 7,
-        "growth_weight": 10,
-        "failure_penalty": 0
-      },
-      "matched_signals": [
-        "Immich v4.0.1 + Postgres 19 + VectorChord 0.4: Exact Upgrade Checklist (Without Breaking Your Library)"
       ]
     },
     {
@@ -767,42 +731,6 @@
         "failure_penalty": 0
       },
       "matched_signals": []
-    },
-    {
-      "slug": "sqlite-vs-postgres-vs-turso-solo-saas-cost",
-      "pillar": "solo-infra",
-      "title_en": "SQLite (Litestream) vs Managed Postgres vs Turso for Solo Micro-SaaS: 12-Month Database Receipt",
-      "title_ko": "1인 마이크로 SaaS DB 영수증: SQLite(Litestream) vs 매니지드 Postgres vs Turso 12개월 비용",
-      "angle": "Compare storage, connection limits, backup egress, and monthly billing for side projects under 50k monthly active users.",
-      "keywords": [
-        "sqlite",
-        "postgres",
-        "turso",
-        "supabase",
-        "database pricing"
-      ],
-      "commercial_intent": 34,
-      "tool_slug": "",
-      "product_cta": "",
-      "go_slugs": [
-        "hetzner-cloud",
-        "railway",
-        "digitalocean"
-      ],
-      "status": "published",
-      "score": 68,
-      "score_breakdown": {
-        "commercial_intent": 34,
-        "pillar_balance": 10,
-        "trend_match": 14,
-        "growth_weight": 10,
-        "failure_penalty": 0
-      },
-      "matched_signals": [
-        "Introducing eggs v0.1.0 (Alpha): Self-Hosted Stateful Actors in Zig with Per-Entity SQLite",
-        "Building a Zero-Dependency Node 24 + SQLite SMTP Backup Monitor That Catches Silent 0 KB Failures",
-        "Immich v4.0.1 + Postgres 19 + VectorChord 0.4: Exact Upgrade Checklist (Without Breaking Your Library)"
-      ]
     },
     {
       "slug": "ai-session-handoff-protocol-context-rot",
@@ -903,6 +831,39 @@
       ]
     },
     {
+      "slug": "supabase-vs-neon-vs-turso-solo-saas-receipt",
+      "pillar": "solo-infra",
+      "title_en": "Supabase Pro vs Neon Launch vs Turso Cost Receipt: Real 12-Month Solo SaaS Database Bills",
+      "title_ko": "Supabase Pro vs Neon Launch vs Turso 12개월 비용 영수증: 1인 SaaS DB 선택 기준",
+      "angle": "Compare bundled Supabase Pro ($25/mo incl. Auth+Storage) vs metered Neon Launch ($0 min, $0.106/CU-hr) vs Turso ($0-$9/mo) vs self-hosted SQLite/Litestream across 3 realistic traffic tiers.",
+      "keywords": [
+        "supabase",
+        "neon",
+        "turso",
+        "postgres",
+        "saas database pricing"
+      ],
+      "commercial_intent": 43,
+      "tool_slug": "saas-stack-tco",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "supabase",
+        "neon",
+        "turso",
+        "hetzner-cloud"
+      ],
+      "status": "published",
+      "score": 63,
+      "score_breakdown": {
+        "commercial_intent": 43,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
       "slug": "clerk-vs-supabase-auth-vs-betterauth-cost-receipt",
       "pillar": "solo-infra",
       "title_en": "Clerk vs Supabase Auth vs Better Auth: 10k to 50k MAU SaaS Authentication Receipt",
@@ -966,6 +927,42 @@
         "failure_penalty": 0
       },
       "matched_signals": []
+    },
+    {
+      "slug": "sqlite-vs-postgres-vs-turso-solo-saas-cost",
+      "pillar": "solo-infra",
+      "title_en": "SQLite (Litestream) vs Managed Postgres vs Turso for Solo Micro-SaaS: 12-Month Database Receipt",
+      "title_ko": "1인 마이크로 SaaS DB 영수증: SQLite(Litestream) vs 매니지드 Postgres vs Turso 12개월 비용",
+      "angle": "Compare storage, connection limits, backup egress, and monthly billing for side projects under 50k monthly active users.",
+      "keywords": [
+        "sqlite",
+        "postgres",
+        "turso",
+        "supabase",
+        "database pricing"
+      ],
+      "commercial_intent": 34,
+      "tool_slug": "",
+      "product_cta": "",
+      "go_slugs": [
+        "hetzner-cloud",
+        "railway",
+        "digitalocean"
+      ],
+      "status": "published",
+      "score": 61,
+      "score_breakdown": {
+        "commercial_intent": 34,
+        "pillar_balance": 10,
+        "trend_match": 7,
+        "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": [
+        "Introducing eggs v0.1.0 (Alpha): Self-Hosted Stateful Actors in Zig with Per-Entity SQLite",
+        "Building a Zero-Dependency Node 24 + SQLite SMTP Backup Monitor That Catches Silent 0 KB Failures",
+        "I built NetTopo RTG (v0.10-beta) — a lightweight SNMP traffic grapher in Docker + SQLite (1000+ hosts without Prometheus/Grafana)"
+      ]
     },
     {
       "slug": "resend-vs-postmark-vs-ses-transactional-email-receipt",
