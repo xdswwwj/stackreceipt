@@ -24,3 +24,5 @@
 - **2026-12-30 04:13 UTC** · `held_draft` · `ai-scraping-automation-apify-make-vs-firecrawl-n8n-receipt` · writer=`agy` critic=`codex` score=`7/10` — Failed quality gate (9 issues; rotated back; attempt 1/2)
 - **2026-12-30 04:20 UTC** · `published` · `setapp-vs-standalone-macos-dev-tools-cost-receipt` · writer=`codex` critic=`agy` score=`9/10` — Published EN+KO (148 total sitemap URLs)
 - **2026-12-31 04:39 UTC** · `published` · `sqlite-vs-postgres-vs-turso-solo-saas-cost` · writer=`codex` critic=`agy` score=`8/10` — Published EN+KO (150 total sitemap URLs)
+- **2027-01-02 10:24 UTC** · `held_draft` · `claude-vs-openai-vs-gemini-vs-deepseek-agent-loop-receipt` · writer=`agy` critic=`codex` score=`8/10` — Failed quality gate (10 issues; rotated back; attempt 1/2)
+- **2027-01-02 10:30 UTC** · `published` · `openrouter-vs-direct-api-helicone-gateway-receipt` · writer=`codex` critic=`agy` score=`9/10` — Published EN+KO (152 total sitemap URLs)

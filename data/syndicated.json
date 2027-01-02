@@ -198,5 +198,13 @@
       "number": 26,
       "at": "2026-12-31T04:39:29+00:00"
     }
+  },
+  "openrouter-vs-direct-api-helicone-gateway-receipt": {
+    "github_discussions": {
+      "status": "published",
+      "url": "https://github.com/xdswwwj/stackreceipt/discussions/27",
+      "number": 27,
+      "at": "2027-01-02T10:30:47+00:00"
+    }
   }
 }

@@ -12,5 +12,10 @@
     "last_score": 7,
     "healed_at": "2026-12-31T04:23:51+00:00",
     "heal_note": "Failed due to EN/KO calculator parity drift (validation, Apify gate, abort vs. partial None results), leaked Japanese in KO, unsupported generalizations, and bl"
+  },
+  "claude-vs-openai-vs-gemini-vs-deepseek-agent-loop-receipt": {
+    "count": 1,
+    "last_at": "2027-01-02T10:24:47+00:00",
+    "last_score": 8
   }
 }

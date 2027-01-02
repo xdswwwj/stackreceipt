@@ -1,9 +1,9 @@
 # StackReceipt Marketing & Revenue Scoreboard
 
-Updated: `2027-01-02T03:27:19+00:00`
+Updated: `2027-01-02T10:30:42+00:00`
 
 ## Inventory & Live Monetization
-- **Published Bilingual Receipts**: 25 EN + 25 KO (**50 total articles**)
+- **Published Bilingual Receipts**: 26 EN + 26 KO (**52 total articles**)
 - **Comparison pages** 48 across both languages
 - **Browser tools** 10
 - **Listed products** 6 on Gumroad
@@ -19,12 +19,12 @@ Updated: `2027-01-02T03:27:19+00:00`
 - **Bilingual SRT Desk** (`₩4,990`) · `LIVE`
 
 ## 14-Day GitHub Discovery & Traffic
-- **Views**: 0 (0 uniques)
-- **Clones**: 0 · **Stars**: 0
+- **Views**: 9 (7 uniques)
+- **Clones**: 1153 · **Stars**: 0
 - **Top Referrers**:
-- Collecting initial 14-day traffic window...
+- `github.com`: 3 views (3 uniques)
 
 ## Site & Pricing Health
-- **Live URL Checks**: 42 checked · **0 broken**
+- **Live URL Checks**: 0 checked · **0 broken**
 - **Pricing Baseline Age**: 15 days (`verified_date: 2026-12-18`)
 - **Self-Learning Pillar Weights**: `{"ai-coding-economics": 15, "solo-infra": 10, "offline-workflows": 15, "local-automation": 10}`

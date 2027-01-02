@@ -1,0 +1,13 @@
+{
+  "slug": "openrouter-vs-direct-api-helicone-gateway-receipt",
+  "generated_at": "2027-01-02T10:30:38+00:00",
+  "ai_backend": "agy",
+  "en_url": "https://xdswwwj.github.io/stackreceipt/posts/openrouter-vs-direct-api-helicone-gateway-receipt/",
+  "ko_url": "https://xdswwwj.github.io/stackreceipt/ko/posts/openrouter-vs-direct-api-helicone-gateway-receipt/",
+  "github_intro": "OpenRouter's 5.5% credit fee crosses Helicone Pro's $79/mo base at $1,436.36/mo in inference spend, or $1,495.45/mo once you add $3.25/mo for 1 GB of conservative storage billing. At $2,000/mo in shared inference, Direct API + Helicone Pro totals $2,082.25/mo versus $2,110/mo on OpenRouter Standard, while Helicone Hobby stays $0/mo under 10k requests and 1 GB.",
+  "x_post": "OpenRouter (5.5% fee) vs Direct API + Helicone Pro ($79/mo):\n\nBreak-even: $1,436.36/mo inference, or $1,495.45/mo with $3.25 storage (1 GB).\n\nAt $2,000/mo: $2,110 vs $2,082.25. Hobby is $0 up to 10k reqs.",
+  "bluesky_post": "Ran the receipt on OpenRouter Standard (5.5%) vs Direct API + Helicone.\n\nHelicone Pro ($79 + $3.25 for 1 GB storage) beats OpenRouter past $1,495.45/mo ($1,436.36 base). At $2,000/mo: $2,082.25 vs $2,110.",
+  "threads_ko": "OpenRouter Standard(5.5% 수수료) vs 직계약 API + Helicone 비용 영수증을 계산했습니다.\n\n• 공통 추론비: 월 $2,000\n• OpenRouter Standard: 수수료 $110 포함 월 $2,110\n• 직계약 API + Helicone Pro: 기본료 $79 + 저장비 $3.25(1 GB) = 월 $2,082.25\n• Helicone Hobby: 요청 10,000건·1 GB까지 $0\n\n손익분기점은 추론비 월 $1,436.36(저장비 반영 시 $1,495.45)입니다. 무료 한도와 BYOK 조건까지 같은 기준으로 비교했습니다.",
+  "geeknews_ko": "- 공통 추론비 월 $2,000 기준, OpenRouter Standard(5.5% 크레딧 수수료 $110)는 월 $2,110(연 $25,320)입니다.\n- 직계약 API + Helicone Pro(기본료 $79 + 1 GB 전체 과금 가정 저장비 $3.25)는 월 $2,082.25입니다.\n- 요청 10,000건·저장 1 GB 이하 구간에서는 Helicone Hobby가 $0로 직계약 API 비용만 발생합니다.\n- 무료 10,000건 한도와 BYOK까지 동일 조건으로 영수증 항목을 분해했습니다.\n\n결론(KEYS FIRST): 추론비 월 $1,436.36(저장비 $3.25 반영 시 $1,495.45)을 넘기면 직계약 API + Helicone Pro가 OpenRouter Standard보다 저렴해집니다.",
+  "reddit_en": "I put together a line-by-line cost receipt comparing OpenRouter Standard's 5.5% credit fee against Direct API keys paired with Helicone for observability. Against OpenRouter's percentage fee, Helicone Pro's $79/mo base breaks even at $1,436.36/mo in inference spend, or $1,495.45/mo once you add $3.25/mo for 1 GB of storage under conservative billing. At a $2,000/mo inference baseline ($24,000/yr), OpenRouter Standard lands at $2,110/mo ($25,320/yr) versus $2,082.25/mo for Direct API + Helicone Pro, while workloads under 10k requests and 1 GB stay at $0/mo on Helicone Hobby. Curious where other teams' actual storage volume or BYOK setups shift these numbers—feel free to poke holes in the math if your billing looks different."
+}

@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-31T04:39:28+00:00",
-  "en_posts": 25,
-  "ko_posts": 25,
+  "updated_at": "2027-01-02T10:30:45+00:00",
+  "en_posts": 26,
+  "ko_posts": 26,
   "pillar_counts": {
-    "ai-coding-economics": 6,
+    "ai-coding-economics": 7,
     "solo-infra": 7,
     "offline-workflows": 6,
     "local-automation": 6
   },
   "last_run": {
-    "slug": "sqlite-vs-postgres-vs-turso-solo-saas-cost",
+    "slug": "openrouter-vs-direct-api-helicone-gateway-receipt",
     "status": "published",
     "writer": "codex",
     "critic": "agy",
-    "score": 8,
-    "note": "Published EN+KO (150 total sitemap URLs)"
+    "score": 9,
+    "note": "Published EN+KO (152 total sitemap URLs)"
   }
 }

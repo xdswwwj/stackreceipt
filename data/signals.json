@@ -1,19 +1,19 @@
 {
-  "updated_at": "2027-01-02T03:27:33+00:00",
+  "updated_at": "2027-01-02T00:39:28+00:00",
   "count": 22,
   "signals": [
     {
       "source": "devto:ai",
       "title": "DEV Gave Me a One Year Badge. I Made Some for You.",
-      "points": 133,
-      "comments": 72,
+      "points": 132,
+      "comments": 71,
       "url": "https://dev.to/earlgreyhot1701d/dev-gave-me-a-one-year-badge-i-made-some-for-you-ce7",
       "created_at": "2026-12-29"
     },
     {
       "source": "devto:ai",
       "title": "changelog-bot v1.0.0 Is Here!! 🎉🤖",
-      "points": 122,
+      "points": 121,
       "comments": 91,
       "url": "https://dev.to/necoz/changelog-bot-v100-is-here-1gcl",
       "created_at": "2026-12-30"
@@ -21,8 +21,8 @@
     {
       "source": "devto:devops",
       "title": "CI/CD is underrated",
-      "points": 116,
-      "comments": 73,
+      "points": 115,
+      "comments": 72,
       "url": "https://dev.to/thomasbnt/cicd-is-underrated-40j9",
       "created_at": "2026-12-29"
     },
@@ -38,15 +38,15 @@
       "source": "devto:ai",
       "title": "OpenAI's researchers couldn't say what their own AI agents decided",
       "points": 67,
-      "comments": 77,
+      "comments": 76,
       "url": "https://dev.to/ndcodes/openais-researchers-couldnt-say-what-their-own-ai-agents-decided-116g",
       "created_at": "2026-12-29"
     },
     {
       "source": "devto:ai",
       "title": "My AI agent said it cleared two queues. It never made the call.",
-      "points": 59,
-      "comments": 99,
+      "points": 58,
+      "comments": 97,
       "url": "https://dev.to/aws-builders/my-ai-agent-said-it-cleared-two-queues-it-never-made-the-call-5bg",
       "created_at": "2026-12-29"
     },
@@ -54,7 +54,7 @@
       "source": "devto:ai",
       "title": "Trying to Get Hired While AI Writes the Code?",
       "points": 57,
-      "comments": 86,
+      "comments": 85,
       "url": "https://dev.to/codenewbie/trying-to-get-hired-while-ai-writes-the-code-2ad7",
       "created_at": "2026-12-28"
     },
@@ -62,15 +62,15 @@
       "source": "devto:ai",
       "title": "Ink & Diff: Your AI Moved the Code. Your Map Didn't.",
       "points": 57,
-      "comments": 29,
+      "comments": 26,
       "url": "https://dev.to/thethirdcup/ink-diff-your-ai-moved-the-code-your-map-didnt-243f",
       "created_at": "2027-01-01"
     },
     {
       "source": "devto:devops",
       "title": "Stale Feature Flags: Seven Tills Took 10% Off. One Took It Personally",
-      "points": 40,
-      "comments": 23,
+      "points": 38,
+      "comments": 20,
       "url": "https://dev.to/thethirdcup/stale-feature-flags-seven-tills-took-10-off-one-took-it-personally-15gf",
       "created_at": "2027-01-01"
     },
@@ -78,7 +78,7 @@
       "source": "devto:ai",
       "title": "I Evolved Prompts on Google Cloud, and a Single Reflection Did Just as Well",
       "points": 32,
-      "comments": 50,
+      "comments": 49,
       "url": "https://dev.to/gde/i-evolved-prompts-on-google-cloud-and-a-single-reflection-did-just-as-well-3mb5",
       "created_at": "2026-12-29"
     },

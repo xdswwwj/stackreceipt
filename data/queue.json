@@ -1,80 +1,14 @@
 {
-  "updated_at": "2027-01-02T03:27:33+00:00",
+  "updated_at": "2027-01-02T10:30:08+00:00",
   "pillar_counts": {
-    "ai-coding-economics": 6,
+    "ai-coding-economics": 7,
     "solo-infra": 7,
     "offline-workflows": 6,
     "local-automation": 6
   },
-  "pending_count": 11,
-  "published_count": 19,
+  "pending_count": 10,
+  "published_count": 20,
   "items": [
-    {
-      "slug": "claude-vs-openai-vs-gemini-vs-deepseek-agent-loop-receipt",
-      "pillar": "ai-coding-economics",
-      "title_en": "Claude vs OpenAI vs Gemini vs DeepSeek API: 3-Hour Autonomous Coding Agent Loop Cost Receipt",
-      "title_ko": "Claude vs OpenAI vs Gemini vs DeepSeek API: 3시간 자율 코딩 에이전트 루프 비용 영수증",
-      "angle": "Break down official per-million input, cached-input, and output token pricing for a multi-loop coding agent session (10 to 50 iterations with growing context) across Anthropic, OpenAI, Google Gemini, DeepSeek, and OpenRouter routing.",
-      "keywords": [
-        "ai coding agent api cost comparison",
-        "claude vs openai vs gemini token pricing",
-        "deepseek api agent loop cost",
-        "llm prompt caching cost receipt"
-      ],
-      "commercial_intent": 42,
-      "tool_slug": "llm-cost-calculator",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "claude-pricing",
-        "openai-pricing",
-        "gemini-pricing",
-        "deepseek-pricing",
-        "openrouter"
-      ],
-      "status": "pending",
-      "score": 77,
-      "score_breakdown": {
-        "commercial_intent": 42,
-        "pillar_balance": 20,
-        "trend_match": 0,
-        "growth_weight": 15,
-        "failure_penalty": 0
-      },
-      "matched_signals": []
-    },
-    {
-      "slug": "openrouter-vs-direct-api-helicone-gateway-receipt",
-      "pillar": "ai-coding-economics",
-      "title_en": "OpenRouter (5.5% Fee) vs Direct API + Helicone: LLM Gateway & Observability Cost Receipt",
-      "title_ko": "OpenRouter(5.5% 수수료) vs 직계약 API + Helicone: LLM 게이트웨이·관측성 비용 영수증",
-      "angle": "Calculate exact monthly break-even points for OpenRouter 5.5% credit fees vs direct Anthropic/Google/OpenAI keys + Helicone free (10k req) / Pro ($79/mo).",
-      "keywords": [
-        "openrouter",
-        "helicone",
-        "llm gateway",
-        "observability",
-        "api pricing"
-      ],
-      "commercial_intent": 41,
-      "tool_slug": "llm-cost-calculator",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "openrouter",
-        "helicone",
-        "claude-pricing",
-        "openai-pricing"
-      ],
-      "status": "pending",
-      "score": 76,
-      "score_breakdown": {
-        "commercial_intent": 41,
-        "pillar_balance": 20,
-        "trend_match": 0,
-        "growth_weight": 15,
-        "failure_penalty": 0
-      },
-      "matched_signals": []
-    },
     {
       "slug": "mac-mini-m4-local-video-pipeline-vs-creator-saas-receipt",
       "pillar": "offline-workflows",
@@ -101,39 +35,6 @@
       "score": 75,
       "score_breakdown": {
         "commercial_intent": 40,
-        "pillar_balance": 20,
-        "trend_match": 0,
-        "growth_weight": 15,
-        "failure_penalty": 0
-      },
-      "matched_signals": []
-    },
-    {
-      "slug": "ai-agent-sandbox-hosting-flyio-vs-digitalocean-vs-hetzner-receipt",
-      "pillar": "ai-coding-economics",
-      "title_en": "Isolated AI Agent Sandbox Cost Receipt: Fly.io Machines vs DigitalOcean vs Hetzner + Tailscale",
-      "title_ko": "격리 AI 에이전트 샌드박스 비용 영수증: Fly.io Machines vs DigitalOcean vs Hetzner + Tailscale",
-      "angle": "Monthly infrastructure receipt for running isolated autonomous coding agent sandboxes safely away from production, comparing Fly.io per-second Machines, DigitalOcean Droplets, and Hetzner Cloud VPS behind Tailscale using official compute and egress rates.",
-      "keywords": [
-        "ai agent sandbox hosting cost",
-        "flyio machines vs digitalocean pricing",
-        "hetzner cloud tailscale agent vm",
-        "autonomous coding agent infra tco"
-      ],
-      "commercial_intent": 39,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "flyio",
-        "digitalocean",
-        "hetzner-cloud",
-        "tailscale",
-        "buy-next-session"
-      ],
-      "status": "pending",
-      "score": 74,
-      "score_breakdown": {
-        "commercial_intent": 39,
         "pillar_balance": 20,
         "trend_match": 0,
         "growth_weight": 15,
@@ -206,38 +107,6 @@
       "matched_signals": []
     },
     {
-      "slug": "multi-model-code-review-pipeline-cost-receipt",
-      "pillar": "ai-coding-economics",
-      "title_en": "Cross-Model Adversarial Code Review (Claude + Codex + Gemini): Cost Per PR & Catch-Rate Receipt",
-      "title_ko": "교차 AI 코드·콘텐츠 검수 파이프라인(Claude+Codex+Gemini): 건당 비용과 환각 차단 설계",
-      "angle": "How pairing distinct model families in a fail-closed CLI gate catches factual and race-condition bugs at pennies per run.",
-      "keywords": [
-        "code review",
-        "claude",
-        "codex",
-        "gemini",
-        "multi-model"
-      ],
-      "commercial_intent": 34,
-      "tool_slug": "llm-cost-calculator",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "claude-pricing",
-        "openai-pricing",
-        "gemini-pricing"
-      ],
-      "status": "pending",
-      "score": 69,
-      "score_breakdown": {
-        "commercial_intent": 34,
-        "pillar_balance": 20,
-        "trend_match": 0,
-        "growth_weight": 15,
-        "failure_penalty": 0
-      },
-      "matched_signals": []
-    },
-    {
       "slug": "offline-bilingual-subtitle-srt-workflow-guide",
       "pillar": "offline-workflows",
       "title_en": "Bilingual SRT Subtitle Merging & Timing Sync Without Cloud Uploads: Encoding, Offset & QA Receipt",
@@ -261,6 +130,39 @@
       "score_breakdown": {
         "commercial_intent": 32,
         "pillar_balance": 20,
+        "trend_match": 0,
+        "growth_weight": 15,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "ai-agent-sandbox-hosting-flyio-vs-digitalocean-vs-hetzner-receipt",
+      "pillar": "ai-coding-economics",
+      "title_en": "Isolated AI Agent Sandbox Cost Receipt: Fly.io Machines vs DigitalOcean vs Hetzner + Tailscale",
+      "title_ko": "격리 AI 에이전트 샌드박스 비용 영수증: Fly.io Machines vs DigitalOcean vs Hetzner + Tailscale",
+      "angle": "Monthly infrastructure receipt for running isolated autonomous coding agent sandboxes safely away from production, comparing Fly.io per-second Machines, DigitalOcean Droplets, and Hetzner Cloud VPS behind Tailscale using official compute and egress rates.",
+      "keywords": [
+        "ai agent sandbox hosting cost",
+        "flyio machines vs digitalocean pricing",
+        "hetzner cloud tailscale agent vm",
+        "autonomous coding agent infra tco"
+      ],
+      "commercial_intent": 39,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "flyio",
+        "digitalocean",
+        "hetzner-cloud",
+        "tailscale",
+        "buy-next-session"
+      ],
+      "status": "pending",
+      "score": 64,
+      "score_breakdown": {
+        "commercial_intent": 39,
+        "pillar_balance": 10,
         "trend_match": 0,
         "growth_weight": 15,
         "failure_penalty": 0
@@ -293,6 +195,38 @@
         "pillar_balance": 10,
         "trend_match": 0,
         "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "multi-model-code-review-pipeline-cost-receipt",
+      "pillar": "ai-coding-economics",
+      "title_en": "Cross-Model Adversarial Code Review (Claude + Codex + Gemini): Cost Per PR & Catch-Rate Receipt",
+      "title_ko": "교차 AI 코드·콘텐츠 검수 파이프라인(Claude+Codex+Gemini): 건당 비용과 환각 차단 설계",
+      "angle": "How pairing distinct model families in a fail-closed CLI gate catches factual and race-condition bugs at pennies per run.",
+      "keywords": [
+        "code review",
+        "claude",
+        "codex",
+        "gemini",
+        "multi-model"
+      ],
+      "commercial_intent": 34,
+      "tool_slug": "llm-cost-calculator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "claude-pricing",
+        "openai-pricing",
+        "gemini-pricing"
+      ],
+      "status": "pending",
+      "score": 59,
+      "score_breakdown": {
+        "commercial_intent": 34,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 15,
         "failure_penalty": 0
       },
       "matched_signals": []
@@ -362,6 +296,39 @@
       "matched_signals": []
     },
     {
+      "slug": "claude-vs-openai-vs-gemini-vs-deepseek-agent-loop-receipt",
+      "pillar": "ai-coding-economics",
+      "title_en": "Claude vs OpenAI vs Gemini vs DeepSeek API: 3-Hour Autonomous Coding Agent Loop Cost Receipt",
+      "title_ko": "Claude vs OpenAI vs Gemini vs DeepSeek API: 3시간 자율 코딩 에이전트 루프 비용 영수증",
+      "angle": "Break down official per-million input, cached-input, and output token pricing for a multi-loop coding agent session (10 to 50 iterations with growing context) across Anthropic, OpenAI, Google Gemini, DeepSeek, and OpenRouter routing.",
+      "keywords": [
+        "ai coding agent api cost comparison",
+        "claude vs openai vs gemini token pricing",
+        "deepseek api agent loop cost",
+        "llm prompt caching cost receipt"
+      ],
+      "commercial_intent": 42,
+      "tool_slug": "llm-cost-calculator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "claude-pricing",
+        "openai-pricing",
+        "gemini-pricing",
+        "deepseek-pricing",
+        "openrouter"
+      ],
+      "status": "pending",
+      "score": 32,
+      "score_breakdown": {
+        "commercial_intent": 42,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 15,
+        "failure_penalty": -35
+      },
+      "matched_signals": []
+    },
+    {
       "slug": "firecrawl-vs-apify-ai-rag-scraping-receipt",
       "pillar": "ai-coding-economics",
       "title_en": "Firecrawl vs Apify vs Self-Hosted Playwright: AI Agent & RAG Web Scraping Cost Receipt",
@@ -383,10 +350,10 @@
         "hetzner-cloud"
       ],
       "status": "published",
-      "score": 91,
+      "score": 81,
       "score_breakdown": {
         "commercial_intent": 42,
-        "pillar_balance": 20,
+        "pillar_balance": 10,
         "trend_match": 14,
         "growth_weight": 15,
         "failure_penalty": 0
@@ -432,76 +399,6 @@
       "matched_signals": []
     },
     {
-      "slug": "claude-pro-chatgpt-usage-limit-handoff-cost-receipt",
-      "pillar": "ai-coding-economics",
-      "title_en": "Beating Claude Pro & ChatGPT Plus Rate Limits: How 600-Token Handoffs Double Usable Sessions",
-      "title_ko": "클로드 프로·챗지피티 사용량 제한 2배 늘리는 법: 600토큰 인수인계로 문맥 낭비 차단 영수증",
-      "angle": "Exact multi-turn token accumulation math showing why 30-turn threads drain 5-hour Claude Pro/ChatGPT Plus quotas, how resetting with a 600-token structured handoff cuts input overhead by 87.2%, and when to stay on $20 Pro vs $100 Max.",
-      "keywords": [
-        "claude pro",
-        "chatgpt plus",
-        "usage limit",
-        "context rot",
-        "handoff",
-        "token cost"
-      ],
-      "commercial_intent": 43,
-      "tool_slug": "prompt-token-estimator",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "buy-next-session",
-        "claude-pricing",
-        "openai-pricing"
-      ],
-      "status": "published",
-      "score": 78,
-      "score_breakdown": {
-        "commercial_intent": 43,
-        "pillar_balance": 20,
-        "trend_match": 0,
-        "growth_weight": 15,
-        "failure_penalty": 0
-      },
-      "matched_signals": []
-    },
-    {
-      "slug": "prompt-caching-architecture-agent-savings",
-      "pillar": "ai-coding-economics",
-      "title_en": "Prompt Caching Architecture Receipt: Cutting Autonomous Agent Token Spend by 60–85%",
-      "title_ko": "프롬프트 캐싱 아키텍처 영수증: 자율 에이전트 토큰 비용을 60~85% 줄이는 구조",
-      "angle": "Exact prefix-ordering rules, TTL windows across Anthropic/OpenAI/Google/DeepSeek, and break-even math for multi-turn agent loops.",
-      "keywords": [
-        "prompt caching",
-        "anthropic",
-        "deepseek",
-        "token cost",
-        "agent"
-      ],
-      "commercial_intent": 36,
-      "tool_slug": "llm-cost-calculator",
-      "product_cta": "next-session",
-      "go_slugs": [
-        "claude-pricing",
-        "gemini-pricing",
-        "openai-pricing",
-        "deepseek-pricing"
-      ],
-      "status": "published",
-      "score": 78,
-      "score_breakdown": {
-        "commercial_intent": 36,
-        "pillar_balance": 20,
-        "trend_match": 7,
-        "growth_weight": 15,
-        "failure_penalty": 0
-      },
-      "matched_signals": [
-        "OpenAI's researchers couldn't say what their own AI agents decided",
-        "My AI agent said it cleared two queues. It never made the call.",
-        "Your agent's retry loop is a billing multiplier — not a safety net"
-      ]
-    },
-    {
       "slug": "elevenlabs-vs-heygen-vs-local-tts-creator-ai-receipt",
       "pillar": "offline-workflows",
       "title_en": "ElevenLabs vs HeyGen vs Local TTS: Monthly AI Voice & Video Creator Cost Receipt",
@@ -534,36 +431,37 @@
       "matched_signals": []
     },
     {
-      "slug": "mcp-server-agent-guardrails-runaway-cost-receipt",
-      "pillar": "ai-coding-economics",
-      "title_en": "MCP Server & Autonomous Agent Guardrails: Preventing $500 Overnight Token Spikes",
-      "title_ko": "MCP 서버와 자율 에이전트 안전장치: 하룻밤 70만 원 토큰 폭탄을 막는 비용·권한 가드레일",
-      "angle": "Hard spend caps, max-turn budgets, read-only tool scopes, and retry-circuit-breaker code patterns for autonomous agents.",
+      "slug": "n8n-self-hosted-vs-make-vs-zapier-cost-receipt",
+      "pillar": "local-automation",
+      "title_en": "Self-Hosted n8n vs n8n Cloud vs Make.com: 50,000 Monthly Operations Cost Receipt",
+      "title_ko": "셀프호스팅 n8n vs n8n Cloud vs Make.com: 월 5만 회 실행 비용 영수증",
+      "angle": "Compare workflow execution billing across self-hosted Docker/Mac mini, Hetzner VPS, n8n Cloud, and Make.com with break-even volume.",
       "keywords": [
-        "mcp",
-        "ai agents",
-        "guardrails",
-        "token limit",
-        "claude code"
+        "n8n",
+        "make.com",
+        "zapier",
+        "workflow automation",
+        "self-hosted"
       ],
-      "commercial_intent": 35,
-      "tool_slug": "llm-cost-calculator",
-      "product_cta": "next-session",
+      "commercial_intent": 39,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
       "go_slugs": [
-        "claude-pricing",
-        "openai-pricing"
+        "n8n",
+        "hetzner-cloud",
+        "digitalocean"
       ],
       "status": "published",
-      "score": 77,
+      "score": 76,
       "score_breakdown": {
-        "commercial_intent": 35,
+        "commercial_intent": 39,
         "pillar_balance": 20,
         "trend_match": 7,
-        "growth_weight": 15,
+        "growth_weight": 10,
         "failure_penalty": 0
       },
       "matched_signals": [
-        "OpenAI's researchers couldn't say what their own AI agents decided"
+        "Introducing eggs v0.1.0 (Alpha): Self-Hosted Stateful Actors in Zig with Per-Entity SQLite"
       ]
     },
     {
@@ -731,6 +629,76 @@
       "matched_signals": []
     },
     {
+      "slug": "claude-pro-chatgpt-usage-limit-handoff-cost-receipt",
+      "pillar": "ai-coding-economics",
+      "title_en": "Beating Claude Pro & ChatGPT Plus Rate Limits: How 600-Token Handoffs Double Usable Sessions",
+      "title_ko": "클로드 프로·챗지피티 사용량 제한 2배 늘리는 법: 600토큰 인수인계로 문맥 낭비 차단 영수증",
+      "angle": "Exact multi-turn token accumulation math showing why 30-turn threads drain 5-hour Claude Pro/ChatGPT Plus quotas, how resetting with a 600-token structured handoff cuts input overhead by 87.2%, and when to stay on $20 Pro vs $100 Max.",
+      "keywords": [
+        "claude pro",
+        "chatgpt plus",
+        "usage limit",
+        "context rot",
+        "handoff",
+        "token cost"
+      ],
+      "commercial_intent": 43,
+      "tool_slug": "prompt-token-estimator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "buy-next-session",
+        "claude-pricing",
+        "openai-pricing"
+      ],
+      "status": "published",
+      "score": 68,
+      "score_breakdown": {
+        "commercial_intent": 43,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 15,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "prompt-caching-architecture-agent-savings",
+      "pillar": "ai-coding-economics",
+      "title_en": "Prompt Caching Architecture Receipt: Cutting Autonomous Agent Token Spend by 60–85%",
+      "title_ko": "프롬프트 캐싱 아키텍처 영수증: 자율 에이전트 토큰 비용을 60~85% 줄이는 구조",
+      "angle": "Exact prefix-ordering rules, TTL windows across Anthropic/OpenAI/Google/DeepSeek, and break-even math for multi-turn agent loops.",
+      "keywords": [
+        "prompt caching",
+        "anthropic",
+        "deepseek",
+        "token cost",
+        "agent"
+      ],
+      "commercial_intent": 36,
+      "tool_slug": "llm-cost-calculator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "claude-pricing",
+        "gemini-pricing",
+        "openai-pricing",
+        "deepseek-pricing"
+      ],
+      "status": "published",
+      "score": 68,
+      "score_breakdown": {
+        "commercial_intent": 36,
+        "pillar_balance": 10,
+        "trend_match": 7,
+        "growth_weight": 15,
+        "failure_penalty": 0
+      },
+      "matched_signals": [
+        "OpenAI's researchers couldn't say what their own AI agents decided",
+        "My AI agent said it cleared two queues. It never made the call.",
+        "Your agent's retry loop is a billing multiplier — not a safety net"
+      ]
+    },
+    {
       "slug": "ai-session-handoff-protocol-context-rot",
       "pillar": "offline-workflows",
       "title_en": "Solving AI Context Rot Across Multi-Day Coding Projects: The 4-File Handoff Receipt",
@@ -762,6 +730,39 @@
       "matched_signals": []
     },
     {
+      "slug": "mcp-server-agent-guardrails-runaway-cost-receipt",
+      "pillar": "ai-coding-economics",
+      "title_en": "MCP Server & Autonomous Agent Guardrails: Preventing $500 Overnight Token Spikes",
+      "title_ko": "MCP 서버와 자율 에이전트 안전장치: 하룻밤 70만 원 토큰 폭탄을 막는 비용·권한 가드레일",
+      "angle": "Hard spend caps, max-turn budgets, read-only tool scopes, and retry-circuit-breaker code patterns for autonomous agents.",
+      "keywords": [
+        "mcp",
+        "ai agents",
+        "guardrails",
+        "token limit",
+        "claude code"
+      ],
+      "commercial_intent": 35,
+      "tool_slug": "llm-cost-calculator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "claude-pricing",
+        "openai-pricing"
+      ],
+      "status": "published",
+      "score": 67,
+      "score_breakdown": {
+        "commercial_intent": 35,
+        "pillar_balance": 10,
+        "trend_match": 7,
+        "growth_weight": 15,
+        "failure_penalty": 0
+      },
+      "matched_signals": [
+        "OpenAI's researchers couldn't say what their own AI agents decided"
+      ]
+    },
+    {
       "slug": "mac-mini-m4-local-llm-mlx-ollama-vs-api-receipt",
       "pillar": "local-automation",
       "title_en": "Running Local LLMs (MLX / Ollama) on a 16 GB Mac mini M4 vs Economy Cloud APIs: Real Cost & Speed Receipt",
@@ -790,6 +791,39 @@
         "pillar_balance": 20,
         "trend_match": 0,
         "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": []
+    },
+    {
+      "slug": "openrouter-vs-direct-api-helicone-gateway-receipt",
+      "pillar": "ai-coding-economics",
+      "title_en": "OpenRouter (5.5% Fee) vs Direct API + Helicone: LLM Gateway & Observability Cost Receipt",
+      "title_ko": "OpenRouter(5.5% 수수료) vs 직계약 API + Helicone: LLM 게이트웨이·관측성 비용 영수증",
+      "angle": "Calculate exact monthly break-even points for OpenRouter 5.5% credit fees vs direct Anthropic/Google/OpenAI keys + Helicone free (10k req) / Pro ($79/mo).",
+      "keywords": [
+        "openrouter",
+        "helicone",
+        "llm gateway",
+        "observability",
+        "api pricing"
+      ],
+      "commercial_intent": 41,
+      "tool_slug": "llm-cost-calculator",
+      "product_cta": "next-session",
+      "go_slugs": [
+        "openrouter",
+        "helicone",
+        "claude-pricing",
+        "openai-pricing"
+      ],
+      "status": "published",
+      "score": 66,
+      "score_breakdown": {
+        "commercial_intent": 41,
+        "pillar_balance": 10,
+        "trend_match": 0,
+        "growth_weight": 15,
         "failure_penalty": 0
       },
       "matched_signals": []
