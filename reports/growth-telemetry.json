@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T03:47:29+00:00",
+  "updated_at": "2027-01-02T03:27:19+00:00",
   "content": {
     "en_posts": 25,
     "ko_posts": 25,
@@ -20,7 +20,7 @@
     "checked_urls": 42,
     "offers_verified": 6,
     "broken_urls": [],
-    "pricing_age_days": 14,
+    "pricing_age_days": 15,
     "pricing_refresh_due": false
   },
   "pillar_bonus": {

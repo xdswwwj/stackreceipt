@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T03:47:42+00:00",
+  "updated_at": "2027-01-02T03:27:33+00:00",
   "pillar_counts": {
     "ai-coding-economics": 6,
     "solo-infra": 7,
@@ -397,41 +397,6 @@
       ]
     },
     {
-      "slug": "n8n-self-hosted-vs-make-vs-zapier-cost-receipt",
-      "pillar": "local-automation",
-      "title_en": "Self-Hosted n8n vs n8n Cloud vs Make.com: 50,000 Monthly Operations Cost Receipt",
-      "title_ko": "셀프호스팅 n8n vs n8n Cloud vs Make.com: 월 5만 회 실행 비용 영수증",
-      "angle": "Compare workflow execution billing across self-hosted Docker/Mac mini, Hetzner VPS, n8n Cloud, and Make.com with break-even volume.",
-      "keywords": [
-        "n8n",
-        "make.com",
-        "zapier",
-        "workflow automation",
-        "self-hosted"
-      ],
-      "commercial_intent": 39,
-      "tool_slug": "selfhost-vs-vps",
-      "product_cta": "",
-      "go_slugs": [
-        "n8n",
-        "hetzner-cloud",
-        "digitalocean"
-      ],
-      "status": "published",
-      "score": 90,
-      "score_breakdown": {
-        "commercial_intent": 39,
-        "pillar_balance": 20,
-        "trend_match": 21,
-        "growth_weight": 10,
-        "failure_penalty": 0
-      },
-      "matched_signals": [
-        "Zapier to n8n Migration Cost: 2026 Self-Hosted Setup Guide",
-        "Introducing eggs v0.1.0 (Alpha): Self-Hosted Stateful Actors in Zig with Per-Entity SQLite"
-      ]
-    },
-    {
       "slug": "srt-subtitle-hangul-encoding-bilingual-shorts-workflow",
       "pillar": "offline-workflows",
       "title_en": "Bilingual SRT Encoding & Shorts Timing Receipt: Fixing Garbled Hangul (UTF-8 BOM) at $0/mo",
@@ -533,7 +498,7 @@
       "matched_signals": [
         "OpenAI's researchers couldn't say what their own AI agents decided",
         "My AI agent said it cleared two queues. It never made the call.",
-        "How Many Times Should an AI Agent Loop? Run Two Rounds and Stop"
+        "Your agent's retry loop is a billing multiplier — not a safety net"
       ]
     },
     {
@@ -599,6 +564,40 @@
       },
       "matched_signals": [
         "OpenAI's researchers couldn't say what their own AI agents decided"
+      ]
+    },
+    {
+      "slug": "n8n-self-hosted-vs-make-vs-zapier-cost-receipt",
+      "pillar": "local-automation",
+      "title_en": "Self-Hosted n8n vs n8n Cloud vs Make.com: 50,000 Monthly Operations Cost Receipt",
+      "title_ko": "셀프호스팅 n8n vs n8n Cloud vs Make.com: 월 5만 회 실행 비용 영수증",
+      "angle": "Compare workflow execution billing across self-hosted Docker/Mac mini, Hetzner VPS, n8n Cloud, and Make.com with break-even volume.",
+      "keywords": [
+        "n8n",
+        "make.com",
+        "zapier",
+        "workflow automation",
+        "self-hosted"
+      ],
+      "commercial_intent": 39,
+      "tool_slug": "selfhost-vs-vps",
+      "product_cta": "",
+      "go_slugs": [
+        "n8n",
+        "hetzner-cloud",
+        "digitalocean"
+      ],
+      "status": "published",
+      "score": 76,
+      "score_breakdown": {
+        "commercial_intent": 39,
+        "pillar_balance": 20,
+        "trend_match": 7,
+        "growth_weight": 10,
+        "failure_penalty": 0
+      },
+      "matched_signals": [
+        "Introducing eggs v0.1.0 (Alpha): Self-Hosted Stateful Actors in Zig with Per-Entity SQLite"
       ]
     },
     {
@@ -697,7 +696,6 @@
         "failure_penalty": 0
       },
       "matched_signals": [
-        "Zapier to n8n Migration Cost: 2026 Self-Hosted Setup Guide",
         "Introducing eggs v0.1.0 (Alpha): Self-Hosted Stateful Actors in Zig with Per-Entity SQLite"
       ]
     },
